@@ -3,3 +3,5 @@ senha.md
 onix/memory/*.db
 onix/logs/
 onix/build/
+onix_android/.gradle/
+__pycache__/

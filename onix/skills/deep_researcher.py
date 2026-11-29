@@ -54,20 +54,24 @@ def decompor_subperguntas(tema: str) -> list[str]:
     ]
 
 
-def pesquisar_profundo(tema: str, salvar_relatorio: bool = False) -> dict[str, Any]:
+def pesquisar_profundo(
+    tema: str,
+    salvar_relatorio: bool = False,
+    usar_bases_locais: bool = True,
+) -> dict[str, Any]:
     """Executa pesquisa multi-etapa cruzando disco, memória e grafo de conhecimento."""
     subperguntas = decompor_subperguntas(tema)
     evidencias: list[str] = []
     citacoes: list[str] = []
     conexoes_grafo: list[str] = []
 
-    if buscar_conhecimento is not None:
+    if usar_bases_locais and buscar_conhecimento is not None:
         for subq in subperguntas:
             for hit in buscar_conhecimento(subq, top_k=3):
                 evidencias.append(hit["excerpt"])
                 citacoes.append(f"{Path(hit['file_path']).name} (score={hit['score']})")
 
-    if consultar_grafo is not None:
+    if usar_bases_locais and consultar_grafo is not None:
         for termo in [t for t in re.findall(r"[a-zA-ZÀ-ÿ0-9_]{4,}", tema)][:3]:
             g = consultar_grafo(termo, profundidade=1, limite=6)
             for rel in g.get("relations", [])[:4]:
@@ -131,10 +135,10 @@ def formatar_pesquisa_humana(rel: dict[str, Any]) -> str:
 
 
 def self_test() -> bool:
-    """Valida decomposição e síntese de pesquisa profunda."""
+    """Valida decomposição e síntese de pesquisa profunda (modo rápido determinístico)."""
     subs = decompor_subperguntas("segurança OWASP")
     assert len(subs) == 3
-    res = pesquisar_profundo("segurança OWASP", salvar_relatorio=False)
+    res = pesquisar_profundo("segurança OWASP", salvar_relatorio=False, usar_bases_locais=False)
     assert res["topic"] == "segurança OWASP" and isinstance(res["synthesis"], str)
     return True
 

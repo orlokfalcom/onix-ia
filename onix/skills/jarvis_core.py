@@ -628,6 +628,12 @@ def interpretar_comando_jarvis(
         low,
     )
     if m_modo:
+        if not executar_acoes:
+            return {
+                "handled": True,
+                "action": "mode_change_denied",
+                "reply": "Alterar o modo operacional global exige perfil Administrador.",
+            }
         mapa_alias = {
             "foco": "FOCO",
             "dev": "DEV",
@@ -702,6 +708,12 @@ def interpretar_comando_jarvis(
             pass
 
     if any(p in low for p in ("ler clipboard", "o que eu copiei", "área de transferência", "area de transferencia", "analise o que eu copiei", "analisar clipboard")):
+        if not executar_acoes:
+            return {
+                "handled": True,
+                "action": "clipboard_denied",
+                "reply": "A leitura da área de transferência local é restrita ao Administrador.",
+            }
         try:
             try:
                 from skills.windows_ai_bridge import ler_clipboard

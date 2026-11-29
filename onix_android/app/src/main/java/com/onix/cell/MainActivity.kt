@@ -24,6 +24,7 @@ import androidx.core.content.ContextCompat
 class MainActivity : AppCompatActivity() {
 
     private var pendingWebPermission: PermissionRequest? = null
+    private var webView: WebView? = null
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,13 +32,14 @@ class MainActivity : AppCompatActivity() {
 
         startService(Intent(this, MeshCellService::class.java))
 
-        val webView = WebView(this)
-        val settings: WebSettings = webView.settings
+        val wv = WebView(this)
+        webView = wv
+        val settings: WebSettings = wv.settings
         settings.javaScriptEnabled = true
         settings.domStorageEnabled = true
         settings.mediaPlaybackRequiresUserGesture = false
-        webView.webViewClient = WebViewClient()
-        webView.webChromeClient = object : WebChromeClient() {
+        wv.webViewClient = WebViewClient()
+        wv.webChromeClient = object : WebChromeClient() {
             override fun onPermissionRequest(request: PermissionRequest) {
                 runOnUiThread {
                     val wantsAudio = request.resources.contains(PermissionRequest.RESOURCE_AUDIO_CAPTURE)
@@ -62,10 +64,23 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
-        setContentView(webView)
+        setContentView(wv)
+
+        MeshCellService.onMasterDiscovered = { discoveredUrl ->
+            runOnUiThread {
+                if (wv.url != discoveredUrl) {
+                    wv.loadUrl(discoveredUrl)
+                }
+            }
+        }
 
         val peerUrl = MeshCellService.discoveredMasterUrl ?: "http://192.168.1.12:8765"
-        webView.loadUrl(peerUrl)
+        wv.loadUrl(peerUrl)
+    }
+
+    override fun onDestroy() {
+        MeshCellService.onMasterDiscovered = null
+        super.onDestroy()
     }
 
     override fun onRequestPermissionsResult(

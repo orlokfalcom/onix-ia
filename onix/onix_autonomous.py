@@ -1027,19 +1027,21 @@ if __name__ == "__main__":
         if mesh_node is not None:
             mesh_node.iniciar()
 
-        chat_ativo = {"busy": False}
+        import threading as _web_th
+        _chat_lock = _web_th.Lock()
+        chat_ativo = {"count": 0}
         try:
             from skills.continuous_evolver import ContinuousEvolver
             evolver = ContinuousEvolver(
                 interval_s=float(os.environ.get("ONIX_EVOLVE_INTERVAL", "600")),
                 feed_path=MEMORY_DIR / "evolution_feed.jsonl",
-                is_busy_fn=lambda: chat_ativo["busy"],
+                is_busy_fn=lambda: chat_ativo["count"] > 0,
             )
             evolver.iniciar(atraso_inicial_s=15.0)
         except Exception:
             evolver = None
 
-        sessoes_chat: dict[str, list[dict[str, str]]] = {}
+        sessoes_chat: dict[tuple[str, str], list[dict[str, str]]] = {}
 
         try:
             from skills.auth_rbac import AuthRBAC
@@ -1135,17 +1137,27 @@ if __name__ == "__main__":
                         "tokens": {"input_tokens": 0, "output_tokens": 0, "tokens_per_sec": 0},
                     }
 
-            # Intérprete instantâneo estilo J.A.R.V.I.S. (briefing, hora, lembretes, cálculos, abrir apps/sites)
+            dono_atual = user["username"] if (user and user.get("username")) else "orlokfalcom"
+            eh_admin = bool(user and user.get("role") == "admin")
+
+            # Intérprete instantâneo estilo J.A.R.V.I.S. (ações locais restritas ao admin)
             try:
                 from skills.jarvis_core import interpretar_comando_jarvis
-                dono_atual = user["username"] if (user and user.get("username")) else "orlokfalcom"
-                cmd_jarvis = interpretar_comando_jarvis(texto, owner=dono_atual, executar_acoes=True)
+                cmd_jarvis = interpretar_comando_jarvis(texto, owner=dono_atual, executar_acoes=eh_admin)
                 if cmd_jarvis and cmd_jarvis.get("handled"):
                     resp_j = str(cmd_jarvis["reply"])
                     dur_j = time.perf_counter() - t0
                     in_j = estimar_tokens(texto) if estimar_tokens else max(1, len(texto) // 4)
                     out_j = estimar_tokens(resp_j) if estimar_tokens else max(1, len(resp_j) // 4)
                     tk_j = {"input_tokens": in_j, "output_tokens": out_j, "tokens_per_sec": round(out_j / max(dur_j, 0.01), 2)}
+                    if history_mgr is not None:
+                        try:
+                            history_mgr.registrar_mensagem(dono_atual, session_id, "user", texto, backend="user")
+                            history_mgr.registrar_mensagem(dono_atual, session_id, "assistant", resp_j, backend="jarvis_core")
+                        except Exception:
+                            pass
+                    if auth_mgr is not None and user is not None:
+                        auth_mgr.verificar_e_consumir_cota(user["username"], in_j + out_j)
                     return {"reply": resp_j, "backend": "jarvis_core", "model": "onix-jarvis", "cell": "local", "tokens": tk_j}
             except Exception:
                 pass
@@ -1156,6 +1168,17 @@ if __name__ == "__main__":
                 if melhor is not None:
                     remoto = mesh_node.delegar_para_peer(melhor, texto)
                     if remoto and remoto.get("reply"):
+                        resp_m = str(remoto["reply"])
+                        in_m = estimar_tokens(texto) if estimar_tokens else max(1, len(texto) // 4)
+                        out_m = estimar_tokens(resp_m) if estimar_tokens else max(1, len(resp_m) // 4)
+                        if history_mgr is not None:
+                            try:
+                                history_mgr.registrar_mensagem(dono_atual, session_id, "user", texto, backend="user")
+                                history_mgr.registrar_mensagem(dono_atual, session_id, "assistant", resp_m, backend="mesh")
+                            except Exception:
+                                pass
+                        if auth_mgr is not None and user is not None:
+                            auth_mgr.verificar_e_consumir_cota(user["username"], in_m + out_m)
                         remoto["cell"] = f"mesh:{melhor['hostname']}"
                         return remoto
 
@@ -1168,17 +1191,21 @@ if __name__ == "__main__":
                     "parceira estratégica, calma, lúcida e proativa. Responda em texto limpo, sem tags HTML."
                 )
 
-            hist = sessoes_chat.setdefault(
-                session_id,
-                [{"role": "system", "content": sys_prompt_onix}],
-            )
-            hist[0] = {"role": "system", "content": sys_prompt_onix}
-            if ajustar_historico_ao_contexto is not None:
-                hist_ctx, _ = ajustar_historico_ao_contexto(hist, max_tokens_contexto=1536, reserva_resposta=384)
-            else:
-                hist_ctx = hist[-6:]
+            chave_sessao = (dono_atual, session_id)
+            with _chat_lock:
+                hist = sessoes_chat.setdefault(
+                    chave_sessao,
+                    [{"role": "system", "content": sys_prompt_onix}],
+                )
+                hist[0] = {"role": "system", "content": sys_prompt_onix}
+                hist_snapshot = list(hist)
+                chat_ativo["count"] += 1
 
-            chat_ativo["busy"] = True
+            if ajustar_historico_ao_contexto is not None:
+                hist_ctx, _ = ajustar_historico_ao_contexto(hist_snapshot, max_tokens_contexto=1536, reserva_resposta=384)
+            else:
+                hist_ctx = hist_snapshot[-6:]
+
             try:
                 from skills.neural_pipeline import processar_neural
                 res_neural = processar_neural(
@@ -1194,10 +1221,16 @@ if __name__ == "__main__":
                 modelo_usado = "onix-offline"
                 resposta = "Estou pronta! Pode repetir sua pergunta?"
             finally:
-                chat_ativo["busy"] = False
+                with _chat_lock:
+                    chat_ativo["count"] = max(0, chat_ativo["count"] - 1)
 
-            hist.append({"role": "user", "content": texto})
-            hist.append({"role": "assistant", "content": resposta})
+            with _chat_lock:
+                hist = sessoes_chat.setdefault(
+                    chave_sessao,
+                    [{"role": "system", "content": sys_prompt_onix}],
+                )
+                hist.append({"role": "user", "content": texto})
+                hist.append({"role": "assistant", "content": resposta})
             if history_mgr is not None:
                 try:
                     dono_h = user["username"] if (user and user.get("username")) else "orlokfalcom"
@@ -1299,6 +1332,8 @@ if __name__ == "__main__":
             except KeyboardInterrupt:
                 pass
             finally:
+                if evolver is not None:
+                    evolver.parar()
                 if mesh_node is not None:
                     mesh_node.parar()
                 srv.shutdown()
@@ -1309,6 +1344,8 @@ if __name__ == "__main__":
         try:
             srv.serve_forever()
         except KeyboardInterrupt:
+            if evolver is not None:
+                evolver.parar()
             if mesh_node is not None:
                 mesh_node.parar()
             srv.server_close()
