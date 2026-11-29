@@ -1,17 +1,54 @@
 {
-  "timestamp": "2026-11-29T21:22:44.054433+00:00",
+  "timestamp": "2026-11-29T21:49:45.058578+00:00",
   "structures_linked": 10,
   "structures_healthy": 10,
   "integration_pct": 100.0,
-  "latency_ms": 340.3,
+  "latency_ms": 933.7,
+  "synaptic_consolidation": {
+    "ok": true,
+    "consolidation_cycles": 2,
+    "synapses_consolidated": 154,
+    "synapses_pruned": 22,
+    "stdp_couplings_active": 6,
+    "stdp_couplings_pruned": 0,
+    "top_stdp_pathways": [
+      {
+        "pathway": "B02->B09",
+        "weight": 0.0501
+      },
+      {
+        "pathway": "B02->B10",
+        "weight": 0.0501
+      },
+      {
+        "pathway": "B09->B10",
+        "weight": 0.0501
+      },
+      {
+        "pathway": "B01->B08",
+        "weight": 0.0465
+      },
+      {
+        "pathway": "B01->B10",
+        "weight": 0.0465
+      }
+    ],
+    "homeostatic_balance": 0.778,
+    "neuromodulators": {
+      "dopamine": 0.593,
+      "acetylcholine": 0.558,
+      "norepinephrine": 0.612
+    },
+    "plasticity_index_pct": 80.0
+  },
   "structures": {
     "connectoma_4d": {
       "ok": true,
       "layers": 256,
       "synapses": 65536,
       "wiki_bridges": 64,
-      "tesseract_coherence": 0.8944,
-      "metacognitive_convergence": 0.9417
+      "tesseract_coherence": 0.8956,
+      "metacognitive_convergence": 0.9421
     },
     "wikipedia_enciclopedia": {
       "ok": true,
@@ -30,7 +67,7 @@
     },
     "reforco_modelo_mundo": {
       "ok": true,
-      "samples": 33,
+      "samples": 34,
       "avg_reward": 1.0
     },
     "logica_formal_e_bncc": {

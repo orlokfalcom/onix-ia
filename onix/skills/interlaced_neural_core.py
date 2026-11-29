@@ -28,11 +28,16 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import re
 import sys
+import tempfile
+import threading
 import time
 from pathlib import Path
 from typing import Any, Optional
+
+_STATE_LOCK = threading.RLock()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 MEMORY_DIR = BASE_DIR / "memory"
@@ -336,22 +341,42 @@ def descrever_topologia_100_camadas() -> dict[str, Any]:
 
 
 def _carregar_estado(state_path: Path = STATE_FILE) -> dict[str, Any]:
-    if state_path.is_file():
-        try:
-            d = json.loads(state_path.read_text(encoding="utf-8"))
-            if isinstance(d, dict):
-                return d
-        except Exception:
-            pass
-    return {"total_passes": 0, "hebbian_bias": [0.0] * TOTAL_LAYERS, "last_active_blocks": []}
+    with _STATE_LOCK:
+        if state_path.is_file():
+            try:
+                d = json.loads(state_path.read_text(encoding="utf-8"))
+                if isinstance(d, dict):
+                    return d
+            except Exception:
+                pass
+    return {
+        "total_passes": 0,
+        "hebbian_bias": [0.0] * TOTAL_LAYERS,
+        "bcm_theta": [0.30] * TOTAL_LAYERS,
+        "synaptic_importance": [0.0] * TOTAL_LAYERS,
+        "consolidated_anchors": [0.0] * TOTAL_LAYERS,
+        "neuromodulators": {"dopamine": 0.5, "acetylcholine": 0.5, "norepinephrine": 0.5},
+        "block_couplings": {},
+        "last_active_blocks": [],
+    }
 
 
 def _salvar_estado(estado: dict[str, Any], state_path: Path = STATE_FILE) -> None:
-    try:
-        state_path.parent.mkdir(parents=True, exist_ok=True)
-        state_path.write_text(json.dumps(estado, ensure_ascii=False), encoding="utf-8")
-    except OSError:
-        pass
+    with _STATE_LOCK:
+        try:
+            state_path.parent.mkdir(parents=True, exist_ok=True)
+            fd, tmp_name = tempfile.mkstemp(dir=str(state_path.parent), prefix=".neural_state_", suffix=".tmp")
+            try:
+                with os.fdopen(fd, "w", encoding="utf-8") as fh:
+                    fh.write(json.dumps(estado, ensure_ascii=False))
+                os.replace(tmp_name, state_path)
+            except Exception:
+                try:
+                    os.unlink(tmp_name)
+                except OSError:
+                    pass
+        except OSError:
+            pass
 
 
 def executar_rede_100_camadas(
@@ -598,14 +623,58 @@ def executar_rede_100_camadas(
     blocos_ord = sorted(energias_bloco.items(), key=lambda kv: kv[1], reverse=True)
     top_blocos = [b for b, _ in blocos_ord[:3]]
 
-    # --- FASE 4: Neuroplasticidade Hebbiana Persistente ---
+    # --- FASE 4: Neuroplasticidade BCM + Homeostase + Consolidação Elástica (EWC) ---
+    bcm_theta = estado.get("bcm_theta")
+    if not isinstance(bcm_theta, list) or len(bcm_theta) != TOTAL_LAYERS:
+        bcm_theta = [0.30] * TOTAL_LAYERS
+    syn_imp = estado.get("synaptic_importance")
+    if not isinstance(syn_imp, list) or len(syn_imp) != TOTAL_LAYERS:
+        syn_imp = [0.0] * TOTAL_LAYERS
+    anchors = estado.get("consolidated_anchors")
+    if not isinstance(anchors, list) or len(anchors) != TOTAL_LAYERS:
+        anchors = [0.0] * TOTAL_LAYERS
+    neuromod = estado.get("neuromodulators")
+    if not isinstance(neuromod, dict):
+        neuromod = {"dopamine": 0.5, "acetylcholine": 0.5, "norepinephrine": 0.5}
+
+    da = max(0.1, min(1.0, float(neuromod.get("dopamine", 0.5))))
+    ach = max(0.1, min(1.0, float(neuromod.get("acetylcholine", 0.5))))
+    ne = max(0.1, min(1.0, float(neuromod.get("norepinephrine", 0.5))))
+    # Taxa efetiva de plasticidade modulada por dopamina (recompensa) e acetilcolina (atenção/novidade)
+    eta_eff = round(0.014 * (0.65 + 0.50 * da + 0.35 * ach), 5)
+
     if atualizar_plasticidade:
-        eta = 0.012
+        # 4.1 Atualização BCM (limiar deslizante θ_M evita saturação e preserva sensibilidade sináptica)
         for i in range(TOTAL_LAYERS):
-            novo_b = float(bias_list[i]) * 0.995 + eta * (energias_camada[i] - 0.3)
+            e_i = energias_camada[i]
+            th_i = float(bcm_theta[i])
+            w_i = float(bias_list[i])
+            imp_i = max(0.0, min(1.0, float(syn_imp[i])))
+            anc_i = float(anchors[i])
+
+            # Regra BCM: LTP quando E_i > θ_i, LTD suave quando E_i < θ_i
+            delta_bcm = eta_eff * e_i * (e_i - th_i)
+            # Força elástica EWC protege memórias consolidadas contra esquecimento catastrófico
+            ewc_pull = -0.015 * imp_i * (w_i - anc_i)
+            novo_b = w_i * 0.996 + delta_bcm + ewc_pull
             bias_list[i] = round(max(-0.5, min(0.5, novo_b)), 4)
+
+            # Limiar deslizante BCM acompanha atividade quadrática média da camada
+            novo_th = 0.92 * th_i + 0.08 * max(0.12, min(0.85, (e_i * e_i) / 0.35))
+            bcm_theta[i] = round(max(0.12, min(0.85, novo_th)), 4)
+
+        # 4.2 Escalonamento Sináptico Homeostático (mantém excitabilidade global equilibrada)
+        media_bias = sum(bias_list) / TOTAL_LAYERS
+        if abs(media_bias) > 0.06:
+            correcao_h = 0.05 * media_bias
+            bias_list = [round(max(-0.5, min(0.5, b - correcao_h)), 4) for b in bias_list]
+
         estado["total_passes"] = int(estado.get("total_passes", 0)) + 1
         estado["hebbian_bias"] = bias_list
+        estado["bcm_theta"] = bcm_theta
+        estado["synaptic_importance"] = syn_imp
+        estado["consolidated_anchors"] = anchors
+        estado["neuromodulators"] = {"dopamine": round(da, 3), "acetylcholine": round(ach, 3), "norepinephrine": round(ne, 3)}
         estado["last_active_blocks"] = top_blocos
         estado["last_coherence"] = coerencia_hemisferica
         estado["last_metacognitive_convergence"] = convergencia_metacognitiva
@@ -613,6 +682,10 @@ def executar_rede_100_camadas(
         estado["last_cross_dim_synergy"] = sinergia_nd
         estado["last_dominant_dimension"] = dim_dominante
         _salvar_estado(estado, state_path)
+
+    media_bias_final = sum(float(b) for b in bias_list) / TOTAL_LAYERS
+    equilibrio_homeostatico = round(max(0.0, min(1.0, 1.0 - abs(media_bias_final) * 2.0)), 4)
+    bcm_media = round(sum(float(t) for t in bcm_theta) / TOTAL_LAYERS, 4)
 
     return {
         "connectome_model": "Tesseracto 4D Completo (256 Camadas 4×4×4×4 • 65.536 Sinapses • 2.359.296 Micro-Sinapses 6D)",
@@ -636,6 +709,10 @@ def executar_rede_100_camadas(
         "mean_activation": round(sum(energias_camada) / TOTAL_LAYERS, 4),
         "hemispheric_coherence": coerencia_hemisferica,
         "metacognitive_convergence": convergencia_metacognitiva,
+        "bcm_mean_threshold": bcm_media,
+        "homeostatic_balance": equilibrio_homeostatico,
+        "plasticity_rate_eff": eta_eff,
+        "neuromodulators": {"dopamine": round(da, 3), "acetylcholine": round(ach, 3), "norepinephrine": round(ne, 3)},
         "total_passes": int(estado.get("total_passes", 0)),
         "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
