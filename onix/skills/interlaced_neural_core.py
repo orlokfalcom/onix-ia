@@ -44,46 +44,51 @@ MEMORY_DIR = BASE_DIR / "memory"
 STATE_FILE = MEMORY_DIR / "neural_100_state.json"
 
 TOTAL_LAYERS = 256  # Geometria Tesseracto 4D Completo: 4(X) × 4(Y) × 4(Z) × 4(W) = 256 camadas entrelaçadas
-VEC_DIM = 36        # 6 dimensões × 6 sub-canais = 36D por camada (256×6×6 = 9.216 unidades tensoriais)
+VEC_DIM = 60        # 10 dimensões (Decadimensional D0..D9) × 6 sub-canais = 60D por camada (256×10×6 = 15.360 unidades tensoriais)
 FLOW_DIMENSIONS: list[dict[str, Any]] = [
-    {"id": "D0", "key": "semantica",          "name": "Semântica & Conceitual",  "color": "#38bdf8", "triggers": ("o que é", "significa", "defina", "conceito", "idioma", "palavra", "linguagem", "semântica", "semantica", "linguística", "linguistica", "wikipedia", "enciclopédia", "literatura", "resuma")},
-    {"id": "D1", "key": "logica_causal",      "name": "Lógica & Causal",         "color": "#818cf8", "triggers": ("lógica", "logica", "causa", "efeito", "sat", "tautologia", "bhaskara", "equação", "calcule", "prova", "por que", "matemática")},
-    {"id": "D2", "key": "temporal_contexto",  "name": "Temporal & Contexto",     "color": "#34d399", "triggers": ("história", "historia", "temporal", "contexto", "futuro", "passado", "antes", "depois", "quando", "evolução", "tendência", "consequência", "cronologia")},
-    {"id": "D3", "key": "executiva_etica",    "name": "Executiva & Ética",       "color": "#f59e0b", "triggers": ("ética", "etica", "segurança", "seguranca", "lei", "direito", "owasp", "privacidade", "executar", "organizar", "decisão", "proteger")},
-    {"id": "D4", "key": "modelo_mundo",       "name": "Modelo de Mundo & Espaço","color": "#ec4899", "triggers": ("física", "fisica", "espaço", "espaco", "geometria", "gravidade", "planeta", "clima", "energia", "biologia", "mundo", "realidade", "quântica")},
-    {"id": "D5", "key": "metacognitiva",      "name": "Metacognição & Criativa", "color": "#22d3ee", "triggers": ("crie", "criar", "imagine", "analogia", "arte", "música", "filosofia", "estratégia", "inovar", "design", "compare", "hipótese", "metacognição")},
+    {"id": "D0", "key": "semantica",          "name": "Semântica & Conceitual",          "color": "#38bdf8", "triggers": ("o que é", "significa", "defina", "conceito", "idioma", "palavra", "linguagem", "semântica", "semantica", "linguística", "linguistica", "wikipedia", "enciclopédia", "literatura", "resuma")},
+    {"id": "D1", "key": "logica_causal",      "name": "Lógica & Causal",                 "color": "#818cf8", "triggers": ("lógica", "logica", "causa", "efeito", "sat", "tautologia", "bhaskara", "equação", "calcule", "prova", "por que", "matemática")},
+    {"id": "D2", "key": "temporal_contexto",  "name": "Temporal & Contexto",             "color": "#34d399", "triggers": ("história", "historia", "temporal", "contexto", "futuro", "passado", "antes", "depois", "quando", "evolução", "tendência", "consequência", "cronologia")},
+    {"id": "D3", "key": "executiva_etica",    "name": "Executiva & Ética",               "color": "#f59e0b", "triggers": ("ética", "etica", "lei", "direito", "privacidade", "executar", "organizar", "decisão", "governança", "responsabilidade", "compliance")},
+    {"id": "D4", "key": "modelo_mundo",       "name": "Modelo de Mundo & Espaço",        "color": "#ec4899", "triggers": ("física", "fisica", "espaço", "espaco", "geometria", "gravidade", "planeta", "clima", "energia", "biologia", "mundo", "realidade", "quântica")},
+    {"id": "D5", "key": "metacognitiva",      "name": "Metacognição & Criativa",         "color": "#22d3ee", "triggers": ("crie", "criar", "imagine", "analogia", "arte", "música", "filosofia", "estratégia", "inovar", "design", "compare", "hipótese", "metacognição")},
+    {"id": "D6", "key": "emocional_social",   "name": "Emocional, Empatia & Social",     "color": "#fb7185", "triggers": ("sentir", "emoção", "emocao", "empatia", "psicologia", "social", "humano", "relacionamento", "persuasão", "comunicação", "ansiedade", "apoio")},
+    {"id": "D7", "key": "sensorial_vocal",    "name": "Sensorial, Voz & Multimodal",     "color": "#a78bfa", "triggers": ("voz", "falar", "ouvir", "microfone", "áudio", "audio", "imagem", "visão", "visao", "som", "vídeo", "video", "multimodal")},
+    {"id": "D8", "key": "ciber_imunidade",    "name": "Ciber-Imunidade & Zero-Trust",    "color": "#f97316", "triggers": ("segurança", "seguranca", "owasp", "cve", "ataque", "vulnerabilidade", "firewall", "hmac", "criptografia", "escudo", "hacker", "zero-trust")},
+    {"id": "D9", "key": "evolucao_quantica",  "name": "Evolução Autônoma & Síntese 10D", "color": "#10b981", "triggers": ("neuroplasticidade", "conectoma", "evoluir", "aprender", "autônomo", "autonomo", "decadimensional", "10d", "p-fit", "singularidade", "otimizar")},
 ]
-DIM_SLICE = VEC_DIM // len(FLOW_DIMENSIONS)  # 6 sub-canais por dimensão
+DIM_SLICE = VEC_DIM // len(FLOW_DIMENSIONS)  # 6 sub-canais por dimensão (10 × 6 = 60D)
 
-# Matriz 6×6 base de acoplamento entre dimensões (combinada com Atenção Dot-Product Dinâmica)
-_CROSS_DIM_MIX: tuple[tuple[float, ...], ...] = (
-    (0.68, 0.08, 0.06, 0.06, 0.06, 0.06),  # D0 Semântica
-    (0.08, 0.68, 0.06, 0.06, 0.06, 0.06),  # D1 Lógica/Causal
-    (0.06, 0.06, 0.70, 0.06, 0.06, 0.06),  # D2 Temporal/Contexto
-    (0.06, 0.07, 0.06, 0.69, 0.05, 0.07),  # D3 Executiva/Ética
-    (0.07, 0.06, 0.06, 0.05, 0.70, 0.06),  # D4 Modelo de Mundo
-    (0.06, 0.07, 0.06, 0.06, 0.06, 0.69),  # D5 Metacognitiva/Criativa
+# Matriz 10×10 base de acoplamento entre dimensões (combinada com Atenção Dot-Product 10×10 Dinâmica)
+_CROSS_DIM_MIX: tuple[tuple[float, ...], ...] = tuple(
+    tuple(0.55 if r == c else 0.05 for c in range(10))
+    for r in range(10)
 )
 
-# 96 Ligações Multidimensionais Profundas cobrindo TODOS os pares (d_origem != d_destino) de L001 a L256
+# 120 Ligações Multidimensionais Profundas cobrindo TODAS as 10 dimensões (D0..D9) de L001 a L256
 DEEP_MULTIDIM_BRIDGES: list[tuple[int, int, int, int]] = [
-    (3, 0, 23, 1), (5, 0, 35, 4), (7, 1, 47, 5), (9, 2, 59, 0), (11, 3, 71, 3), (13, 4, 83, 5),
+    (3, 0, 23, 1), (5, 0, 35, 4), (7, 1, 47, 5), (9, 2, 59, 0), (11, 3, 71, 8), (13, 4, 83, 5),
     (15, 0, 45, 2), (17, 1, 57, 3), (19, 2, 69, 4), (21, 3, 81, 5), (24, 4, 64, 1), (26, 5, 76, 0),
     (28, 0, 58, 4), (30, 1, 70, 5), (32, 2, 72, 3), (34, 3, 84, 1), (36, 4, 86, 2), (38, 5, 88, 0),
-    (40, 0, 90, 5), (42, 1, 92, 4), (44, 2, 94, 3), (46, 3, 96, 1), (48, 4, 98, 0), (50, 5, 100, 3),
-    (6, 4, 66, 5), (12, 5, 72, 0), (18, 0, 78, 1), (22, 1, 82, 4), (27, 2, 87, 5), (33, 3, 93, 0),
-    (4, 5, 44, 0), (8, 4, 58, 1), (14, 2, 64, 3), (20, 0, 80, 5), (35, 4, 95, 1), (55, 5, 99, 2),
-    (16, 0, 102, 3), (25, 1, 106, 2), (31, 2, 110, 5), (37, 3, 114, 4), (43, 4, 118, 0), (49, 5, 122, 1),
-    (52, 0, 116, 5), (58, 1, 120, 4), (62, 2, 124, 1), (68, 3, 126, 2), (74, 4, 127, 3), (82, 5, 128, 0),
-    # 48 Hiper-Pontes 6D adicionais conectando L001..L128 aos Hiperplanos Superiores B12..B16 (L129..L256)
+    (40, 0, 90, 5), (42, 1, 92, 4), (44, 2, 94, 3), (46, 3, 96, 1), (48, 4, 98, 0), (50, 5, 100, 9),
+    (6, 6, 66, 5), (12, 7, 72, 0), (18, 8, 78, 3), (22, 9, 82, 4), (27, 6, 87, 7), (33, 8, 93, 9),
+    (4, 7, 44, 0), (8, 6, 58, 1), (14, 8, 64, 3), (20, 9, 80, 5), (35, 4, 95, 9), (55, 5, 99, 6),
+    (16, 8, 102, 3), (25, 1, 106, 2), (31, 2, 110, 5), (37, 3, 114, 4), (43, 4, 118, 0), (49, 5, 122, 1),
+    (52, 6, 116, 7), (58, 7, 120, 4), (62, 8, 124, 1), (68, 9, 126, 2), (74, 4, 127, 3), (82, 5, 128, 9),
+    # 48 Hiper-Pontes conectando L001..L128 aos Hiperplanos Superiores B12..B16 (L129..L256)
     (10, 0, 132, 1), (14, 1, 136, 4), (18, 2, 140, 5), (22, 3, 144, 2), (26, 4, 148, 0), (30, 5, 152, 3),
-    (34, 0, 156, 2), (38, 1, 160, 5), (42, 2, 164, 1), (46, 3, 168, 4), (50, 4, 172, 3), (54, 5, 178, 0),
+    (34, 6, 156, 7), (38, 7, 160, 5), (42, 8, 164, 1), (46, 9, 168, 4), (50, 4, 172, 3), (54, 5, 178, 0),
     (58, 0, 182, 4), (62, 1, 186, 2), (66, 2, 190, 3), (70, 3, 194, 5), (74, 4, 198, 1), (78, 5, 204, 4),
-    (82, 0, 208, 3), (86, 1, 212, 0), (90, 2, 216, 4), (94, 3, 220, 1), (98, 4, 224, 5), (100, 5, 230, 2),
+    (82, 6, 208, 3), (86, 7, 212, 0), (90, 8, 216, 4), (94, 9, 220, 1), (98, 4, 224, 5), (100, 9, 230, 8),
     (104, 0, 162, 1), (108, 1, 174, 4), (112, 2, 188, 5), (116, 3, 200, 0), (120, 4, 214, 2), (124, 5, 228, 3),
-    (128, 0, 192, 5), (134, 1, 196, 2), (138, 2, 202, 4), (142, 3, 210, 1), (146, 4, 218, 5), (150, 5, 226, 0),
+    (128, 6, 192, 5), (134, 7, 196, 2), (138, 8, 202, 4), (142, 9, 210, 1), (146, 4, 218, 5), (150, 5, 226, 0),
     (154, 1, 232, 5), (160, 4, 235, 0), (166, 2, 238, 1), (172, 3, 241, 4), (180, 4, 244, 5), (188, 5, 247, 2),
-    (196, 0, 249, 3), (204, 1, 251, 5), (212, 3, 253, 4), (220, 2, 254, 0), (228, 4, 255, 1), (230, 5, 256, 5),
+    (196, 0, 249, 3), (204, 1, 251, 5), (212, 8, 253, 9), (220, 6, 254, 7), (228, 7, 255, 9), (230, 9, 256, 9),
+    # 24 Hiper-Pontes Decadimensionais exclusivas (D6..D9 <-> D0..D5 e D6..D9)
+    (2, 7, 32, 0), (6, 6, 40, 3), (12, 8, 52, 9), (19, 9, 68, 1), (29, 6, 84, 5), (39, 7, 94, 6),
+    (47, 8, 108, 3), (56, 9, 118, 2), (65, 6, 134, 0), (75, 7, 146, 4), (85, 8, 166, 9), (95, 9, 176, 5),
+    (106, 6, 190, 3), (116, 7, 204, 0), (126, 8, 216, 8), (136, 9, 226, 1), (148, 6, 234, 6), (158, 7, 238, 7),
+    (168, 8, 242, 8), (178, 9, 246, 9), (192, 6, 250, 5), (206, 7, 252, 0), (218, 8, 254, 3), (232, 9, 256, 4),
 ]
 
 
