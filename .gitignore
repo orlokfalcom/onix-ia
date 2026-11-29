@@ -1,0 +1,5 @@
+# Arquivos sensíveis locais (nunca enviar para repositório público)
+senha.md
+onix/memory/*.db
+onix/logs/
+onix/build/
