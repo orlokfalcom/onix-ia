@@ -1,0 +1,15 @@
+# Gerado automaticamente pela ONIX
+.DS_Store
+Thumbs.db
+*.log
+.env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+node_modules/
+dist/
+build/
+vendor/
+composer.lock

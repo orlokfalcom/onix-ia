@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ONIX — Apresentação Executiva para Investidores</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --panel: #101726;
+    --card: #162033;
+    --border: #25334d;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --blue: #3b82f6;
+    --cyan: #06b6d4;
+    --green: #10b981;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 36px 24px 64px; }
+  .hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%); border-radius: 20px; padding: 44px 36px; margin-bottom: 28px; border: 1px solid #334155; }
+  .tag { display: inline-block; background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.4); padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; }
+  h1 { margin: 14px 0 10px; font-size: 2.3rem; line-height: 1.15; }
+  .subtitle { font-size: 1.08rem; color: #dbeafe; max-width: 760px; margin: 0; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 24px 0; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .kpi .num { font-size: 1.85rem; font-weight: 800; color: #60a5fa; }
+  .kpi .lbl { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+  section { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 26px; margin-bottom: 20px; }
+  h2 { margin: 0 0 14px; font-size: 1.35rem; color: #93c5fd; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .card h3 { margin: 0 0 8px; font-size: 1rem; color: #6ee7b7; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 10px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  th { color: #93c5fd; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .ok { color: #34d399; font-weight: 700; }
+  .footer { text-align: center; color: var(--muted); font-size: 0.85rem; margin-top: 28px; }
+  .print-btn { float: right; background: var(--green); color: #052e16; border: 0; border-radius: 8px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
+  @media print { .print-btn { display: none; } body { background: #fff; color: #111; } section, .kpi, .card { border-color: #cbd5e1; background: #fff; color: #111; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <button class="print-btn" onclick="window.print()">Salvar / Imprimir PDF</button>
+    <span class="tag">INVESTOR DECK • ONIX v2.5</span>
+    <h1>ONIX — Inteligência Artificial Autônoma, Local-First e Distribuída em Rede Mesh P2P</h1>
+    <p class="subtitle">Zero custo de API em nuvem, soberania total de dados, operação em qualquer sistema operacional (com ou sem GPU) e processamento colaborativo entre PCs e smartphones.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="num">33 Skills</div><div class="lbl">32/32 autotestes aprovados (0 falhas)</div></div>
+    <div class="kpi"><div class="num">141 KB</div><div class="lbl">Pacote universal multi-SO (onix.pyz)</div></div>
+    <div class="kpi"><div class="num">157 ms</div><div class="lbl">Inicialização completa • 0,1 ms reflexo</div></div>
+    <div class="kpi"><div class="num">R$ 0</div><div class="lbl">Custo obrigatório de APIs externas</div></div>
+    <div class="kpi"><div class="num">37 Arq.</div><div class="lbl">Protegidos em cofre SHA-256 (FIM)</div></div>
+  </div>
+
+  <section>
+    <h2>1. Problema de Mercado &amp; Oportunidade</h2>
+    <div class="grid2">
+      <div class="card"><h3>Custos Imprevisíveis em Nuvem</h3><p>Empresas pagam taxas contínuas por token em APIs fechadas, sofrendo <em>vendor lock-in</em> e margens comprimidas ao escalar agentes.</p></div>
+      <div class="card"><h3>Privacidade e LGPD</h3><p>Hospitais, bancos, escritórios e indústrias não podem enviar código-fonte, contratos ou prontuários para nuvens de terceiros.</p></div>
+      <div class="card"><h3>Hardware Ocioso</h3><p>PCs e smartphones já existentes nas empresas podem formar clusters locais de IA sem comprar servidores GPU caros.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Diferenciais Tecnológicos Validados</h2>
+    <div class="grid2">
+      <div class="card"><h3>Pipeline Neural Paralelo + Modo Eco</h3><p>4 camadas paralelas (Reflexo &lt; 1ms, 4 neurônios sensoriais simultâneos, Córtex Executivo e consolidação assíncrona) rodando em baixa prioridade de CPU.</p></div>
+      <div class="card"><h3>Rede Mesh P2P Segura (HMAC-SHA256)</h3><p>Descoberta automática na LAN, protocolo Gossip entre células (PCs + APK Android de usuário) e sincronização descentralizada de aprendizado.</p></div>
+      <div class="card"><h3>Modelos Próprios &amp; Auto-Treino</h3><p>4 modelos locais forjados (<code>onix-core</code>, <code>onix-coder</code>, <code>onix-scientist</code>, <code>onix-shield</code>) + aprendizado contínuo no disco e fontes abertas (Wikipedia/arXiv) sem API keys.</p></div>
+      <div class="card"><h3>Governança, RBAC &amp; Escudo Cibernético</h3><p>Interface humana estilo ChatGPT, painel administrativo, cotas diárias de tokens, auditoria OWASP Top 10, anti-alucinação, DLP de segredos e quarentena automática.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Matriz Competitiva</h2>
+    <table>
+      <thead><tr><th>Capacidade</th><th>IAs em Nuvem</th><th>Ollama Puro</th><th>ONIX v2.5</th></tr></thead>
+      <tbody>
+        <tr><td>Operação 100% offline e sem API key</td><td>Não</td><td>Parcial</td><td class="ok">Sim (Nativo)</td></tr>
+        <tr><td>Rede Mesh P2P unindo PCs e celulares</td><td>Não</td><td>Não</td><td class="ok">Sim (HMAC-SHA256)</td></tr>
+        <tr><td>Auto-treino contínuo no disco + GraphRAG</td><td>Não</td><td>Não</td><td class="ok">Sim (Incremental)</td></tr>
+        <tr><td>RBAC + Cotas de Tokens + Escudo FIM</td><td>Parcial</td><td>Não</td><td class="ok">Sim (Integrado)</td></tr>
+        <tr><td>Ciência de Dados + Criador PDF/DOCX/PNG/Apps</td><td>Pago</td><td>Não</td><td class="ok">Sim (Zero Deps)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>4. Modelo de Negócio &amp; Roadmap (12 Meses)</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Monetização Open-Core</h3>
+        <ul>
+          <li><strong>Community (Grátis):</strong> adoção orgânica local.</li>
+          <li><strong>Pro / Teams (R$ 49–149/assento):</strong> painel admin, cotas e clusters Mesh ilimitados.</li>
+          <li><strong>Enterprise On-Premise:</strong> licença anual, conformidade LGPD/ISO 27001 e SLA.</li>
+          <li><strong>Marketplace de Skills:</strong> verticais de Saúde, Jurídico, Finanças e Indústria.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Roadmap Executivo</h3>
+        <ul>
+          <li><strong>Q1:</strong> Publicação do APK Android (<code>ONIX-Cell-User</code>) e instaladores MSI/DMG/AppImage.</li>
+          <li><strong>Q2:</strong> Pilotos pagos em PMEs/clínicas + conectores ERP/SQL.</li>
+          <li><strong>Q3:</strong> Fine-tuning LoRA local automatizado + Marketplace de Skills.</li>
+          <li><strong>Q4:</strong> Parcerias OEM (hardware) e expansão LATAM/Global.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">ONIX v2.5 — Relatório Executivo para Investidores • Gerado e validado com métricas reais da plataforma</div>
+</div>
+</body>
+</html>

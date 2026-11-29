@@ -1,0 +1,49 @@
+{
+  "trained_at": "2026-11-29T18:13:41",
+  "root_scanned": "E:\\documentos\\ia\\onix",
+  "files_new_or_updated": 6,
+  "files_unchanged": 74,
+  "files_total_indexed": 2470,
+  "chunks_total_indexed": 19651,
+  "dataset_examples": 238,
+  "extensions_distribution": {
+    ".py": 48,
+    ".md": 15,
+    ".json": 11,
+    ".yaml": 2,
+    ".toml": 1,
+    ".bat": 1,
+    ".sh": 1,
+    ".txt": 1
+  },
+  "top_domain_terms": [
+    "skills",
+    "reason",
+    "to_idx",
+    "from_idx",
+    "wiki_cortex",
+    "wiki_super6d",
+    "wiki",
+    "except",
+    "not",
+    "try",
+    "exception",
+    "str",
+    "wiki_exec",
+    "cycles",
+    "resumo_partes",
+    "ignore",
+    "append",
+    "path",
+    "onix",
+    "desenvolvimento_cognitivo",
+    "biologia_saude",
+    "skills_dir",
+    "type",
+    "found",
+    "evolução"
+  ],
+  "suggested_improvements": [
+    "Revisar e expandir os testes das skills atuais em `./skills/`, registrando as melhorias em linguagem humana no diário."
+  ]
+}

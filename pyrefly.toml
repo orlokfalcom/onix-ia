@@ -1,0 +1,2 @@
+# Configuração do analisador estático Pyrefly para o workspace ONIX
+search-path = ["./onix", "./onix/skills"]

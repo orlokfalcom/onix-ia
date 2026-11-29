@@ -1,0 +1,57 @@
+{
+  "timestamp": "2026-11-29T21:13:56.868833+00:00",
+  "structures_linked": 10,
+  "structures_healthy": 10,
+  "integration_pct": 100.0,
+  "latency_ms": 2005.9,
+  "structures": {
+    "connectoma_4d": {
+      "ok": true,
+      "layers": 256,
+      "synapses": 65536,
+      "wiki_bridges": 64,
+      "tesseract_coherence": 0.8956,
+      "metacognitive_convergence": 0.9418
+    },
+    "wikipedia_enciclopedia": {
+      "ok": true,
+      "articles": 286,
+      "domains": 28
+    },
+    "evolucao_outras_ias": {
+      "ok": true,
+      "discoveries": 8,
+      "traits": 3
+    },
+    "qualidade_dados_rlhf": {
+      "ok": true,
+      "clean_records": 524,
+      "quality_pct": 100.0
+    },
+    "reforco_modelo_mundo": {
+      "ok": true,
+      "samples": 21,
+      "avg_reward": 1.0
+    },
+    "logica_formal_e_bncc": {
+      "ok": true,
+      "sat_verified": true,
+      "math_verified": true
+    },
+    "escudo_cibernetico": {
+      "ok": true,
+      "owasp_llm_active": true
+    },
+    "memoria_semantica": {
+      "ok": true
+    },
+    "mapa_neural_4d": {
+      "ok": true
+    },
+    "conhecimento_global_noticias": {
+      "ok": true,
+      "stored_items": 101,
+      "active_sources": 11
+    }
+  }
+}

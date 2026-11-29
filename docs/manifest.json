@@ -1,0 +1,8 @@
+{
+  "name": "ONIX — IA Autônoma Local-First",
+  "short_name": "ONIX",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#3b82f6"
+}

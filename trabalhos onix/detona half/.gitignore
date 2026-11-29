@@ -1,0 +1,8 @@
+# Gerado automaticamente pela ONIX
+.DS_Store
+Thumbs.db
+*.log
+.env
+node_modules/
+dist/
+build/

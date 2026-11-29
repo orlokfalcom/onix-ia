@@ -1,0 +1,80 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2218 >>
+stream
+BT
+/F1 12 Tf
+50 770 Td
+16 TL
+(ONIX ? Relatório Executivo para Investidores) Tj
+T* (============================================) Tj
+T* () Tj
+T* (# ONIX ? Relatório Executivo para Investidores) Tj
+T* () Tj
+T* (> **Inteligência Artificial Autônoma, Local-First, Distribuída em Rede Mesh P2P e) Tj
+T* (Zero-API**) Tj
+T* (> Versão da Plataforma: **ONIX v2.5** | Data: **Novembro de 2026**) Tj
+T* () Tj
+T* (---) Tj
+T* () Tj
+T* (## 1. Sumário Executivo) Tj
+T* () Tj
+T* (A **ONIX** é uma plataforma de **Inteligência Artificial autônoma de próxima) Tj
+T* (geração** construída para eliminar as três maiores barreiras econômicas e) Tj
+T* (estratégicas da adoção corporativa e pessoal de IA:) Tj
+T* () Tj
+T* (1. **Dependência e custo recorrente de APIs em nuvem** \(faturas imprevisíveis por) Tj
+T* (token e *vendor lock-in*\);) Tj
+T* (2. **Risco de privacidade e vazamento de dados proprietários** para servidores de) Tj
+T* (terceiros;) Tj
+T* (3. **Barreira de hardware** \(exigência de GPUs caras para rodar IA moderna\).) Tj
+T* () Tj
+T* (A ONIX executa **100% localmente** em **qualquer sistema operacional** \(Windows,) Tj
+T* (Linux, macOS, BSD, Alpine, Android/Termux e Docker\), **com ou sem GPU**, em **141) Tj
+T* (KB** de código portátil puro \(`onix.pyz`, zero dependências `pip`\), e conecta) Tj
+T* (múltiplos dispositivos comuns \(PCs, notebooks e smartphones\) em uma **Rede Mesh) Tj
+T* (P2P criptografada \(HMAC-SHA256\)** onde cada aparelho atua como uma **célula de) Tj
+T* (processamento**.) Tj
+T* () Tj
+T* (---) Tj
+T* () Tj
+T* (## 2. O Problema de Mercado) Tj
+T* () Tj
+T* (- **Custo exponencial:** empresas gastam milhares de dólares mensais em APIs) Tj
+T* (fechadas de IA, pagando repetidamente pelos mesmos contextos e fluxos.) Tj
+T* (- **Soberania de dados e conformidade \(LGPD / GDPR / HIPAA\):** hospitais,) Tj
+T* (escritórios jurídicos, indústrias e governos não podem enviar código-fonte,) Tj
+T* (prontuários ou documentos confidenciais para nuvens externas.) Tj
+T* (- **Hardware ocioso:** milhões de computadores e celulares já existentes possuem) Tj
+T* (capacidade de CPU/RAM desperdiçada que poderia formar clusters locais de IA sem) Tj
+T* (investimento em servidores GPU.) Tj
+T* () Tj
+T* (---) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000002511 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2581
+%%EOF

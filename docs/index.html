@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="manifest" href="./manifest.json" />
+<title>ONIX — IA Autônoma, Local-First e Rede Mesh P2P</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --panel: #101726;
+    --card: #162033;
+    --border: #25334d;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #3b82f6;
+    --green: #10b981;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 60px; }
+  .hero { background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #0f766e 100%); border-radius: 20px; padding: 40px 32px; border: 1px solid #334155; margin-bottom: 24px; }
+  .pill { display: inline-block; background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.45); padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+  h1 { margin: 12px 0 8px; font-size: 2.2rem; line-height: 1.15; }
+  .sub { color: #dbeafe; max-width: 740px; margin: 0 0 18px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { display: inline-block; text-decoration: none; background: var(--green); color: #052e16; font-weight: 700; padding: 10px 16px; border-radius: 10px; border: 0; cursor: pointer; font-size: 0.9rem; }
+  .btn.sec { background: rgba(15,23,42,0.75); color: #fff; border: 1px solid #475569; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 22px 0; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 1rem; color: #93c5fd; }
+  .kpi { font-size: 1.65rem; font-weight: 800; color: #60a5fa; }
+  .chat-box { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-top: 20px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  input { background: #0b101a; color: var(--text); border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; font-size: 0.92rem; }
+  #log { background: #0b101a; border: 1px solid var(--border); border-radius: 10px; padding: 14px; min-height: 140px; max-height: 300px; overflow-y: auto; white-space: pre-wrap; font-size: 0.92rem; margin-bottom: 10px; }
+  footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 32px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">ONIX v2.5 • GITHUB PAGES</span>
+    <h1>ONIX — Inteligência Artificial Autônoma, Local-First e Rede Mesh P2P</h1>
+    <p class="sub">Funciona em qualquer sistema operacional, com ou sem GPU, sem depender de APIs pagas, unindo computadores e smartphones como células de processamento criptografadas (HMAC-SHA256).</p>
+    <div class="actions">
+      <a class="btn" href="./investor.html">Apresentação para Investidores</a>
+      <a class="btn sec" href="#conectar">Conectar à Minha Célula ONIX</a>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="kpi">33 Skills</div><div>32/32 autotestes aprovados, 0 alertas AST</div></div>
+    <div class="card"><div class="kpi">141 KB</div><div>Arquivo único portátil multi-SO (<code>onix.pyz</code>)</div></div>
+    <div class="card"><div class="kpi">157 ms</div><div>Inicialização rápida + Modo Eco</div></div>
+    <div class="card"><div class="kpi">Zero API</div><div>Modelos locais + Wikipedia/arXiv sem chaves</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Pipeline Neural Paralelo</h3><p>Camada de reflexo (&lt; 1ms), 4 neurônios sensoriais simultâneos, barreira anti-alucinação e DLP de segredos.</p></div>
+    <div class="card"><h3>Rede Mesh P2P (HMAC-SHA256)</h3><p>Descoberta automática na LAN, protocolo Gossip entre células (PCs + APK Android) e sincronização de aprendizado.</p></div>
+    <div class="card"><h3>Ciência de Dados &amp; Estúdio Criador</h3><p>ETL, EDA, Regressão, k-NN, K-Means, Séries Temporais e geração de PNG, SVG, PDF, DOCX e softwares completos.</p></div>
+    <div class="card"><h3>Escudo Cibernético &amp; RBAC</h3><p>Cofre SHA-256 com restauração automática, quarentena de malwares, OWASP SAST e perfis Admin/Usuário com cotas de tokens.</p></div>
+  </div>
+
+  <div class="chat-box" id="conectar">
+    <h2 style="margin-top:0;color:#93c5fd">Conectar do GitHub Pages à sua Célula ONIX</h2>
+    <p style="color:var(--muted);font-size:0.9rem;margin-top:0">Se a ONIX estiver rodando localmente no seu dispositivo (<code>ONIX.exe</code> ou <code>onix.pyz --web</code>), conecte-se direto daqui via CORS — ou teste o modo demonstração instantâneo abaixo.</p>
+    <div class="row">
+      <input id="cellUrl" value="http://127.0.0.1:8765" style="flex:1;min-width:200px" placeholder="URL da célula ONIX" />
+      <input id="uName" value="" style="width:180px" placeholder="seuemail@exemplo.com" />
+      <input id="uPass" type="password" value="" style="width:120px" placeholder="senha" />
+      <button class="btn" onclick="conectar()">Entrar</button>
+      <button class="btn sec" onclick="cadastrarPages()">Cadastrar E-mail</button>
+    </div>
+    <div id="connStatus" style="font-size:0.84rem;color:#94a3b8;margin-bottom:10px">Modo demonstração local do navegador (clique em Conectar para vincular à sua célula ONIX).</div>
+    <div id="log">ONIX: Olá! Você está na página oficial da ONIX no GitHub Pages. Conecte-se à sua célula local ou digite uma pergunta para testar.</div>
+    <div class="row" style="margin-bottom:0">
+      <input id="prompt" style="flex:1" placeholder="Digite sua mensagem para a ONIX..." />
+      <button class="btn" onclick="enviar()">Enviar</button>
+    </div>
+  </div>
+
+  <!-- Painel Administrativo: oculto no GitHub Pages e exibido EXCLUSIVAMENTE após login com role=admin -->
+  <div class="chat-box" id="adminSection" style="display:none;border-color:#1d4ed8">
+    <h2 style="margin-top:0;color:#60a5fa">Painel Administrativo (Perfil Admin Autenticado)</h2>
+    <div class="row">
+      <button class="btn sec" onclick="acaoAdmin('/api/train', 'Auto-treinando no disco...')">Auto-Treinar Disco</button>
+      <button class="btn sec" onclick="acaoAdmin('/api/forge', 'Forjando modelos próprios...')">Forjar Modelos</button>
+      <button class="btn sec" onclick="acaoAdmin('/api/shield', 'Executando Escudo Cibernético...')">Escudo Cibernético</button>
+      <button class="btn sec" onclick="acaoAdmin('/api/radar', 'Sincronizando Radar de IAs...')">Radar de IAs</button>
+      <button class="btn sec" onclick="listarUsuariosAdmin()">Usuários &amp; Cotas</button>
+      <button class="btn sec" style="background:#7f1d1d" onclick="desconectar()">Sair</button>
+    </div>
+    <div id="adminLog" style="background:#0b101a;border:1px solid var(--border);border-radius:10px;padding:12px;white-space:pre-wrap;font-size:0.86rem;min-height:60px;max-height:240px;overflow-y:auto">Pronto para comandos administrativos.</div>
+  </div>
+
+  <footer>ONIX v2.5 • Hospedado em GitHub Pages • 100% Local-First &amp; Open Architecture</footer>
+</div>
+<script>
+let token = '';
+let conectado = false;
+
+function limparHtml(txt) {
+  let s = String(txt || '');
+  s = s.replace(new RegExp('<(script|style|head)[^>]*>[\\s\\S]*?<\\/\\1>', 'gi'), '');
+  s = s.replace(new RegExp('<' + '!--[\\s\\S]*?--' + '>', 'g'), '');
+  s = s.replace(/<br\s*\/?>/gi, '\n');
+  s = s.replace(/<\/(p|div|li|h[1-6]|tr|section|article|blockquote|pre)>/gi, '\n');
+  s = s.replace(/<li[^>]*>/gi, '- ');
+  s = s.replace(/<[^>]+>/g, '');
+  return s.replace(/\n{3,}/g, '\n\n').trim();
+}
+
+function appendLog(txt) {
+  const el = document.getElementById('log');
+  el.textContent += '\n\n' + limparHtml(txt);
+  el.scrollTop = el.scrollHeight;
+}
+
+async function conectar() {
+  const base = document.getElementById('cellUrl').value.trim().replace(/\/+$/, '');
+  const username = document.getElementById('uName').value.trim();
+  const password = document.getElementById('uPass').value;
+  document.getElementById('adminSection').style.display = 'none';
+  try {
+    const r = await fetch(base + '/api/auth/login', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({username, password, cores: navigator.hardwareConcurrency || 2})
+    });
+    const d = await r.json();
+    if (!r.ok) {
+      document.getElementById('connStatus').textContent = (d.code === 'vpn_tor_blocked' ? '🚫 ' : 'Erro de login: ') + (d.error || r.status);
+      return;
+    }
+    token = d.token;
+    conectado = true;
+    const ehAdmin = d.role === 'admin';
+    document.getElementById('adminSection').style.display = ehAdmin ? 'block' : 'none';
+    document.getElementById('connStatus').textContent = `Conectado à célula ${base} como ${d.username} (${ehAdmin ? 'Administrador' : 'Usuário'})!`;
+    appendLog(`ONIX: Conexão estabelecida com sua célula local (${base}).`);
+    sincronizarHabilidadesPages(base);
+  } catch (e) {
+    conectado = false;
+    document.getElementById('adminSection').style.display = 'none';
+    document.getElementById('connStatus').textContent = 'Célula local não alcançável neste momento (inicie ONIX.exe e tente novamente).';
+  }
+}
+
+async function sincronizarHabilidadesPages(base) {
+  try {
+    const r = await fetch(base + '/api/skills/manifest');
+    if (r.ok) {
+      const m = await r.json();
+      appendLog(`ONIX Sync: ${m.total_capabilities || 0} habilidades sincronizadas (${m.python_skills_count || 0} módulos + ${m.atomic_skills_count || 0} skills cognitivas/humanas/dev) com ${m.platform || 'célula'}.`);
+      await fetch(base + '/api/skills/sync', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({host: 'Web-GitHubPages', platform: navigator.platform || 'Web', total_capabilities: m.total_capabilities || 0})
+      }).catch(() => {});
+    }
+  } catch (e) {}
+}
+
+function desconectar() {
+  token = '';
+  conectado = false;
+  document.getElementById('adminSection').style.display = 'none';
+  document.getElementById('connStatus').textContent = 'Sessão encerrada.';
+}
+
+async function cadastrarPages() {
+  const base = document.getElementById('cellUrl').value.trim().replace(/\/+$/, '');
+  const email = document.getElementById('uName').value.trim();
+  const password = document.getElementById('uPass').value;
+  document.getElementById('adminSection').style.display = 'none';
+  try {
+    const r = await fetch(base + '/api/auth/register', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({email, password, cores: navigator.hardwareConcurrency || 2})
+    });
+    const d = await r.json();
+    if (!r.ok) {
+      document.getElementById('connStatus').textContent = (d.code === 'vpn_tor_blocked' ? '🚫 ' : 'Cadastro: ') + (d.error || r.status);
+      return;
+    }
+    token = d.token;
+    conectado = true;
+    document.getElementById('connStatus').textContent = `Conta exclusiva criada para ${d.email || d.username}! Seu dispositivo foi registrado como célula.`;
+    appendLog(`ONIX: Bem-vindo(a), ${d.email || d.username}! Sua conta exclusiva está ativa.`);
+  } catch (e) {
+    document.getElementById('connStatus').textContent = 'Célula ONIX indisponível no momento.';
+  }
+}
+
+async function cadastrarPages() {
+  const base = document.getElementById('cellUrl').value.trim().replace(/\/+$/, '');
+  const email = document.getElementById('uName').value.trim();
+  const password = document.getElementById('uPass').value;
+  document.getElementById('adminSection').style.display = 'none';
+  try {
+    const r = await fetch(base + '/api/auth/register', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({email, password, cores: navigator.hardwareConcurrency || 2})
+    });
+    const d = await r.json();
+    if (!r.ok) {
+      document.getElementById('connStatus').textContent = (d.code === 'vpn_tor_blocked' ? '🚫 ' : 'Cadastro: ') + (d.error || r.status);
+      return;
+    }
+    token = d.token;
+    conectado = true;
+    document.getElementById('connStatus').textContent = `Conta exclusiva criada para ${d.email || d.username}! Seu dispositivo foi registrado como célula.`;
+    appendLog(`ONIX: Bem-vindo(a), ${d.email || d.username}! Sua conta exclusiva está ativa.`);
+  } catch (e) {
+    document.getElementById('connStatus').textContent = 'Célula ONIX indisponível no momento.';
+  }
+}
+
+async function acaoAdmin(rota, aviso) {
+  if (!conectado || !token) return;
+  const base = document.getElementById('cellUrl').value.trim().replace(/\/+$/, '');
+  const box = document.getElementById('adminLog');
+  box.textContent = aviso;
+  try {
+    const r = await fetch(base + rota, { method: 'POST', headers: {'X-Onix-Token': token} });
+    const d = await r.json();
+    box.textContent = d.report || d.message || d.error || JSON.stringify(d, null, 2);
+  } catch (e) {
+    box.textContent = 'Falha ao comunicar com a célula ONIX.';
+  }
+}
+
+async function listarUsuariosAdmin() {
+  if (!conectado || !token) return;
+  const base = document.getElementById('cellUrl').value.trim().replace(/\/+$/, '');
+  const box = document.getElementById('adminLog');
+  try {
+    const r = await fetch(base + '/api/admin/users', { headers: {'X-Onix-Token': token} });
+    const d = await r.json();
+    box.textContent = (d.users || []).map(u => `${u.username} (${u.role}) — ${u.tokens_used_today}/${u.daily_token_limit} tokens — ${u.active ? 'Ativo' : 'Bloqueado'}`).join('\n') || 'Nenhum usuário.';
+  } catch (e) {
+    box.textContent = 'Erro ao listar usuários.';
+  }
+}
+
+async function enviar() {
+  const inp = document.getElementById('prompt');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+  appendLog('Você: ' + text);
+
+  if (conectado) {
+    const base = document.getElementById('cellUrl').value.trim().replace(/\/+$/, '');
+    try {
+      const r = await fetch(base + '/api/chat', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'X-Onix-Token': token},
+        body: JSON.stringify({text, session_id: 'ghpages'})
+      });
+      const d = await r.json();
+      appendLog('ONIX: ' + (d.reply || d.error || 'Sem resposta.'));
+      return;
+    } catch (e) {}
+  }
+
+  appendLog('ONIX (Demo Pages): Para respostas completas da sua IA local com Ollama, 33 skills e rede Mesh, execute ONIX.exe ou python onix.pyz --web e clique em "Conectar" acima.');
+}
+
+document.getElementById('prompt').addEventListener('keydown', (e) => { if (e.key === 'Enter') enviar(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="light">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Saúde Feminina - Viva Bem, Menina!</title>
+	<meta name="description" content="Acesse 9 tópicos educativos fundamentais sobre o corpo feminino, ciclos biológicos, vacinação e autocuidado.">
+	<link rel="manifest" href="manifest.json">
+	<link rel="apple-touch-icon" href="images/logo.png">
+	<link rel="stylesheet" href="css/theme.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<a class="skip-link sr-only" href="#content">Pular para o conteúdo</a>
+
+<header id="masthead" class="site-header glassmorphism">
+	<div class="container header-container">
+		<div class="site-branding">
+			<a href="index.html" class="logo-text">
+				<img src="images/logo.png" alt="Logo Viva Bem, Menina!">
+				Viva Bem, Menina!
+			</a>
+		</div>
+
+		<nav id="site-navigation" class="main-navigation" aria-label="Menu Principal">
+			<ul class="nav-menu">
+				<li><a class="nav-link" href="sobre.html">Sobre</a></li>
+				<li><a class="nav-link" href="objetivos.html">Objetivos</a></li>
+				<li><a class="nav-link" href="saude-feminina.html">Saúde Feminina</a></li>
+				<li><a class="nav-link" href="mitos-e-verdades.html">Mitos</a></li>
+				<li><a class="nav-link" href="quiz.html">Quiz</a></li>
+				<li><a class="nav-link" href="estatisticas.html">Dados</a></li>
+				<li><a class="nav-link" href="biblioteca.html">Biblioteca</a></li>
+				<li><a class="nav-link" href="faq.html">FAQ</a></li>
+					<li><a class="nav-link" href="./postos/index.html">UBRs</a></li>
+				<li><a class="nav-link" href="contato.html">Contato</a></li>
+			</ul>
+		</nav>
+
+		<div class="header-actions">
+			<!-- Barra de Pesquisa Global -->
+			<div class="search-wrapper-header" role="search" aria-label="Pesquisa Global">
+				<button id="search-toggle-btn" class="icon-btn" aria-label="Abrir pesquisa" aria-expanded="false" aria-controls="header-search-form">
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+				</button>
+				<div id="header-search-form" class="search-form-expanded" hidden>
+					<input type="search" id="global-search-input" placeholder="Buscar no portal..." aria-label="Pesquisar" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="search-dropdown">
+					<div id="search-dropdown" class="search-dropdown" role="listbox" aria-label="Resultados da pesquisa"></div>
+				</div>
+			</div>
+			<button id="theme-toggle" class="icon-btn" aria-label="Alternar Modo Escuro" aria-live="polite"></button>
+			<button id="hamburger-toggle" class="icon-btn hamburger" aria-label="Abrir Menu Principal" aria-expanded="false" aria-controls="mobile-navigation">
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<line x1="3" y1="12" x2="21" y2="12"></line>
+					<line x1="3" y1="6" x2="21" y2="6"></line>
+					<line x1="3" y1="18" x2="21" y2="18"></line>
+				</svg>
+			</button>
+		</div>
+	</div>
+</header>
+
+<div id="mobile-navigation" class="mobile-nav glassmorphism">
+	<ul>
+		<li><a class="nav-link" href="sobre.html">Sobre o Projeto</a></li>
+		<li><a class="nav-link" href="objetivos.html">Objetivos</a></li>
+		<li><a class="nav-link" href="saude-feminina.html">Saúde Feminina</a></li>
+		<li><a class="nav-link" href="mitos-e-verdades.html">Mitos e Verdades</a></li>
+		<li><a class="nav-link" href="quiz.html">Quiz</a></li>
+		<li><a class="nav-link" href="estatisticas.html">Estatísticas</a></li>
+		<li><a class="nav-link" href="biblioteca.html">Biblioteca</a></li>
+		<li><a class="nav-link" href="faq.html">FAQ</a></li>
+		<li><a class="nav-link" href="linha-do-tempo.html">Linha do Tempo</a></li>
+		<li><a class="nav-link" href="professor.html">Área do Professor</a></li>
+		<li><a class="nav-link" href="aluno.html">Portal do Aluno</a></li>
+		<li><a class="nav-link" href="contato.html">Contato</a></li>
+	</ul>
+</div>
+
+<div id="content" class="site-content">
+	<!-- CENTRAL MAIN LANDING (GRID DE 9 TÓPICOS) -->
+	<main id="saude-grid-view" class="container py-10" style="display: block;">
+		<header class="page-header mb-12 text-center animate-fade-in-up">
+			<h1 class="page-title text-4xl font-bold mb-2">Saúde Feminina</h1>
+			<p class="text-muted text-lg max-w-2xl mx-auto">
+				Escolha um dos tópicos abaixo para acessar conteúdos reais, estatísticas visuais e esclarecer suas dúvidas com embasamento científico.
+			</p>
+		</header>
+
+		<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+			<!-- Cards de tópicos (Serão preenchidos dinamicamente no carregamento para manter integridade, ou estaticamente para rastreio) -->
+			<!-- Cards criados estaticamente para SEO/Carregamento rápido -->
+			<div class="card glassmorphism reveal-scale stagger-1" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 250px;">
+				<div>
+					<div style="font-size: 2.8rem; margin-bottom: 12px;">🩸</div>
+					<h3 class="text-xl font-bold mb-2">Menstruação e Ciclo</h3>
+					<p class="text-muted" style="font-size: 0.9rem; line-height: 1.5; margin-bottom: 1.5rem;">
+						Descubra como funciona o ciclo menstrual, as flutuações hormonais normais e as fases do seu corpo.
+					</p>
+				</div>
+				<a href="#menstruacao" class="btn btn-outline" style="width: 100%; text-align: center; font-size: 0.9rem;">Acessar Conteúdo &rarr;</a>
+			</div>
+
+			<div class="card glassmorphism reveal-scale stagger-2" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 250px;">
+				<div>
+					<div style="font-size: 2.8rem; margin-bottom: 12px;">🌱</div>
+					<h3 class="text-xl font-bold mb-2">Puberdade e Corpo</h3>
+					<p class="text-muted" style="font-size: 0.9rem; line-height: 1.5; margin-bottom: 1.5rem;">
+						Conheça as principais alterações físicas da transição biológica para a adolescência.
+					</p>
+				</div>
+				<a href="#puberdade" class="btn btn-outline" style="width: 100%; text-align: center; font-size: 0.9rem;">Acessar Conteúdo &rarr;</a>
+			</div>
+
+			<div class="card glassmorphism reveal-scale stagger-3" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 250px;">
+				<div>
+					<div style="font-size: 2.8rem; margin-bottom: 12px;">🧠</div>
+					<h3 class="text-xl font-bold mb-2">Saúde Mental</h3>
+					<p class="text-muted" style="font-size: 0.9rem; line-height: 1.5; margin-bottom: 1.5rem;">
+						Aprenda como os hormônios afetam seu humor na TPM e dicas de equilíbrio emocional.
+					</p>
+				</div>
+				<a href="#saude-mental" class="btn btn-outline" style="width: 100%; text-align: center; font-size: 0.9rem;">Acessar Conteúdo &rarr;</a>
+			</div>
+
+			<div class="card glassmorphism reveal-scale stagger-4" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 250px;">
+				<div>
+					<div style="font-size: 2.8rem; margin-bottom: 12px;">🍎</div>
+					<h3 class="text-xl font-bold mb-2">Alimentação e Nutrição</h3>
+					<p class="text-muted" style="font-size: 0.9rem; line-height: 1.5; margin-bottom: 1.5rem;">
+						Descubra alimentos ricos em ferro e magnésio que ajudam a aliviar sintomas de TPM.
+					</p>
+				</div>
+				<a href="#alimentacao" class="btn btn-outline" style="width: 100%; text-align: center; font-size: 0.9rem;">Acessar Conteúdo &rarr;</a>
+			</div>
+
+			<div class="card glassmorphism reveal-scale stagger-5" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 250px;">
+				<div>
+					<div style="font-size: 2.8rem; margin-bottom: 12px;">🏃‍♀️</div>
+					<h3 class="text-xl font-bold mb-2">Exercícios Físicos</h3>
+					<p class="text-muted" style="font-size: 0.9rem; line-height: 1.5; margin-bottom: 1.5rem;">
+						Saiba quais atividades reduzem cólicas e promovem bem-estar em cada etapa do ciclo.
+					</p>
+				</div>
+				<a href="#exercicios" class="btn btn-outline" style="width: 100%; text-align: center; font-size: 0.9rem;">Acessar Conteúdo &rarr;</a>
+			</div>
+
+			<div class="card glassmorphism reveal-scale stagger-6" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 250px;">
+				<div>
+					<div style="font-size: 2.8rem; margin-bottom: 12px;">😴</div>
+					<h3 class="text-xl font-bold mb-2">Sono e Descanso</h3>
+					<p class="text-muted" style="font-size: 0.9rem; line-height: 1.5; margin-bottom: 1.5rem;">
+						A importância do repouso adequado na semana menstrual e regras de higiene do sono.
+					</p>
+				</div>
+				<a href="#sono" class="btn btn-outline" style="width: 100%; text-align: center; font-size: 0.9rem;">Acessar Conteúdo &rarr;</a>
+			</div>
+
+			<div class="card glassmorphism reveal-scale stagger-7" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 250px;">
+				<div>
+					<div style="font-size: 2.8rem; margin-bottom: 12px;">💉</div>
+					<h3 class="text-xl font-bold mb-2">Vacinação HPV</h3>
+					<p class="text-muted" style="font-size: 0.9rem; line-height: 1.5; margin-bottom: 1.5rem;">
+						Informações fundamentais sobre a vacina contra o HPV e a prevenção do câncer de colo de útero.
+					</p>
+				</div>
+				<a href="#vacinacao" class="btn btn-outline" style="width: 100%; text-align: center; font-size: 0.9rem;">Acessar Conteúdo &rarr;</a>
+			</div>
+
+			<div class="card glassmorphism reveal-scale stagger-8" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 250px;">
+				<div>
+					<div style="font-size: 2.8rem; margin-bottom: 12px;">🛡️</div>
+					<h3 class="text-xl font-bold mb-2">Prevenção de ISTs</h3>
+					<p class="text-muted" style="font-size: 0.9rem; line-height: 1.5; margin-bottom: 1.5rem;">
+						Entenda a importância do uso de preservativos contra Infecções Sexualmente Transmissíveis.
+					</p>
+				</div>
+				<a href="#ists" class="btn btn-outline" style="width: 100%; text-align: center; font-size: 0.9rem;">Acessar Conteúdo &rarr;</a>
+			</div>
+
+			<div class="card glassmorphism reveal-scale stagger-1" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 250px;">
+				<div>
+					<div style="font-size: 2.8rem; margin-bottom: 12px;">💊</div>
+					<h3 class="text-xl font-bold mb-2">Métodos Contraceptivos</h3>
+					<p class="text-muted" style="font-size: 0.9rem; line-height: 1.5; margin-bottom: 1.5rem;">
+						Conheça as opções hormonais e de barreira disponíveis para planejamento familiar consciente.
+					</p>
+				</div>
+				<a href="#contraceptivos" class="btn btn-outline" style="width: 100%; text-align: center; font-size: 0.9rem;">Acessar Conteúdo &rarr;</a>
+			</div>
+		</div>
+	</main>
+
+	<!-- SINGLE TOPIC DETAIL VIEW (GERADA DINAMICAMENTE VIA HASH COM JS) -->
+	<main id="saude-detail-view" class="container py-10" style="display: none;">
+		<div class="mb-8">
+			<a href="#all" class="btn btn-outline" style="padding: 6px 16px; font-size: 0.9rem;">
+				&larr; Voltar para Saúde Feminina
+			</a>
+		</div>
+
+		<!-- BANNER DO TÓPICO -->
+		<div class="card glassmorphism mb-8" style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap; border-left: 6px solid var(--purple-light);">
+			<div style="font-size: 4rem;" id="dt-emoji">🌸</div>
+			<div style="flex: 1; min-width: 250px;">
+				<h1 class="text-3xl font-bold" style="margin-bottom: 8px;" id="dt-title">Título do Tópico</h1>
+				<p class="text-muted text-lg" style="margin: 0;" id="dt-desc">Descrição curta...</p>
+			</div>
+		</div>
+
+		<!-- CONTEÚDO E GRÁFICO -->
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+			<!-- Coluna Conteúdo (Esquerda) -->
+			<div class="md:col-span-2 card glassmorphism" style="padding: 2.5rem;">
+				<h3 class="text-xl font-bold mb-4">Informação Científica</h3>
+				<div class="entry-content text-text-color dark:text-text-light/90 leading-relaxed" id="dt-content">
+					Texto do conteúdo...
+				</div>
+			</div>
+
+			<!-- Coluna Gráfico e Curiosidades (Direita) -->
+			<div class="md:col-span-1" style="display: flex; flex-direction: column; gap: 24px;">
+				<!-- Gráfico -->
+				<div class="card glassmorphism reveal-scale stagger-2">
+					<h3 class="text-lg font-bold mb-4" style="font-size: 1rem; line-height: 1.3;" id="dt-graph-title">Gráfico</h3>
+					<div style="background: rgba(255,255,255,0.05); padding: 12px; border-radius: 12px; border: 1px solid var(--border-color);" id="dt-graph-svg">
+						SVG
+					</div>
+				</div>
+
+				<!-- Curiosidades -->
+				<div class="card" style="background: rgba(250, 218, 221, 0.15); border: 1px solid rgba(250, 218, 221, 0.3); color: var(--text-color);">
+					<h4 class="font-bold mb-2">💡 Curiosidade</h4>
+					<p style="font-size: 0.9rem; line-height: 1.5; opacity: 0.9; margin: 0;" id="dt-curio">
+						Curiosidade...
+					</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- FAQ ESPECÍFICA -->
+		<section class="my-10 reveal" style="margin-top: 4rem;">
+			<h2 class="text-2xl font-bold mb-6 reveal-left">Dúvidas Frequentes do Tema</h2>
+			<div style="max-width: 800px;" id="dt-faq">
+				<!-- Accordions -->
+			</div>
+		</section>
+
+		<!-- REFERÊNCIAS -->
+		<footer class="card glassmorphism text-muted" style="margin-top: 4rem; padding: 1.5rem; font-size: 0.85rem;">
+			<strong>Referências Científicas:</strong> <span id="dt-refs">FEBRASGO.</span>
+		</footer>
+
+		<!-- NAVEGAÇÃO -->
+		<div style="display: flex; justify-content: space-between; margin-top: 3rem; flex-wrap: wrap; gap: 16px;">
+			<a href="#prev" class="btn btn-outline" id="dt-prev-btn">
+				&larr; Tópico Anterior
+			</a>
+			<a href="#next" class="btn btn-primary" id="dt-next-btn">
+				Próximo Tópico &rarr;
+			</a>
+		</div>
+	</main>
+</div><!-- #content -->
+
+<footer id="colophon" class="site-footer glassmorphism py-10">
+	<div class="container footer-container-inner">
+		<div class="footer-main-row">
+			<div class="footer-col-about">
+				<h2 class="logo-text footer-title-lg">Viva Bem, Menina!</h2>
+				<p class="text-muted footer-desc-text">
+					Uma plataforma educativa focada em quebrar tabus e fornecer conhecimento científico real sobre saúde feminina para adolescentes.
+				</p>
+			</div>
+
+			<div class="footer-col-nav">
+				<h3 class="footer-section-title">Links Rápidos</h3>
+				<ul class="footer-nav-list">
+					<li><a href="sobre.html">Sobre o Projeto</a></li>
+					<li><a href="saude-feminina.html">Saúde Feminina</a></li>
+					<li><a href="mitos-e-verdades.html">Mitos e Verdades</a></li>
+					<li><a href="quiz.html">Quiz Educativo</a></li>
+				</ul>
+			</div>
+
+			<div class="footer-col-nav">
+				<h3 class="footer-section-title">Área Especial</h3>
+				<ul class="footer-nav-list">
+					<li><a href="contato.html">Fale Conosco</a></li>
+					<li><a href="professor.html">Área do Professor</a></li>
+					<li><a href="aluno.html">Portal do Aluno</a></li>
+					<li><a href="linha-do-tempo.html">Linha do Tempo</a></li>
+				</ul>
+			</div>
+
+			<div class="footer-col-social">
+				<h3 class="footer-section-title">Siga-nos</h3>
+				<div class="footer-social-icons">
+					<a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Instagram">
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+					</a>
+					<a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="TikTok">
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+					</a>
+					<a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="YouTube">
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<hr class="footer-hr">
+
+		<div class="footer-legal-bar">
+			<p>&copy; 2026 Viva Bem, Menina! Todos os direitos reservados.</p>
+			<p>Desenvolvido de acordo com as normas científicas e éticas de saúde.</p>
+		</div>
+	</div>
+</footer>
+
+<!-- COOKIE BANNER LGPD -->
+<div id="cookie-banner" class="cookie-banner glassmorphism card">
+	<div class="cookie-banner-info">
+		<h4 class="cookie-banner-heading">Valorizamos sua Privacidade 🍪</h4>
+		<p class="cookie-banner-text">
+			Utilizamos cookies essenciais e tecnologias semelhantes para garantir o funcionamento correto e de alto desempenho do portal "Viva Bem, Menina!", de acordo com a LGPD.
+		</p>
+	</div>
+	<div class="cookie-banner-btn-group">
+		<button id="cookie-accept" class="btn btn-primary cookie-btn-compact">Aceitar Todos</button>
+	</div>
+</div>
+
+<!-- WIDGET ASSISTENTE LUNA -->
+<div class="luna-widget">
+	<button id="luna-toggle" class="luna-btn" aria-label="Abrir conversa com Luna" aria-expanded="false" aria-controls="luna-chat-box">💬</button>
+
+	<div id="luna-chat-box" class="luna-chat-window glassmorphism">
+				<div class="luna-header">
+			<div class="luna-avatar">👩‍⚕️</div>
+			<div>
+				<h4 class="luna-header-title">Luna</h4>
+				<span class="luna-header-subtitle">Assistente Virtual de Saúde</span>
+			</div>
+			<button id="luna-close" class="luna-close-btn" aria-label="Fechar chat">&times;</button>
+		</div>
+
+		<!-- Quick chips de sugestão -->
+		<div id="luna-quick-chips" class="luna-quick-chips">
+			<button class="luna-chip" data-topic="menstruação">🩸 Menstruação</button>
+			<button class="luna-chip" data-topic="cólica">💊 Cólica</button>
+			<button class="luna-chip" data-topic="puberdade">🌱 Puberdade</button>
+			<button class="luna-chip" data-topic="TPM">😤 TPM</button>
+			<button class="luna-chip" data-topic="alimentação">🥗 Alimentação</button>
+			<button class="luna-chip" data-topic="sono">😴 Sono</button>
+		</div>
+
+		<div id="luna-chat-messages" class="luna-messages">
+			<div class="msg msg-bot">
+				Olá! Eu sou a Luna, sua assistente virtual de saúde 💜 Aqui podemos conversar de forma segura e anônima sobre puberdade, menstruação, corpo e sentimentos. Use os botões acima ou digite sua pergunta abaixo!
+			</div>
+		</div>
+
+		<div class="luna-input-area">
+			<input type="text" id="luna-input" placeholder="Digite sua pergunta aqui..." aria-label="Mensagem para a Luna" autocomplete="off">
+			<button id="luna-send" aria-label="Enviar mensagem">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<line x1="22" y1="2" x2="11" y2="13"></line>
+					<polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+				</svg>
+			</button>
+		</div>
+	</div>
+</div>
+
+
+<script src="js/theme.js"></script>
+<script src="js/luna.js"></script>
+
+<!-- CLIENT-SIDE ROUTER SCRIPT PARA OS TÓPICOS -->
+<script>
+const topicosData = {
+	menstruacao: {
+		titulo: 'Menstruação e Ciclo Menstrual',
+		emoji: '🩸',
+		descricao: 'Compreender o ciclo menstrual é o primeiro passo para o autoconhecimento. Ele não se resume apenas aos dias de sangramento, mas a todo um ciclo hormonal que prepara o seu corpo.',
+		conteudo: `
+			<p>A menstruação é a descamação periódica do endométrio, a camada interna do útero. Ela acontece quando não ocorre a fecundação do óvulo. O ciclo completo começa no primeiro dia da menstruação e termina no primeiro dia da menstruação seguinte.</p>
+			<h4 class="font-bold my-4 text-lg">As 3 Fases Principais do Ciclo:</h4>
+			<ul style="list-style: disc; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+				<li><strong>Fase Folicular:</strong> Do 1º dia até a ovulação. Os níveis de estrogênio começam a subir, e novos folículos crescem nos ovários.</li>
+				<li><strong>Fase Ovulatória (Período Fértil):</strong> Geralmente na metade do ciclo. O óvulo é liberado para a trompa. É comum sentir um muco úmido e elástico.</li>
+				<li><strong>Fase Lútea:</strong> Após a ovulação. A progesterona aumenta para preparar o útero. Se não houver gravidez, os hormônios caem, iniciando o fluxo.</li>
+			</ul>
+		`,
+		curiosidade: 'Você sabia que a cólica leve é normal, mas dores severas que te impedem de ir à escola ou trabalhar podem indicar problemas como endometriose? Fale sempre com um ginecologista se a dor for excessiva.',
+		grafico_titulo: 'Flutuação Hormonal durante o Ciclo (28 dias)',
+		grafico_svg: `
+			<svg viewBox="0 0 500 200" width="100%" height="150" style="overflow: visible;">
+				<line x1="40" y1="170" x2="480" y2="170" stroke="var(--text-color)" stroke-width="1.5"/>
+				<line x1="40" y1="20" x2="40" y2="170" stroke="var(--text-color)" stroke-width="1.5"/>
+				<path d="M40,150 Q160,140 250,50 T460,150" fill="none" stroke="var(--purple-light)" stroke-width="3"/>
+				<path d="M40,160 Q230,160 350,60 T460,160" fill="none" stroke="var(--pink-light)" stroke-width="3"/>
+				<text x="50" y="190" fill="var(--text-muted)" font-size="10">Dia 1</text>
+				<text x="240" y="190" fill="var(--text-muted)" font-size="10">Dia 14 (Ovulação)</text>
+				<text x="430" y="190" fill="var(--text-muted)" font-size="10">Dia 28</text>
+			</svg>
+		`,
+		faq: [
+			{ p: 'Qual a cor normal do sangue menstrual?', r: 'O sangue pode variar de vermelho vivo a marrom escuro (semelhante a borra de café), que é comum no início ou final do ciclo devido à oxidação natural.' },
+			{ p: 'O ciclo menstrual pode atrasar por estresse?', r: 'Sim! O estresse emocional afeta a produção de hormônios no cérebro que regulam a ovulação, podendo atrasar ou até adiantar o ciclo.' }
+		],
+		refs: 'FEBRASGO, OMS.'
+	},
+	puberdade: {
+		titulo: 'Puberdade e Mudanças Corporais',
+		emoji: '🌱',
+		descricao: 'A puberdade é a transição biológica da infância para a adolescência. Nessa fase, seu corpo começa a liberar novos hormônios que provocam mudanças incríveis.',
+		conteudo: `
+			<p>A puberdade geralmente começa entre os 8 e 13 anos para meninas. As mudanças corporais não ocorrem todas de uma vez, mas seguem etapas de desenvolvimento.</p>
+			<h4 class="font-bold my-4 text-lg">As Principais Transformações Físicas:</h4>
+			<ul style="list-style: disc; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+				<li><strong>Desenvolvimento das Mamas:</strong> O primeiro sinal costuma ser o broto mamário, que pode causar leve dor ou sensibilidade ao toque.</li>
+				<li><strong>Crescimento de Pelos:</strong> Surgem pelos mais grossos na vulva e nas axilas.</li>
+				<li><strong>Estirão de Crescimento:</strong> Aceleração rápida na altura e mudanças na distribuição de gordura corporal.</li>
+			</ul>
+		`,
+		curiosidade: 'Muitas vezes, uma mama cresce mais rápido que a outra no início da puberdade. Essa assimetria temporária é perfeitamente normal e costuma se igualar com o tempo.',
+		grafico_titulo: 'Pico de Velocidade de Crescimento (Altura / Ano)',
+		grafico_svg: `
+			<svg viewBox="0 0 500 200" width="100%" height="150" style="overflow: visible;">
+				<line x1="40" y1="170" x2="480" y2="170" stroke="var(--text-color)" stroke-width="1.5"/>
+				<line x1="40" y1="20" x2="40" y2="170" stroke="var(--text-color)" stroke-width="1.5"/>
+				<path d="M40,150 C120,150 180,50 250,60 T460,160" fill="none" stroke="var(--blue-scientific)" stroke-width="3"/>
+				<text x="40" y="190" fill="var(--text-muted)" font-size="10">8 anos</text>
+				<text x="240" y="190" fill="var(--text-muted)" font-size="10">12 anos (Pico)</text>
+				<text x="430" y="190" fill="var(--text-muted)" font-size="10">16 anos</text>
+			</svg>
+		`,
+		faq: [
+			{ p: 'O que fazer ao notar os primeiros brotos mamários?', r: 'Não precisa se preocupar. Use sutiãs ou tops confortáveis sem bojo ou aro se a sensibilidade incomodar.' },
+			{ p: 'É normal ter espinhas na puberdade?', r: 'Sim! O aumento dos hormônios estimula as glândulas sebáceas. Lavar o rosto com sabonete adequado ajuda a controlar.' }
+		],
+		refs: 'Sociedade Brasileira de Pediatria (SBP).'
+	},
+	'saude-mental': {
+		titulo: 'Saúde Mental e Emocional',
+		emoji: '🧠',
+		descricao: 'As intensas transformações hormonais e sociais na adolescência têm impacto direto nas emoções. Cuidar da mente é tão importante quanto cuidar do corpo.',
+		conteudo: `
+			<p>Durante o ciclo menstrual, especialmente na fase pré-menstrual (TPM), a oscilação de estrogênio e progesterona afeta neurotransmissores como a serotonina (responsável pelo bem-estar). Isso pode causar flutuações rápidas de humor.</p>
+			<h4 class="font-bold my-4 text-lg">Dicas para Estabilidade Emocional:</h4>
+			<ul style="list-style: disc; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+				<li><strong>Autoconhecimento:</strong> Monitore suas emoções ao longo do ciclo. Saber que a irritabilidade é hormonal ajuda a lidar com ela.</li>
+				<li><strong>Diálogo:</strong> Fale sobre seus sentimentos com pessoas acolhedoras e sem julgamentos.</li>
+			</ul>
+		`,
+		curiosidade: 'Escrever um diário sobre seus sentimentos durante os dias do ciclo ajuda a identificar padrões e prever quando você precisa de mais repouso.',
+		grafico_titulo: 'Níveis de Estresse relatados com Práticas de Relaxamento',
+		grafico_svg: `
+			<svg viewBox="0 0 500 200" width="100%" height="150" style="overflow: visible;">
+				<line x1="40" y1="170" x2="480" y2="170" stroke="var(--text-color)" stroke-width="1.5"/>
+				<rect x="100" y="40" width="80" height="130" fill="#FAADB3" rx="8" />
+				<rect x="300" y="90" width="80" height="80" fill="var(--mint)" rx="8" />
+				<text x="100" y="190" fill="var(--text-muted)" font-size="10">Sem Meditação</text>
+				<text x="300" y="190" fill="var(--text-muted)" font-size="10">Com Meditação</text>
+			</svg>
+		`,
+		faq: [
+			{ p: 'Por que sinto vontade de chorar antes de menstruar?', r: 'Isso acontece pela queda brusca de estrogênio que reduz a produção de serotonina, hormônio regulador do humor.' },
+			{ p: 'Quando devo procurar ajuda profissional?', r: 'Se o desânimo, ansiedade ou tristeza forem persistentes e durarem a maior parte do mês, converse com pais ou psicólogos.' }
+		],
+		refs: 'CFP, OPAS.'
+	},
+	alimentacao: {
+		titulo: 'Alimentação e Nutrição Saudável',
+		emoji: '🍎',
+		descricao: 'Uma nutrição equilibrada ajuda a regular o ciclo hormonal, repor perdas minerais da menstruação e diminuir consideravelmente as cólicas.',
+		conteudo: `
+			<p>O corpo necessita de nutrientes específicos durante a menstruação. Com a perda de sangue, a reposição de Ferro é fundamental para evitar anemia e fadiga extrema.</p>
+			<h4 class="font-bold my-4 text-lg">Nutrientes Amigos do Ciclo:</h4>
+			<ul style="list-style: disc; padding-left: 20px; display: flex; flex-direction: column; gap: 8px;">
+				<li><strong>Ferro:</strong> Encontrado em carnes, feijão, espinafre e lentilhas. Consuma com Vitamina C.</li>
+				<li><strong>Magnésio:</strong> Ajuda a relaxar o útero. Presente em bananas, aveia e chocolate amargo.</li>
+			</ul>
+		`,
+		curiosidade: 'Evite o excesso de cafeína e alimentos muito salgados na semana pré-menstrual, pois eles contraem vasos sanguíneos e pioram as cólicas.',
+		grafico_titulo: 'Teor de Ferro absorvido com/sem Vitamina C',
+		grafico_svg: `
+			<svg viewBox="0 0 500 200" width="100%" height="150" style="overflow: visible;">
+				<line x1="40" y1="170" x2="480" y2="170" stroke="var(--text-color)" stroke-width="1.5"/>
+				<rect x="100" y="110" width="80" height="60" fill="var(--blue-scientific)" rx="8" />
+				<rect x="300" y="50" width="80" height="120" fill="var(--mint)" rx="8" />
+				<text x="100" y="190" fill="var(--text-muted)" font-size="10">Apenas Ferro</text>
+				<text x="300" y="190" fill="var(--text-muted)" font-size="10">Ferro + Vitamina C</text>
+			</svg>
+		`,
+		faq: [
+			{ p: 'Por que sentimos mais vontade de comer doces na TPM?', r: 'O cérebro busca repor a serotonina em queda rápida. O chocolate amargo é uma ótima opção para satisfazer essa vontade.' },
+			{ p: 'A desidratação piora a cólica?', r: 'Sim. A desidratação provoca a retenção de água, o que aumenta o desconforto na pelve.' }
+		],
+		refs: 'Ministério da Saúde.'
+	},
+	exercicios: {
+		titulo: 'Exercícios Físicos e o Ciclo',
+		emoji: '🏃‍♀️',
+		descricao: 'Mover o corpo libera hormônios benéficos que acalmam as cólicas, ajudam no relaxamento muscular e equilibram o humor.',
+		conteudo: `
+			<p>Não há restrição médica para fazer exercícios físicos no período menstrual, contanto que você respeite os limites do seu corpo. Exercícios liberam endorfina, que age como analgésico natural.</p>
+		`,
+		curiosidade: 'A prática constante de yoga focada em alongamento da região pélvica pode reduzir a intensidade de cólicas ao longo de poucos meses.',
+		grafico_titulo: 'Nível de Endorfina (Felicidade) conforme Minutos de Exercício',
+		grafico_svg: `
+			<svg viewBox="0 0 500 200" width="100%" height="150" style="overflow: visible;">
+				<line x1="40" y1="170" x2="480" y2="170" stroke="var(--text-color)" stroke-width="1.5"/>
+				<line x1="40" y1="20" x2="40" y2="170" stroke="var(--text-color)" stroke-width="1.5"/>
+				<path d="M40,160 L150,130 L300,70 L460,40" fill="none" stroke="var(--purple-light)" stroke-width="3"/>
+				<text x="40" y="190" fill="var(--text-muted)" font-size="10">0 min</text>
+				<text x="430" y="190" fill="var(--text-muted)" font-size="10">60 min</text>
+			</svg>
+		`,
+		faq: [
+			{ p: 'Menstruar impede de nadar na piscina ou praia?', r: 'Não. O uso de absorventes internos ou coletores menstruais impede vazamentos e permite nadar com segurança.' }
+		],
+		refs: 'ACOG.'
+	},
+	sono: {
+		titulo: 'Qualidade do Sono e Descanso',
+		emoji: '😴',
+		descricao: 'O sono de qualidade regenera o organismo, regula o cortisol (hormônio do estresse) e é vital para que os hormônios do ciclo ajam corretamente.',
+		conteudo: `
+			<p>Durante a TPM e menstruação, a temperatura corporal varia ligeiramente e os níveis de progesterona diminuem rapidamente. Isso afeta a fase profunda do sono, podendo provocar insônia.</p>
+		`,
+		curiosidade: 'Dormir na posição fetal reduz a pressão sobre os músculos abdominais, ajudando a aliviar as cólicas menstruais na hora de dormir.',
+		grafico_titulo: 'Horas Ideais de Sono vs Média Real em Adolescentes',
+		grafico_svg: `
+			<svg viewBox="0 0 500 200" width="100%" height="150" style="overflow: visible;">
+				<line x1="40" y1="170" x2="480" y2="170" stroke="var(--text-color)" stroke-width="1.5"/>
+				<rect x="100" y="60" width="80" height="110" fill="var(--mint)" rx="8" />
+				<rect x="300" y="100" width="80" height="70" fill="#FAADB3" rx="8" />
+			</svg>
+		`,
+		faq: [
+			{ p: 'Qual o impacto do sono ruim na menstruação?', r: 'A privação crônica de sono desregula o eixo de hormônios sexuais, podendo tornar o ciclo mais desregulado.' }
+		],
+		refs: 'Associação Brasileira do Sono.'
+	},
+	vacinacao: {
+		titulo: 'Vacinação e Proteção (HPV)',
+		emoji: '💉',
+		descricao: 'As vacinas salvam vidas e criam escudos biológicos contra infecções crônicas. A vacinação do HPV é um ato essencial de saúde.',
+		conteudo: `
+			<p>O HPV é um vírus muito comum que pode causar infecções e, em casos crônicos, evoluir para câncer no colo do útero. A vacina é oferecida gratuitamente pelo SUS para jovens de 9 a 14 anos.</p>
+		`,
+		curiosidade: 'A imunização precoce previne mais de 90% das infecções causadas pelos tipos mais perigosos de HPV.',
+		grafico_titulo: 'Eficácia de Proteção contra Câncer Cervical por HPV',
+		grafico_svg: `
+			<svg viewBox="0 0 500 200" width="100%" height="150" style="overflow: visible;">
+				<line x1="40" y1="170" x2="480" y2="170" stroke="var(--text-color)" stroke-width="1.5"/>
+				<rect x="100" y="140" width="80" height="30" fill="#FAADB3" rx="8" />
+				<rect x="300" y="30" width="80" height="140" fill="var(--mint)" rx="8" />
+			</svg>
+		`,
+		faq: [
+			{ p: 'A vacina do HPV causa reações graves?', r: 'Raramente. Os efeitos colaterais mais comuns são leves, como dor local e vermelhidão passageira no braço.' }
+		],
+		refs: 'Ministério da Saúde.'
+	},
+	ists: {
+		titulo: 'Prevenção de ISTs',
+		emoji: '🛡️',
+		descricao: 'As Infecções Sexualmente Transmissíveis exigem atenção preventiva. O conhecimento e a proteção barram vírus, bactérias e promovem a liberdade de escolhas.',
+		conteudo: `
+			<p>ISTs são infecções transmitidas por relações sexuais desprotegidas. Exemplos incluem o HPV, Sífilis e o HIV. O uso da camisinha masculina ou feminina impede a transmissão e protege a sua saúde.</p>
+		`,
+		curiosidade: 'Muitas ISTs não causam dor ou sintomas visíveis no início. Por isso, realizar testes rápidos no posto de saúde é essencial.',
+		grafico_titulo: 'Eficácia de Proteção contra ISTs por Métodos',
+		grafico_svg: `
+			<svg viewBox="0 0 500 200" width="100%" height="150" style="overflow: visible;">
+				<line x1="40" y1="170" x2="480" y2="170" stroke="var(--text-color)" stroke-width="1.5"/>
+				<rect x="100" y="160" width="80" height="10" fill="#FAADB3" rx="8" />
+				<rect x="300" y="40" width="80" height="130" fill="var(--mint)" rx="8" />
+			</svg>
+		`,
+		faq: [
+			{ p: 'Onde consigo preservativos gratuitos?', r: 'Todas as Unidades Básicas de Saúde (postos do SUS) distribuem preservativos de graça na recepção.' }
+		],
+		refs: 'Ministério da Saúde.'
+	},
+	contraceptivos: {
+		titulo: 'Métodos Contraceptivos',
+		emoji: '💊',
+		descricao: 'Contraceptivos ajudam a programar decisões e planejar a vida reprodutiva de forma consciente. Conheça as opções científicas.',
+		conteudo: `
+			<p>Existem diversos métodos contraceptivos para evitar uma gravidez indesejada, classificados em hormonais, de barreira e dispositivos intrauterinos (DIUs).</p>
+		`,
+		curiosidade: 'A pílula do dia seguinte é um contraceptivo de emergência. Ela não deve ser usada de forma rotineira, pois tem uma dose hormonal altíssima.',
+		grafico_titulo: 'Taxa de Falha de Métodos Contraceptivos (Uso Típico)',
+		grafico_svg: `
+			<svg viewBox="0 0 500 200" width="100%" height="150" style="overflow: visible;">
+				<line x1="40" y1="170" x2="480" y2="170" stroke="var(--text-color)" stroke-width="1.5"/>
+				<rect x="70" y="40" width="60" height="130" fill="#FAADB3" rx="8" />
+				<rect x="170" y="100" width="60" height="70" fill="var(--blue-scientific)" rx="8" />
+				<rect x="270" y="150" width="60" height="20" fill="var(--purple-light)" rx="8" />
+				<rect x="370" y="168" width="60" height="2" fill="var(--mint)" rx="1" />
+			</svg>
+		`,
+		faq: [
+			{ p: 'O SUS oferece contraceptivos de graça?', r: 'Sim! O SUS distribui pílulas, anticoncepcionais injetáveis, camisinhas e insere o DIU de cobre gratuitamente.' }
+		],
+		refs: 'Ministério da Saúde.'
+	}
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+	// Lógica de Rotas baseadas no URL Hash
+	const checkRoute = () => {
+		const hash = window.location.hash.substring(1); // Remove '#'
+		const gridView = document.getElementById('saude-grid-view');
+		const detailView = document.getElementById('saude-detail-view');
+
+		if (hash && hash !== 'all' && topicosData.hasOwnProperty(hash)) {
+			// Mostrar visualização de detalhe
+			gridView.style.display = 'none';
+			detailView.style.display = 'block';
+			renderTopic(hash);
+			window.scrollTo(0, 0);
+		} else {
+			// Mostrar grid principal
+			detailView.style.display = 'none';
+			gridView.style.display = 'block';
+		}
+	};
+
+	const renderTopic = (key) => {
+		const data = topicosData[key];
+
+		document.getElementById('dt-emoji').textContent = data.emoji;
+		document.getElementById('dt-title').textContent = data.titulo;
+		document.getElementById('dt-desc').textContent = data.descricao;
+		document.getElementById('dt-content').innerHTML = data.conteudo;
+		document.getElementById('dt-graph-title').textContent = data.grafico_titulo;
+		document.getElementById('dt-graph-svg').innerHTML = data.grafico_svg;
+		document.getElementById('dt-curio').textContent = data.curiosidade;
+		document.getElementById('dt-refs').textContent = data.refs;
+
+		// FAQ Accordions
+		const faqContainer = document.getElementById('dt-faq');
+		faqContainer.innerHTML = '';
+		data.faq.forEach(item => {
+			const det = document.createElement('details');
+			det.className = 'accordion-item glassmorphism';
+			det.innerHTML = `<summary>${item.p}</summary><p>${item.r}</p>`;
+			faqContainer.appendChild(det);
+		});
+
+		// Navegação Anterior/Próximo
+		const keys = Object.keys(topicosData);
+		const idx = keys.indexOf(key);
+
+		const prevBtn = document.getElementById('dt-prev-btn');
+		const nextBtn = document.getElementById('dt-next-btn');
+
+		if (idx > 0) {
+			prevBtn.style.display = 'inline-flex';
+			prevBtn.href = `#${keys[idx - 1]}`;
+		} else {
+			prevBtn.style.display = 'none';
+		}
+
+		if (idx < keys.length - 1) {
+			nextBtn.style.display = 'inline-flex';
+			nextBtn.href = `#${keys[idx + 1]}`;
+		} else {
+			nextBtn.style.display = 'none';
+		}
+	};
+
+	window.addEventListener('hashchange', checkRoute);
+	checkRoute(); // Executa no primeiro carregamento
+});
+</script>
+
+</body>
+</html>

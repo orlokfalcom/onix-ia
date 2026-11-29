@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UBRs e Postos de Saúde — Viva Bem, Menina!</title>
+  <meta name="description"
+    content="Encontre Unidades Básicas de Saúde, UPAs, hospitais e postos de atendimento próximos a você. Mapa interativo do portal Viva Bem, Menina!">
+  <meta property="og:title" content="UBRs e Postos de Saúde — Viva Bem, Menina!">
+  <meta property="og:description" content="Mapa interativo de estabelecimentos de saúde (CNES) para adolescentes.">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="apple-touch-icon" href="../images/logo.png">
+
+  <!-- Design System do Portal -->
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:wght@100..900&display=swap"
+    rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <style>
+    /* ── Ajustes específicos da página de mapa ─────────────────── */
+
+    /* Banner de página interna */
+    .map-page-banner {
+      padding: 3.5rem 0 2rem;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(254, 205, 211, 0.25) 0%, rgba(251, 207, 232, 0.20) 100%);
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 0;
+    }
+
+    .map-page-banner h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      margin-bottom: 10px;
+      letter-spacing: -0.03em;
+      color: var(--heading-color);
+    }
+
+    .map-page-banner p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Controles do mapa */
+    .map-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      padding: 16px 0;
+    }
+
+    .map-controls>* {
+      min-height: 44px;
+    }
+
+    .search-wrap {
+      flex: 2 1 260px;
+    }
+
+    .filter-wrap {
+      flex: 1 1 180px;
+    }
+
+    .map-controls input[type="search"],
+    .map-controls select {
+      width: 100%;
+      height: 44px;
+      padding: 10px 16px;
+      border: 1.5px solid var(--border-color);
+      border-radius: 9999px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      background: var(--bg-card);
+      color: var(--text-color);
+      transition: border-color 0.2s;
+    }
+
+    .map-controls input[type="search"]:focus,
+    .map-controls select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .map-controls input[type="search"]::placeholder {
+      color: var(--text-muted);
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1 1 200px;
+    }
+
+    .button-group .btn {
+      flex: 1;
+      min-width: 100px;
+      padding: 0.65rem 1.2rem;
+      font-size: 0.88rem;
+    }
+
+    /* Cards de resumo */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .summary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.25s ease;
+    }
+
+    .summary-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .summary-card span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      font-weight: 600;
+    }
+
+    .summary-card strong {
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #E11D74, #FF6584);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Legenda de categorias */
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Status */
+    .map-status {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    /* Mapa */
+    #map {
+      width: 100%;
+      height: 520px;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      background: #dfeef5;
+    }
+
+    /* Popup do Leaflet */
+    .leaflet-popup-content {
+      font-family: var(--font-body);
+      line-height: 1.6;
+      max-height: 300px;
+      overflow: auto;
+      margin: 10px 12px;
+      color: var(--text-color);
+    }
+
+    .leaflet-popup-content-wrapper {
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .popup-title {
+      display: block;
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--heading-color);
+      font-family: var(--font-heading);
+    }
+
+    .popup-item {
+      margin: 4px 0;
+      font-size: 0.88rem;
+      color: var(--text-color);
+    }
+
+    .popup-item strong {
+      color: var(--heading-color);
+      font-weight: 700;
+    }
+
+    .popup-note {
+      display: block;
+      margin-top: 8px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-style: italic;
+    }
+
+    /* Responsivo */
+    @media (max-width: 640px) {
+      .summary-strip {
+        grid-template-columns: 1fr;
+      }
+
+      #map {
+        height: 62vh;
+      }
+
+      .button-group {
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .summary-strip {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a class="skip-link sr-only" href="#content">Pular para o conteúdo</a>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CABEÇALHO — idêntico ao portal principal
+  ═══════════════════════════════════════════════════════════ -->
+  <header id="masthead" class="site-header glassmorphism">
+    <div class="container header-container">
+      <div class="site-branding">
+        <a href="../index.html" class="logo-text">
+          <img src="../images/logo.png" alt="Logo Viva Bem, Menina!">
+          Viva Bem, Menina!
+        </a>
+      </div>
+
+      <nav id="site-navigation" class="main-navigation" aria-label="Menu Principal">
+        <ul class="nav-menu">
+          <li><a class="nav-link" href="../sobre.html">Sobre</a></li>
+          <li><a class="nav-link" href="../objetivos.html">Objetivos</a></li>
+          <li><a class="nav-link" href="../saude-feminina.html">Saúde Feminina</a></li>
+          <li><a class="nav-link" href="../mitos-e-verdades.html">Mitos</a></li>
+          <li><a class="nav-link" href="../quiz.html">Quiz</a></li>
+          <li><a class="nav-link" href="../estatisticas.html">Dados</a></li>
+          <li><a class="nav-link" href="../biblioteca.html">Biblioteca</a></li>
+          <li><a class="nav-link" href="../faq.html">FAQ</a></li>
+          <li><a class="nav-link active" href="index.html">UBRs</a></li>
+          <li><a class="nav-link" href="../contato.html">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Barra de Pesquisa Global -->
+        <div class="search-wrapper-header" role="search" aria-label="Pesquisa Global">
+          <button id="search-toggle-btn" class="icon-btn" aria-label="Abrir pesquisa" aria-expanded="false"
+            aria-controls="header-search-form">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <div id="header-search-form" class="search-form-expanded" hidden>
+            <input type="search" id="global-search-input" placeholder="Buscar no portal..." aria-label="Pesquisar"
+              autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list"
+              aria-controls="search-dropdown">
+            <div id="search-dropdown" class="search-dropdown" role="listbox" aria-label="Resultados da pesquisa"></div>
+          </div>
+        </div>
+        <button id="theme-toggle" class="icon-btn" aria-label="Alternar Modo Escuro" aria-live="polite"></button>
+        <button id="hamburger-toggle" class="icon-btn hamburger" aria-label="Abrir Menu Principal" aria-expanded="false"
+          aria-controls="mobile-navigation">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENU MOBILE -->
+  <div id="mobile-navigation" class="mobile-nav glassmorphism">
+    <ul>
+      <li><a class="nav-link" href="../sobre.html">Sobre o Projeto</a></li>
+      <li><a class="nav-link" href="../objetivos.html">Objetivos</a></li>
+      <li><a class="nav-link" href="../saude-feminina.html">Saúde Feminina</a></li>
+      <li><a class="nav-link" href="../mitos-e-verdades.html">Mitos e Verdades</a></li>
+      <li><a class="nav-link" href="../quiz.html">Quiz</a></li>
+      <li><a class="nav-link" href="../estatisticas.html">Estatísticas</a></li>
+      <li><a class="nav-link" href="../biblioteca.html">Biblioteca</a></li>
+      <li><a class="nav-link" href="../faq.html">FAQ</a></li>
+      <li><a class="nav-link active" href="index.html">UBRs / Postos de Saúde</a></li>
+      <li><a class="nav-link" href="../linha-do-tempo.html">Linha do Tempo</a></li>
+      <li><a class="nav-link" href="../professor.html">Área do Professor</a></li>
+      <li><a class="nav-link" href="../aluno.html">Portal do Aluno</a></li>
+      <li><a class="nav-link" href="../contato.html">Contato</a></li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CONTEÚDO PRINCIPAL
+  ═══════════════════════════════════════════════════════════ -->
+  <div id="content" class="site-content">
+
+    <!-- Banner da Página -->
+    <div class="map-page-banner">
+      <div class="container">
+        <span class="section-tag reveal">🏥 Rede de Saúde Pública</span>
+        <h1 class="reveal">Unidades Básicas de Saúde e UPAs em todo territorio nacional</h1>
+        <p class="reveal">Encontre Unidades Básicas de Saúde, UPAs, hospitais e postos de atendimento próximos.
+          Dados do CNES — Cadastro Nacional de Estabelecimentos de Saúde.</p>
+      </div>
+    </div>
+
+    <!-- Mapa e controles -->
+    <main class="container py-10" id="map-content">
+
+      <!-- Controles de busca e filtro -->
+      <div class="map-controls reveal">
+        <div class="search-wrap">
+          <input id="busca" type="search" placeholder="🔍  Pesquisar nome, CNES, bairro, endereço..."
+            aria-label="Pesquisar estabelecimento">
+        </div>
+        <div class="filter-wrap">
+          <select id="uf" aria-label="Filtrar por UF">
+            <option value="">Todas as UFs</option>
+          </select>
+        </div>
+        <div class="filter-wrap">
+          <select id="categoria" aria-label="Filtrar por categoria">
+            <option value="">Todas as categorias</option>
+          </select>
+        </div>
+        <div class="button-group">
+          <button id="limpar" type="button" class="btn btn-outline">Limpar filtros</button>
+          <input type="file" id="arquivo" accept=".geojson,.json,application/json" hidden>
+        </div>
+      </div>
+
+      <!-- Cards de resumo -->
+      <div class="summary-strip reveal" aria-live="polite">
+        <div class="summary-card glassmorphism">
+          <span>Exibidos</span>
+          <strong id="card-exibidos">0</strong>
+        </div>
+        <div class="summary-card glassmorphism">
+          <span>Total</span>
+          <strong id="card-total">0</strong>
+        </div>
+        <div class="summary-card glassmorphism">
+          <span>UFs</span>
+          <strong id="card-ufs">0</strong>
+        </div>
+      </div>
+
+      <!-- Legenda -->
+      <div class="map-legend reveal">
+        <div class="legend-item"><span class="legend-dot legend-dot-hospital"></span>Hospital</div>
+        <div class="legend-item"><span class="legend-dot legend-dot-upa"></span>UPA</div>
+        <div class="legend-item"><span class="legend-dot legend-dot-ubs"></span>UBS / Posto</div>
+        <div class="legend-item"><span class="legend-dot legend-dot-centro"></span>Centro de Saúde</div>
+        <div class="legend-item"><span class="legend-dot legend-dot-clinica"></span>Clínica</div>
+        <div class="legend-item"><span class="legend-dot legend-dot-pa"></span>Pronto Atendimento</div>
+        <div class="legend-item"><span class="legend-dot legend-dot-outros"></span>Outros</div>
+      </div>
+
+      <!-- Status e Mapa -->
+      <div class="map-status reveal" id="status">Carregando dados...</div>
+      <div id="map" class="reveal" aria-label="Mapa com estabelecimentos de saúde"></div>
+
+      <!-- Nota informativa -->
+      <div class="card glassmorphism reveal map-info-card">
+        <span class="map-info-icon">ℹ️</span>
+        <div>
+          <h3 class="map-info-title">Sobre os dados</h3>
+          <p class="map-info-desc">
+            Os dados são provenientes do <strong>CNES — Cadastro Nacional de Estabelecimentos de Saúde</strong>.
+            Confirme endereços e horários de funcionamento diretamente com o estabelecimento antes de se deslocar.
+            Os dados são carregados automaticamente do arquivo <code>dados.geojson</code> na pasta <code>postos/</code>.
+            Para atualizar, substitua o arquivo e recarregue a página.
+          </p>
+        </div>
+      </div>
+
+    </main>
+  </div><!-- #content -->
+
+  <!-- ═══════════════════════════════════════════════════════════
+       RODAPÉ — idêntico ao portal principal
+  ═══════════════════════════════════════════════════════════ -->
+  <footer id="colophon" class="site-footer glassmorphism py-10">
+    <div class="container footer-container-inner">
+      <div class="footer-main-row">
+        <div class="footer-col-about">
+          <h2 class="logo-text footer-title-lg">Viva Bem, Menina!</h2>
+          <p class="text-muted footer-desc-text">
+            Uma plataforma educativa focada em quebrar tabus e fornecer conhecimento científico real sobre
+            saúde feminina para adolescentes.
+          </p>
+        </div>
+
+        <div class="footer-col-nav">
+          <h3 class="footer-section-title">Links Rápidos</h3>
+          <ul class="footer-nav-list">
+            <li><a href="../sobre.html">Sobre o Projeto</a></li>
+            <li><a href="../saude-feminina.html">Saúde Feminina</a></li>
+            <li><a href="../mitos-e-verdades.html">Mitos e Verdades</a></li>
+            <li><a href="../quiz.html">Quiz Educativo</a></li>
+            <li><a href="../biblioteca.html">Biblioteca</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col-nav">
+          <h3 class="footer-section-title">Área Especial</h3>
+          <ul class="footer-nav-list">
+            <li><a href="../contato.html">Fale Conosco</a></li>
+            <li><a href="../professor.html">Área do Professor</a></li>
+            <li><a href="../aluno.html">Portal do Aluno</a></li>
+            <li><a href="../linha-do-tempo.html">Linha do Tempo</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col-social">
+          <h3 class="footer-section-title">Siga-nos</h3>
+          <div class="footer-social-icons">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="icon-btn"
+              aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="TikTok">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+              </svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="icon-btn"
+              aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z">
+                </path>
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <hr class="footer-hr">
+
+      <div class="footer-legal-bar">
+        <p>&copy; 2026 Viva Bem, Menina! Todos os direitos reservados.</p>
+        <p>Dados CNES — Cadastro Nacional de Estabelecimentos de Saúde.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COOKIE BANNER LGPD -->
+  <div id="cookie-banner" class="cookie-banner glassmorphism card">
+    <div class="cookie-banner-info">
+      <h4 class="cookie-banner-heading">Valorizamos sua Privacidade 🍪</h4>
+      <p class="cookie-banner-text">
+        Utilizamos cookies essenciais para garantir o funcionamento do portal, de acordo com a LGPD.
+      </p>
+    </div>
+    <div class="cookie-banner-btn-group">
+      <button id="cookie-accept" class="btn btn-primary cookie-btn-compact">Aceitar
+        Todos</button>
+    </div>
+  </div>
+
+  <!-- WIDGET ASSISTENTE LUNA -->
+  <div class="luna-widget">
+    <button id="luna-toggle" class="luna-btn" aria-label="Abrir conversa com Luna" aria-expanded="false"
+      aria-controls="luna-chat-box">💬</button>
+
+    <div id="luna-chat-box" class="luna-chat-window glassmorphism">
+      <div class="luna-header">
+        <div class="luna-avatar">👩‍⚕️</div>
+        <div>
+          <h4 class="luna-header-title">Luna</h4>
+          <span class="luna-header-subtitle">Assistente Virtual de Saúde</span>
+        </div>
+        <button id="luna-close" class="luna-close-btn" aria-label="Fechar chat">&times;</button>
+      </div>
+
+      <div id="luna-quick-chips" class="luna-quick-chips">
+        <button class="luna-chip" data-topic="menstruação">🩸 Menstruação</button>
+        <button class="luna-chip" data-topic="cólica">💊 Cólica</button>
+        <button class="luna-chip" data-topic="puberdade">🌱 Puberdade</button>
+        <button class="luna-chip" data-topic="TPM">😤 TPM</button>
+        <button class="luna-chip" data-topic="alimentação">🥗 Alimentação</button>
+        <button class="luna-chip" data-topic="sono">😴 Sono</button>
+      </div>
+
+      <div id="luna-chat-messages" class="luna-messages">
+        <div class="msg msg-bot">
+          Olá! Eu sou a Luna, sua assistente virtual de saúde 💜 Aqui podemos conversar de forma segura e
+          anônima sobre puberdade, menstruação, corpo e sentimentos. Use os botões acima ou digite sua
+          pergunta abaixo!
+        </div>
+      </div>
+
+      <div class="luna-input-area">
+        <input type="text" id="luna-input" placeholder="Digite sua pergunta aqui..." aria-label="Mensagem para a Luna"
+          autocomplete="off">
+        <button id="luna-send" aria-label="Enviar mensagem">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SCRIPTS
+  ═══════════════════════════════════════════════════════════ -->
+
+  <!-- Scripts do Portal (caminhos relativos à subpasta) -->
+  <script src="../js/theme.js"></script>
+  <script src="../js/luna.js"></script>
+
+  <!-- Leaflet -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Lógica do Mapa CNES -->
+  <script>
+    (() => {
+      const map = L.map('map', { zoomControl: true }).setView([-14.2, -51.9], 4);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+      }).addTo(map);
+
+      const refs = {
+        busca: document.querySelector('#busca'),
+        uf: document.querySelector('#uf'),
+        categoria: document.querySelector('#categoria'),
+        status: document.querySelector('#status'),
+        arquivo: document.querySelector('#arquivo'),
+        limpar: document.querySelector('#limpar'),
+        exibidos: document.querySelector('#card-exibidos'),
+        total: document.querySelector('#card-total'),
+        ufs: document.querySelector('#card-ufs')
+      };
+
+      let dados = [];
+      const layer = L.layerGroup().addTo(map);
+      const categoryColors = {
+        Hospital: '#8b5cf6',
+        'UPA': '#f59e0b',
+        'UBS / Posto de saúde': '#10b981',
+        'Centro de Saúde': '#0ea5e9',
+        Clinica: '#ef4444',
+        'Pronto Atendimento': '#f97316'
+      };
+
+      function normalizeText(value) {
+        return String(value ?? '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase();
+      }
+
+      function escapeHTML(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[char]));
+      }
+
+      function getProperty(properties, ...keys) {
+        if (!properties) return '';
+        for (const key of keys) {
+          if (Object.prototype.hasOwnProperty.call(properties, key)) {
+            const value = properties[key];
+            if (value !== undefined && value !== null && String(value).trim() !== '') {
+              return value;
+            }
+          }
+        }
+        return '';
+      }
+
+      function fillSelect(select, values, label) {
+        select.innerHTML = '';
+        const placeholder = new Option(label, '');
+        select.add(placeholder);
+        [...new Set(values.filter(Boolean))]
+          .sort((a, b) => a.localeCompare(b, 'pt-BR'))
+          .forEach((value) => select.add(new Option(value, value)));
+      }
+
+      function pickCategoryColor(category) {
+        const normalized = String(category ?? '').trim();
+        return categoryColors[normalized] || '#146a52';
+      }
+
+      function buildPopup(feature) {
+        const props = feature.properties || {};
+        const nome = getProperty(props, 'nome', 'name', 'titulo', 'estabelecimento') || 'Estabelecimento';
+        const categoria = getProperty(props, 'categoria', 'tipo', 'classe', 'tipo_estabelecimento') || 'Não informado';
+        const cnes = getProperty(props, 'CNES', 'cnes', 'codigo_cnes') || 'Não informado';
+        const uf = getProperty(props, 'UF', 'uf', 'estado') || 'Não informado';
+        const endereco = getProperty(props, 'endereco', 'logradouro', 'rua', 'endereço') || 'Não informado';
+        const bairro = getProperty(props, 'bairro', 'bairro_nome', 'distrito') || 'Não informado';
+        const cep = getProperty(props, 'CEP', 'cep') || 'Não informado';
+        const telefone = getProperty(props, 'telefone_cadastrado', 'telefone', 'fone') || 'Não informado';
+
+        return `
+          <div>
+            <span class="popup-title">${escapeHTML(nome)}</span>
+            <div class="popup-item"><strong>Categoria:</strong> ${escapeHTML(categoria)}</div>
+            <div class="popup-item"><strong>CNES:</strong> ${escapeHTML(cnes)}</div>
+            <div class="popup-item"><strong>UF:</strong> ${escapeHTML(uf)}</div>
+            <div class="popup-item"><strong>Endereço:</strong> ${escapeHTML(endereco)}</div>
+            <div class="popup-item"><strong>Bairro:</strong> ${escapeHTML(bairro)}</div>
+            <div class="popup-item"><strong>CEP:</strong> ${escapeHTML(cep)}</div>
+            <div class="popup-item"><strong>Telefone:</strong> ${escapeHTML(telefone)}</div>
+            <span class="popup-note">Confirme atendimento e endereço antes de se deslocar.</span>
+          </div>
+        `;
+      }
+
+      function updateSummary(exibidos, total, ufsCount) {
+        refs.exibidos.textContent = exibidos.toLocaleString('pt-BR');
+        refs.total.textContent = total.toLocaleString('pt-BR');
+        refs.ufs.textContent = ufsCount.toLocaleString('pt-BR');
+      }
+
+      function load(rawData) {
+        if (!rawData || rawData.type !== 'FeatureCollection' || !Array.isArray(rawData.features)) {
+          throw new Error('Arquivo GeoJSON inválido: esperava um FeatureCollection.');
+        }
+
+        dados = rawData.features.filter((feature) => {
+          const geometry = feature && feature.geometry;
+          const coords = geometry && geometry.coordinates;
+          return geometry && geometry.type === 'Point' && Array.isArray(coords) && coords.length >= 2 &&
+            Number.isFinite(Number(coords[0])) && Number.isFinite(Number(coords[1]));
+        });
+
+        const categorias = dados.map((feature) => getProperty(feature.properties, 'categoria', 'tipo', 'classe', 'tipo_estabelecimento')).filter(Boolean);
+        const ufs = dados.map((feature) => getProperty(feature.properties, 'UF', 'uf', 'estado')).filter(Boolean);
+
+        fillSelect(refs.uf, ufs, 'Todas as UFs');
+        fillSelect(refs.categoria, categorias, 'Todas as categorias');
+
+        if (ufs.includes('MG')) {
+          refs.uf.value = 'MG';
+        }
+
+        render({ fitBounds: true });
+      }
+
+      function render(options = {}) {
+        const { fitBounds = false } = options;
+        const query = normalizeText(refs.busca.value).trim();
+        const ufValue = refs.uf.value;
+        const categoriaValue = refs.categoria.value;
+
+        layer.clearLayers();
+        const matches = [];
+        const bounds = [];
+
+        for (const feature of dados) {
+          const props = feature.properties || {};
+          const coords = feature.geometry.coordinates;
+          const [lng, lat] = coords;
+          const categoria = getProperty(props, 'categoria', 'tipo', 'classe', 'tipo_estabelecimento');
+          const uf = getProperty(props, 'UF', 'uf', 'estado');
+
+          if (ufValue && uf !== ufValue) continue;
+          if (categoriaValue && categoria !== categoriaValue) continue;
+
+          const searchableText = [
+            getProperty(props, 'nome', 'name', 'titulo', 'estabelecimento'),
+            getProperty(props, 'CNES', 'cnes', 'codigo_cnes'),
+            getProperty(props, 'UF', 'uf', 'estado'),
+            getProperty(props, 'bairro', 'bairro_nome', 'distrito'),
+            getProperty(props, 'endereco', 'logradouro', 'rua', 'endereço'),
+            getProperty(props, 'categoria', 'tipo', 'classe', 'tipo_estabelecimento')
+          ].join(' ');
+
+          if (query && !normalizeText(searchableText).includes(query)) continue;
+
+          const marker = L.circleMarker([lat, lng], {
+            radius: 6,
+            color: pickCategoryColor(categoria),
+            weight: 1,
+            fillColor: pickCategoryColor(categoria),
+            fillOpacity: 0.75
+          });
+
+          marker.bindPopup(buildPopup(feature));
+          marker.addTo(layer);
+          bounds.push([lat, lng]);
+          matches.push(feature);
+        }
+
+        const uniqueUfs = new Set(matches.map((feature) => getProperty(feature.properties, 'UF', 'uf', 'estado')).filter(Boolean));
+
+        if (matches.length === 0) {
+          refs.status.textContent = 'Nenhum estabelecimento encontrado com os filtros atuais.';
+        } else {
+          refs.status.textContent = `${matches.length.toLocaleString('pt-BR')} de ${dados.length.toLocaleString('pt-BR')} estabelecimentos exibidos.`;
+        }
+
+        updateSummary(matches.length, dados.length, uniqueUfs.size);
+
+        if (fitBounds && bounds.length) {
+          map.fitBounds(bounds, { padding: [25, 25], maxZoom: 12 });
+        }
+      }
+
+      let debounceTimer;
+      refs.busca.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => render(), 180);
+      });
+
+      refs.uf.addEventListener('change', () => render({ fitBounds: true }));
+      refs.categoria.addEventListener('change', () => render({ fitBounds: true }));
+
+      refs.limpar.addEventListener('click', () => {
+        refs.busca.value = '';
+        refs.uf.value = '';
+        refs.categoria.value = '';
+        render({ fitBounds: true });
+      });
+
+      // Botão de importar manual (opcional, via input hidden)
+      document.querySelector('#importar')?.addEventListener('click', () => refs.arquivo.click());
+
+      refs.arquivo.addEventListener('change', async () => {
+        const file = refs.arquivo.files[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          load(parsed);
+        } catch (error) {
+          refs.status.textContent = 'Não foi possível importar o arquivo. Verifique se o GeoJSON está válido.';
+          alert(error.message || 'Arquivo GeoJSON inválido.');
+        } finally {
+          refs.arquivo.value = '';
+        }
+      });
+
+      // Carrega dados.geojson automaticamente ao abrir a página
+      refs.status.textContent = 'Carregando dados.geojson…';
+
+      function loadGeoJSONAuto() {
+        return fetch('./dados.geojson')
+          .then((response) => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.json();
+          })
+          .then(load);
+      }
+
+      function loadGeoJSONXHR() {
+        return new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+          xhr.open('GET', './dados.geojson');
+          xhr.responseType = 'json';
+          xhr.onload = () => {
+            if (xhr.status === 0 || xhr.status === 200) {
+              resolve(xhr.response);
+            } else {
+              reject(new Error(`XHR status ${xhr.status}`));
+            }
+          };
+          xhr.onerror = () => reject(new Error('XHR network error'));
+          xhr.send();
+        }).then(load);
+      }
+
+      loadGeoJSONAuto()
+        .catch(() => loadGeoJSONXHR())
+        .catch((error) => {
+          refs.status.textContent =
+            '⚠️ dados.geojson não pôde ser carregado automaticamente. ' +
+            'Abra a página através de um servidor local (ex: Live Server) ou use o botão "Importar GeoJSON".';
+          refs.total.textContent = '0';
+          refs.exibidos.textContent = '0';
+          refs.ufs.textContent = '0';
+          console.warn('Falha ao carregar dados.geojson:', error);
+        });
+    })();
+  </script>
+
+</body>
+
+</html>

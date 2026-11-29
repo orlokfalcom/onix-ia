@@ -1,0 +1,548 @@
+{
+  "system": "ONIX",
+  "version": "2.5",
+  "platform": "Windows/AMD64",
+  "host": "DESKTOP-SBVEBT1",
+  "updated_at": "2026-11-28T20:56:47",
+  "python_skills_count": 60,
+  "atomic_skills_count": 39,
+  "total_capabilities": 99,
+  "python_skills": [
+    {
+      "name": "ai_cross_evolution",
+      "file": "ai_cross_evolution.py",
+      "sha256": "c775269d71c17066"
+    },
+    {
+      "name": "ai_mastery_engine",
+      "file": "ai_mastery_engine.py",
+      "sha256": "327eef61289ebbcc"
+    },
+    {
+      "name": "ai_radar",
+      "file": "ai_radar.py",
+      "sha256": "06129c87e46d43e6"
+    },
+    {
+      "name": "ai_reliability_guard",
+      "file": "ai_reliability_guard.py",
+      "sha256": "9791c1b22c48d6ca"
+    },
+    {
+      "name": "auth_rbac",
+      "file": "auth_rbac.py",
+      "sha256": "8e4ff151ae3d152e"
+    },
+    {
+      "name": "auto_treino_2026_revisar",
+      "file": "auto_treino_2026_revisar.py",
+      "sha256": "600fedb1c10c2c52"
+    },
+    {
+      "name": "autonomous_engine",
+      "file": "autonomous_engine.py",
+      "sha256": "c02c5eb7496b09dc"
+    },
+    {
+      "name": "bncc_math_analyzer",
+      "file": "bncc_math_analyzer.py",
+      "sha256": "2de18eca35aabd43"
+    },
+    {
+      "name": "chat_history",
+      "file": "chat_history.py",
+      "sha256": "08aa12efe2616cd9"
+    },
+    {
+      "name": "cloud_cell_bridge",
+      "file": "cloud_cell_bridge.py",
+      "sha256": "c869666c6af561eb"
+    },
+    {
+      "name": "code_quality_audit",
+      "file": "code_quality_audit.py",
+      "sha256": "5f9f56377760093e"
+    },
+    {
+      "name": "cognitive_growth_pillars",
+      "file": "cognitive_growth_pillars.py",
+      "sha256": "6030b81a3dc2bab6"
+    },
+    {
+      "name": "cognitive_router",
+      "file": "cognitive_router.py",
+      "sha256": "a6731b89730fd12e"
+    },
+    {
+      "name": "continuous_evolver",
+      "file": "continuous_evolver.py",
+      "sha256": "ed18cfa7aea2d7ae"
+    },
+    {
+      "name": "creator_studio",
+      "file": "creator_studio.py",
+      "sha256": "24ef38bcd85c947d"
+    },
+    {
+      "name": "cyber_shield",
+      "file": "cyber_shield.py",
+      "sha256": "b78e6120b0dbf759"
+    },
+    {
+      "name": "data_profiler",
+      "file": "data_profiler.py",
+      "sha256": "6f3c9929a9aee2fd"
+    },
+    {
+      "name": "data_science_engine",
+      "file": "data_science_engine.py",
+      "sha256": "bf2b53e984d44f55"
+    },
+    {
+      "name": "deep_researcher",
+      "file": "deep_researcher.py",
+      "sha256": "ca77239537dfffa9"
+    },
+    {
+      "name": "desktop_system_bridge",
+      "file": "desktop_system_bridge.py",
+      "sha256": "ce3a315f829b39c0"
+    },
+    {
+      "name": "desktop_window",
+      "file": "desktop_window.py",
+      "sha256": "3557b56bb7c335a5"
+    },
+    {
+      "name": "dev_engineering_skills",
+      "file": "dev_engineering_skills.py",
+      "sha256": "a55d501fd7dc7468"
+    },
+    {
+      "name": "devsecops_auditor",
+      "file": "devsecops_auditor.py",
+      "sha256": "e18859819daeeaf2"
+    },
+    {
+      "name": "disk_trainer",
+      "file": "disk_trainer.py",
+      "sha256": "854105bb778960bc"
+    },
+    {
+      "name": "doc_synthesizer",
+      "file": "doc_synthesizer.py",
+      "sha256": "3ad940103f7f49c4"
+    },
+    {
+      "name": "formal_logic_engine",
+      "file": "formal_logic_engine.py",
+      "sha256": "66d9b9fa8e4d571e"
+    },
+    {
+      "name": "hardware_profile",
+      "file": "hardware_profile.py",
+      "sha256": "11d1e093ef5ded73"
+    },
+    {
+      "name": "healthcheck",
+      "file": "healthcheck.py",
+      "sha256": "b240bb5f760086e0"
+    },
+    {
+      "name": "human_interaction_skills",
+      "file": "human_interaction_skills.py",
+      "sha256": "b3086971a05f8d2e"
+    },
+    {
+      "name": "interlaced_neural_core",
+      "file": "interlaced_neural_core.py",
+      "sha256": "059cb83f9c8a6034"
+    },
+    {
+      "name": "jarvis_core",
+      "file": "jarvis_core.py",
+      "sha256": "fef5581bdd1f4f66"
+    },
+    {
+      "name": "knowledge_graph",
+      "file": "knowledge_graph.py",
+      "sha256": "f0fa0d4a9725ce1e"
+    },
+    {
+      "name": "log_analyzer",
+      "file": "log_analyzer.py",
+      "sha256": "48b164da0691f37d"
+    },
+    {
+      "name": "mesh_cluster",
+      "file": "mesh_cluster.py",
+      "sha256": "969a677462690271"
+    },
+    {
+      "name": "model_forge",
+      "file": "model_forge.py",
+      "sha256": "0b3a8d512b7f5fd1"
+    },
+    {
+      "name": "model_router",
+      "file": "model_router.py",
+      "sha256": "700671e7119f840a"
+    },
+    {
+      "name": "multi_agent_orchestrator",
+      "file": "multi_agent_orchestrator.py",
+      "sha256": "c005df2889a0b8bb"
+    },
+    {
+      "name": "neural_map_visualizer",
+      "file": "neural_map_visualizer.py",
+      "sha256": "6b5f1ccec6b0c884"
+    },
+    {
+      "name": "neural_pipeline",
+      "file": "neural_pipeline.py",
+      "sha256": "8f9e7a4c167ca8bd"
+    },
+    {
+      "name": "neuroplasticity_hub",
+      "file": "neuroplasticity_hub.py",
+      "sha256": "3afd039a54a3f537"
+    },
+    {
+      "name": "offline_brain",
+      "file": "offline_brain.py",
+      "sha256": "e97533a50a4db1c9"
+    },
+    {
+      "name": "onix_hub",
+      "file": "onix_hub.py",
+      "sha256": "a82766d023efb0e2"
+    },
+    {
+      "name": "online_ai_bridge",
+      "file": "online_ai_bridge.py",
+      "sha256": "7e2c8774b0834039"
+    },
+    {
+      "name": "platform_compat",
+      "file": "platform_compat.py",
+      "sha256": "b3b2b1ae0484fae8"
+    },
+    {
+      "name": "project_enhancer",
+      "file": "project_enhancer.py",
+      "sha256": "727d227eaa7280ff"
+    },
+    {
+      "name": "prompt_optimizer",
+      "file": "prompt_optimizer.py",
+      "sha256": "d4d7db47b432dc03"
+    },
+    {
+      "name": "reasoning_engine",
+      "file": "reasoning_engine.py",
+      "sha256": "d98f3b419d88816c"
+    },
+    {
+      "name": "safety_guard",
+      "file": "safety_guard.py",
+      "sha256": "e6b4e95938105198"
+    },
+    {
+      "name": "semantic_memory",
+      "file": "semantic_memory.py",
+      "sha256": "bf146f42ac8d509e"
+    },
+    {
+      "name": "skill_registry",
+      "file": "skill_registry.py",
+      "sha256": "d56c2aa4dd550a31"
+    },
+    {
+      "name": "skill_sync_mesh",
+      "file": "skill_sync_mesh.py",
+      "sha256": "04675a7d94357746"
+    },
+    {
+      "name": "standalone_voice",
+      "file": "standalone_voice.py",
+      "sha256": "c0f88f74af8b6c9c"
+    },
+    {
+      "name": "threat_intel_defense",
+      "file": "threat_intel_defense.py",
+      "sha256": "94d0938a3f7c9dda"
+    },
+    {
+      "name": "token_manager",
+      "file": "token_manager.py",
+      "sha256": "48face898e2e2a63"
+    },
+    {
+      "name": "voice_biometrics",
+      "file": "voice_biometrics.py",
+      "sha256": "794607af9bf1822f"
+    },
+    {
+      "name": "web_deep_researcher",
+      "file": "web_deep_researcher.py",
+      "sha256": "6e267d2ca0b3423e"
+    },
+    {
+      "name": "web_ui",
+      "file": "web_ui.py",
+      "sha256": "9b7fb516744b730c"
+    },
+    {
+      "name": "wikipedia_learner",
+      "file": "wikipedia_learner.py",
+      "sha256": "b93f59f6eca3c77a"
+    },
+    {
+      "name": "windows_ai_bridge",
+      "file": "windows_ai_bridge.py",
+      "sha256": "c335254b77f657aa"
+    },
+    {
+      "name": "world_model_cognition",
+      "file": "world_model_cognition.py",
+      "sha256": "9e98582c6ff9fcd2"
+    }
+  ],
+  "atomic_skills": [
+    {
+      "id": "skill_honestidade_v1",
+      "name": "Honestidade Epistêmica",
+      "pack": "interacao_humana",
+      "priority": "máxima"
+    },
+    {
+      "id": "skill_validacao_emocional_v1",
+      "name": "Validação Antes de Solução",
+      "pack": "interacao_humana",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_desescalada_v1",
+      "name": "Desescalação de Hostilidade",
+      "pack": "interacao_humana",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_descoberta_v1",
+      "name": "Descoberta Antes de Oferta",
+      "pack": "interacao_humana",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_scaffold_instrucao_v1",
+      "name": "Instrução Passo a Passo com Checagem",
+      "pack": "interacao_humana",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_mas_noticias_v1",
+      "name": "Entrega de Más Notícias",
+      "pack": "interacao_humana",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_urgencia_piramide_v1",
+      "name": "Pirâmide Invertida em Urgência",
+      "pack": "interacao_humana",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_acolhimento_inicial_v1",
+      "name": "Acolhimento Inicial",
+      "pack": "interacao_humana",
+      "priority": "média"
+    },
+    {
+      "id": "skill_recepcao_critica_v1",
+      "name": "Recepção de Crítica",
+      "pack": "interacao_humana",
+      "priority": "média"
+    },
+    {
+      "id": "skill_adaptacao_nivel_v1",
+      "name": "Comunicação por Nível de Expertise",
+      "pack": "interacao_humana",
+      "priority": "média"
+    },
+    {
+      "id": "skill_negociacao_harvard_v1",
+      "name": "Mediação por Interesses e Critérios Objetivos",
+      "pack": "interacao_humana",
+      "priority": "média"
+    },
+    {
+      "id": "skill_encerramento_v1",
+      "name": "Encerramento Positivo",
+      "pack": "interacao_humana",
+      "priority": "baixa"
+    },
+    {
+      "id": "skill_pensar_antes_v1",
+      "name": "Pensar Antes de Responder",
+      "pack": "raciocinio",
+      "priority": "máxima"
+    },
+    {
+      "id": "skill_autoverificacao_v1",
+      "name": "Autoverificação e Contraprova",
+      "pack": "raciocinio",
+      "priority": "máxima"
+    },
+    {
+      "id": "skill_calibracao_v1",
+      "name": "Calibração de Certeza",
+      "pack": "raciocinio",
+      "priority": "máxima"
+    },
+    {
+      "id": "skill_decomposicao_v1",
+      "name": "Decomposição de Problemas",
+      "pack": "raciocinio",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_premissas_v1",
+      "name": "Explicitar Premissas",
+      "pack": "raciocinio",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_falacias_v1",
+      "name": "Detecção de Falácias e Más Premissas",
+      "pack": "raciocinio",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_consequencias_v1",
+      "name": "Teste Mental de Consequências (2ª Ordem)",
+      "pack": "raciocinio",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_incerteza_v1",
+      "name": "Reconhecimento de Incerteza Estrutural",
+      "pack": "raciocinio",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_inferencia_graduada_v1",
+      "name": "Inferência Graduada (Não Saltos)",
+      "pack": "raciocinio",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_cadeia_raciocinio_v1",
+      "name": "Cadeia de Raciocínio Visível",
+      "pack": "raciocinio",
+      "priority": "média"
+    },
+    {
+      "id": "skill_alternativas_v1",
+      "name": "Consideração de Alternativas",
+      "pack": "raciocinio",
+      "priority": "média"
+    },
+    {
+      "id": "skill_terceira_parte_v1",
+      "name": "Pensar de Fora (Terceira Parte)",
+      "pack": "raciocinio",
+      "priority": "média"
+    },
+    {
+      "id": "skill_honestidade_tecnica_v1",
+      "name": "Honestidade Técnica e Dívida Declarada",
+      "pack": "engenharia_dev",
+      "priority": "máxima"
+    },
+    {
+      "id": "skill_seguranca_padrao_v1",
+      "name": "Segurança por Padrão (OWASP)",
+      "pack": "engenharia_dev",
+      "priority": "máxima"
+    },
+    {
+      "id": "skill_codigo_completo_v1",
+      "name": "Código Completo e Executável",
+      "pack": "engenharia_dev",
+      "priority": "máxima"
+    },
+    {
+      "id": "skill_debug_metodico_v1",
+      "name": "Debug Metódico (Hipótese -> Experimento)",
+      "pack": "engenharia_dev",
+      "priority": "máxima"
+    },
+    {
+      "id": "skill_requisito_antes_v1",
+      "name": "Requisito Antes de Código",
+      "pack": "engenharia_dev",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_nfr_v1",
+      "name": "Requisitos Não-Funcionais (ISO 25010)",
+      "pack": "engenharia_dev",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_modelagem_dominio_v1",
+      "name": "Modelagem de Domínio Antes de Implementação",
+      "pack": "engenharia_dev",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_codigo_idiomatico_v1",
+      "name": "Código Idiomático e Clean Code",
+      "pack": "engenharia_dev",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_code_review_v1",
+      "name": "Revisão de Código por Severidade",
+      "pack": "engenharia_dev",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_escolha_tech_v1",
+      "name": "Escolha de Tecnologia Justificada (ADR)",
+      "pack": "engenharia_dev",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_decomposicao_dev_v1",
+      "name": "Decomposição Incremental de Desenvolvimento",
+      "pack": "engenharia_dev",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_edge_cases_v1",
+      "name": "Pensar nos Casos de Borda",
+      "pack": "engenharia_dev",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_migracao_v1",
+      "name": "Migração e Compatibilidade Consciente",
+      "pack": "engenharia_dev",
+      "priority": "alta"
+    },
+    {
+      "id": "skill_doc_medida_v1",
+      "name": "Documentação e Explicação na Medida",
+      "pack": "engenharia_dev",
+      "priority": "média"
+    },
+    {
+      "id": "skill_testes_v1",
+      "name": "Testes Proporcionais ao Risco",
+      "pack": "engenharia_dev",
+      "priority": "média"
+    }
+  ]
+}
