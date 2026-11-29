@@ -140,14 +140,35 @@ MACRO_BLOCKS: list[dict[str, Any]] = [
     {"id": "B16", "start": 231, "end": 256, "area": "Córtex de Superinteligência 6D", "name": "Síntese 6D & Criatividade",      "color": "#d946ef", "roles": ["fusao_d0_semantica", "fusao_d1_logica", "fusao_d2_temporal", "fusao_d3_etica", "fusao_d4_mundo", "fusao_d5_metacog", "atencao_cruzada_6x6", "sinergia_tensorial", "pensamento_lateral", "metafora_conceitual", "sintese_artistica", "inovacao_cientifica", "arquitetura_sistemas", "planejamento_estrategico", "auto_reflexao_profunda", "deteccao_ponto_cego", "correcao_epistemica", "verificacao_formal_final", "harmonia_estetica", "clareza_expositiva", "empatia_contextual", "sabedoria_pratica", "autonomia_soberana", "convergencia_universal", "omega_workspace_6d", "hub_superinteligencia"]},
 ]
 
-# 28 Tratos Frontoparietais P-FIT (vias expressas de alta inteligência de L001 a L256)
+# 48 Tratos Frontoparietais P-FIT organizados nos 4 fascículos de substância branca de alto QI (Jung & Haier):
+#   - SLF (Fascículo Longitudinal Superior): raciocínio fluido, lógica e integração parieto-frontal dorsal;
+#   - Arcuate (Fascículo Arqueado): linguagem, semântica, voz e síntese executiva;
+#   - IFOF (Fascículo Fronto-Occipital Inferior): acesso enciclopédico/semântico ventral e abstração 6D;
+#   - Cingulum (Fascículo do Cíngulo / ACC): controle executivo, ética, defesa e neuroplasticidade.
+PFIT_BUNDLES: dict[str, list[tuple[int, int]]] = {
+    "SLF": [
+        (5, 35), (10, 40), (35, 75), (40, 80), (35, 160), (40, 178),
+        (126, 178), (152, 204), (178, 230), (204, 256), (126, 256), (160, 240),
+    ],
+    "Arcuate": [
+        (8, 72), (25, 75), (30, 80), (45, 75), (50, 80), (50, 190),
+        (72, 140), (80, 240), (110, 236), (132, 244), (168, 252), (190, 256),
+    ],
+    "IFOF": [
+        (4, 48), (12, 64), (20, 215), (48, 120), (55, 85), (60, 90),
+        (60, 204), (68, 184), (75, 230), (118, 215), (144, 224), (215, 256),
+    ],
+    "Cingulum": [
+        (16, 86), (18, 96), (70, 95), (80, 100), (85, 148), (90, 126),
+        (95, 250), (100, 152), (100, 256), (148, 218), (196, 250), (218, 256),
+    ],
+}
 PFIT_TRACTS: list[tuple[int, int]] = [
-    (5, 35), (10, 40), (25, 75), (30, 80), (35, 75), (40, 80),
-    (45, 75), (50, 80), (55, 85), (60, 90), (70, 95), (80, 100),
-    (90, 126), (100, 152), (35, 160), (40, 178), (50, 190), (60, 204),
-    (20, 215), (75, 230), (80, 240), (95, 250), (100, 256), (126, 178),
-    (152, 204), (178, 230), (204, 256), (126, 256),
+    pair for _bundle_pairs in PFIT_BUNDLES.values() for pair in _bundle_pairs
 ]
+PFIT_TRACT_BUNDLE: dict[tuple[int, int], str] = {
+    pair: bname for bname, bpairs in PFIT_BUNDLES.items() for pair in bpairs
+}
 
 # 18 Retornos Recorrentes Hipocampais / Metacognitivos (Top-Down Predictive Coding L256 -> L010)
 RECURRENT_TRACTS: list[tuple[int, int]] = [
@@ -264,7 +285,7 @@ def descrever_topologia_100_camadas() -> dict[str, Any]:
     for idx in range(1, TOTAL_LAYERS, 2):
         _add_edge(idx, idx + 1, "corpus_callosum", 1)
 
-    # 3. Trato Frontoparietal P-FIT (28 vias expressas de alto QI)
+    # 3. Trato Frontoparietal P-FIT (48 vias expressas mielinizadas em 4 fascículos: SLF, Arcuate, IFOF, Cingulum)
     for src, dst in PFIT_TRACTS:
         _add_edge(src, dst, "pfit_frontoparietal", dst - src)
 
