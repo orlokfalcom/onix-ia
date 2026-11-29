@@ -490,6 +490,15 @@ def executar_rede_100_camadas(
         "B16": 0.38,
     }
 
+    # Acoplamento STDP aprendido entre macro-blocos alimenta a atenção talâmica em tempo real
+    couplings_stdp = estado.get("block_couplings")
+    if isinstance(couplings_stdp, dict):
+        for par_blk, peso_c in couplings_stdp.items():
+            if "->" in str(par_blk):
+                b_src, b_dst = str(par_blk).split("->", 1)
+                if b_src in boost_bloco and b_dst in boost_bloco:
+                    boost_bloco[b_dst] = min(0.65, boost_bloco[b_dst] + 0.08 * float(peso_c) * boost_bloco[b_src])
+
     # Mapa rápido camada -> bloco e tamanho por bloco
     camada_para_bloco: dict[int, dict[str, Any]] = {}
     tamanho_bloco: dict[str, int] = {}
@@ -498,7 +507,10 @@ def executar_rede_100_camadas(
         for _idx_b in range(int(_blk["start"]), int(_blk["end"]) + 1):
             camada_para_bloco[_idx_b] = _blk
 
-    # Mapa de entradas expressas P-FIT e Ligações Multidimensionais Profundas por camada destino
+    # Mapa de entradas expressas P-FIT (com mielinização adaptativa) e Ligações Multidimensionais Profundas
+    pfit_myel = estado.get("pfit_myelination")
+    if not isinstance(pfit_myel, dict):
+        pfit_myel = {}
     pfit_in: dict[int, list[int]] = {}
     for s, d in PFIT_TRACTS:
         pfit_in.setdefault(d, []).append(s)
@@ -544,17 +556,37 @@ def executar_rede_100_camadas(
 
         h_novo: list[float] = []
         rot = i % VEC_DIM
-        # Fluxo multidimensional 6D: médias por dimensão + ligações multidimensionais profundas (bilinear)
-        dim_means = [
-            sum(h_seq[k * DIM_SLICE : (k + 1) * DIM_SLICE]) / DIM_SLICE
-            for k in range(num_dims)
-        ]
+        # Fluxo multidimensional 6D: Atenção Dot-Product 6×6 combinada com matriz base + ligações profundas
+        dim_slices = [h_seq[k * DIM_SLICE : (k + 1) * DIM_SLICE] for k in range(num_dims)]
+        dim_means = [sum(sl) / DIM_SLICE for sl in dim_slices]
+        att_6x6 = _atencao_cruzada_6x6(dim_slices)
         deep_md_list = deep_md_in.get(i, [])
+
+        # Pesos de atenção mielinizada para os tratos expressos P-FIT que chegam nesta camada
+        pfit_weights: list[tuple[int, float]] = []
+        pfit_gain = 0.0
+        if pfit_srcs:
+            norm_q = math.sqrt(sum(v * v for v in h_seq)) or 1.0
+            raw_ws: list[tuple[int, float]] = []
+            soma_w = 0.0
+            for s in pfit_srcs:
+                hs = estados_h[s]
+                norm_s = math.sqrt(sum(v * v for v in hs)) or 1.0
+                cos_sim = (sum(a * b for a, b in zip(h_seq, hs)) / (norm_q * norm_s) + 1.0) * 0.5
+                miel = max(0.5, min(1.8, float(pfit_myel.get(f"{s}->{i}", 1.0))))
+                w_att = max(0.05, cos_sim * miel)
+                raw_ws.append((s, w_att))
+                soma_w += w_att
+            pfit_weights = [(s, w / soma_w) for s, w in raw_ws]
+            # Largura de banda dinâmica P-FIT (0.20 a 0.34 conforme demanda executiva/lógica)
+            pfit_gain = min(0.34, 0.20 + 0.14 * min(1.0, b_sens + ganhos_6d[1] * 0.35))
+
         for d in range(VEC_DIM):
             dim_idx = d // DIM_SLICE
             sub_idx = d % DIM_SLICE
             mix_row = _CROSS_DIM_MIX[dim_idx]
-            fluxo_cross_dim = sum(mix_row[k] * dim_means[k] for k in range(num_dims))
+            att_row = att_6x6[dim_idx]
+            fluxo_cross_dim = sum((0.60 * mix_row[k] + 0.40 * att_row[k]) * dim_means[k] for k in range(num_dims))
             # Integração densa all-to-all (média ponderada de TODAS as camadas 1..i-1 + auto-sinapse)
             dense_all_to_all = dense_prefix_sum[d] * inv_i
             comb = (
@@ -582,9 +614,9 @@ def executar_rede_100_camadas(
                         cnt_deep += 1
                 if cnt_deep > 0:
                     comb = 0.78 * comb + 0.22 * (soma_deep / cnt_deep)
-            if pfit_srcs:
-                pfit_val = sum(estados_h[s][d] for s in pfit_srcs) / len(pfit_srcs)
-                comb = 0.80 * comb + 0.20 * pfit_val
+            if pfit_weights:
+                pfit_val = sum(w_att * estados_h[s][d] for s, w_att in pfit_weights)
+                comb = (1.0 - pfit_gain) * comb + pfit_gain * pfit_val
             if eh_hub and hub_states:
                 # Global Workspace Rich-Club: integra broadcast dos hubs anteriores
                 gw_val = sum(hs[d] for hs in hub_states) / len(hub_states)
