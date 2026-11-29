@@ -202,19 +202,48 @@ def _sigmoid(x: float) -> float:
 
 
 def _codificar_entrada_16d(texto: str) -> list[float]:
-    """Projeta qualquer texto em um vetor determinístico normalizado de 16 dimensões."""
-    tokens = re.findall(r"[a-zA-ZÀ-ÿ0-9]+", (texto or "").lower())
+    """Projeta qualquer texto em um vetor determinístico normalizado 36D (unigramas + bigramas sem acento)."""
+    limpo = _sem_acento((texto or "").lower())
+    tokens = re.findall(r"[a-z0-9]+", limpo)
     vec = [0.0] * VEC_DIM
     if not tokens:
         return vec
+    # Codifica unigramas com projeção dupla (reduz colisões) e bigramas para estrutura contextual
     for idx, tok in enumerate(tokens[:64]):
         h = hashlib.blake2b(tok.encode("utf-8"), digest_size=8).digest()
-        pos = h[0] % VEC_DIM
-        sinal = 1.0 if (h[1] & 1) == 0 else -1.0
-        peso = 1.0 / (1.0 + 0.05 * idx)
-        vec[pos] += sinal * peso
+        pos1 = h[0] % VEC_DIM
+        pos2 = (h[2] + (h[3] << 2)) % VEC_DIM
+        sinal1 = 1.0 if (h[1] & 1) == 0 else -1.0
+        sinal2 = 1.0 if (h[1] & 2) == 0 else -1.0
+        peso = 1.0 / (1.0 + 0.04 * idx)
+        vec[pos1] += sinal1 * peso
+        vec[pos2] += 0.55 * sinal2 * peso
+        if idx + 1 < len(tokens[:64]):
+            bg = f"{tok}_{tokens[idx + 1]}"
+            hb = hashlib.blake2b(bg.encode("utf-8"), digest_size=4).digest()
+            pos_b = hb[0] % VEC_DIM
+            sinal_b = 1.0 if (hb[1] & 1) == 0 else -1.0
+            vec[pos_b] += 0.45 * sinal_b * peso
     norm = math.sqrt(sum(v * v for v in vec)) or 1.0
     return [round(v / norm, 5) for v in vec]
+
+
+def _atencao_cruzada_6x6(dim_slices: list[list[float]]) -> list[list[float]]:
+    """Calcula matriz 6×6 de Atenção Dot-Product Escalonada entre as 6 dimensões cognitivas D0..D5."""
+    n = len(dim_slices)
+    inv_sqrt_d = 1.0 / math.sqrt(max(1, DIM_SLICE))
+    att: list[list[float]] = []
+    for i in range(n):
+        qi = dim_slices[i]
+        scores = [
+            sum(a * b for a, b in zip(qi, dim_slices[j])) * inv_sqrt_d
+            for j in range(n)
+        ]
+        max_s = max(scores)
+        exps = [math.exp(max(-10.0, min(10.0, s - max_s))) for s in scores]
+        soma = sum(exps) or 1.0
+        att.append([e / soma for e in exps])
+    return att
 
 
 def _pesos_camada(layer_idx: int) -> tuple[float, float, float, float]:
@@ -228,15 +257,15 @@ def _pesos_camada(layer_idx: int) -> tuple[float, float, float, float]:
     return (w_seq / soma, w_s2 / soma, w_s5 / soma, w_s10 / soma)
 
 
-def descrever_topologia_100_camadas() -> dict[str, Any]:
-    """
-    Retorna a topologia completa do Connectoma de 100 Camadas Entrelaçadas:
-      - 382 sinapses multi-escala (strides 1, 2, 5, 10)
-      - 50 pontes do Corpo Caloso (Hemisfério Esquerdo Analítico <-> Direito Holístico)
-      - 45 conexões Rich-Club Global Workspace (hubs L10..L100 totalmente interligados)
-      - 12 tratos Frontoparietais P-FIT de alta banda
-      - 7 conexões recorrentes Top-Down (Codificação Preditiva / Metacognição)
-    """
+_STATIC_TOPO_CACHE: Optional[tuple[list[dict[str, Any]], list[dict[str, Any]], set[tuple[str, str, str]]]] = None
+
+
+def _construir_espinha_dorsal_estatica() -> tuple[list[dict[str, Any]], list[dict[str, Any]], set[tuple[str, str, str]]]:
+    """Constrói e memoriza em cache a topologia estática (256 camadas + tratos estruturais)."""
+    global _STATIC_TOPO_CACHE
+    if _STATIC_TOPO_CACHE is not None:
+        return _STATIC_TOPO_CACHE
+
     layers: list[dict[str, Any]] = []
     edges: list[dict[str, Any]] = []
     edge_keys: set[tuple[str, str, str]] = set()
@@ -298,15 +327,6 @@ def descrever_topologia_100_camadas() -> dict[str, Any]:
     for src, dst in RECURRENT_TRACTS:
         _add_edge(src, dst, "top_down_recurrent", src - dst)
 
-    # 6. Pontes Associativas Dinâmicas derivadas do grafo de links da Wikipedia
-    estado_salvo = _carregar_estado()
-    for br in estado_salvo.get("wiki_associative_bridges", []):
-        if isinstance(br, dict):
-            s_i = int(br.get("from_idx", 0))
-            d_i = int(br.get("to_idx", 0))
-            if 1 <= s_i <= TOTAL_LAYERS and 1 <= d_i <= TOTAL_LAYERS and s_i != d_i:
-                _add_edge(s_i, d_i, "wiki_associative_bridge", abs(d_i - s_i))
-
     # 7. Ligações Multidimensionais Profundas (96 hiper-pontes cross-layer × cross-dimension 6D)
     for src_l, _d_src, dst_l, _d_dst in DEEP_MULTIDIM_BRIDGES:
         _add_edge(src_l, dst_l, "deep_multidim_bridge", abs(dst_l - src_l))
@@ -325,6 +345,34 @@ def descrever_topologia_100_camadas() -> dict[str, Any]:
     for idx_n, alvo_l in enumerate(_alvos_b10):
         origem_b10 = 91 + (idx_n % 10)
         _add_edge(origem_b10, alvo_l, "neuroplasticity_master_tract", abs(alvo_l - origem_b10))
+
+    _STATIC_TOPO_CACHE = (layers, edges, edge_keys)
+    return _STATIC_TOPO_CACHE
+
+
+def descrever_topologia_100_camadas() -> dict[str, Any]:
+    """
+    Retorna a topologia completa do Connectoma Tesseracto 4D de 256 Camadas Entrelaçadas
+    (usando cache estático para máxima velocidade em inferência).
+    """
+    base_layers, base_edges, base_keys = _construir_espinha_dorsal_estatica()
+    edges = list(base_edges)
+    edge_keys = set(base_keys)
+
+    # 6. Pontes Associativas Dinâmicas derivadas do grafo de links da Wikipedia
+    estado_salvo = _carregar_estado()
+    for br in estado_salvo.get("wiki_associative_bridges", []):
+        if isinstance(br, dict):
+            s_i = int(br.get("from_idx", 0))
+            d_i = int(br.get("to_idx", 0))
+            if 1 <= s_i <= TOTAL_LAYERS and 1 <= d_i <= TOTAL_LAYERS and s_i != d_i:
+                a, b = f"L{s_i:03d}", f"L{d_i:03d}"
+                k = (a, b, "wiki_associative_bridge")
+                if k not in edge_keys:
+                    edge_keys.add(k)
+                    edges.append({"from": a, "to": b, "kind": "wiki_associative_bridge", "stride": abs(d_i - s_i)})
+
+    layers = base_layers
 
     contagem_tipos: dict[str, int] = {}
     for e in edges:
