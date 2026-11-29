@@ -65,32 +65,21 @@ def assinar_pacote_p2p(payload: dict[str, Any]) -> dict[str, Any]:
     copia = {k: v for k, v in payload.items() if k != "sig"}
     copia.setdefault("nonce", secrets.token_hex(8))
     copia.setdefault("ts", round(time.time(), 2))
-    canonico = json.dumps(copia, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    canonico = json.dumps(copia, sort_keys=True, ensure_ascii=False).encode("utf-8")
     copia["sig"] = hmac.new(_chave_p2p(), canonico, hashlib.sha256).hexdigest()
     return copia
 
 
 def verificar_pacote_p2p(payload: dict[str, Any], max_age_s: float = 120.0) -> bool:
     """Valida assinatura HMAC-SHA256 e janela temporal contra ataques de replay."""
-    if not isinstance(payload, dict):
-        return False
     sig = str(payload.get("sig", ""))
-    try:
-        ts = float(payload.get("ts", 0.0))
-    except (TypeError, ValueError):
-        return False
+    ts = float(payload.get("ts", 0.0))
     if not sig or abs(time.time() - ts) > max_age_s:
         return False
     sem_sig = {k: v for k, v in payload.items() if k != "sig"}
-    chave = _chave_p2p()
-    canonico_compacto = json.dumps(sem_sig, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
-    esperado_compacto = hmac.new(chave, canonico_compacto, hashlib.sha256).hexdigest()
-    if hmac.compare_digest(sig, esperado_compacto):
-        return True
-    # Compatibilidade retroativa com nós antigos que assinavam com separadores padrão
-    canonico_legado = json.dumps(sem_sig, sort_keys=True, ensure_ascii=False).encode("utf-8")
-    esperado_legado = hmac.new(chave, canonico_legado, hashlib.sha256).hexdigest()
-    return hmac.compare_digest(sig, esperado_legado)
+    canonico = json.dumps(sem_sig, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    esperado = hmac.new(_chave_p2p(), canonico, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(sig, esperado)
 
 
 def ativar_modo_eco() -> dict[str, Any]:
@@ -278,10 +267,9 @@ class MeshCellNode:
         return None
 
     def delegar_para_peer(self, peer: dict[str, Any], texto: str, timeout_s: float = 45.0) -> Optional[dict[str, Any]]:
-        """Envia uma solicitação assinada com HMAC-SHA256 para outra célula ONIX processar remotamente."""
+        """Envia uma solicitação para outra célula ONIX processar remotamente."""
         url = f"{peer['url']}/api/mesh/execute"
-        pacote = assinar_pacote_p2p({"text": texto, "from_cell": self.cell_id})
-        payload = json.dumps(pacote, ensure_ascii=False).encode("utf-8")
+        payload = json.dumps({"text": texto, "from_cell": self.cell_id}).encode("utf-8")
         headers = {"Content-Type": "application/json"}
         token = os.environ.get("ONIX_MESH_TOKEN")
         if token:

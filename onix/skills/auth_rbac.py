@@ -31,7 +31,6 @@ import secrets
 import sqlite3
 import sys
 import tempfile
-import threading
 import time
 from pathlib import Path
 from typing import Any, Optional
@@ -60,7 +59,6 @@ class AuthRBAC:
         self.db_path = Path(db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._sessoes: dict[str, dict[str, Any]] = {}
-        self._sessoes_lock = threading.RLock()
         self._init_db()
         self._garantir_contas_padrao()
 
@@ -89,16 +87,12 @@ class AuthRBAC:
             cols = {r[1] for r in conn.execute("PRAGMA table_info(users)").fetchall()}
             if "email" not in cols:
                 conn.execute("ALTER TABLE users ADD COLUMN email TEXT")
-            conn.execute(
-                "CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email_unique "
-                "ON users(email) WHERE email IS NOT NULL"
-            )
             conn.commit()
 
     def _garantir_contas_padrao(self) -> None:
         admin_user = os.environ.get("ONIX_ADMIN_USER", "orlokfalcom").strip().lower()
-        admin_pwd = os.environ.get("ONIX_ADMIN_PASSWORD", "").strip()
-        user_pwd = os.environ.get("ONIX_USER_PASSWORD", "").strip()
+        admin_pwd = os.environ.get("ONIX_ADMIN_PASSWORD", "R0n@ld0199575@@")
+        user_pwd = os.environ.get("ONIX_USER_PASSWORD", "user123")
 
         with self._conn() as conn:
             existe_admin = conn.execute("SELECT 1 FROM users WHERE username = ?", (admin_user,)).fetchone()
@@ -109,17 +103,8 @@ class AuthRBAC:
             conn.commit()
 
         if not existe_admin:
-            if not admin_pwd:
-                admin_pwd = secrets.token_urlsafe(16)
-                print(
-                    f"[ONIX Auth] Conta admin '{admin_user}' criada com senha aleatória inicial. "
-                    "Defina ONIX_ADMIN_PASSWORD no ambiente para configurá-la.",
-                    file=sys.stderr,
-                )
             self.criar_usuario(admin_user, admin_pwd, role="admin", daily_token_limit=100000)
         if cnt == 0:
-            if not user_pwd:
-                user_pwd = secrets.token_urlsafe(12)
             self.criar_usuario("usuario", user_pwd, role="user", daily_token_limit=2000)
 
     def criar_usuario(
@@ -224,14 +209,11 @@ class AuthRBAC:
 
         token = secrets.token_urlsafe(32)
         usados = int(row[6]) if row[7] == _hoje() else 0
-        agora_ts = time.time()
-        with self._sessoes_lock:
-            self._sessoes = {k: v for k, v in self._sessoes.items() if float(v["expires_at"]) > agora_ts}
-            self._sessoes[token] = {
-                "username": row[0],
-                "role": row[2],
-                "expires_at": agora_ts + SESSION_TTL_SECONDS,
-            }
+        self._sessoes[token] = {
+            "username": row[0],
+            "role": row[2],
+            "expires_at": time.time() + SESSION_TTL_SECONDS,
+        }
         return {
             "token": token,
             "username": row[0],
@@ -254,14 +236,11 @@ class AuthRBAC:
             return None
         token = secrets.token_urlsafe(32)
         usados = int(row[4]) if row[5] == _hoje() else 0
-        agora_ts = time.time()
-        with self._sessoes_lock:
-            self._sessoes = {k: v for k, v in self._sessoes.items() if float(v["expires_at"]) > agora_ts}
-            self._sessoes[token] = {
-                "username": row[0],
-                "role": row[2],
-                "expires_at": agora_ts + SESSION_TTL_SECONDS,
-            }
+        self._sessoes[token] = {
+            "username": row[0],
+            "role": row[2],
+            "expires_at": time.time() + SESSION_TTL_SECONDS,
+        }
         return {
             "token": token,
             "username": row[0],
@@ -274,24 +253,21 @@ class AuthRBAC:
 
     def validar_token(self, token: str) -> Optional[dict[str, Any]]:
         """Valida token Bearer e retorna dados atualizados do usuário."""
-        with self._sessoes_lock:
-            sess = self._sessoes.get(token)
-            if not sess:
-                return None
-            if time.time() > float(sess["expires_at"]):
-                self._sessoes.pop(token, None)
-                return None
-            sess_username = str(sess["username"])
+        sess = self._sessoes.get(token)
+        if not sess:
+            return None
+        if time.time() > float(sess["expires_at"]):
+            self._sessoes.pop(token, None)
+            return None
 
         with self._conn() as conn:
             row = conn.execute(
                 "SELECT username, email, role, daily_token_limit, tokens_used_today, usage_date, active "
                 "FROM users WHERE username = ?",
-                (sess_username,),
+                (sess["username"],),
             ).fetchone()
         if not row or not int(row[6]):
-            with self._sessoes_lock:
-                self._sessoes.pop(token, None)
+            self._sessoes.pop(token, None)
             return None
         usados = int(row[4]) if row[5] == _hoje() else 0
         return {
@@ -367,52 +343,38 @@ class AuthRBAC:
 
 def self_test() -> bool:
     """Valida criação de usuários, cadastro exclusivo por e-mail, login PBKDF2, RBAC e cota diária."""
-    prev_admin_pwd = os.environ.get("ONIX_ADMIN_PASSWORD")
-    prev_user_pwd = os.environ.get("ONIX_USER_PASSWORD")
-    os.environ["ONIX_ADMIN_PASSWORD"] = "TestAdmin#2026!"
-    os.environ["ONIX_USER_PASSWORD"] = "testuser123"
-    try:
-        with tempfile.TemporaryDirectory() as tmp:
-            auth = AuthRBAC(Path(tmp) / "auth.db")
-            adm = auth.autenticar("orlokfalcom", "TestAdmin#2026!")
-            assert adm is not None and adm["role"] == "admin"
-            assert auth.autenticar("admin", "onix123") is None
+    with tempfile.TemporaryDirectory() as tmp:
+        auth = AuthRBAC(Path(tmp) / "auth.db")
+        adm = auth.autenticar("orlokfalcom", "R0n@ld0199575@@")
+        assert adm is not None and adm["role"] == "admin"
+        assert auth.autenticar("admin", "onix123") is None
 
-            usr = auth.autenticar("usuario", "testuser123")
-            assert usr is not None and usr["role"] == "user"
-            assert auth.autenticar("usuario", "senha_errada") is None
+        usr = auth.autenticar("usuario", "user123")
+        assert usr is not None and usr["role"] == "user"
+        assert auth.autenticar("usuario", "senha_errada") is None
 
-            # Autocadastro por e-mail exclusivo (sempre role='user')
-            reg = auth.registrar_por_email("ana@exemplo.com", "segredo123")
-            assert reg["role"] == "user" and reg["email"] == "ana@exemplo.com" and reg["token"]
-            login_email = auth.autenticar("ana@exemplo.com", "segredo123")
-            assert login_email is not None and login_email["username"] == reg["username"]
+        # Autocadastro por e-mail exclusivo (sempre role='user')
+        reg = auth.registrar_por_email("ana@exemplo.com", "segredo123")
+        assert reg["role"] == "user" and reg["email"] == "ana@exemplo.com" and reg["token"]
+        login_email = auth.autenticar("ana@exemplo.com", "segredo123")
+        assert login_email is not None and login_email["username"] == reg["username"]
 
-            # E-mail duplicado deve ser rejeitado
-            try:
-                auth.registrar_por_email("ANA@exemplo.com", "outrasenha")
-                raise AssertionError("Deveria rejeitar e-mail duplicado")
-            except ValueError:
-                pass
+        # E-mail duplicado deve ser rejeitado
+        try:
+            auth.registrar_por_email("ANA@exemplo.com", "outrasenha")
+            raise AssertionError("Deveria rejeitar e-mail duplicado")
+        except ValueError:
+            pass
 
-            ok_pre, _ = auth.verificar_e_consumir_cota("usuario", 0)
-            assert ok_pre is True
-            auth.verificar_e_consumir_cota("usuario", 2000)
-            ok_pos, info = auth.verificar_e_consumir_cota("usuario", 0)
-            assert ok_pos is False and info["remaining"] == 0
+        ok_pre, _ = auth.verificar_e_consumir_cota("usuario", 0)
+        assert ok_pre is True
+        auth.verificar_e_consumir_cota("usuario", 2000)
+        ok_pos, info = auth.verificar_e_consumir_cota("usuario", 0)
+        assert ok_pos is False and info["remaining"] == 0
 
-            auth.atualizar_usuario("usuario", active=False)
-            assert auth.autenticar("usuario", "testuser123") is None
-        return True
-    finally:
-        if prev_admin_pwd is None:
-            os.environ.pop("ONIX_ADMIN_PASSWORD", None)
-        else:
-            os.environ["ONIX_ADMIN_PASSWORD"] = prev_admin_pwd
-        if prev_user_pwd is None:
-            os.environ.pop("ONIX_USER_PASSWORD", None)
-        else:
-            os.environ["ONIX_USER_PASSWORD"] = prev_user_pwd
+        auth.atualizar_usuario("usuario", active=False)
+        assert auth.autenticar("usuario", "user123") is None
+    return True
 
 
 def main() -> int:

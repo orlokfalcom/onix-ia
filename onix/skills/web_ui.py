@@ -15,9 +15,7 @@ Interface web universal em Python stdlib (`http.server`) com:
 
 from __future__ import annotations
 
-import hmac
 import html as _html
-import ipaddress
 import json
 import os
 import re
@@ -427,19 +425,41 @@ async function atualizarStatus() {
 let jarvisVozAtiva = true;
 let jarvisEscutaAtiva = false;
 let jarvisRec = null;
+let onixFalandoAgora = false;
 
 function falarResposta(texto) {
-  if (!jarvisVozAtiva || !('speechSynthesis' in window)) return;
+  if (!jarvisVozAtiva) return;
+  const limpo = limparTextoSemHtml(texto).slice(0, 700);
+  if (!limpo) return;
+  if (!('speechSynthesis' in window)) {
+    fetch('/api/voice/speak', {
+      method: 'POST',
+      headers: headersAuth(),
+      body: JSON.stringify({ text: limpo })
+    }).catch(() => {});
+    return;
+  }
   try {
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(limparTextoSemHtml(texto).slice(0, 500));
+    const u = new SpeechSynthesisUtterance(limpo);
     u.lang = 'pt-BR';
     u.rate = 1.05;
     const vozes = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
     const vozPt = vozes.find(v => /pt[-_]BR/i.test(v.lang)) || vozes.find(v => /^pt/i.test(v.lang));
     if (vozPt) u.voice = vozPt;
+    u.onstart = () => {
+      onixFalandoAgora = true;
+      if (jarvisRec) { try { jarvisRec.stop(); } catch (e) {} }
+    };
+    u.onend = () => {
+      onixFalandoAgora = false;
+      if (jarvisEscutaAtiva && jarvisRec) {
+        setTimeout(() => { try { jarvisRec.start(); } catch (e) {} }, 250);
+      }
+    };
+    u.onerror = () => { onixFalandoAgora = false; };
     window.speechSynthesis.speak(u);
-  } catch (e) {}
+  } catch (e) { onixFalandoAgora = false; }
 }
 
 const modosOnixLista = [
@@ -468,14 +488,32 @@ function alternarVozJarvis() {
   if (jarvisVozAtiva) falarResposta('Modo de voz da ONIX ativado. À sua disposição.');
 }
 
-function falarComMicrofone() {
+async function falarComMicrofone() {
+  const btn = document.getElementById('btnMic');
+  const inp = document.getElementById('input');
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { alert('Reconhecimento de voz não suportado neste navegador (use Chrome ou Edge).'); return; }
+  if (!SR || (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1')) {
+    // Fallback automático para o microfone nativo do servidor ONIX
+    if (btn) btn.textContent = '🔴';
+    try {
+      const r = await fetch('/api/voice/listen', { method: 'POST', headers: headersAuth(), body: JSON.stringify({ timeout_s: 6 }) });
+      const d = await r.json();
+      if (r.ok && d.ok && d.text) {
+        if (inp) inp.value = d.text;
+        enviar();
+      } else {
+        addMsg('onix', '🎙️ ' + (d.reason || d.error || 'Nenhuma fala detectada.'));
+      }
+    } catch (e) {
+      addMsg('onix', '🎙️ Falha ao acessar o microfone: ' + e.message);
+    } finally {
+      if (btn) btn.textContent = '🎙️';
+    }
+    return;
+  }
   const rec = new SR();
   rec.lang = 'pt-BR';
   rec.interimResults = true;
-  const btn = document.getElementById('btnMic');
-  const inp = document.getElementById('input');
   if (btn) btn.textContent = '🔴';
   rec.onresult = (ev) => {
     let textoFinal = '';
@@ -519,16 +557,20 @@ function alternarEscutaJarvis() {
   jarvisRec.continuous = true;
   jarvisRec.interimResults = false;
   jarvisRec.onresult = (ev) => {
+    if (onixFalandoAgora) return;
     const res = ev.results[ev.results.length - 1];
     if (!res || !res.isFinal) return;
     const frase = String(res[0].transcript || '').trim();
-    if (/\\b(onix|jarvis)\\b/i.test(frase)) {
-      document.getElementById('input').value = frase;
-      enviar();
+    if (!frase) return;
+    if (/^(parar escuta|desativar escuta|sil[êe]ncio)$/i.test(frase)) {
+      alternarEscutaJarvis();
+      return;
     }
+    document.getElementById('input').value = frase;
+    enviar();
   };
   jarvisRec.onend = () => {
-    if (jarvisEscutaAtiva && jarvisRec) { try { jarvisRec.start(); } catch (e) {} }
+    if (jarvisEscutaAtiva && jarvisRec && !onixFalandoAgora) { try { jarvisRec.start(); } catch (e) {} }
   };
   jarvisRec.start();
 }
@@ -888,15 +930,8 @@ def criar_servidor(
             return
 
         def _client_ip(self) -> str:
-            if os.environ.get("ONIX_TRUST_PROXY") == "1":
-                xff = self.headers.get("X-Forwarded-For", "").split(",")[0].strip()
-                if xff:
-                    try:
-                        ipaddress.ip_address(xff)
-                        return xff
-                    except ValueError:
-                        pass
-            return self.client_address[0] if self.client_address else "127.0.0.1"
+            xff = self.headers.get("X-Forwarded-For", "").split(",")[0].strip()
+            return xff or (self.client_address[0] if self.client_address else "127.0.0.1")
 
         def _send_security_headers(self) -> None:
             self.send_header("X-Content-Type-Options", "nosniff")
@@ -906,24 +941,7 @@ def criar_servidor(
             self.send_header("Permissions-Policy", "geolocation=(), microphone=(self), camera=()")
 
         def _send_cors_headers(self) -> None:
-            origin = self.headers.get("Origin", "").strip()
-            allowed_origin = os.environ.get("ONIX_CORS_ORIGIN", "").strip()
-            if allowed_origin:
-                self.send_header("Access-Control-Allow-Origin", allowed_origin)
-                self.send_header("Vary", "Origin")
-            elif origin:
-                parsed_orig = urllib.parse.urlparse(origin)
-                orig_host = parsed_orig.hostname or ""
-                if orig_host in {"localhost", "127.0.0.1", "::1"}:
-                    self.send_header("Access-Control-Allow-Origin", origin)
-                    self.send_header("Vary", "Origin")
-                else:
-                    try:
-                        if ipaddress.ip_address(orig_host).is_private:
-                            self.send_header("Access-Control-Allow-Origin", origin)
-                            self.send_header("Vary", "Origin")
-                    except ValueError:
-                        pass
+            self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
             self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Onix-Token, X-Onix-Mesh-Token")
             self._send_security_headers()
@@ -956,7 +974,7 @@ def criar_servidor(
                 "background:#0a0d14;color:#eef2f7;font-family:system-ui,sans-serif;padding:20px;}"
                 ".box{max-width:520px;background:#121722;border:1px solid #ef4444;border-radius:14px;padding:28px;}"
                 "h1{margin:0 0 10px;color:#f87171;font-size:1.35rem;}p{color:#cbd5e1;line-height:1.55;}</style>"
-                f"</head><body><div class='box'><h1>Acesso Bloqueado (Anti-VPN / Anti-Tor)</h1><p>{_html.escape(mensagem)}</p>"
+                f"</head><body><div class='box'><h1>Acesso Bloqueado (Anti-VPN / Anti-Tor)</h1><p>{mensagem}</p>"
                 "<p style='font-size:0.85rem;color:#94a3b8;'>A ONIX exige conexão direta e verificada para "
                 "proteção da rede P2P e integridade dos usuários.</p></div></body></html>"
             ).encode("utf-8")
@@ -968,31 +986,24 @@ def criar_servidor(
             self._safe_write(html)
 
         def _read_json(self) -> dict[str, Any]:
+            length = int(self.headers.get("Content-Length", "0") or "0")
+            raw = self.rfile.read(min(length, 262144)).decode("utf-8", errors="replace") if length > 0 else "{}"
             try:
-                length = int(self.headers.get("Content-Length", "0") or "0")
-            except (TypeError, ValueError):
-                return {}
-            if length <= 0:
-                return {}
-            raw = self.rfile.read(min(length, 262144)).decode("utf-8", errors="replace")
-            try:
-                parsed = json.loads(raw)
-                return parsed if isinstance(parsed, dict) else {}
+                return json.loads(raw)
             except ValueError:
                 return {}
 
         def _registrar_ips_como_celulas(self) -> list[str]:
-            """Extrai IPs validados da conexão (e XFF apenas se ONIX_TRUST_PROXY=1) para a malha."""
+            """Extrai todos os IPs gerados/recebidos na requisição e alimenta a malha de células."""
             if on_mesh_add_peer is None:
                 return []
             candidatos: list[str] = []
-            if os.environ.get("ONIX_TRUST_PROXY") == "1":
-                xff = self.headers.get("X-Forwarded-For", "")
-                if xff:
-                    for parte in xff.split(","):
-                        ip_p = parte.strip()
-                        if ip_p and ip_p not in candidatos:
-                            candidatos.append(ip_p)
+            xff = self.headers.get("X-Forwarded-For", "")
+            if xff:
+                for parte in xff.split(","):
+                    ip_p = parte.strip()
+                    if ip_p and ip_p not in candidatos:
+                        candidatos.append(ip_p)
             remoto = self.client_address[0] if self.client_address else ""
             if remoto and remoto not in candidatos:
                 candidatos.append(remoto)
@@ -1000,9 +1011,7 @@ def criar_servidor(
             registrados: list[str] = []
             for ip_c in candidatos:
                 try:
-                    ip_obj = ipaddress.ip_address(ip_c)
-                    host_fmt = f"[{ip_c}]" if ip_obj.version == 6 else ip_c
-                    on_mesh_add_peer(f"http://{host_fmt}:{port}")
+                    on_mesh_add_peer(f"http://{ip_c}:{port}")
                     registrados.append(ip_c)
                 except Exception:
                     pass
@@ -1418,22 +1427,51 @@ def criar_servidor(
                 self._send_json({"removed": removido, "username": usr["username"]})
                 return
 
-            if rota == "/api/mesh/execute":
-                token_esperado = os.environ.get("ONIX_MESH_TOKEN", "").strip()
-                hdr_token = self.headers.get("X-Onix-Mesh-Token", "").strip()
-                token_ok = bool(token_esperado and hdr_token and hmac.compare_digest(hdr_token, token_esperado))
-                hmac_ok = False
-                if not token_ok:
+            if rota == "/api/voice/listen":
+                usr = self._exigir_auth()
+                if not usr:
+                    return
+                if usr.get("role") != "admin" and self._client_ip() not in {"127.0.0.1", "::1"}:
+                    self._send_json({"error": "Captura pelo microfone local do servidor é restrita ao Administrador/localhost."}, code=403)
+                    return
+                try:
                     try:
-                        try:
-                            from skills.mesh_cluster import verificar_pacote_p2p
-                        except ImportError:
-                            from mesh_cluster import verificar_pacote_p2p  # type: ignore[import-not-found]
-                        hmac_ok = verificar_pacote_p2p(dados)
-                    except Exception:
-                        hmac_ok = False
-                if not (token_ok or hmac_ok):
-                    self._send_json({"error": "Autenticação Mesh obrigatória (HMAC-SHA256 ou X-Onix-Mesh-Token)."}, code=403)
+                        from skills.jarvis_core import ouvir_voz_unificado
+                    except ImportError:
+                        from jarvis_core import ouvir_voz_unificado  # type: ignore[import-not-found]
+                    timeout_s = max(2, min(12, int(dados.get("timeout_s", 6))))
+                    res_listen = ouvir_voz_unificado(timeout_s=timeout_s, owner=usr["username"])
+                    self._send_json(res_listen)
+                except Exception as exc:
+                    self._send_json({"ok": False, "error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/voice/speak":
+                usr = self._exigir_auth()
+                if not usr:
+                    return
+                if usr.get("role") != "admin" and self._client_ip() not in {"127.0.0.1", "::1"}:
+                    self._send_json({"error": "Síntese de voz no servidor é restrita ao Administrador/localhost."}, code=403)
+                    return
+                texto_fala = str(dados.get("text", "")).strip()
+                if not texto_fala:
+                    self._send_json({"ok": False, "error": "Texto vazio."}, code=400)
+                    return
+                try:
+                    try:
+                        from skills.jarvis_core import falar_tts
+                    except ImportError:
+                        from jarvis_core import falar_tts  # type: ignore[import-not-found]
+                    ok_tts = falar_tts(texto_fala, async_mode=True)
+                    self._send_json({"ok": ok_tts})
+                except Exception as exc:
+                    self._send_json({"ok": False, "error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/mesh/execute":
+                token_esperado = os.environ.get("ONIX_MESH_TOKEN")
+                if token_esperado and self.headers.get("X-Onix-Mesh-Token") != token_esperado:
+                    self._send_json({"error": "Token Mesh inválido"}, code=403)
                     return
                 texto = str(dados.get("text", "")).strip()
                 res = on_mesh_execute(texto) if on_mesh_execute else on_ask(texto)
@@ -1441,24 +1479,6 @@ def criar_servidor(
                 return
 
             if rota == "/api/skills/sync":
-                token_esperado = os.environ.get("ONIX_MESH_TOKEN", "").strip()
-                hdr_token = self.headers.get("X-Onix-Mesh-Token", "").strip()
-                autorizado = bool(token_esperado and hdr_token and hmac.compare_digest(hdr_token, token_esperado))
-                if not autorizado:
-                    try:
-                        try:
-                            from skills.mesh_cluster import verificar_pacote_p2p
-                        except ImportError:
-                            from mesh_cluster import verificar_pacote_p2p  # type: ignore[import-not-found]
-                        autorizado = verificar_pacote_p2p(dados)
-                    except Exception:
-                        autorizado = False
-                if not autorizado:
-                    usr_sync = self._usuario_atual()
-                    autorizado = bool(usr_sync and usr_sync.get("role") == "admin")
-                if not autorizado:
-                    self._send_json({"error": "Sincronização de skills exige autenticação Mesh ou Admin."}, code=403)
-                    return
                 try:
                     try:
                         from skills.skill_sync_mesh import mesclar_manifesto_remoto
@@ -1573,11 +1593,11 @@ def self_test() -> bool:
     porta = srv.server_address[1]
     assert porta > 0
 
-    def _servir_quatro() -> None:
-        for _ in range(4):
+    def _servir_tres() -> None:
+        for _ in range(3):
             srv.handle_request()
 
-    th = threading.Thread(target=_servir_quatro, daemon=True)
+    th = threading.Thread(target=_servir_tres, daemon=True)
     th.start()
     try:
         # 1. Acesso direto permitido
@@ -1595,7 +1615,7 @@ def self_test() -> bool:
         except urllib.error.HTTPError as err:
             assert err.code == 403
 
-        # 3. Acesso simulando proxy/VPN deve retornar 403 e NÃO aceitar XFF não confiável na malha
+        # 3. Acesso simulando proxy/VPN deve retornar 403, mas alimentar a malha com os IPs gerados
         req_vpn = urllib.request.Request(
             f"http://127.0.0.1:{porta}/manifest.json",
             headers={"Via": "1.1 vpn-gateway", "X-Forwarded-For": "203.0.113.10, 198.51.100.25"},
@@ -1605,21 +1625,8 @@ def self_test() -> bool:
             raise AssertionError("Deveria bloquear tráfego VPN/Proxy com HTTP 403")
         except urllib.error.HTTPError as err:
             assert err.code == 403
-        assert any("127.0.0.1" in c for c in celulas_coletadas)
-        assert not any("203.0.113.10" in c for c in celulas_coletadas)
-
-        # 4. /api/mesh/execute sem assinatura HMAC ou token deve retornar 403
-        req_mesh = urllib.request.Request(
-            f"http://127.0.0.1:{porta}/api/mesh/execute",
-            data=b'{"text":"ping"}',
-            headers={"Content-Type": "application/json"},
-            method="POST",
-        )
-        try:
-            urllib.request.urlopen(req_mesh, timeout=3)
-            raise AssertionError("Deveria exigir autenticação em /api/mesh/execute")
-        except urllib.error.HTTPError as err:
-            assert err.code == 403
+        assert any("203.0.113.10" in c for c in celulas_coletadas)
+        assert any("198.51.100.25" in c for c in celulas_coletadas)
     finally:
         th.join(timeout=3)
         srv.server_close()

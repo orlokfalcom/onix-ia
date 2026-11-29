@@ -922,6 +922,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--web", action="store_true", help="Inicia painel web universal (qualquer SO/navegador).")
     parser.add_argument("--desktop", action="store_true", help="Abre a ONIX em janela própria nativa (independente de navegador).")
     parser.add_argument("--jarvis", action="store_true", help="Inicia assistente pessoal interativo com voz pré-configurada.")
+    parser.add_argument("--voice", action="store_true", help="Inicia conversa contínua mãos-livres por voz (microfone + TTS).")
     parser.add_argument("--speak", action="store_true", default=True, help="Síntese de voz offline (TTS) pré-ativada por padrão.")
     parser.add_argument("--no-speak", action="store_true", help="Desativa a síntese de voz offline (TTS).")
     parser.add_argument("--host", default="127.0.0.1", help="Endereço do painel web (padrão: 127.0.0.1; use 0.0.0.0 para rede local).")
@@ -1027,21 +1028,19 @@ if __name__ == "__main__":
         if mesh_node is not None:
             mesh_node.iniciar()
 
-        import threading as _web_th
-        _chat_lock = _web_th.Lock()
-        chat_ativo = {"count": 0}
+        chat_ativo = {"busy": False}
         try:
             from skills.continuous_evolver import ContinuousEvolver
             evolver = ContinuousEvolver(
                 interval_s=float(os.environ.get("ONIX_EVOLVE_INTERVAL", "600")),
                 feed_path=MEMORY_DIR / "evolution_feed.jsonl",
-                is_busy_fn=lambda: chat_ativo["count"] > 0,
+                is_busy_fn=lambda: chat_ativo["busy"],
             )
             evolver.iniciar(atraso_inicial_s=15.0)
         except Exception:
             evolver = None
 
-        sessoes_chat: dict[tuple[str, str], list[dict[str, str]]] = {}
+        sessoes_chat: dict[str, list[dict[str, str]]] = {}
 
         try:
             from skills.auth_rbac import AuthRBAC
@@ -1137,27 +1136,17 @@ if __name__ == "__main__":
                         "tokens": {"input_tokens": 0, "output_tokens": 0, "tokens_per_sec": 0},
                     }
 
-            dono_atual = user["username"] if (user and user.get("username")) else "orlokfalcom"
-            eh_admin = bool(user and user.get("role") == "admin")
-
-            # Intérprete instantâneo estilo J.A.R.V.I.S. (ações locais restritas ao admin)
+            # Intérprete instantâneo estilo J.A.R.V.I.S. (briefing, hora, lembretes, cálculos, abrir apps/sites)
             try:
                 from skills.jarvis_core import interpretar_comando_jarvis
-                cmd_jarvis = interpretar_comando_jarvis(texto, owner=dono_atual, executar_acoes=eh_admin)
+                dono_atual = user["username"] if (user and user.get("username")) else "orlokfalcom"
+                cmd_jarvis = interpretar_comando_jarvis(texto, owner=dono_atual, executar_acoes=True)
                 if cmd_jarvis and cmd_jarvis.get("handled"):
                     resp_j = str(cmd_jarvis["reply"])
                     dur_j = time.perf_counter() - t0
                     in_j = estimar_tokens(texto) if estimar_tokens else max(1, len(texto) // 4)
                     out_j = estimar_tokens(resp_j) if estimar_tokens else max(1, len(resp_j) // 4)
                     tk_j = {"input_tokens": in_j, "output_tokens": out_j, "tokens_per_sec": round(out_j / max(dur_j, 0.01), 2)}
-                    if history_mgr is not None:
-                        try:
-                            history_mgr.registrar_mensagem(dono_atual, session_id, "user", texto, backend="user")
-                            history_mgr.registrar_mensagem(dono_atual, session_id, "assistant", resp_j, backend="jarvis_core")
-                        except Exception:
-                            pass
-                    if auth_mgr is not None and user is not None:
-                        auth_mgr.verificar_e_consumir_cota(user["username"], in_j + out_j)
                     return {"reply": resp_j, "backend": "jarvis_core", "model": "onix-jarvis", "cell": "local", "tokens": tk_j}
             except Exception:
                 pass
@@ -1168,17 +1157,6 @@ if __name__ == "__main__":
                 if melhor is not None:
                     remoto = mesh_node.delegar_para_peer(melhor, texto)
                     if remoto and remoto.get("reply"):
-                        resp_m = str(remoto["reply"])
-                        in_m = estimar_tokens(texto) if estimar_tokens else max(1, len(texto) // 4)
-                        out_m = estimar_tokens(resp_m) if estimar_tokens else max(1, len(resp_m) // 4)
-                        if history_mgr is not None:
-                            try:
-                                history_mgr.registrar_mensagem(dono_atual, session_id, "user", texto, backend="user")
-                                history_mgr.registrar_mensagem(dono_atual, session_id, "assistant", resp_m, backend="mesh")
-                            except Exception:
-                                pass
-                        if auth_mgr is not None and user is not None:
-                            auth_mgr.verificar_e_consumir_cota(user["username"], in_m + out_m)
                         remoto["cell"] = f"mesh:{melhor['hostname']}"
                         return remoto
 
@@ -1191,21 +1169,17 @@ if __name__ == "__main__":
                     "parceira estratégica, calma, lúcida e proativa. Responda em texto limpo, sem tags HTML."
                 )
 
-            chave_sessao = (dono_atual, session_id)
-            with _chat_lock:
-                hist = sessoes_chat.setdefault(
-                    chave_sessao,
-                    [{"role": "system", "content": sys_prompt_onix}],
-                )
-                hist[0] = {"role": "system", "content": sys_prompt_onix}
-                hist_snapshot = list(hist)
-                chat_ativo["count"] += 1
-
+            hist = sessoes_chat.setdefault(
+                session_id,
+                [{"role": "system", "content": sys_prompt_onix}],
+            )
+            hist[0] = {"role": "system", "content": sys_prompt_onix}
             if ajustar_historico_ao_contexto is not None:
-                hist_ctx, _ = ajustar_historico_ao_contexto(hist_snapshot, max_tokens_contexto=1536, reserva_resposta=384)
+                hist_ctx, _ = ajustar_historico_ao_contexto(hist, max_tokens_contexto=1536, reserva_resposta=384)
             else:
-                hist_ctx = hist_snapshot[-6:]
+                hist_ctx = hist[-6:]
 
+            chat_ativo["busy"] = True
             try:
                 from skills.neural_pipeline import processar_neural
                 res_neural = processar_neural(
@@ -1221,16 +1195,10 @@ if __name__ == "__main__":
                 modelo_usado = "onix-offline"
                 resposta = "Estou pronta! Pode repetir sua pergunta?"
             finally:
-                with _chat_lock:
-                    chat_ativo["count"] = max(0, chat_ativo["count"] - 1)
+                chat_ativo["busy"] = False
 
-            with _chat_lock:
-                hist = sessoes_chat.setdefault(
-                    chave_sessao,
-                    [{"role": "system", "content": sys_prompt_onix}],
-                )
-                hist.append({"role": "user", "content": texto})
-                hist.append({"role": "assistant", "content": resposta})
+            hist.append({"role": "user", "content": texto})
+            hist.append({"role": "assistant", "content": resposta})
             if history_mgr is not None:
                 try:
                     dono_h = user["username"] if (user and user.get("username")) else "orlokfalcom"
@@ -1332,8 +1300,6 @@ if __name__ == "__main__":
             except KeyboardInterrupt:
                 pass
             finally:
-                if evolver is not None:
-                    evolver.parar()
                 if mesh_node is not None:
                     mesh_node.parar()
                 srv.shutdown()
@@ -1344,8 +1310,6 @@ if __name__ == "__main__":
         try:
             srv.serve_forever()
         except KeyboardInterrupt:
-            if evolver is not None:
-                evolver.parar()
             if mesh_node is not None:
                 mesh_node.parar()
             srv.server_close()
@@ -1376,15 +1340,16 @@ if __name__ == "__main__":
         except Exception:
             pass
         sys.exit(0)
-    if args.jarvis:
-        from skills.jarvis_core import falar_tts, gerar_briefing_jarvis, interpretar_comando_jarvis
+    if args.jarvis or args.voice:
+        from skills.jarvis_core import falar_tts, gerar_briefing_jarvis, interpretar_comando_jarvis, ouvir_voz_unificado
         from skills.neural_pipeline import processar_neural
 
+        modo_maos_livres = bool(args.voice)
         briefing = gerar_briefing_jarvis("orlokfalcom")
         print("\n=== ONIX • ASSISTENTE DE VOZ ===")
         print(briefing)
         if voz_ativa:
-            falar_tts(briefing, async_mode=True)
+            falar_tts(briefing, async_mode=not modo_maos_livres)
         hist_j: list[dict[str, str]] = [
             {
                 "role": "system",
@@ -1394,17 +1359,45 @@ if __name__ == "__main__":
                 ),
             }
         ]
-        print("\nDigite seus comandos (ou 'sair' para encerrar):")
+        if modo_maos_livres:
+            print("\n[Modo Voz Contínua ativo] Fale no microfone (diga 'sair' ou pressione Ctrl+C para encerrar).")
+        else:
+            print("\nDigite seu comando, pressione [Enter] ou digite '/voz' para falar no microfone ('sair' encerra):")
         while True:
             try:
-                entrada = input("\nVocê > ").strip()
+                if modo_maos_livres:
+                    print("\n🎙️ Ouvindo você...")
+                    res_voz = ouvir_voz_unificado(timeout_s=6, owner="orlokfalcom")
+                    if not res_voz.get("ok") or not res_voz.get("text"):
+                        print(f"[Voz] {res_voz.get('reason', 'Nenhuma fala detectada.')}")
+                        if res_voz.get("fallback") == "speech_privacy":
+                            print("[Voz] Alternando para modo híbrido (digite ou pressione Enter para tentar microfone).")
+                            modo_maos_livres = False
+                        continue
+                    entrada = str(res_voz["text"]).strip()
+                    print(f"Você (voz) > {entrada}")
+                else:
+                    raw_in = input("\nVocê (Enter=🎙️) > ").strip()
+                    if not raw_in or raw_in.lower() in {"/voz", "/mic", "falar"}:
+                        print("🎙️ Ouvindo você...")
+                        res_voz = ouvir_voz_unificado(timeout_s=6, owner="orlokfalcom")
+                        if not res_voz.get("ok") or not res_voz.get("text"):
+                            print(f"[Voz] {res_voz.get('reason', 'Nenhuma fala detectada.')}")
+                            continue
+                        entrada = str(res_voz["text"]).strip()
+                        print(f"Você (voz) > {entrada}")
+                    else:
+                        entrada = raw_in
             except (EOFError, KeyboardInterrupt):
-                print("\nONIX J.A.R.V.I.S. encerrado.")
+                print("\nONIX Assistente de Voz encerrado.")
                 break
             if not entrada:
                 continue
-            if entrada.lower() in {"sair", "exit", "quit"}:
-                print("Até logo! Sistemas em modo de espera.")
+            if entrada.lower() in {"sair", "exit", "quit", "encerrar", "parar conversa"}:
+                despedida = "Até logo! Sistemas em modo de espera."
+                print(despedida)
+                if voz_ativa:
+                    falar_tts(despedida, async_mode=False)
                 break
             cmd = interpretar_comando_jarvis(entrada, owner="orlokfalcom", executar_acoes=True)
             if cmd and cmd.get("handled"):
@@ -1416,7 +1409,7 @@ if __name__ == "__main__":
                 hist_j.append({"role": "assistant", "content": resp})
             print(f"\nONIX > {resp}")
             if voz_ativa:
-                falar_tts(resp, async_mode=True)
+                falar_tts(resp, async_mode=not modo_maos_livres)
         sys.exit(0)
     if args.chat:
         sys.exit(

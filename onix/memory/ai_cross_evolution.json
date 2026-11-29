@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T21:03:11.295684+00:00",
+  "updated_at": "2026-11-29T21:22:37.099914+00:00",
   "online_sources": [
     "HuggingFace"
   ],
@@ -20,7 +20,7 @@
   ],
   "trait_counts": {
     "reasoning_cot": 1,
-    "moe_efficiency": 4,
+    "moe_efficiency": 3,
     "multimodal_voice": 1
   },
   "sample_discoveries": [
@@ -50,15 +50,15 @@
     },
     {
       "source": "HuggingFace",
-      "name": "Lightricks/LTX-2.5",
-      "summary": "pipeline=image-to-video | tags=diffusion-single-file, image-to-video, text-to-video, video-to-video, image-text-to-video",
-      "url": "https://huggingface.co/Lightricks/LTX-2.5"
+      "name": "kandinskylab/Kandinsky-ImageSR-2.0",
+      "summary": "pipeline=image-to-image | tags=diffusers, safetensors, super-resolution, image-super-resolution, kandinsky",
+      "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0"
     },
     {
       "source": "HuggingFace",
-      "name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-      "summary": "pipeline=image-text-to-text | tags=gguf, llama.cpp, inkling2, uncensored, lora",
-      "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF"
+      "name": "Lightricks/LTX-2.5",
+      "summary": "pipeline=image-to-video | tags=diffusion-single-file, image-to-video, text-to-video, video-to-video, image-text-to-video",
+      "url": "https://huggingface.co/Lightricks/LTX-2.5"
     },
     {
       "source": "HuggingFace",
@@ -73,5 +73,5 @@
       "url": "https://huggingface.co/llamaindex/OCRia-nano-1"
     }
   ],
-  "neural_coherence_after": 0.9089
+  "neural_coherence_after": 0.9067
 }

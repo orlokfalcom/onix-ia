@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-28T21:34:21",
-  "count": 60,
+  "generated_at": "2026-11-29T18:13:08",
+  "count": 74,
   "mtime_signature": {
     "ai_cross_evolution.py": 1795910901335189100,
     "ai_mastery_engine.py": 1795911784802471500,
@@ -15,12 +15,19 @@
     "code_quality_audit.py": 1795196051332430900,
     "cognitive_growth_pillars.py": 1795911787496066700,
     "cognitive_router.py": 1795911728105975100,
-    "continuous_evolver.py": 1795910929046573100,
+    "continuous_evolver.py": 1795986217856680900,
     "creator_studio.py": 1795196579399380400,
-    "cyber_shield.py": 1795910649941668300,
+    "cyber_shield.py": 1795913434617256400,
+    "d0_semantic_engine.py": 1795986306400485700,
+    "d1_logic_causal_engine.py": 1795986314867459400,
+    "d2_temporal_context_engine.py": 1795986321993902100,
+    "d3_executive_ethics_engine.py": 1795986341737851400,
+    "d4_world_model_engine.py": 1795986368489193400,
+    "d5_metacognition_creative_engine.py": 1795986395315978700,
     "data_profiler.py": 1795196814571295800,
     "data_science_engine.py": 1795197690044678000,
     "deep_researcher.py": 1795197795670019700,
+    "deep_training_orchestrator.py": 1795986843446495900,
     "desktop_system_bridge.py": 1795912057265904100,
     "desktop_window.py": 1795912239928387400,
     "dev_engineering_skills.py": 1795911140921100400,
@@ -28,20 +35,25 @@
     "disk_trainer.py": 1795196802605645900,
     "doc_synthesizer.py": 1795195457939788800,
     "formal_logic_engine.py": 1795913095676135000,
+    "global_news_knowledge_absorber.py": 1795913084875073800,
     "hardware_profile.py": 1795911645086332900,
     "healthcheck.py": 1795197343163482200,
     "human_interaction_skills.py": 1795911062947404900,
-    "interlaced_neural_core.py": 1795911243551113600,
-    "jarvis_core.py": 1795911307139295400,
+    "hyper_6d_synthesizer.py": 1795986845556579000,
+    "interlaced_neural_core.py": 1795910174474531800,
+    "jarvis_core.py": 1795913124232932200,
     "knowledge_graph.py": 1795267829737962500,
     "log_analyzer.py": 1795197460092908900,
     "mesh_cluster.py": 1795267122607433200,
     "model_forge.py": 1795911341107230900,
     "model_router.py": 1795198209558584000,
+    "moe_block_router.py": 1795911598534995800,
+    "moe_cortex_router.py": 1795912215406607200,
+    "moe_neural_router.py": 1795912553547896800,
     "multi_agent_orchestrator.py": 1795197446398646800,
-    "neural_map_visualizer.py": 1795911646104843900,
-    "neural_pipeline.py": 1795911441909950000,
-    "neuroplasticity_hub.py": 1795912421152380400,
+    "neural_map_visualizer.py": 1795911376864094400,
+    "neural_pipeline.py": 1795985615861151400,
+    "neuroplasticity_hub.py": 1795913191372537800,
     "offline_brain.py": 1795912233028507200,
     "onix_hub.py": 1795911658406907900,
     "online_ai_bridge.py": 1795913050643398000,
@@ -54,6 +66,8 @@
     "skill_registry.py": 1795196802598646400,
     "skill_sync_mesh.py": 1795911421975756300,
     "standalone_voice.py": 1795913109024236300,
+    "tesseract_4d_simulator.py": 1795912557139372400,
+    "tesseract_scenario_simulator.py": 1795911638381212400,
     "threat_intel_defense.py": 1795910746543202100,
     "token_manager.py": 1795197236413501600,
     "voice_biometrics.py": 1795910009769722400,
@@ -671,7 +685,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-28T21:08:49"
+      "updated_at": "2026-11-29T18:03:37"
     },
     {
       "name": "creator_studio",
@@ -818,7 +832,195 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-28T21:04:09"
+      "updated_at": "2026-11-28T21:50:34"
+    },
+    {
+      "name": "d0_semantic_engine",
+      "path": "skills/d0_semantic_engine.py",
+      "summary": "ONIX Motor D0 — Semântica & Conceitual (d0_semantic_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d0_semantica",
+          "params": [
+            "texto",
+            "top_k"
+          ],
+          "description": "Executa análise semântica e conceitual completa na dimensão D0."
+        },
+        {
+          "name": "treinar_d0",
+          "params": [],
+          "description": "Calibra e reforça o motor D0 no Connectoma 256 camadas."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:05:06"
+    },
+    {
+      "name": "d1_logic_causal_engine",
+      "path": "skills/d1_logic_causal_engine.py",
+      "summary": "ONIX Motor D1 — Lógica & Causal (d1_logic_causal_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d1_logica_causal",
+          "params": [
+            "texto"
+          ],
+          "description": "Executa análise lógica, matemática e causal na dimensão D1."
+        },
+        {
+          "name": "treinar_d1",
+          "params": [],
+          "description": "Calibra o motor D1 com SAT formal, Bhaskara e reforço no Connectoma 256 camadas."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:05:14"
+    },
+    {
+      "name": "d2_temporal_context_engine",
+      "path": "skills/d2_temporal_context_engine.py",
+      "summary": "ONIX Motor D2 — Temporal & Contexto (d2_temporal_context_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d2_temporal",
+          "params": [
+            "texto"
+          ],
+          "description": "Executa análise temporal, histórica e contextual na dimensão D2."
+        },
+        {
+          "name": "treinar_d2",
+          "params": [],
+          "description": "Calibra e reforça o motor D2 no Connectoma 256 camadas."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:05:21"
+    },
+    {
+      "name": "d3_executive_ethics_engine",
+      "path": "skills/d3_executive_ethics_engine.py",
+      "summary": "ONIX Motor D3 — Executiva & Ética (d3_executive_ethics_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d3_executiva_etica",
+          "params": [
+            "texto"
+          ],
+          "description": "Executa avaliação executiva, ética e de segurança Zero-Trust na dimensão D3."
+        },
+        {
+          "name": "treinar_d3",
+          "params": [],
+          "description": "Calibra o motor D3 com auditoria limpa e reforço no Connectoma 256 camadas."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:05:41"
+    },
+    {
+      "name": "d4_world_model_engine",
+      "path": "skills/d4_world_model_engine.py",
+      "summary": "ONIX Motor D4 — Modelo de Mundo & Espaço (d4_world_model_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d4_modelo_mundo",
+          "params": [
+            "texto",
+            "domain_info"
+          ],
+          "description": "Executa aterramento físico, espacial e sistêmico na dimensão D4."
+        },
+        {
+          "name": "treinar_d4",
+          "params": [],
+          "description": "Calibra e reforça o motor D4 no Connectoma 256 camadas."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:06:08"
+    },
+    {
+      "name": "d5_metacognition_creative_engine",
+      "path": "skills/d5_metacognition_creative_engine.py",
+      "summary": "ONIX Motor D5 — Metacognição & Criativa (d5_metacognition_creative_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d5_metacognicao",
+          "params": [
+            "texto"
+          ],
+          "description": "Executa auto-verificação epistêmica e síntese criativa na dimensão D5."
+        },
+        {
+          "name": "treinar_d5",
+          "params": [],
+          "description": "Calibra e reforça o motor D5 no Connectoma 256 camadas."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:06:35"
     },
     {
       "name": "data_profiler",
@@ -981,6 +1183,42 @@
         }
       ],
       "updated_at": "2026-11-20T15:03:15"
+    },
+    {
+      "name": "deep_training_orchestrator",
+      "path": "skills/deep_training_orchestrator.py",
+      "summary": "ONIX Skill — Orquestrador Multi-Motor de Treinamento Profundo (deep_training_orchestrator.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "executar_treinamento_profundo",
+          "params": [
+            "incluir_online",
+            "raiz_disco",
+            "max_files_disco",
+            "exportar_mapa"
+          ],
+          "description": "Executa o ciclo completo de treinamento profundo em todos os 10 motores da ONIX,"
+        },
+        {
+          "name": "responder_treinamento_se_aplicavel",
+          "params": [
+            "texto"
+          ],
+          "description": "Permite acionar o Treinamento Profundo Multi-Motor diretamente pelo chat."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida todos os 10 motores do Orquestrador de Treinamento Profundo."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:14:03"
     },
     {
       "name": "desktop_system_bridge",
@@ -1384,6 +1622,50 @@
       "updated_at": "2026-11-28T21:44:55"
     },
     {
+      "name": "global_news_knowledge_absorber",
+      "path": "skills/global_news_knowledge_absorber.py",
+      "summary": "ONIX Skill — Absorvedor Global de Notícias e Conhecimento Mundial (global_news_knowledge_absorber.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "absorver_conhecimento_global",
+          "params": [
+            "timeout_s",
+            "max_per_feed",
+            "db_path"
+          ],
+          "description": "Coleta em paralelo de todos os feeds de notícias mundiais + fontes científicas"
+        },
+        {
+          "name": "buscar_conhecimento_global",
+          "params": [
+            "consulta",
+            "limite",
+            "db_path"
+          ],
+          "description": "Busca rápida (<5ms) na base FTS5 de notícias e conhecimento global."
+        },
+        {
+          "name": "responder_noticias_mundo_se_aplicavel",
+          "params": [
+            "texto"
+          ],
+          "description": "Responde com panorama de notícias mundiais e conhecimento global quando solicitado."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida parser RSS/Atom, SQLite FTS5 local e busca sem depender de rede."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-28T21:44:44"
+    },
+    {
       "name": "hardware_profile",
       "path": "skills/hardware_profile.py",
       "summary": "ONIX Skill — Perfilador Adaptativo de Hardware GPU/CPU (hardware_profile.py)",
@@ -1507,6 +1789,48 @@
       "updated_at": "2026-11-28T21:11:02"
     },
     {
+      "name": "hyper_6d_synthesizer",
+      "path": "skills/hyper_6d_synthesizer.py",
+      "summary": "ONIX Skill — Sintetizador 6D Multidimensional Profundo (hyper_6d_synthesizer.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "sintetizar_6d",
+          "params": [
+            "prompt",
+            "sinais_sensoriais"
+          ],
+          "description": "Executa o connectoma 256 camadas / 65.536 sinapses e produz uma síntese"
+        },
+        {
+          "name": "formatar_sintese_6d",
+          "params": [
+            "res"
+          ],
+          "description": "Formata a síntese 6D em markdown limpo e direto para o usuário."
+        },
+        {
+          "name": "responder_sintese_6d_se_aplicavel",
+          "params": [
+            "prompt",
+            "sinais_sensoriais"
+          ],
+          "description": "Ativa resposta completa de Síntese 6D quando o usuário pede análise multidimensional/6D."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida a síntese 6D sobre o connectoma 256 camadas / 65.536 sinapses."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:14:05"
+    },
+    {
       "name": "interlaced_neural_core",
       "path": "skills/interlaced_neural_core.py",
       "summary": "ONIX Skill — Núcleo Neural de 100 Camadas Entrelaçadas — Connectoma Humano de Alto QI (interlaced_neural_core.py)",
@@ -1538,7 +1862,7 @@
         {
           "name": "self_test",
           "params": [],
-          "description": "Valida connectoma Tesseracto 4D de 128 camadas, tratos P-FIT/Caloso/Rich-Club/6D/4D e forward+top-down."
+          "description": "Valida connectoma Tesseracto 4D Completo de 256 camadas (65.536 sinapses / 2.359.296 micro-sinapses 6D)."
         },
         {
           "name": "main",
@@ -1546,7 +1870,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-28T21:34:20"
+      "updated_at": "2026-11-28T20:56:14"
     },
     {
       "name": "jarvis_core",
@@ -1638,7 +1962,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-28T21:15:07"
+      "updated_at": "2026-11-28T21:45:24"
     },
     {
       "name": "knowledge_graph",
@@ -1848,6 +2172,101 @@
       "updated_at": "2026-11-20T15:10:09"
     },
     {
+      "name": "moe_block_router",
+      "path": "skills/moe_block_router.py",
+      "summary": "ONIX Skill — Roteador Mixture-of-Experts dos 16 Macro-Blocos (moe_block_router.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "rotear_moe",
+          "params": [
+            "prompt",
+            "top_k",
+            "sinais_sensoriais"
+          ],
+          "description": "Calcula o gating MoE: score = 0.55 × energia neural do bloco + 0.45 × afinidade lexical."
+        },
+        {
+          "name": "responder_moe",
+          "params": [
+            "prompt",
+            "top_k",
+            "sinais_sensoriais"
+          ],
+          "description": "Roteia e executa os especialistas Top-K; retorna a primeira resposta útil + rastro completo."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida o roteamento MoE para matemática, lógica e segurança."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-28T21:19:58"
+    },
+    {
+      "name": "moe_cortex_router",
+      "path": "skills/moe_cortex_router.py",
+      "summary": "ONIX Skill — Roteador Mixture-of-Experts (MoE) dos 16 Macro-Blocos (moe_cortex_router.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "rotear_especialistas_moe",
+          "params": [
+            "prompt",
+            "sinais_sensoriais",
+            "top_k",
+            "atualizar_plasticidade"
+          ],
+          "description": "Executa o connectoma 256 camadas (65.536 sinapses) e seleciona os `top_k`"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida roteamento MoE sobre os 16 macro-blocos (256 camadas)."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-28T21:30:15"
+    },
+    {
+      "name": "moe_neural_router",
+      "path": "skills/moe_neural_router.py",
+      "summary": "ONIX Skill — Roteador Neural Mixture-of-Experts 16×256 (moe_neural_router.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "rotear_especialistas_moe",
+          "params": [
+            "texto",
+            "sinais_sensoriais",
+            "top_k",
+            "telemetry"
+          ],
+          "description": "Seleciona os Top-K especialistas MoE dentre os 16 Macro-Blocos (B01..B16)"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida roteamento MoE Top-K sobre os 16 Macro-Blocos (256 camadas)."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-28T21:35:53"
+    },
+    {
       "name": "multi_agent_orchestrator",
       "path": "skills/multi_agent_orchestrator.py",
       "summary": "ONIX Skill — Orquestrador Multi-Agente & Consenso (multi_agent_orchestrator.py)",
@@ -1908,7 +2327,7 @@
         {
           "name": "self_test",
           "params": [],
-          "description": "Valida geração do mapa neural dinâmico 4D rotativo (128 camadas) e HTML5 interativo."
+          "description": "Valida geração do mapa neural dinâmico 4D rotativo (256 camadas • 65.536 sinapses) e HTML5 interativo."
         },
         {
           "name": "main",
@@ -1916,7 +2335,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-28T21:20:46"
+      "updated_at": "2026-11-28T21:16:16"
     },
     {
       "name": "neural_pipeline",
@@ -1953,7 +2372,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-28T21:17:21"
+      "updated_at": "2026-11-29T17:53:35"
     },
     {
       "name": "neuroplasticity_hub",
@@ -1961,6 +2380,15 @@
       "summary": "ONIX Skill — Hub Mestre de Neuroplasticidade & Evolução Omnidirecional (neuroplasticity_hub.py)",
       "has_self_test": true,
       "functions": [
+        {
+          "name": "notificar_evento_neuroplasticidade",
+          "params": [
+            "evento",
+            "sucesso",
+            "detalhe"
+          ],
+          "description": "Barramento fluente em tempo real entre Neuroplasticidade & Evolução (B10)"
+        },
         {
           "name": "executar_ciclo_neuroplasticidade_total",
           "params": [
@@ -1972,7 +2400,7 @@
         {
           "name": "self_test",
           "params": [],
-          "description": "Valida pulso de neuroplasticidade omnidirecional entre todas as 9 estruturas."
+          "description": "Valida pulso de neuroplasticidade omnidirecional + barramento fluente com segurança."
         },
         {
           "name": "main",
@@ -1980,7 +2408,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-28T21:33:41"
+      "updated_at": "2026-11-28T21:46:31"
     },
     {
       "name": "offline_brain",
@@ -2612,6 +3040,90 @@
         }
       ],
       "updated_at": "2026-11-28T21:45:09"
+    },
+    {
+      "name": "tesseract_4d_simulator",
+      "path": "skills/tesseract_4d_simulator.py",
+      "summary": "ONIX Skill — Simulador de Cenários 4D (Tesseracto Espaço-Tempo W0..W3) (tesseract_4d_simulator.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "simular_cenarios_4d",
+          "params": [
+            "cenario",
+            "sinais_sensoriais"
+          ],
+          "description": "Executa simulação nos 4 eixos do Tesseracto 4D (256 camadas):"
+        },
+        {
+          "name": "formatar_simulacao_4d",
+          "params": [
+            "sim"
+          ],
+          "description": "Formata a simulação 4D em markdown estruturado."
+        },
+        {
+          "name": "responder_simulacao_4d_se_aplicavel",
+          "params": [
+            "prompt",
+            "sinais_sensoriais"
+          ],
+          "description": "Ativa simulação 4D quando o usuário pede cenários 4D, contrafactuais ou efeitos de 2ª/3ª ordem."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida simulação 4D no connectoma 256 camadas."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-28T21:35:57"
+    },
+    {
+      "name": "tesseract_scenario_simulator",
+      "path": "skills/tesseract_scenario_simulator.py",
+      "summary": "ONIX Skill — Simulador de Cenários do Tesseracto 4D (tesseract_scenario_simulator.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "simular_cenarios_4d",
+          "params": [
+            "prompt",
+            "sinais_sensoriais"
+          ],
+          "description": "Gera 4 cenários × 4 horizontes temporais e escolhe o de melhor equilíbrio valor/risco."
+        },
+        {
+          "name": "formatar_simulacao",
+          "params": [
+            "res"
+          ],
+          "description": "Formata a simulação 4D em markdown compacto."
+        },
+        {
+          "name": "responder_simulacao_se_aplicavel",
+          "params": [
+            "prompt",
+            "sinais_sensoriais"
+          ],
+          "description": "Ativa a simulação 4D quando o usuário pede cenários / 'e se...?'."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida 4 cenários × 4 horizontes e o gatilho de ativação."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-28T21:20:38"
     },
     {
       "name": "threat_intel_defense",

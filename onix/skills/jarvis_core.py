@@ -354,6 +354,32 @@ def gerar_briefing_jarvis(
 
 _NO_WINDOW = 0x08000000 if os.name == "nt" else 0
 _SAPI_CACHE: dict[str, Any] = {"checked": False, "has_tts": False, "has_stt": False}
+_TTS_PROC_LOCK = None
+_TTS_PROC_REF: list[Any] = []
+
+
+def limpar_texto_para_fala(texto: str, max_chars: int = 800) -> str:
+    """Remove marcações Markdown, URLs longas e símbolos para fala natural em pt-BR."""
+    if not texto:
+        return ""
+    limpo = re.sub(r"```[\s\S]*?```", " código omitido. ", texto)
+    limpo = re.sub(r"`([^`]+)`", r"\1", limpo)
+    limpo = re.sub(r"https?://\S+", " link ", limpo)
+    limpo = re.sub(r"[*_#~>|•✦⚡🎙️🔊🔇🔴🧬🔍🗣️👂🤖✅❌⚠️]+", " ", limpo)
+    limpo = re.sub(r"[\r\n]+", ". ", limpo)
+    limpo = re.sub(r"\s{2,}", " ", limpo).strip()
+    return limpo[:max_chars]
+
+
+def parar_tts() -> None:
+    """Interrompe a fala TTS assíncrona atual para evitar sobreposição de vozes."""
+    while _TTS_PROC_REF:
+        proc = _TTS_PROC_REF.pop()
+        try:
+            if proc.poll() is None:
+                proc.terminate()
+        except Exception:
+            pass
 
 
 def _checar_sapi_windows() -> tuple[bool, bool]:
@@ -386,12 +412,13 @@ def _checar_sapi_windows() -> tuple[bool, bool]:
 
 
 def falar_tts(texto: str, async_mode: bool = True) -> bool:
-    """Sintetiza voz offline nativa do sistema operacional (sem APIs externas)."""
-    limpo = re.sub(r"[\r\n]+", " ", texto).strip()[:450]
+    """Sintetiza voz offline nativa do sistema operacional em pt-BR (sem APIs externas)."""
+    limpo = limpar_texto_para_fala(texto, max_chars=800)
     if not limpo:
         return False
     sistema = platform.system().lower()
     try:
+        parar_tts()
         if sistema == "windows":
             has_tts, _ = _checar_sapi_windows()
             if not has_tts:
@@ -404,6 +431,8 @@ def falar_tts(texto: str, async_mode: bool = True) -> bool:
             ps = (
                 "Add-Type -AssemblyName System.Speech; "
                 "$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "
+                "$v = $s.GetInstalledVoices() | Where-Object { $_.VoiceInfo.Culture.Name -like 'pt*' } | Select-Object -First 1; "
+                "if ($v) { $s.SelectVoice($v.VoiceInfo.Name) }; "
                 "$s.Rate = 1; "
                 f"$s.Speak('{seguro}');"
             )
@@ -416,9 +445,10 @@ def falar_tts(texto: str, async_mode: bool = True) -> bool:
             cmd = ["espeak", "-v", "pt-br", limpo]
 
         if async_mode:
-            subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=_NO_WINDOW)
+            proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=_NO_WINDOW)
+            _TTS_PROC_REF.append(proc)
         else:
-            subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15, check=False, creationflags=_NO_WINDOW)
+            subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=25, check=False, creationflags=_NO_WINDOW)
         return True
     except Exception:
         return False
@@ -465,6 +495,14 @@ def _ouvir_winrt_windows(timeout_s: int = 6) -> dict[str, Any]:
         if "__SILENCE__" in out:
             return {"ok": False, "text": "", "engine": "winrt_pt_br", "fallback": "silence", "reason": "Nenhuma fala detectada."}
         err = (proc.stderr or b"").decode("utf-8", errors="replace").strip()
+        if "privacy policy" in err.lower() or "0x80045509" in err.lower():
+            return {
+                "ok": False,
+                "text": "",
+                "engine": "winrt_pt_br",
+                "fallback": "speech_privacy",
+                "reason": "Ative 'Reconhecimento de fala online' em Configurações > Privacidade > Fala no Windows (ou use o microfone do painel Web).",
+            }
         return {"ok": False, "text": "", "engine": "winrt_pt_br", "fallback": "sapi", "reason": err[:180] or "WinRT indisponível"}
     except Exception as exc:
         return {"ok": False, "text": "", "engine": "winrt_pt_br", "fallback": "sapi", "reason": str(exc)}
@@ -489,6 +527,8 @@ def ouvir_microfone_nativo(timeout_s: int = 6) -> dict[str, Any]:
     if not has_stt:
         if winrt.get("fallback") == "silence":
             return {"ok": False, "text": "", "fallback": "silence", "reason": "Nenhuma fala detectada. Tente falar mais próximo do microfone."}
+        if winrt.get("fallback") == "speech_privacy":
+            return winrt
         return {"ok": False, "text": "", "fallback": "web_voice", "reason": str(winrt.get("reason") or "Reconhecimento nativo indisponível.")}
     ps = (
         "Add-Type -AssemblyName System.Speech; "
@@ -516,6 +556,91 @@ def ouvir_microfone_nativo(timeout_s: int = 6) -> dict[str, Any]:
         return {"ok": True, "text": out, "engine": "sapi", "fallback": "none", "reason": "OK"}
     except Exception as exc:
         return {"ok": False, "text": "", "fallback": "web_voice", "reason": str(exc)}
+
+
+def ouvir_voz_unificado(timeout_s: int = 6, owner: str = "orlokfalcom") -> dict[str, Any]:
+    """
+    Cascata completa de reconhecimento de voz:
+    1. WinRT pt-BR / SAPI nativo do Windows;
+    2. Captura autônoma WAV (winmm.dll) + ASR local (whisper.cpp / faster-whisper);
+    3. Reconhecimento offline de comandos acústicos cadastrados (VoiceCommandStore).
+    """
+    nativo = ouvir_microfone_nativo(timeout_s=timeout_s)
+    if nativo.get("ok") and nativo.get("text"):
+        return nativo
+
+    speech_privacy_needed = nativo.get("fallback") == "speech_privacy"
+    try:
+        try:
+            from skills.standalone_voice import (
+                VoiceCommandStore,
+                analisar_audio_wav,
+                gravar_microfone_wav,
+                transcrever_wav_local,
+            )
+        except ImportError:
+            from standalone_voice import (  # type: ignore[import-not-found]
+                VoiceCommandStore,
+                analisar_audio_wav,
+                gravar_microfone_wav,
+                transcrever_wav_local,
+            )
+        with tempfile.TemporaryDirectory() as td:
+            wav_p = Path(td) / "onix_listen.wav"
+            grav = gravar_microfone_wav(wav_p, duracao_s=min(5.0, max(2.0, float(timeout_s) * 0.6)))
+            if not grav.get("ok"):
+                return {
+                    "ok": False,
+                    "text": "",
+                    "engine": "standalone_wav",
+                    "fallback": "speech_privacy" if speech_privacy_needed else "web_voice",
+                    "speech_privacy_needed": speech_privacy_needed,
+                    "reason": str(nativo.get("reason") or grav.get("error") or "Falha ao capturar microfone."),
+                }
+            analise = analisar_audio_wav(wav_p)
+            if not analise.get("has_speech") or not analise.get("features"):
+                return {
+                    "ok": False,
+                    "text": "",
+                    "engine": "standalone_wav",
+                    "fallback": "silence",
+                    "speech_privacy_needed": speech_privacy_needed,
+                    "reason": "Nenhuma fala detectada (silêncio). Fale mais próximo do microfone.",
+                }
+            asr = transcrever_wav_local(wav_p, idioma="pt")
+            if asr.get("ok") and asr.get("text"):
+                return {
+                    "ok": True,
+                    "text": str(asr["text"]).strip(),
+                    "engine": str(asr.get("engine", "whisper_local")),
+                    "fallback": "none",
+                    "speech_privacy_needed": False,
+                    "reason": "OK",
+                }
+            cmd_match = VoiceCommandStore().reconhecer_comando(owner, analise["features"])
+            if cmd_match:
+                return {
+                    "ok": True,
+                    "text": str(cmd_match["action_text"]).strip(),
+                    "engine": "voice_command_store",
+                    "fallback": "none",
+                    "speech_privacy_needed": False,
+                    "reason": f"Comando offline reconhecido: {cmd_match['phrase']}",
+                }
+    except Exception:
+        pass
+
+    return {
+        "ok": False,
+        "text": "",
+        "engine": str(nativo.get("engine", "none")),
+        "fallback": "speech_privacy" if speech_privacy_needed else "web_voice",
+        "speech_privacy_needed": speech_privacy_needed,
+        "reason": str(
+            nativo.get("reason")
+            or "Voz capturada, mas sem motor STT livre ativo. Ative o Reconhecimento de Fala no Windows ou use o Painel Web."
+        ),
+    }
 
 
 def _gerar_aleatorio_seguro(texto: str) -> Optional[dict[str, Any]]:
@@ -628,12 +753,6 @@ def interpretar_comando_jarvis(
         low,
     )
     if m_modo:
-        if not executar_acoes:
-            return {
-                "handled": True,
-                "action": "mode_change_denied",
-                "reply": "Alterar o modo operacional global exige perfil Administrador.",
-            }
         mapa_alias = {
             "foco": "FOCO",
             "dev": "DEV",
@@ -708,12 +827,6 @@ def interpretar_comando_jarvis(
             pass
 
     if any(p in low for p in ("ler clipboard", "o que eu copiei", "área de transferência", "area de transferencia", "analise o que eu copiei", "analisar clipboard")):
-        if not executar_acoes:
-            return {
-                "handled": True,
-                "action": "clipboard_denied",
-                "reply": "A leitura da área de transferência local é restrita ao Administrador.",
-            }
         try:
             try:
                 from skills.windows_ai_bridge import ler_clipboard

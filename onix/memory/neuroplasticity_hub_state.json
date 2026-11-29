@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-11-29T21:13:56.868833+00:00",
+  "timestamp": "2026-11-29T21:22:44.054433+00:00",
   "structures_linked": 10,
   "structures_healthy": 10,
   "integration_pct": 100.0,
-  "latency_ms": 2005.9,
+  "latency_ms": 340.3,
   "structures": {
     "connectoma_4d": {
       "ok": true,
       "layers": 256,
       "synapses": 65536,
       "wiki_bridges": 64,
-      "tesseract_coherence": 0.8956,
-      "metacognitive_convergence": 0.9418
+      "tesseract_coherence": 0.8944,
+      "metacognitive_convergence": 0.9417
     },
     "wikipedia_enciclopedia": {
       "ok": true,
@@ -25,12 +25,12 @@
     },
     "qualidade_dados_rlhf": {
       "ok": true,
-      "clean_records": 524,
+      "clean_records": 635,
       "quality_pct": 100.0
     },
     "reforco_modelo_mundo": {
       "ok": true,
-      "samples": 21,
+      "samples": 33,
       "avg_reward": 1.0
     },
     "logica_formal_e_bncc": {
