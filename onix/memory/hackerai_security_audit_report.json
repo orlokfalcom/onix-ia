@@ -1,0 +1,105 @@
+{
+  "ok": true,
+  "timestamp": "2026-11-30T13:42:01.837115+00:00",
+  "target": "E:\\documentos\\GitHub\\onix-ia\\onix\\skills",
+  "hunt_mode": {
+    "ok": true,
+    "scope": "local_filesystem",
+    "files_scanned": 91,
+    "findings_count": 9,
+    "severity_breakdown": {
+      "CRITICAL": 0,
+      "HIGH": 6,
+      "MEDIUM": 3,
+      "LOW": 0
+    },
+    "findings": [
+      {
+        "cwe": "CWE-295",
+        "severity": "MEDIUM",
+        "file": "devsecops_auditor.py",
+        "line": 42,
+        "title": "Validação de certificado TLS desativada (verify=False)",
+        "remediation": "Mantenha verificação TLS ativa com CA confiável."
+      },
+      {
+        "cwe": "CWE-502",
+        "severity": "HIGH",
+        "file": "devsecops_auditor.py",
+        "line": 77,
+        "title": "Desserialização potencialmente insegura (pickle.loads/yaml.load)",
+        "remediation": "Use JSON ou `yaml.safe_load` para dados não confiáveis."
+      },
+      {
+        "cwe": "CWE-798",
+        "severity": "HIGH",
+        "file": "devsecops_auditor.py",
+        "line": 222,
+        "title": "Possível segredo/credencial hardcoded",
+        "remediation": "Mova credenciais para variáveis de ambiente ou cofre criptografado."
+      },
+      {
+        "cwe": "CWE-502",
+        "severity": "HIGH",
+        "file": "devsecops_auditor.py",
+        "line": 224,
+        "title": "Desserialização potencialmente insegura (pickle.loads/yaml.load)",
+        "remediation": "Use JSON ou `yaml.safe_load` para dados não confiáveis."
+      },
+      {
+        "cwe": "CWE-502",
+        "severity": "HIGH",
+        "file": "threat_intel_defense.py",
+        "line": 101,
+        "title": "Desserialização potencialmente insegura (pickle.loads/yaml.load)",
+        "remediation": "Use JSON ou `yaml.safe_load` para dados não confiáveis."
+      },
+      {
+        "cwe": "CWE-295",
+        "severity": "MEDIUM",
+        "file": "threat_intel_defense.py",
+        "line": 102,
+        "title": "Validação de certificado TLS desativada (verify=False)",
+        "remediation": "Mantenha verificação TLS ativa com CA confiável."
+      },
+      {
+        "cwe": "CWE-502",
+        "severity": "HIGH",
+        "file": "threat_intel_defense.py",
+        "line": 126,
+        "title": "Desserialização potencialmente insegura (pickle.loads/yaml.load)",
+        "remediation": "Use JSON ou `yaml.safe_load` para dados não confiáveis."
+      },
+      {
+        "cwe": "CWE-295",
+        "severity": "MEDIUM",
+        "file": "threat_intel_defense.py",
+        "line": 134,
+        "title": "Validação de certificado TLS desativada (verify=False)",
+        "remediation": "Mantenha verificação TLS ativa com CA confiável."
+      },
+      {
+        "cwe": "CWE-89",
+        "severity": "HIGH",
+        "file": "web_ui.py",
+        "line": 232,
+        "title": "Possível concatenação insegura em consulta SQL",
+        "remediation": "Use consultas parametrizadas (placeholders `?` ou `%s`)."
+      }
+    ],
+    "latency_ms": 3688.23
+  },
+  "devsecops_hygiene": {
+    "ok": true,
+    "gitignore_exists": true,
+    "env_ignored": false,
+    "db_ignored": true,
+    "recommended_http_headers": [
+      "Content-Security-Policy",
+      "Strict-Transport-Security",
+      "X-Content-Type-Options: nosniff",
+      "X-Frame-Options: DENY",
+      "Referrer-Policy: no-referrer"
+    ]
+  }
+}

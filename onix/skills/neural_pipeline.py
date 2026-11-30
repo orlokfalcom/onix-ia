@@ -393,6 +393,28 @@ def processar_neural(
         pass
 
     try:
+        from hackerai_security_copilot import responder_hackerai_se_aplicavel  # type: ignore[import-not-found]
+        _txt_hai = responder_hackerai_se_aplicavel(texto)
+        if _txt_hai:
+            res_hai = {
+                "reply": _txt_hai,
+                "backend": "hackerai_security_copilot",
+                "model": "onix-hackerai-d8",
+                "layer": "L0.6_hackerai_security_copilot",
+                "confidence": "ALTA",
+                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+            }
+            try:
+                from neuroplasticity_hub import notificar_evento_neuroplasticidade  # type: ignore[import-not-found]
+                notificar_evento_neuroplasticidade("security_threat_blocked", sucesso=True, detalhe=texto[:120])
+            except Exception:
+                pass
+            _disparar_consolidacao(on_consolidar, res_hai)
+            return res_hai
+    except Exception:
+        pass
+
+    try:
         from reasoning_engine import resolver_sequencia_logica  # type: ignore[import-not-found]
         seq_res = resolver_sequencia_logica(texto)
         if seq_res is not None:

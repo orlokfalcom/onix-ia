@@ -1,6 +1,6 @@
 {
-  "sealed_at": "2026-11-30T10:38:02",
-  "files_protected": 93,
+  "sealed_at": "2026-11-30T10:42:02",
+  "files_protected": 94,
   "hashes": {
     "onix_autonomous.py": "fcba6075d544bade08ee7e12e83d4f0212d07aaee50c4f43e2e0b25be56b291e",
     "config.yaml": "cdb2218bb8875983377c89e6627d0bf39f682a90b3f9ec96532b69d04f5a7e71",
@@ -51,6 +51,7 @@
     "skills/doc_synthesizer.py": "3ad940103f7f49c4101850aabb881f177fb32eeb7ab1bb6f07516cfcddd5d44e",
     "skills/formal_logic_engine.py": "2859ce051343e2848ef645867951c4b8c39aab70934d84f7f179a72af992a4a3",
     "skills/global_news_knowledge_absorber.py": "d575ba5e53a1f283234044d004093511e2fc9a9b1fc92e4f6f4ffcbe69102b14",
+    "skills/hackerai_security_copilot.py": "8643554ae2fac2d7a34e893ec5f618d326419e016cbe30f7c4b00f325dbe8856",
     "skills/hardware_profile.py": "b5646b19043a11f335f17a1934f083ba60f8558799a477b9307777bc6c707af8",
     "skills/healthcheck.py": "b240bb5f760086e038b339112b8f2258fb3573bd83821aa63e43f28c1e4e1386",
     "skills/human_interaction_skills.py": "30120f41b7eb461145a568b29e55baee06c8bfed6e7dac89446d10dc61d8e835",
@@ -69,7 +70,7 @@
     "skills/multi_encyclopedia_trainer.py": "d64c294c0166fe3754e477a9ef4006a5d1f3d7a03e07a472c0b9141d648fbf0d",
     "skills/neural_map_visualizer.py": "3aace79b58935e37e789d4d30d1935d7f0dfef1b26cb15b027d240a1f73ac164",
     "skills/neural_param_bank.py": "75a8df81464cc20e9223ef91400a90f511b2313a734bea5843af4e2cddfb0ae2",
-    "skills/neural_pipeline.py": "7c8f518fe2f1da858c2bdfaf7aca6b8d89a3b9925aa011f7a379428cf93ac4e3",
+    "skills/neural_pipeline.py": "3e4949a146639590c626da6d836e2a31e4e2ae4e7206fd5409ca898de6e33d26",
     "skills/neuroplasticity_hub.py": "ba59d371b2b4cdedb494cc9c4ba89680f58717b8a298d2eea56f4dfa4938d1d9",
     "skills/offline_brain.py": "8d6feb0ce8396c8a2acf0815c59da5a9eae1d6f1c611c27fc0447053efe13e6a",
     "skills/onix_hub.py": "427bbac97029d8a6e3cb08da1fe6f0907c0731bbb053f2004335a422db21f679",
