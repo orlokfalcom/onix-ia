@@ -568,6 +568,8 @@ def _estado_padrao() -> dict[str, Any]:
         "pfit_myelination": {},
         "block_couplings": {},
         "neuromodulators": {"dopamine": 0.5, "acetylcholine": 0.5, "norepinephrine": 0.5},
+        "neuromodulators": {"dopamine": 0.65, "acetylcholine": 0.65, "norepinephrine": 0.60},
+        "plasticity_gain": 1.65,
         "last_active_blocks": [],
     }
 
@@ -952,40 +954,61 @@ def executar_rede_100_camadas(
     top_blocos = [b for b, _ in blocos_ord[:3]]
 
     # --- FASE 4: Neuroplasticidade Avançada (BCM + Homeostase + EWC + Mielinização P-FIT + ACh) ---
+    # --- FASE 4: Neuroplasticidade Avançada (BCM + STDP + Homeostase + EWC + Mielinização P-FIT + ACh) ---
     if atualizar_plasticidade:
         da = float(neuro_mod.get("dopamine", 0.5))
         ach_prev = float(neuro_mod.get("acetylcholine", 0.5))
+        da = float(neuro_mod.get("dopamine", 0.65))
+        ach_prev = float(neuro_mod.get("acetylcholine", 0.65))
         ach = round(max(0.15, min(0.95, ach_prev * 0.85 + 0.15 * min(1.0, erro_preditivo_medio * 1.4 + 0.25))), 4)
         ne = float(neuro_mod.get("norepinephrine", 0.5))
         eta_eff = 0.012 * (0.7 + 0.6 * da) * (0.8 + 0.4 * ach)
+        ne = float(neuro_mod.get("norepinephrine", 0.60))
+        p_gain = max(0.5, min(2.5, float(estado.get("plasticity_gain", 1.65))))
+        eta_eff = 0.015 * p_gain * (0.7 + 0.6 * da) * (0.8 + 0.4 * ach) * (0.85 + 0.30 * ne)
+        myel_cap = 2.2 if p_gain >= 1.5 else 1.8
 
         for i in range(TOTAL_LAYERS):
             act_i = energias_camada[i]
+            act_prev = energias_camada[i - 1] if i > 0 else act_i
             th_i = float(bcm_theta[i])
             # Regra BCM (Bienenstock-Cooper-Munro) com limiar deslizante
+            # Regra BCM (Bienenstock-Cooper-Munro) + acoplamento STDP inter-camadas
             bcm_delta = eta_eff * act_i * (act_i - th_i)
+            stdp_delta = 0.28 * eta_eff * (act_i - act_prev) * act_i
             # Consolidação Elástica de Pesos (EWC): protege sinapses importantes contra esquecimento catastrófico
             imp_i = float(ewc_imp[i])
             anc_i = float(ewc_anc[i])
             ewc_pull = -0.04 * imp_i * (float(bias_list[i]) - anc_i)
             novo_b = float(bias_list[i]) * 0.996 + bcm_delta + ewc_pull
             bias_list[i] = round(max(-0.5, min(0.5, novo_b)), 4)
+            ewc_pull = -0.035 * imp_i * (float(bias_list[i]) - anc_i)
+            novo_b = float(bias_list[i]) * 0.996 + bcm_delta + stdp_delta + ewc_pull
+            bias_list[i] = round(max(-0.65, min(0.65, novo_b)), 4)
             # Atualiza limiar deslizante BCM
             bcm_theta[i] = round(max(0.15, min(0.85, th_i * 0.96 + 0.04 * (act_i * act_i + 0.18))), 4)
+            bcm_theta[i] = round(max(0.12, min(0.85, th_i * 0.96 + 0.04 * (act_i * act_i + 0.16))), 4)
             # Atualiza importância EWC gradualmente
             ewc_imp[i] = round(min(1.0, imp_i * 0.998 + 0.005 * abs(bcm_delta) * 10.0), 4)
+            ewc_imp[i] = round(min(1.0, imp_i * 0.998 + 0.006 * abs(bcm_delta + stdp_delta) * 10.0), 4)
 
         # Escalonamento Homeostático Sináptico (mantém média de vieses equilibrada)
         mean_bias = sum(bias_list) / TOTAL_LAYERS
         if abs(mean_bias) > 0.12:
             shift = (mean_bias - (0.12 if mean_bias > 0 else -0.12)) * 0.5
             bias_list = [round(max(-0.5, min(0.5, b - shift)), 4) for b in bias_list]
+        if abs(mean_bias) > 0.18:
+            shift = (mean_bias - (0.18 if mean_bias > 0 else -0.18)) * 0.5
+            bias_list = [round(max(-0.65, min(0.65, b - shift)), 4) for b in bias_list]
 
         # Mielinização adaptativa dependente de atividade nos 48 tratos P-FIT
         for tr_key, coh_p in pfit_tract_coherences.items():
             m_old = float(pfit_myel.get(tr_key, 1.0))
             m_new = max(0.5, min(1.8, m_old * 0.995 + 0.025 * (coh_p - 0.5)))
+            m_new = max(0.5, min(myel_cap, m_old * 0.995 + 0.032 * (coh_p - 0.45)))
             pfit_myel[tr_key] = round(m_new, 4)
+
+        estado["plasticity_gain"] = round(p_gain, 3)
 
         estado["total_passes"] = int(estado.get("total_passes", 0)) + 1
         estado["hebbian_bias"] = bias_list
