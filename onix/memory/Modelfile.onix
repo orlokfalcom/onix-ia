@@ -104,7 +104,7 @@ Para **todo** objetivo recebido (do usuário ou autogerado a partir de `memory/q
 
 ## Conhecimento Destilado do Disco Local
 - Raiz analisada: E:\documentos\GitHub\onix-ia\onix
-- Arquivos indexados: 2665 (22151 chunks)
-- Distribuição de materiais: {".py": 46, ".md": 15, ".json": 13, ".yaml": 2, ".toml": 1, ".bat": 1, ".sh": 1, ".txt": 1}
-- Termos-chave do domínio: name, description, params, onix, skills, path, summary, functions, has_self_test, main, updated_at, self_test, skill, 29t18, to_idx
+- Arquivos indexados: 2685 (22335 chunks)
+- Distribuição de materiais: {".py": 86, ".md": 15, ".json": 13, ".yaml": 2, ".toml": 1, ".bat": 1, ".sh": 1, ".txt": 1}
+- Termos-chave do domínio: reason, to_idx, from_idx, https, github, agent, llm, url, python, language, agents, onix, huggingface, license, deepseek
 """
