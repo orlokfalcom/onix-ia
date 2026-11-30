@@ -932,6 +932,36 @@ def executar_rede_100_camadas(
         e_dim = round(min(1.0, e_base * (0.60 + 0.80 * ganhos_10d[k])), 4)
         dim_energies[dcfg["key"]] = e_dim
 
+    # --- Entrelaçamento Quântico-Inspirado 16D (8 Pares de Bell + 4 Clusters GHZ + Grover) ---
+    quantum_metrics: dict[str, Any] = {
+        "entanglement_entropy": 0.0,
+        "phase_coherence": 0.0,
+        "quantum_reasoning_gain": 1.0,
+        "mean_bell_coherence": 0.0,
+    }
+    try:
+        from quantum_entanglement_engine import entrelacar_estado_16d  # type: ignore[import-not-found]
+        q_raw = [dim_energies[str(d["key"])] for d in FLOW_DIMENSIONS]
+        q_res = entrelacar_estado_16d(
+            q_raw,
+            dim_gains_list=ganhos_10d,
+            intensidade_grover=0.22,
+            persistir=False,
+        )
+        if q_res.get("ok"):
+            q_ents = q_res["entangled_energies"]
+            for k, dcfg in enumerate(FLOW_DIMENSIONS):
+                if k < len(q_ents):
+                    dim_energies[str(dcfg["key"])] = round(0.75 * dim_energies[str(dcfg["key"])] + 0.25 * float(q_ents[k]), 4)
+            quantum_metrics = {
+                "entanglement_entropy": q_res["entanglement_entropy"],
+                "phase_coherence": q_res["phase_coherence"],
+                "quantum_reasoning_gain": q_res["quantum_reasoning_gain"],
+                "mean_bell_coherence": q_res["mean_bell_coherence"],
+            }
+    except Exception:
+        pass
+
     pares_sin: list[float] = []
     for a_i in range(num_dims):
         for b_i in range(a_i + 1, num_dims):
@@ -1065,6 +1095,7 @@ def executar_rede_100_camadas(
         "dominant_dimension": dim_dominante,
         "secondary_dimension": dim_secundaria,
         "cross_dimensional_synergy": sinergia_nd,
+        "quantum_entanglement": quantum_metrics,
         "macro_blocks_energy": energias_bloco,
         "top_active_blocks": top_blocos,
         "mean_activation": round(sum(energias_camada) / TOTAL_LAYERS, 4),
