@@ -130,10 +130,10 @@ def gerar_html_mapa_neural(dados: Optional[dict[str, Any]] = None) -> str:
     <button id="btnRot" class="btn ghost active" onclick="toggleRot()">⟳ Rotação 4D: ON</button>
     <button id="btnMode" class="btn ghost" onclick="toggleModo()">◫ Modo: 4D Esfera/Tesseracto</button>
     <select id="selTract" onchange="filtroTrato=this.value">
-      <option value="all">Todos os Tratos (65.536 • 3,93M 10D)</option>
+      <option value="all">Todos os Tratos (65.536 • 6,29M 16D)</option>
       <option value="neuroplasticity_master_tract">Neuroplasticidade Total (B10 ↔ Tudo)</option>
       <option value="tesseract_4d_edge">Tesseracto 4D (W0↔W1↔W2↔W3)</option>
-      <option value="deep_multidim_bridge">Hiper-Pontes 10D Profundas (120)</option>
+      <option value="deep_multidim_bridge">Hiper-Pontes 16D Profundas (160)</option>
       <option value="pfit_frontoparietal">Trato P-FIT Frontoparietal (48 • 4 Fascículos)</option>
       <option value="wiki_associative_bridge">Pontes Wikipedia</option>
       <option value="rich_club_workspace">Rich-Club Global Workspace (120)</option>
@@ -151,7 +151,7 @@ def gerar_html_mapa_neural(dados: Optional[dict[str, Any]] = None) -> str:
       <p id="selDetail">Projeção perspectiva 4D→3D→2D com rotação contínua nos planos XW, YW, XZ e YZ (256 camadas 4×4×4×4).</p>
     </div>
     <div class="card">
-      <h3>Fluxo Decadimensional (10D: D0..D9)</h3>
+      <h3>Cérebro Humano Completo (16D: D0..D15)</h3>
       <div id="dimsList" style="display:flex;flex-direction:column;gap:6px;font-size:11.5px"></div>
     </div>
     <div class="card">
@@ -183,7 +183,7 @@ function renderMeta() {{
   document.getElementById('statsPills').innerHTML =
     `<span class="pill">Camadas: <b>${{s.total_layers||256}} (16 Blocos)</b></span>` +
     `<span class="pill">Sinapses: <b>${{(s.total_synapses||65536).toLocaleString('pt-BR')}} (256×256)</b></span>` +
-    `<span class="pill">Micro-Sinapses 10D: <b>${{(s.total_tensor_synapses_10d||s.total_tensor_synapses_6d||3932160).toLocaleString('pt-BR')}}</b></span>` +
+    `<span class="pill">Micro-Sinapses 16D: <b>${{(s.total_tensor_synapses_10d||s.total_tensor_synapses_6d||6291456).toLocaleString('pt-BR')}}</b></span>` +
     `<span class="pill">Geometria: <b>4D (4×4×4×4)</b></span>` +
     `<span class="pill">Skills: <b>${{s.skills_total||0}}</b></span>` +
     `<span class="pill">Wikipedia: <b>${{s.wiki_articles||0}}</b></span>`;

@@ -48,7 +48,7 @@ _STATE_LOCK = threading.RLock()
 _STATIC_TOPO_CACHE: Optional[tuple[list[dict[str, Any]], list[dict[str, Any]], set[tuple[str, str, str]]]] = None
 
 TOTAL_LAYERS = 256  # Geometria Tesseracto 4D Completo: 4(X) × 4(Y) × 4(Z) × 4(W) = 256 camadas entrelaçadas
-VEC_DIM = 60        # 10 dimensões (D0..D9) × 6 sub-canais = 60D por camada (256×10×6 = 15.360 unidades)
+VEC_DIM = 96        # 16 dimensões cerebrais humanas (D0..D15) × 6 sub-canais = 96D por camada (24.576 unidades)
 
 FLOW_DIMENSIONS: list[dict[str, Any]] = [
     {
@@ -106,17 +106,60 @@ FLOW_DIMENSIONS: list[dict[str, Any]] = [
         "triggers": ("segurança", "seguranca", "owasp", "cve", "ataque", "vulnerabilidade", "firewall", "zero-trust", "imunidade", "criptografia", "malware", "injeção", "defesa"),
     },
     {
-        "id": "D9", "key": "evolucao_quantica", "name": "Evolução Autônoma & Síntese 10D", "color": "#facc15",
+        "id": "D9", "key": "evolucao_quantica", "name": "Evolução Autônoma & Síntese 16D", "color": "#facc15",
+        "brain_region": "Global Workspace & Neuroplasticidade",
         "skill": "d9_autonomous_evolution_10d_engine",
-        "synopsis": "Orquestra auto-evolução contínua, neuroplasticidade BCM/EWC, mielinização P-FIT (48 tratos) e convergência 10D.",
-        "triggers": ("quântica", "quantica", "decadimensional", "10d", "hiperdimensional", "neuroplasticidade", "auto-evolução", "autônoma", "autonoma", "singularidade", "tesseracto", "conectoma", "p-fit", "sinapse"),
+        "synopsis": "Orquestra auto-evolução contínua, neuroplasticidade BCM/EWC, mielinização P-FIT (48 tratos) e convergência cerebral.",
+        "triggers": ("quântica", "quantica", "decadimensional", "10d", "16d", "hiperdimensional", "neuroplasticidade", "auto-evolução", "autônoma", "autonoma", "singularidade", "tesseracto", "conectoma", "p-fit", "sinapse"),
+    },
+    {
+        "id": "D10", "key": "memoria_episodica", "name": "Memória Episódica & Autobiográfica", "color": "#2dd4bf",
+        "brain_region": "Hipocampo & Lobo Temporal Medial",
+        "skill": "d10_episodic_memory_hippocampus_engine",
+        "synopsis": "Recupera episódios vividos, histórico autobiográfico e consolida memórias de longo prazo (hipocampo-neocórtex).",
+        "triggers": ("lembre", "lembrar", "episódica", "episodica", "memória", "memoria", "hipocampo", "autobiográfica", "recordar", "histórico", "sessão", "vivência"),
+    },
+    {
+        "id": "D11", "key": "motora_procedural", "name": "Motora, Coordenação & Ação Procedural", "color": "#fb923c",
+        "brain_region": "Córtex Motor, Cerebelo & Gânglios da Base",
+        "skill": "d11_motor_coordination_cerebellum_engine",
+        "synopsis": "Sequencia ações, ferramentas, comandos e rotinas procedurais com coordenação fina cerebelar e hábitos aprendidos.",
+        "triggers": ("motora", "cerebelo", "coordenação", "coordenacao", "procedural", "hábito", "habito", "automatize", "compile", "instale", "construa", "opere", "ferramenta"),
+    },
+    {
+        "id": "D12", "key": "atencao_saliencia", "name": "Atenção Seletiva, Saliência & Vigília", "color": "#e879f9",
+        "brain_region": "Tálamo, Rede de Saliência & Formação Reticular",
+        "skill": "d12_attention_salience_thalamus_engine",
+        "synopsis": "Filtra ruído, prioriza estímulos salientes, detecta urgência/novidade e sustenta o foco atencional talâmico.",
+        "triggers": ("atenção", "atencao", "foco", "saliência", "saliencia", "tálamo", "talamo", "vigília", "vigilia", "urgente", "prioridade", "alerta", "concentração"),
+    },
+    {
+        "id": "D13", "key": "motivacao_recompensa", "name": "Motivação, Recompensa & Curiosidade", "color": "#4ade80",
+        "brain_region": "Sistema Mesolímbico / Núcleo Accumbens & VTA",
+        "skill": "d13_motivation_reward_dopamine_engine",
+        "synopsis": "Gere dopamina, curiosidade intrínseca, impulso exploratório, metas de longo prazo e aprendizado por reforço.",
+        "triggers": ("motivação", "motivacao", "recompensa", "dopamina", "curiosidade", "explorar", "descobrir", "meta", "objetivo", "conquistar", "persistência", "propósito"),
+    },
+    {
+        "id": "D14", "key": "interocepcao_homeostase", "name": "Interocepção, Homeostase & Autorregulação", "color": "#60a5fa",
+        "brain_region": "Ínsula Posterior, Hipotálamo & Tronco Encefálico",
+        "skill": "d14_interoception_homeostasis_insula_engine",
+        "synopsis": "Monitora sinais vitais internos (CPU, memória, latência, Modo Eco) e regula a homeostase sináptica estável.",
+        "triggers": ("interocepção", "interocepcao", "homeostase", "autorregulação", "equilíbrio", "equilibrio", "ínsula", "insula", "hipotálamo", "estabilidade", "modo eco", "saúde"),
+    },
+    {
+        "id": "D15", "key": "imaginacao_dmn", "name": "Imaginação, Sonho & Simulação DMN", "color": "#c084fc",
+        "brain_region": "Rede de Modo Padrão (DMN • mPFC & Precúneo)",
+        "skill": "d15_imagination_dmn_dream_engine",
+        "synopsis": "Executa ensaio mental, devaneio construtivo, simulação contrafactual ('e se...') e consolidação criativa offline.",
+        "triggers": ("imaginação", "imaginacao", "sonho", "sonhar", "dmn", "devaneio", "contrafactual", "e se", "ensaio mental", "utopia", "visão", "simule", "cenário"),
     },
 ]
 DIM_SLICE = VEC_DIM // len(FLOW_DIMENSIONS)  # 6 sub-canais por dimensão
 
-# Matriz 10×10 base de acoplamento entre dimensões (0.55 diagonal + 9×0.05 off-diagonal = 1.00)
+# Matriz 16×16 base de acoplamento entre dimensões (0.40 diagonal + 15×0.04 off-diagonal = 1.00)
 _CROSS_DIM_MIX: tuple[tuple[float, ...], ...] = tuple(
-    tuple(0.55 if r == c else 0.05 for c in range(len(FLOW_DIMENSIONS)))
+    tuple(0.40 if r == c else 0.04 for c in range(len(FLOW_DIMENSIONS)))
     for r in range(len(FLOW_DIMENSIONS))
 )
 
@@ -144,6 +187,15 @@ DEEP_MULTIDIM_BRIDGES: list[tuple[int, int, int, int]] = [
     (19, 8, 215, 3), (23, 6, 79, 7), (29, 6, 138, 5), (33, 7, 145, 0), (39, 9, 151, 1), (45, 6, 189, 4),
     (51, 7, 201, 6), (57, 9, 211, 8), (63, 7, 223, 0), (69, 6, 233, 5), (75, 7, 237, 6), (81, 8, 239, 3),
     (89, 9, 243, 5), (95, 9, 245, 4), (105, 9, 246, 1), (121, 6, 248, 7), (147, 8, 250, 9), (175, 9, 252, 6),
+    # 40 Hiper-Pontes Cerebrais dedicadas a D10..D15 (Hipocampo, Cerebelo, Tálamo, Dopamina, Ínsula, DMN)
+    (1, 12, 51, 10), (3, 14, 61, 12), (5, 11, 71, 11), (7, 13, 81, 13), (9, 15, 91, 15),
+    (11, 14, 101, 14), (13, 10, 111, 15), (15, 12, 121, 11), (17, 13, 131, 12), (19, 15, 141, 10),
+    (21, 10, 151, 13), (23, 11, 161, 14), (25, 12, 171, 15), (27, 13, 181, 10), (29, 14, 191, 11),
+    (31, 15, 201, 12), (33, 10, 211, 13), (35, 11, 221, 14), (37, 12, 231, 15), (39, 13, 241, 10),
+    (41, 10, 103, 15), (43, 14, 113, 12), (45, 11, 123, 13), (47, 12, 133, 14), (49, 15, 143, 11),
+    (53, 10, 153, 12), (55, 13, 163, 15), (57, 14, 173, 10), (59, 11, 183, 13), (61, 12, 193, 14),
+    (65, 15, 203, 10), (67, 10, 213, 11), (69, 13, 223, 12), (73, 14, 233, 13), (77, 11, 243, 14),
+    (83, 12, 245, 15), (87, 15, 247, 10), (93, 10, 249, 11), (97, 13, 251, 12), (103, 14, 255, 15),
 ]
 
 
@@ -194,6 +246,18 @@ def _calcular_ganhos_6d_por_conteudo(texto: str, sinais: dict[str, Any]) -> list
         ganhos[6] = min(0.90, ganhos[6] + 0.24)
     if sinais.get("evolution_signal") and len(ganhos) > 9:
         ganhos[9] = min(0.92, ganhos[9] + 0.24)
+    if sinais.get("episodic_signal") and len(ganhos) > 10:
+        ganhos[10] = min(0.92, ganhos[10] + 0.26)
+    if sinais.get("motor_signal") and len(ganhos) > 11:
+        ganhos[11] = min(0.92, ganhos[11] + 0.26)
+    if sinais.get("salience_signal") and len(ganhos) > 12:
+        ganhos[12] = min(0.92, ganhos[12] + 0.26)
+    if sinais.get("motivation_signal") and len(ganhos) > 13:
+        ganhos[13] = min(0.92, ganhos[13] + 0.26)
+    if sinais.get("homeostasis_signal") and len(ganhos) > 14:
+        ganhos[14] = min(0.92, ganhos[14] + 0.26)
+    if sinais.get("dmn_signal") and len(ganhos) > 15:
+        ganhos[15] = min(0.92, ganhos[15] + 0.26)
     return [round(g, 4) for g in ganhos]
 
 
@@ -593,9 +657,9 @@ def executar_rede_100_camadas(
         "B16": 0.40,
     }
 
-    # Carrega o Banco de 163.856 Parâmetros Treináveis float32 (neural_param_bank)
+    # Carrega o Banco de 341.696 Parâmetros Treináveis float32 (neural_param_bank 16D)
     param_buf = None
-    param_bin_path = MEMORY_DIR / "neural_10d_params.bin" if state_path == STATE_FILE else state_path.with_suffix(".params.bin")
+    param_bin_path = MEMORY_DIR / "neural_16d_params.bin" if state_path == STATE_FILE else state_path.with_suffix(".params.bin")
     _bank_mod = None
     try:
         skills_dir_s = str(Path(__file__).resolve().parent)
@@ -705,9 +769,9 @@ def executar_rede_100_camadas(
             mean_myel_in /= len(pfit_srcs)
             pfit_gain = max(0.20, min(0.34, 0.22 + 0.08 * (mean_myel_in - 0.8)))
 
-        # Pré-calcula fluxo cross-dimensional 10×10 usando matriz aprendida por camada (25.600 params) + Atenção 10×10
+        # Pré-calcula fluxo cross-dimensional 16×16 usando matriz aprendida por camada + Atenção 16×16
         if param_buf is not None and _bank_mod is not None:
-            _wc_base = _bank_mod.OFF_W_CROSS + (i - 1) * 100
+            _wc_base = _bank_mod.OFF_W_CROSS + (i - 1) * (num_dims * num_dims)
             cross_dim_vals = [
                 sum((0.55 * param_buf[_wc_base + k_d * num_dims + k] + 0.45 * attn_10x10[k_d][k]) * dim_means[k] for k in range(num_dims))
                 for k_d in range(num_dims)
@@ -953,11 +1017,12 @@ def executar_rede_100_camadas(
     trainable_params_total = bank_params_n + scalar_params_n
 
     return {
-        "connectome_model": "Núcleo Decadimensional 10D + Tesseracto 4D (256 Camadas • 65.536 Sinapses • 3.932.160 Micro-Sinapses 10D • P-FIT 48 Tratos • 164.931 Parâmetros Treináveis)",
+        "connectome_model": "Connectoma Cerebral Humano 16D + Tesseracto 4D (256 Camadas • 65.536 Sinapses • 6.291.456 Micro-Sinapses 16D • P-FIT 48 Tratos • 342.771 Parâmetros Treináveis)",
         "layers_traversed": TOTAL_LAYERS,
         "dimensions_count": num_dims,
         "trainable_parameters_count": trainable_params_total,
         "interlaced_synapses": total_sinapses_vivas,
+        "tensor_16d_micro_synapses": total_micro_sinapses_10d,
         "tensor_10d_micro_synapses": total_micro_sinapses_10d,
         "tensor_6d_micro_synapses": total_micro_sinapses_10d,  # retrocompatibilidade
         "structural_backbone_edges": visual_edges_count,
@@ -1016,7 +1081,7 @@ def consolidar_apice_ewc(state_path: Path = STATE_FILE) -> dict[str, Any]:
         if skills_dir_s not in sys.path:
             sys.path.insert(0, skills_dir_s)
         import neural_param_bank as _bm  # type: ignore[import-not-found]
-        p_bin = MEMORY_DIR / "neural_10d_params.bin" if state_path == STATE_FILE else state_path.with_suffix(".params.bin")
+        p_bin = MEMORY_DIR / "neural_16d_params.bin" if state_path == STATE_FILE else state_path.with_suffix(".params.bin")
         p_buf = _bm.carregar_banco(p_bin)
         _bm.ancorar_ewc_banco(p_buf)
         _bm.salvar_banco(p_buf, p_bin)
@@ -1138,38 +1203,38 @@ def aprimorar_ligacoes_com_wikipedia(
 
 
 def self_test() -> bool:
-    """Valida connectoma Decadimensional 10D + Tesseracto 4D + P-FIT (48 tratos / 4 fascículos)."""
+    """Valida Connectoma Cerebral Humano 16D + Tesseracto 4D + P-FIT (48 tratos / 4 fascículos)."""
     import tempfile
     topo = descrever_topologia_100_camadas()
     assert topo["total_layers"] == 256
-    assert topo["dimensions_count"] == 10
+    assert topo["dimensions_count"] == 16
     assert topo["total_synapses"] == 65536
-    assert topo["total_tensor_synapses_10d"] == 3932160
-    assert topo["total_tensor_synapses_6d"] == 3932160
+    assert topo["total_tensor_synapses_10d"] == 6291456
+    assert topo["total_tensor_synapses_6d"] == 6291456
     sb = topo["synapse_breakdown"]
     assert sb["tesseract_4d_edge"] == 192
-    assert sb["deep_multidim_bridge"] == 120
+    assert sb["deep_multidim_bridge"] == 160
     assert sb["pfit_frontoparietal"] == 48
     assert sb["rich_club_workspace"] == 120
     assert sb["neuroplasticity_master_tract"] == 48
     assert len(PFIT_BUNDLES) == 4
     with tempfile.TemporaryDirectory() as td:
-        st_file = Path(td) / "neural_256_10d_test.json"
+        st_file = Path(td) / "neural_256_16d_test.json"
         res = executar_rede_100_camadas(
-            "analise as consequências futuras da computação quântica decadimensional 10D com segurança e voz",
+            "analise as consequências futuras da computação quântica com memória episódica, imaginação e voz",
             state_path=st_file,
         )
         assert res["layers_traversed"] == 256
-        assert res["dimensions_count"] == 10
+        assert res["dimensions_count"] == 16
         assert res["interlaced_synapses"] == 65536
-        assert res["tensor_10d_micro_synapses"] == 3932160
-        assert res["tensor_6d_micro_synapses"] == 3932160
+        assert res["tensor_16d_micro_synapses"] == 6291456
+        assert res["trainable_parameters_count"] == 342771
         assert res["tesseract_4d_edges"] == 192
         assert res["pfit_tracts_count"] == 48
         assert len(res["pfit_bundle_coherence"]) == 4
         assert 0.0 <= res["pfit_integration_score"] <= 1.0
         assert 0.5 <= res["pfit_mean_myelination"] <= 1.8
-        assert len(res["dimension_energies"]) == 10
+        assert len(res["dimension_energies"]) == 16
         assert len(res["tetradimensional_axes"]) == 4
         assert 0.0 <= res["tesseract_4d_coherence"] <= 1.0
     return True

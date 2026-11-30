@@ -34,7 +34,7 @@ if str(SKILLS_DIR) not in sys.path:
     sys.path.insert(0, str(SKILLS_DIR))
 
 _TRIGGER_6D_RE = re.compile(
-    r"\b(an[aá]lise\s*(?:6d|10d)|fluxo\s*(?:6d|10d)|(?:6|10)\s*dimens[oõ]es|multidimensional|decadimensional|sintetize\s+em\s*(?:6d|10d)|vis[aã]o\s*(?:6d|10d)|s[ií]ntese\s*(?:6d|10d))\b",
+    r"\b(an[aá]lise\s*(?:6d|10d|16d)|fluxo\s*(?:6d|10d|16d)|(?:6|10|16)\s*dimens[oõ]es|multidimensional|decadimensional|hexadecadimensional|sintetize\s+em\s*(?:6d|10d|16d)|vis[aã]o\s*(?:6d|10d|16d)|s[ií]ntese\s*(?:6d|10d|16d))\b",
     re.IGNORECASE,
 )
 
@@ -70,6 +70,24 @@ def _analisar_dimensao(dim_key: str, prompt: str, sinais: dict[str, Any]) -> str
         if dim_key == "evolucao_quantica":
             from d9_autonomous_evolution_10d_engine import processar_d9_evolucao_10d  # type: ignore[import-not-found]
             return str(processar_d9_evolucao_10d(p_limpo, sinais=sinais)["summary"])
+        if dim_key == "memoria_episodica":
+            from d10_episodic_memory_hippocampus_engine import processar_d10_memoria_episodica  # type: ignore[import-not-found]
+            return str(processar_d10_memoria_episodica(p_limpo)["summary"])
+        if dim_key == "motora_procedural":
+            from d11_motor_coordination_cerebellum_engine import processar_d11_motora_procedural  # type: ignore[import-not-found]
+            return str(processar_d11_motora_procedural(p_limpo)["summary"])
+        if dim_key == "atencao_saliencia":
+            from d12_attention_salience_thalamus_engine import processar_d12_atencao_saliencia  # type: ignore[import-not-found]
+            return str(processar_d12_atencao_saliencia(p_limpo)["summary"])
+        if dim_key == "motivacao_recompensa":
+            from d13_motivation_reward_dopamine_engine import processar_d13_motivacao_recompensa  # type: ignore[import-not-found]
+            return str(processar_d13_motivacao_recompensa(p_limpo)["summary"])
+        if dim_key == "interocepcao_homeostase":
+            from d14_interoception_homeostasis_insula_engine import processar_d14_interocepcao_homeostase  # type: ignore[import-not-found]
+            return str(processar_d14_interocepcao_homeostase(p_limpo)["summary"])
+        if dim_key == "imaginacao_dmn":
+            from d15_imagination_dmn_dream_engine import processar_d15_imaginacao_dmn  # type: ignore[import-not-found]
+            return str(processar_d15_imaginacao_dmn(p_limpo)["summary"])
         from d5_metacognition_creative_engine import processar_d5_metacognicao  # type: ignore[import-not-found]
         return str(processar_d5_metacognicao(p_limpo)["summary"])
     except Exception:
@@ -153,15 +171,15 @@ def responder_sintese_6d_se_aplicavel(prompt: str, sinais_sensoriais: Optional[d
 
 
 def self_test() -> bool:
-    """Valida a síntese Decadimensional 10D sobre o connectoma 256 camadas / 65.536 sinapses."""
-    res = sintetizar_6d("análise 10d sobre segurança OWASP, lógica causal e futuro da IA local")
+    """Valida a síntese Cerebral Completa 16D sobre o connectoma 256 camadas / 65.536 sinapses."""
+    res = sintetizar_6d("análise 16d sobre segurança OWASP, memória episódica, imaginação e futuro da IA local")
     assert res["ok"] is True
     assert res["connectome_layers"] == 256
     assert res["interlaced_synapses"] == 65536
-    assert res["tensor_10d_micro_synapses"] == 3932160
-    assert len(res["dimensions_ranked"]) == 10
-    txt = responder_sintese_6d_se_aplicavel("faça uma análise 10d de energia renovável e física")
-    assert txt is not None and "Síntese 10D" in txt and "D4" in txt and "D9" in txt
+    assert res["tensor_10d_micro_synapses"] == 6291456
+    assert len(res["dimensions_ranked"]) == 16
+    txt = responder_sintese_6d_se_aplicavel("faça uma análise 16d de energia renovável e física")
+    assert txt is not None and "Síntese 16D" in txt and "D4" in txt and "D15" in txt
     assert responder_sintese_6d_se_aplicavel("bom dia") is None
     return True
 

@@ -36,32 +36,32 @@ from typing import Any
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 MEMORY_DIR = BASE_DIR / "memory"
-PARAM_BIN_FILE = MEMORY_DIR / "neural_10d_params.bin"
+PARAM_BIN_FILE = MEMORY_DIR / "neural_16d_params.bin"
 
-MAGIC = b"ONX10DP1"
+MAGIC = b"ONX16DP2"
 LAYERS = 256
-VEC_DIM = 60
-NUM_DIMS = 10
+VEC_DIM = 96
+NUM_DIMS = 16
 NUM_BLOCKS = 16
 NUM_PFIT = 48
-NUM_DEEP = 120
+NUM_DEEP = 160
 DEEP_SLICE = 6
 
-N_W_CHAN = LAYERS * VEC_DIM                   # 15.360
-N_B_CHAN = LAYERS * VEC_DIM                   # 15.360
-N_BCM_U = LAYERS * VEC_DIM                    # 15.360
-N_EWC_IMP_U = LAYERS * VEC_DIM                # 15.360
-N_EWC_ANC_U = LAYERS * VEC_DIM                # 15.360
-N_W_BLOCK = NUM_BLOCKS * VEC_DIM * VEC_DIM    # 57.600
-N_W_CROSS = LAYERS * NUM_DIMS * NUM_DIMS      # 25.600
-N_W_PFIT = NUM_PFIT * VEC_DIM                 #  2.880
-N_W_DEEP = NUM_DEEP * DEEP_SLICE              #    720
+N_W_CHAN = LAYERS * VEC_DIM                   # 24.576
+N_B_CHAN = LAYERS * VEC_DIM                   # 24.576
+N_BCM_U = LAYERS * VEC_DIM                    # 24.576
+N_EWC_IMP_U = LAYERS * VEC_DIM                # 24.576
+N_EWC_ANC_U = LAYERS * VEC_DIM                # 24.576
+N_W_BLOCK = NUM_BLOCKS * VEC_DIM * VEC_DIM    # 147.456
+N_W_CROSS = LAYERS * NUM_DIMS * NUM_DIMS      # 65.536
+N_W_PFIT = NUM_PFIT * VEC_DIM                 #  4.608
+N_W_DEEP = NUM_DEEP * DEEP_SLICE              #    960
 N_W_STDP = NUM_BLOCKS * NUM_BLOCKS            #    256
 
 TOTAL_BANK_PARAMS = (
     N_W_CHAN + N_B_CHAN + N_BCM_U + N_EWC_IMP_U + N_EWC_ANC_U
     + N_W_BLOCK + N_W_CROSS + N_W_PFIT + N_W_DEEP + N_W_STDP
-)  # 163.856
+)  # 341.696
 
 # Offsets exatos no buffer contínuo float32
 OFF_W_CHAN = 0
@@ -100,13 +100,13 @@ def _inicializar_buffer() -> array.array:
             buf[row_off + ((r + 1) % VEC_DIM)] = 0.075
             buf[row_off + ((r - 1) % VEC_DIM)] = 0.075
 
-    # W_cross_10x10: 0.55 diagonal + 0.05 off-diagonal por camada
+    # W_cross_16x16: 0.40 diagonal + 0.04 off-diagonal por camada (soma 1.00)
     for l_idx in range(LAYERS):
         base = OFF_W_CROSS + l_idx * (NUM_DIMS * NUM_DIMS)
         for r in range(NUM_DIMS):
             row_off = base + r * NUM_DIMS
             for c in range(NUM_DIMS):
-                buf[row_off + c] = 0.55 if r == c else 0.05
+                buf[row_off + c] = 0.40 if r == c else 0.04
 
     # W_pfit_60d ~ 1.0 (mielinização inicial)
     for idx in range(OFF_W_PFIT, OFF_W_PFIT + N_W_PFIT):
@@ -236,12 +236,13 @@ def atualizar_parametros_online(
                     wn = 1.2
                 buf[row_off + c] = wn
 
-    # 3. Atualização das 256 matrizes cross-dim 10×10 (25.600 parâmetros) — passo leve nas 32 camadas-chave
+    # 3. Atualização das 256 matrizes cross-dim 16×16 (65.536 parâmetros) — passo leve nas 32 camadas-chave
     eta_c = eta * 0.35
+    cross_stride = NUM_DIMS * NUM_DIMS
     for l_idx in range(0, LAYERS, 8):
         hv = estados_h[l_idx + 1]
         d_means = [sum(hv[k * 6 : (k + 1) * 6]) / 6.0 for k in range(NUM_DIMS)]
-        base = OFF_W_CROSS + l_idx * 100
+        base = OFF_W_CROSS + l_idx * cross_stride
         for r in range(NUM_DIMS):
             row_off = base + r * NUM_DIMS
             dr = d_means[r]
@@ -299,20 +300,20 @@ def estatisticas_banco(bin_path: Path = PARAM_BIN_FILE) -> dict[str, Any]:
 
 
 def self_test() -> bool:
-    assert TOTAL_BANK_PARAMS == 163856
+    assert TOTAL_BANK_PARAMS == 341696
     with tempfile.TemporaryDirectory() as td:
         p = Path(td) / "params_test.bin"
         buf = carregar_banco(p)
-        assert len(buf) == 163856
+        assert len(buf) == 341696
         out = aplicar_projecao_bloco_60x60(buf, 0, [0.5] * VEC_DIM)
         assert len(out) == VEC_DIM
         anc = ancorar_ewc_banco(buf)
         assert anc["ok"] is True
         salvar_banco(buf, p)
-        assert p.is_file() and p.stat().st_size == 12 + 163856 * 4
+        assert p.is_file() and p.stat().st_size == 12 + 341696 * 4
         _BANK_CACHE.pop(str(p.resolve()), None)
         buf2 = carregar_banco(p)
-        assert len(buf2) == 163856 and abs(buf2[0] - buf[0]) < 1e-6
+        assert len(buf2) == 341696 and abs(buf2[0] - buf[0]) < 1e-6
     return True
 
 

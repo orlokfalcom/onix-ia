@@ -143,12 +143,72 @@ CURRICULO_10D: dict[str, dict[str, Any]] = {
     },
     "D9": {
         "key": "evolucao_quantica",
-        "name": "Evolução Autônoma & Síntese 10D",
+        "name": "Evolução Autônoma & Síntese 16D",
         "signals": {"wiki_hits": 2, "evolution_signal": True},
         "prompts": [
             "orquestre auto-evolução contínua com neuroplasticidade BCM/EWC e mielinização P-FIT 48 tratos",
-            "execute síntese decadimensional 10D integrando o Tesseracto 4D e o conectoma de 256 camadas",
-            "calibre a convergência hiperdimensional 10D entre todos os 16 macro-blocos da ONIX",
+            "execute síntese cerebral 16D integrando o Tesseracto 4D e o conectoma de 256 camadas",
+            "calibre a convergência hiperdimensional 16D entre todos os 16 macro-blocos da ONIX",
+        ],
+    },
+    "D10": {
+        "key": "memoria_episodica",
+        "name": "Memória Episódica & Autobiográfica",
+        "signals": {"episodic_signal": True},
+        "prompts": [
+            "lembre episódios vividos no hipocampo e consolide a memória autobiográfica de longo prazo",
+            "recupere o histórico de sessões anteriores e indexe novas associações episódicas",
+            "integre recordações episódicas com o conhecimento semântico consolidado",
+        ],
+    },
+    "D11": {
+        "key": "motora_procedural",
+        "name": "Motora, Coordenação & Ação Procedural",
+        "signals": {"motor_signal": True},
+        "prompts": [
+            "execute e coordene uma sequência procedural precisa com feedback fino cerebelar",
+            "automatize ferramentas, compile pipelines e consolide hábitos procedurais confiáveis",
+            "orquestre ações sequenciais complexas com controle motor e verificação passo a passo",
+        ],
+    },
+    "D12": {
+        "key": "atencao_saliencia",
+        "name": "Atenção Seletiva, Saliência & Vigília",
+        "signals": {"salience_signal": True},
+        "prompts": [
+            "prioridade urgente: mantenha foco seletivo talâmico, filtre ruído e destaque saliência",
+            "detecte novidade crítica e alterne contexto atencional com vigília sustentada",
+            "concentre recursos cognitivos nos sinais mais relevantes sob alta carga informacional",
+        ],
+    },
+    "D13": {
+        "key": "motivacao_recompensa",
+        "name": "Motivação, Recompensa & Curiosidade",
+        "signals": {"motivation_signal": True},
+        "prompts": [
+            "explore novas descobertas com curiosidade intrínseca e propósito dopaminérgico",
+            "defina metas ambiciosas e otimize o balanço esforço-recompensa com persistência",
+            "transforme curiosidade exploratória em aprendizado contínuo orientado a objetivos",
+        ],
+    },
+    "D14": {
+        "key": "interocepcao_homeostase",
+        "name": "Interocepção, Homeostase & Autorregulação",
+        "signals": {"homeostasis_signal": True},
+        "prompts": [
+            "monitore interocepção interna, equilíbrio energético, Modo Eco e homeostase sináptica",
+            "regule a estabilidade operacional na ínsula e hipotálamo evitando saturação de CPU",
+            "mantenha autorregulação saudável do organismo digital em operação contínua",
+        ],
+    },
+    "D15": {
+        "key": "imaginacao_dmn",
+        "name": "Imaginação, Sonho & Simulação DMN",
+        "signals": {"dmn_signal": True},
+        "prompts": [
+            "imagine cenários futuros alternativos e simule hipóteses contrafactuais na Rede de Modo Padrão",
+            "realize ensaio mental criativo e consolidação associativa em modo sonho offline",
+            "explore visões utópicas e contrafactuais ('e se...') para antecipar grandes inovações",
         ],
     },
 }
@@ -195,6 +255,24 @@ def _executar_motor_dimensao(dim_id: str, prompt: str, sinais: dict[str, Any]) -
         if dim_id == "D9":
             from d9_autonomous_evolution_10d_engine import processar_d9_evolucao_10d  # type: ignore[import-not-found]
             return processar_d9_evolucao_10d(prompt, sinais=sinais)
+        if dim_id == "D10":
+            from d10_episodic_memory_hippocampus_engine import processar_d10_memoria_episodica  # type: ignore[import-not-found]
+            return processar_d10_memoria_episodica(prompt)
+        if dim_id == "D11":
+            from d11_motor_coordination_cerebellum_engine import processar_d11_motora_procedural  # type: ignore[import-not-found]
+            return processar_d11_motora_procedural(prompt)
+        if dim_id == "D12":
+            from d12_attention_salience_thalamus_engine import processar_d12_atencao_saliencia  # type: ignore[import-not-found]
+            return processar_d12_atencao_saliencia(prompt)
+        if dim_id == "D13":
+            from d13_motivation_reward_dopamine_engine import processar_d13_motivacao_recompensa  # type: ignore[import-not-found]
+            return processar_d13_motivacao_recompensa(prompt)
+        if dim_id == "D14":
+            from d14_interoception_homeostasis_insula_engine import processar_d14_interocepcao_homeostase  # type: ignore[import-not-found]
+            return processar_d14_interocepcao_homeostase(prompt)
+        if dim_id == "D15":
+            from d15_imagination_dmn_dream_engine import processar_d15_imaginacao_dmn  # type: ignore[import-not-found]
+            return processar_d15_imaginacao_dmn(prompt)
     except Exception as exc:
         return {"ok": False, "dimension": dim_id, "error": str(exc), "summary": ""}
     return {"ok": False, "dimension": dim_id, "error": "dimensao_desconhecida", "summary": ""}
@@ -344,7 +422,7 @@ def treinar_decadimensional(
     )
 
     relatorio = {
-        "ok": motores_ok == 10,
+        "ok": motores_ok == len(CURRICULO_10D),
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "mode": "quick_10d" if modo_rapido else f"full_10d_epochs_{n_epocas}",
         "dimensions_trained": len(dim_metrics),
@@ -447,10 +525,10 @@ def self_test() -> bool:
             gravar_dataset=True,
         )
         assert rep["ok"] is True
-        assert rep["dimensions_trained"] == 10
-        assert rep["engines_healthy"] == 10
+        assert rep["dimensions_trained"] == 16
+        assert rep["engines_healthy"] == 16
         assert len(rep["adaptive_boosted_dimensions"]) == 3
-        assert rep["after_training"]["tensor_10d_micro_synapses"] == 3932160
+        assert rep["after_training"]["tensor_10d_micro_synapses"] == 6291456
         assert (td_p / "dataset_10d.jsonl").is_file()
     return True
 
