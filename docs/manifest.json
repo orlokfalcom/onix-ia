@@ -1,8 +1,8 @@
 {
-  "name": "ONIX — IA Autônoma Local-First",
-  "short_name": "ONIX",
+  "name": "ONIX v4.0 — IA Autônoma Decadimensional (10D)",
+  "short_name": "ONIX 10D",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#070b14",
-  "theme_color": "#3b82f6"
+  "background_color": "#050914",
+  "theme_color": "#38bdf8"
 }

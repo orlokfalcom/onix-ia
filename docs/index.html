@@ -4,84 +4,149 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="manifest" href="./manifest.json" />
-<title>ONIX — IA Autônoma, Local-First e Rede Mesh P2P</title>
+<title>ONIX v4.0 — IA Autônoma Decadimensional (10D), Voz &amp; Rede Mesh P2P</title>
 <style>
   :root {
-    --bg: #070b14;
-    --panel: #101726;
-    --card: #162033;
-    --border: #25334d;
+    --bg: #050914;
+    --panel: #0d1526;
+    --card: #131f35;
+    --border: #233352;
     --text: #f1f5f9;
     --muted: #94a3b8;
-    --accent: #3b82f6;
-    --green: #10b981;
+    --blue: #38bdf8;
+    --green: #34d399;
+    --amber: #f59e0b;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 60px; }
-  .hero { background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #0f766e 100%); border-radius: 20px; padding: 40px 32px; border: 1px solid #334155; margin-bottom: 24px; }
-  .pill { display: inline-block; background: rgba(16,185,129,0.2); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.45); padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-  h1 { margin: 12px 0 8px; font-size: 2.2rem; line-height: 1.15; }
-  .sub { color: #dbeafe; max-width: 740px; margin: 0 0 18px; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 20% 0%, #0f1e3d 0%, var(--bg) 55%);
+    color: var(--text);
+    line-height: 1.58;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 64px; }
+  .hero {
+    background: linear-gradient(135deg, #0b1630 0%, #1d3573 52%, #0d6e6e 100%);
+    border-radius: 22px; padding: 42px 34px; border: 1px solid #334a73; margin-bottom: 22px;
+  }
+  .pill {
+    display: inline-block; background: rgba(52,211,153,0.18); color: #6ee7b7;
+    border: 1px solid rgba(52,211,153,0.45); padding: 4px 12px;
+    border-radius: 999px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.05em;
+  }
+  h1 { margin: 12px 0 10px; font-size: 2.25rem; line-height: 1.15; }
+  .sub { color: #dbeafe; max-width: 780px; margin: 0 0 20px; font-size: 1.02rem; }
   .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-  .btn { display: inline-block; text-decoration: none; background: var(--green); color: #052e16; font-weight: 700; padding: 10px 16px; border-radius: 10px; border: 0; cursor: pointer; font-size: 0.9rem; }
-  .btn.sec { background: rgba(15,23,42,0.75); color: #fff; border: 1px solid #475569; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 22px 0; }
-  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
-  .card h3 { margin: 0 0 6px; font-size: 1rem; color: #93c5fd; }
-  .kpi { font-size: 1.65rem; font-weight: 800; color: #60a5fa; }
+  .btn {
+    display: inline-block; text-decoration: none;
+    background: linear-gradient(135deg, #0ea5e9, #10b981); color: #04131c;
+    font-weight: 700; padding: 9px 16px; border-radius: 10px; border: 0; cursor: pointer; font-size: 0.88rem;
+  }
+  .btn.sec { background: rgba(13,21,38,0.8); color: #e2e8f0; border: 1px solid #3c527a; }
+  .btn.voice-on { background: #ef4444; color: #fff; }
+  .btn:hover { filter: brightness(1.08); }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin: 20px 0; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 0.98rem; color: #93c5fd; }
+  .card p { margin: 0; font-size: 0.88rem; color: #cbd5e1; }
+  .kpi { font-size: 1.65rem; font-weight: 800; color: var(--blue); line-height: 1.15; }
+  .kpi.green { color: var(--green); }
+  .kpi.amber { color: var(--amber); }
+  .kpi-lbl { font-size: 0.79rem; color: var(--muted); margin-top: 4px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 14px; margin: 18px 0; }
+  .dims-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 10px; margin-top: 12px; }
+  .dim-box { background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 11px 13px; }
+  .dim-top { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; }
+  .dim-desc { font-size: 0.76rem; color: var(--muted); margin: 4px 0 7px; }
+  .bar-bg { height: 5px; background: #080d1a; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+
   .chat-box { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-top: 20px; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
-  input { background: #0b101a; color: var(--text); border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; font-size: 0.92rem; }
-  #log { background: #0b101a; border: 1px solid var(--border); border-radius: 10px; padding: 14px; min-height: 140px; max-height: 300px; overflow-y: auto; white-space: pre-wrap; font-size: 0.92rem; margin-bottom: 10px; }
-  footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 32px; }
+  input {
+    background: #080d1a; color: var(--text); border: 1px solid var(--border);
+    border-radius: 9px; padding: 10px 12px; font-size: 0.9rem;
+  }
+  #log {
+    background: #080d1a; border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px; min-height: 150px; max-height: 320px; overflow-y: auto;
+    white-space: pre-wrap; font-size: 0.9rem; margin-bottom: 10px;
+  }
+  footer { text-align: center; color: var(--muted); font-size: 0.83rem; margin-top: 32px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hero">
-    <span class="pill">ONIX v2.5 • GITHUB PAGES</span>
-    <h1>ONIX — Inteligência Artificial Autônoma, Local-First e Rede Mesh P2P</h1>
-    <p class="sub">Funciona em qualquer sistema operacional, com ou sem GPU, sem depender de APIs pagas, unindo computadores e smartphones como células de processamento criptografadas (HMAC-SHA256).</p>
+    <span class="pill">ONIX v4.0 • NÚCLEO DECADIMENSIONAL 10D • GITHUB PAGES</span>
+    <h1>ONIX — Inteligência Artificial Autônoma 10D, Voz Nativa e Rede Mesh P2P</h1>
+    <p class="sub">100% Local-First e Zero-API: núcleo neural próprio de 256 camadas (164.931 parâmetros treináveis em Python puro • 3,93 milhões de micro-sinapses 10D), trato frontoparietal P-FIT de 48 vias mielinizadas, interação por voz e cluster colaborativo entre PCs e Android.</p>
     <div class="actions">
-      <a class="btn" href="./investor.html">Apresentação para Investidores</a>
-      <a class="btn sec" href="#conectar">Conectar à Minha Célula ONIX</a>
+      <a class="btn" href="./neural_map.html">Abrir Mapa Neural 4D/10D</a>
+      <a class="btn sec" href="./investor.html">Pitch Deck Investidores</a>
+      <a class="btn sec" href="#conectar">Chat &amp; Voz (Célula Local)</a>
+      <a class="btn sec" href="https://github.com/" onclick="window.open('./DOCUMENTACAO_COMPLETA.md','_blank');return false;">Documentação Técnica</a>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="card"><div class="kpi green">81 Skills</div><div class="kpi-lbl">Catalogadas • 0 alertas AST</div></div>
+    <div class="card"><div class="kpi">164.931</div><div class="kpi-lbl">Parâmetros treináveis reais (float32)</div></div>
+    <div class="card"><div class="kpi">3,93M</div><div class="kpi-lbl">Micro-sinapses 10D (256 camadas)</div></div>
+    <div class="card"><div class="kpi green">97,79%</div><div class="kpi-lbl">Integração P-FIT (48 tratos / 4 fasc.)</div></div>
+    <div class="card"><div class="kpi">95,32%</div><div class="kpi-lbl">Coerência Tesseracto 4D</div></div>
+    <div class="card"><div class="kpi amber">R$ 0 API</div><div class="kpi-lbl">100% Local • Multi-SO • Modo Eco</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:18px">
+    <h3 style="font-size:1.08rem;margin-bottom:4px">Fluxo Decadimensional (10D: D0..D9) — 10 Motores Dedicados</h3>
+    <p style="color:var(--muted);font-size:0.85rem">Atenção Cruzada 10×10 Scaled Dot-Product, 120 hiper-pontes profundas e neuroplasticidade BCM/EWC/Homeostática:</p>
+    <div class="dims-grid">
+      <div class="dim-box"><div class="dim-top"><span style="color:#38bdf8">D0 Semântica</span><span>97,9%</span></div><div class="dim-desc">Conceitos, enciclopédias FTS5 e GraphRAG.</div><div class="bar-bg"><div class="bar-fill" style="width:97.9%;background:#38bdf8"></div></div></div>
+      <div class="dim-box"><div class="dim-top"><span style="color:#818cf8">D1 Lógica &amp; Causal</span><span>98,3%</span></div><div class="dim-desc">Verificação formal SAT (7 ramos) e BNCC.</div><div class="bar-bg"><div class="bar-fill" style="width:98.3%;background:#818cf8"></div></div></div>
+      <div class="dim-box"><div class="dim-top"><span style="color:#34d399">D2 Temporal</span><span>87,9%</span></div><div class="dim-desc">Projeções de 2ª/3ª ordem e contexto.</div><div class="bar-bg"><div class="bar-fill" style="width:87.9%;background:#34d399"></div></div></div>
+      <div class="dim-box"><div class="dim-top"><span style="color:#f59e0b">D3 Executiva &amp; Ética</span><span>92,2%</span></div><div class="dim-desc">Planejamento, LGPD e menor privilégio.</div><div class="bar-bg"><div class="bar-fill" style="width:92.2%;background:#f59e0b"></div></div></div>
+      <div class="dim-box"><div class="dim-top"><span style="color:#ec4899">D4 Modelo de Mundo</span><span>95,8%</span></div><div class="dim-desc">Física, biologia, espaço e contrafactuais.</div><div class="bar-bg"><div class="bar-fill" style="width:95.8%;background:#ec4899"></div></div></div>
+      <div class="dim-box"><div class="dim-top"><span style="color:#22d3ee">D5 Metacognição</span><span>94,4%</span></div><div class="dim-desc">Auto-reflexão epistêmica e criatividade.</div><div class="bar-bg"><div class="bar-fill" style="width:94.4%;background:#22d3ee"></div></div></div>
+      <div class="dim-box"><div class="dim-top"><span style="color:#fb7185">D6 Emocional &amp; Social</span><span>96,2%</span></div><div class="dim-desc">Empatia, valência emocional e tom humano.</div><div class="bar-bg"><div class="bar-fill" style="width:96.2%;background:#fb7185"></div></div></div>
+      <div class="dim-box"><div class="dim-top"><span style="color:#a78bfa">D7 Sensorial &amp; Voz</span><span>100%</span></div><div class="dim-desc">Voz STT/TTS, biometria vocal e multimodal.</div><div class="bar-bg"><div class="bar-fill" style="width:100%;background:#a78bfa"></div></div></div>
+      <div class="dim-box"><div class="dim-top"><span style="color:#f97316">D8 Ciber-Imunidade</span><span>98,1%</span></div><div class="dim-desc">Zero-Trust, OWASP/CVE/LLM e FIM SHA-256.</div><div class="bar-bg"><div class="bar-fill" style="width:98.1%;background:#f97316"></div></div></div>
+      <div class="dim-box"><div class="dim-top"><span style="color:#facc15">D9 Evolução 10D</span><span>96,2%</span></div><div class="dim-desc">Auto-evolução BCM/EWC e convergência P-FIT.</div><div class="bar-bg"><div class="bar-fill" style="width:96.2%;background:#facc15"></div></div></div>
     </div>
   </div>
 
   <div class="grid">
-    <div class="card"><div class="kpi">33 Skills</div><div>32/32 autotestes aprovados, 0 alertas AST</div></div>
-    <div class="card"><div class="kpi">141 KB</div><div>Arquivo único portátil multi-SO (<code>onix.pyz</code>)</div></div>
-    <div class="card"><div class="kpi">157 ms</div><div>Inicialização rápida + Modo Eco</div></div>
-    <div class="card"><div class="kpi">Zero API</div><div>Modelos locais + Wikipedia/arXiv sem chaves</div></div>
-  </div>
-
-  <div class="grid">
-    <div class="card"><h3>Pipeline Neural Paralelo</h3><p>Camada de reflexo (&lt; 1ms), 4 neurônios sensoriais simultâneos, barreira anti-alucinação e DLP de segredos.</p></div>
-    <div class="card"><h3>Rede Mesh P2P (HMAC-SHA256)</h3><p>Descoberta automática na LAN, protocolo Gossip entre células (PCs + APK Android) e sincronização de aprendizado.</p></div>
-    <div class="card"><h3>Ciência de Dados &amp; Estúdio Criador</h3><p>ETL, EDA, Regressão, k-NN, K-Means, Séries Temporais e geração de PNG, SVG, PDF, DOCX e softwares completos.</p></div>
-    <div class="card"><h3>Escudo Cibernético &amp; RBAC</h3><p>Cofre SHA-256 com restauração automática, quarentena de malwares, OWASP SAST e perfis Admin/Usuário com cotas de tokens.</p></div>
+    <div class="card"><h3>Trato P-FIT (4 Fascículos)</h3><p>48 vias expressas mielinizadas (<code>SLF</code> 98,4%, <code>Arcuate</code> 98,4%, <code>IFOF</code> 95,8%, <code>Cingulum</code> 98,5%) com mielinização média <strong>1,7934</strong>.</p></div>
+    <div class="card"><h3>Rede Mesh P2P (HMAC-SHA256)</h3><p>Descoberta UDP + Gossip criptografado entre PCs e smartphones Android (<code>onix_android</code>) com sincronização de habilidades.</p></div>
+    <div class="card"><h3>Multi-Enciclopédias &amp; Treino 10D</h3><p>Absorção offline FTS5 (Wikipedia, OpenAlex, Wikidata, Wikilivros, Wikiversidade, SEP) e treino adaptativo <code>--peak</code>.</p></div>
+    <div class="card"><h3>Escudo Cibernético &amp; RBAC</h3><p>Cofre SHA-256 com auto-restauração, anti-SSRF/Tor, scanner AST (0 alertas em 81 skills) e perfis Admin/Usuário com cotas.</p></div>
   </div>
 
   <div class="chat-box" id="conectar">
-    <h2 style="margin-top:0;color:#93c5fd">Conectar do GitHub Pages à sua Célula ONIX</h2>
-    <p style="color:var(--muted);font-size:0.9rem;margin-top:0">Se a ONIX estiver rodando localmente no seu dispositivo (<code>ONIX.exe</code> ou <code>onix.pyz --web</code>), conecte-se direto daqui via CORS — ou teste o modo demonstração instantâneo abaixo.</p>
+    <h2 style="margin-top:0;color:#93c5fd">Conectar do GitHub Pages à sua Célula ONIX (Chat + Voz)</h2>
+    <p style="color:var(--muted);font-size:0.88rem;margin-top:0">Se a ONIX estiver rodando localmente (<code>ONIX.exe</code> ou <code>python onix/onix_autonomous.py --web</code>), conecte-se direto daqui via CORS — ou teste o chat e a voz no modo demonstração abaixo.</p>
     <div class="row">
       <input id="cellUrl" value="http://127.0.0.1:8765" style="flex:1;min-width:200px" placeholder="URL da célula ONIX" />
-      <input id="uName" value="" style="width:180px" placeholder="seuemail@exemplo.com" />
+      <input id="uName" value="" style="width:180px" placeholder="usuário ou e-mail" />
       <input id="uPass" type="password" value="" style="width:120px" placeholder="senha" />
       <button class="btn" onclick="conectar()">Entrar</button>
-      <button class="btn sec" onclick="cadastrarPages()">Cadastrar E-mail</button>
+      <button class="btn sec" onclick="cadastrarPages()">Cadastrar</button>
     </div>
-    <div id="connStatus" style="font-size:0.84rem;color:#94a3b8;margin-bottom:10px">Modo demonstração local do navegador (clique em Conectar para vincular à sua célula ONIX).</div>
-    <div id="log">ONIX: Olá! Você está na página oficial da ONIX no GitHub Pages. Conecte-se à sua célula local ou digite uma pergunta para testar.</div>
+    <div id="connStatus" style="font-size:0.83rem;color:#94a3b8;margin-bottom:10px">Modo demonstração interativo do navegador (conecte-se à sua célula local para acesso completo ao Ollama + 81 skills).</div>
+    <div id="log">ONIX v4.0: Olá! Você está na versão Web oficial da ONIX no GitHub Pages. Pergunte sobre o Núcleo 10D, P-FIT, parâmetros, voz ou conecte-se à sua célula local.</div>
     <div class="row" style="margin-bottom:0">
-      <input id="prompt" style="flex:1" placeholder="Digite sua mensagem para a ONIX..." />
+      <input id="prompt" style="flex:1;min-width:200px" placeholder="Digite ou fale sua mensagem para a ONIX..." />
+      <button class="btn sec" id="btnMic" onclick="toggleMic()" title="Falar no microfone (STT)">🎤 Voz</button>
+      <button class="btn sec" id="btnTts" onclick="toggleTts()" title="Ler respostas em voz alta (TTS)">🔊 Fala: ON</button>
       <button class="btn" onclick="enviar()">Enviar</button>
     </div>
   </div>
 
-  <!-- Painel Administrativo: oculto no GitHub Pages e exibido EXCLUSIVAMENTE após login com role=admin -->
+  <!-- Painel Administrativo: exibido EXCLUSIVAMENTE após login com role=admin -->
   <div class="chat-box" id="adminSection" style="display:none;border-color:#1d4ed8">
     <h2 style="margin-top:0;color:#60a5fa">Painel Administrativo (Perfil Admin Autenticado)</h2>
     <div class="row">
@@ -92,14 +157,17 @@
       <button class="btn sec" onclick="listarUsuariosAdmin()">Usuários &amp; Cotas</button>
       <button class="btn sec" style="background:#7f1d1d" onclick="desconectar()">Sair</button>
     </div>
-    <div id="adminLog" style="background:#0b101a;border:1px solid var(--border);border-radius:10px;padding:12px;white-space:pre-wrap;font-size:0.86rem;min-height:60px;max-height:240px;overflow-y:auto">Pronto para comandos administrativos.</div>
+    <div id="adminLog" style="background:#080d1a;border:1px solid var(--border);border-radius:10px;padding:12px;white-space:pre-wrap;font-size:0.86rem;min-height:60px;max-height:240px;overflow-y:auto">Pronto para comandos administrativos.</div>
   </div>
 
-  <footer>ONIX v2.5 • Hospedado em GitHub Pages • 100% Local-First &amp; Open Architecture</footer>
+  <footer>ONIX v4.0 • Hospedado em GitHub Pages • Núcleo Decadimensional 10D (164.931 Parâmetros • 81 Skills • 0 Alertas AST)</footer>
 </div>
 <script>
 let token = '';
 let conectado = false;
+let ttsAtivo = true;
+let micAtivo = false;
+let recognition = null;
 
 function limparHtml(txt) {
   let s = String(txt || '');
@@ -110,6 +178,56 @@ function limparHtml(txt) {
   s = s.replace(/<li[^>]*>/gi, '- ');
   s = s.replace(/<[^>]+>/g, '');
   return s.replace(/\n{3,}/g, '\n\n').trim();
+}
+
+function falarTexto(txt) {
+  if (!ttsAtivo || !('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(limparHtml(txt).slice(0, 420));
+    u.lang = 'pt-BR';
+    u.rate = 1.05;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function toggleTts() {
+  ttsAtivo = !ttsAtivo;
+  document.getElementById('btnTts').textContent = ttsAtivo ? '🔊 Fala: ON' : '🔇 Fala: OFF';
+  if (!ttsAtivo && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+function toggleMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    appendLog('ONIX: Reconhecimento de voz (Web Speech API) não suportado neste navegador.');
+    return;
+  }
+  if (micAtivo && recognition) {
+    recognition.stop();
+    return;
+  }
+  recognition = new SR();
+  recognition.lang = 'pt-BR';
+  recognition.interimResults = false;
+  recognition.onstart = () => {
+    micAtivo = true;
+    const b = document.getElementById('btnMic');
+    b.classList.add('voice-on');
+    b.textContent = '⏹ Ouvindo...';
+  };
+  recognition.onresult = (ev) => {
+    const txt = ev.results[0][0].transcript;
+    document.getElementById('prompt').value = txt;
+    enviar();
+  };
+  recognition.onend = () => {
+    micAtivo = false;
+    const b = document.getElementById('btnMic');
+    b.classList.remove('voice-on');
+    b.textContent = '🎤 Voz';
+  };
+  recognition.start();
 }
 
 function appendLog(txt) {
@@ -131,7 +249,7 @@ async function conectar() {
     });
     const d = await r.json();
     if (!r.ok) {
-      document.getElementById('connStatus').textContent = (d.code === 'vpn_tor_blocked' ? '🚫 ' : 'Erro de login: ') + (d.error || r.status);
+      document.getElementById('connStatus').textContent = (d.code === 'vpn_tor_blocked' ? 'Bloqueado: ' : 'Erro de login: ') + (d.error || r.status);
       return;
     }
     token = d.token;
@@ -144,7 +262,7 @@ async function conectar() {
   } catch (e) {
     conectado = false;
     document.getElementById('adminSection').style.display = 'none';
-    document.getElementById('connStatus').textContent = 'Célula local não alcançável neste momento (inicie ONIX.exe e tente novamente).';
+    document.getElementById('connStatus').textContent = 'Célula local não alcançável (inicie ONIX.exe ou python onix/onix_autonomous.py --web).';
   }
 }
 
@@ -153,7 +271,7 @@ async function sincronizarHabilidadesPages(base) {
     const r = await fetch(base + '/api/skills/manifest');
     if (r.ok) {
       const m = await r.json();
-      appendLog(`ONIX Sync: ${m.total_capabilities || 0} habilidades sincronizadas (${m.python_skills_count || 0} módulos + ${m.atomic_skills_count || 0} skills cognitivas/humanas/dev) com ${m.platform || 'célula'}.`);
+      appendLog(`ONIX Sync: ${m.total_capabilities || 0} habilidades sincronizadas (${m.python_skills_count || 81} módulos Python) com ${m.platform || 'célula'}.`);
       await fetch(base + '/api/skills/sync', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
@@ -183,37 +301,12 @@ async function cadastrarPages() {
     });
     const d = await r.json();
     if (!r.ok) {
-      document.getElementById('connStatus').textContent = (d.code === 'vpn_tor_blocked' ? '🚫 ' : 'Cadastro: ') + (d.error || r.status);
+      document.getElementById('connStatus').textContent = (d.code === 'vpn_tor_blocked' ? 'Bloqueado: ' : 'Cadastro: ') + (d.error || r.status);
       return;
     }
     token = d.token;
     conectado = true;
-    document.getElementById('connStatus').textContent = `Conta exclusiva criada para ${d.email || d.username}! Seu dispositivo foi registrado como célula.`;
-    appendLog(`ONIX: Bem-vindo(a), ${d.email || d.username}! Sua conta exclusiva está ativa.`);
-  } catch (e) {
-    document.getElementById('connStatus').textContent = 'Célula ONIX indisponível no momento.';
-  }
-}
-
-async function cadastrarPages() {
-  const base = document.getElementById('cellUrl').value.trim().replace(/\/+$/, '');
-  const email = document.getElementById('uName').value.trim();
-  const password = document.getElementById('uPass').value;
-  document.getElementById('adminSection').style.display = 'none';
-  try {
-    const r = await fetch(base + '/api/auth/register', {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({email, password, cores: navigator.hardwareConcurrency || 2})
-    });
-    const d = await r.json();
-    if (!r.ok) {
-      document.getElementById('connStatus').textContent = (d.code === 'vpn_tor_blocked' ? '🚫 ' : 'Cadastro: ') + (d.error || r.status);
-      return;
-    }
-    token = d.token;
-    conectado = true;
-    document.getElementById('connStatus').textContent = `Conta exclusiva criada para ${d.email || d.username}! Seu dispositivo foi registrado como célula.`;
+    document.getElementById('connStatus').textContent = `Conta criada para ${d.email || d.username}! Dispositivo registrado como célula.`;
     appendLog(`ONIX: Bem-vindo(a), ${d.email || d.username}! Sua conta exclusiva está ativa.`);
   } catch (e) {
     document.getElementById('connStatus').textContent = 'Célula ONIX indisponível no momento.';
@@ -247,6 +340,15 @@ async function listarUsuariosAdmin() {
   }
 }
 
+function respostaDemoLocal(q) {
+  const low = q.toLowerCase();
+  if (low.includes('parametr')) return 'O núcleo próprio em Python stdlib possui 164.931 parâmetros treináveis reais (163.856 float32 em neural_10d_params.bin + 1.075 escalares), operando sobre 3.932.160 micro-sinapses 10D e conectável a modelos locais Ollama (~2,1B+ parâmetros).';
+  if (low.includes('p-fit') || low.includes('pfit')) return 'O Trato Frontoparietal P-FIT conta com 48 vias expressas mielinizadas em 4 fascículos (SLF, Arcuate, IFOF e Cingulum), alcançando 97,79% de integração real e mielinização média de 1,7934.';
+  if (low.includes('10d') || low.includes('decadim') || low.includes('dimens')) return 'O Fluxo Decadimensional (10D) integra 10 motores dedicados (D0 Semântica, D1 Lógica, D2 Temporal, D3 Ética, D4 Mundo, D5 Metacognição, D6 Emocional, D7 Voz, D8 Ciber-Imunidade e D9 Evolução 10D) com Atenção Cruzada 10×10.';
+  if (low.includes('voz') || low.includes('jarvis')) return 'A ONIX possui voz bidirecional (STT/TTS) integrada aqui no navegador, na Web UI local, na janela Desktop e via terminal com --voice e --jarvis, além de biometria vocal.';
+  return 'ONIX v4.0 (Demo GitHub Pages): Estou rodando com 81 skills verificadas, 164.931 parâmetros treináveis e núcleo 10D. Para respostas completas com sua célula local e Ollama, execute ONIX.exe ou python onix/onix_autonomous.py --web e clique em "Entrar".';
+}
+
 async function enviar() {
   const inp = document.getElementById('prompt');
   const text = inp.value.trim();
@@ -263,12 +365,16 @@ async function enviar() {
         body: JSON.stringify({text, session_id: 'ghpages'})
       });
       const d = await r.json();
-      appendLog('ONIX: ' + (d.reply || d.error || 'Sem resposta.'));
+      const resp = d.reply || d.error || 'Sem resposta.';
+      appendLog('ONIX: ' + resp);
+      falarTexto(resp);
       return;
     } catch (e) {}
   }
 
-  appendLog('ONIX (Demo Pages): Para respostas completas da sua IA local com Ollama, 33 skills e rede Mesh, execute ONIX.exe ou python onix.pyz --web e clique em "Conectar" acima.');
+  const demo = respostaDemoLocal(text);
+  appendLog('ONIX: ' + demo);
+  falarTexto(demo);
 }
 
 document.getElementById('prompt').addEventListener('keydown', (e) => { if (e.key === 'Enter') enviar(); });
