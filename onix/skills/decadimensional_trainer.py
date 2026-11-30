@@ -382,6 +382,58 @@ def treinar_decadimensional(
     return relatorio
 
 
+def treinar_ate_apice(
+    max_rodadas: int = 4,
+    state_path: Optional[Path] = None,
+) -> dict[str, Any]:
+    """
+    Treina iterativamente com parada antecipada até atingir o ápice de eficiência:
+      - Integração P-FIT >= 0.975
+      - Coerência Tesseracto 4D >= 0.945
+      - Energia Média 10D >= 0.88
+      - Mielinização Média P-FIT >= 1.75
+    Ao convergir, ancora os pesos ótimos via EWC (`consolidar_apice_ewc`).
+    """
+    t0 = time.perf_counter()
+    from interlaced_neural_core import STATE_FILE, consolidar_apice_ewc  # type: ignore[import-not-found]
+
+    st_target = state_path if state_path is not None else STATE_FILE
+    historico: list[dict[str, Any]] = []
+    ultimo: dict[str, Any] = {}
+    convergiu = False
+
+    for rodada in range(1, max(1, min(6, max_rodadas)) + 1):
+        rep = treinar_decadimensional(epocas=1, modo_rapido=False, state_path=state_path)
+        ultimo = rep
+        aft = rep["after_training"]
+        pfit_s = float(aft.get("pfit_integration_score", 0.0))
+        tess_c = float(aft.get("tesseract_4d_coherence", 0.0))
+        myel_m = float(aft.get("pfit_mean_myelination", 1.0))
+        e_10d = float(rep.get("mean_10d_energy", 0.0))
+        historico.append({
+            "round": rodada,
+            "mean_10d_energy": e_10d,
+            "pfit_integration_score": pfit_s,
+            "pfit_mean_myelination": myel_m,
+            "tesseract_4d_coherence": tess_c,
+            "latency_ms": rep.get("latency_ms", 0.0),
+        })
+        if pfit_s >= 0.975 and tess_c >= 0.945 and e_10d >= 0.88 and myel_m >= 1.75:
+            convergiu = True
+            break
+
+    ewc_info = consolidar_apice_ewc(state_path=st_target)
+    return {
+        "ok": bool(ultimo.get("ok")),
+        "peak_converged": convergiu,
+        "rounds_executed": len(historico),
+        "rounds_history": historico,
+        "ewc_consolidation": ewc_info,
+        "final_report": ultimo,
+        "total_latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+    }
+
+
 def self_test() -> bool:
     """Valida treinamento adaptativo completo nas 10 dimensões (D0..D9) em diretório temporário."""
     with tempfile.TemporaryDirectory() as td:
@@ -406,6 +458,7 @@ def self_test() -> bool:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Treinador Decadimensional Adaptativo (10D: D0..D9) da ONIX.")
     parser.add_argument("--train", action="store_true", help="Executa treinamento completo nas 10 dimensões.")
+    parser.add_argument("--peak", action="store_true", help="Treina iterativamente até o ápice de eficiência + ancoragem EWC.")
     parser.add_argument("--epochs", type=int, default=1, help="Número de épocas (1..5).")
     parser.add_argument("--quick", action="store_true", help="Executa ciclo rápido de calibração 10D.")
     parser.add_argument("--test", action="store_true", help="Executa autoteste isolado.")
@@ -415,6 +468,11 @@ def main() -> int:
         ok = self_test()
         print("decadimensional_trainer self_test:", "OK" if ok else "FALHA")
         return 0 if ok else 1
+
+    if args.peak:
+        res = treinar_ate_apice(max_rodadas=3)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0 if res["ok"] else 1
 
     rep = treinar_decadimensional(epocas=args.epochs, modo_rapido=args.quick)
     print(json.dumps(rep, ensure_ascii=False, indent=2))
