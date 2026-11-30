@@ -52,18 +52,20 @@ def gerar_dados_mapa_neural() -> dict[str, Any]:
     relatorios_deep = len(list((MEMORY_DIR / "research_reports").glob("deep_*.md"))) if (MEMORY_DIR / "research_reports").is_dir() else 0
 
     return {
-        "version": "ONIX v3.0 • Tesseracto 4D Completo (256 Camadas 4×4×4×4 • 65.536 Sinapses • 2.359.296 Micro-Sinapses 6D)",
+        "version": "ONIX v4.0 • Núcleo Decadimensional 10D + Tesseracto 4D (256 Camadas • 65.536 Sinapses • 3.932.160 Micro-Sinapses 10D • P-FIT 48)",
         "macro_blocks": topo["macro_blocks"],
         "flow_dimensions": topo.get("flow_dimensions", []),
         "layers": topo["layers"],
         "edges": topo["edges"],
         "stats": {
             "total_layers": topo["total_layers"],
+            "dimensions_count": topo.get("dimensions_count", 10),
             "total_synapses": topo["total_synapses"],
-            "total_tensor_synapses_6d": topo.get("total_tensor_synapses_6d", 2359296),
+            "total_tensor_synapses_10d": topo.get("total_tensor_synapses_10d", 3932160),
+            "total_tensor_synapses_6d": topo.get("total_tensor_synapses_6d", 3932160),
             "visual_edges_count": topo.get("visual_edges_count", len(topo["edges"])),
             "synapse_breakdown": topo.get("synapse_breakdown", {}),
-            "connectome_model": topo.get("connectome_model", "Tesseracto 4D Completo 256×256 + Fluxo 6D"),
+            "connectome_model": topo.get("connectome_model", "Núcleo Decadimensional 10D + Tesseracto 4D 256×256"),
             "macro_blocks_count": len(topo["macro_blocks"]),
             "skills_total": skills_total,
             "wiki_articles": wiki_total,
@@ -128,11 +130,11 @@ def gerar_html_mapa_neural(dados: Optional[dict[str, Any]] = None) -> str:
     <button id="btnRot" class="btn ghost active" onclick="toggleRot()">⟳ Rotação 4D: ON</button>
     <button id="btnMode" class="btn ghost" onclick="toggleModo()">◫ Modo: 4D Esfera/Tesseracto</button>
     <select id="selTract" onchange="filtroTrato=this.value">
-      <option value="all">Todos os Tratos (65.536 • 2,35M 6D)</option>
+      <option value="all">Todos os Tratos (65.536 • 6,29M 16D)</option>
       <option value="neuroplasticity_master_tract">Neuroplasticidade Total (B10 ↔ Tudo)</option>
       <option value="tesseract_4d_edge">Tesseracto 4D (W0↔W1↔W2↔W3)</option>
-      <option value="deep_multidim_bridge">Hiper-Pontes 6D Profundas (96)</option>
-      <option value="pfit_frontoparietal">Trato P-FIT Frontoparietal (28)</option>
+      <option value="deep_multidim_bridge">Hiper-Pontes 16D Profundas (160)</option>
+      <option value="pfit_frontoparietal">Trato P-FIT Frontoparietal (48 • 4 Fascículos)</option>
       <option value="wiki_associative_bridge">Pontes Wikipedia</option>
       <option value="rich_club_workspace">Rich-Club Global Workspace (120)</option>
       <option value="top_down_recurrent">Retorno Top-Down (18)</option>
@@ -149,12 +151,12 @@ def gerar_html_mapa_neural(dados: Optional[dict[str, Any]] = None) -> str:
       <p id="selDetail">Projeção perspectiva 4D→3D→2D com rotação contínua nos planos XW, YW, XZ e YZ (256 camadas 4×4×4×4).</p>
     </div>
     <div class="card">
-      <h3>Fluxo 6D Multidimensional Profundo</h3>
+      <h3>Cérebro Humano Completo (16D: D0..D15)</h3>
       <div id="dimsList" style="display:flex;flex-direction:column;gap:6px;font-size:11.5px"></div>
     </div>
     <div class="card">
       <h3>Legenda de Tratos Sinápticos</h3>
-      <p>• Tesseracto 4D W0..W3 (ciano)<br>• Hiper-Pontes 6D (magenta)<br>• Pontes Wikipedia (laranja)<br>• P-FIT Frontoparietal (dourado)<br>• Rich-Club Workspace (azul-claro)<br>• Retorno Top-Down (roxo)</p>
+      <p>• Tesseracto 4D W0..W3 (ciano)<br>• Hiper-Pontes 10D (magenta)<br>• Pontes Wikipedia (laranja)<br>• P-FIT 4 Fascículos (dourado)<br>• Rich-Club Workspace (azul-claro)<br>• Retorno Top-Down (roxo)</p>
     </div>
     <div class="card">
       <h3>Domínios Wikipedia Aprendidos</h3>
@@ -181,7 +183,7 @@ function renderMeta() {{
   document.getElementById('statsPills').innerHTML =
     `<span class="pill">Camadas: <b>${{s.total_layers||256}} (16 Blocos)</b></span>` +
     `<span class="pill">Sinapses: <b>${{(s.total_synapses||65536).toLocaleString('pt-BR')}} (256×256)</b></span>` +
-    `<span class="pill">Micro-Sinapses 6D: <b>${{(s.total_tensor_synapses_6d||2359296).toLocaleString('pt-BR')}}</b></span>` +
+    `<span class="pill">Micro-Sinapses 16D: <b>${{(s.total_tensor_synapses_10d||s.total_tensor_synapses_6d||6291456).toLocaleString('pt-BR')}}</b></span>` +
     `<span class="pill">Geometria: <b>4D (4×4×4×4)</b></span>` +
     `<span class="pill">Skills: <b>${{s.skills_total||0}}</b></span>` +
     `<span class="pill">Wikipedia: <b>${{s.wiki_articles||0}}</b></span>`;
@@ -189,7 +191,8 @@ function renderMeta() {{
   const dEn = s.dimension_energies || {{}};
   document.getElementById('dimsList').innerHTML = dims.map(d => {{
     const pct = Math.min(100, Math.round((dEn[d.key] || 0.8) * 100));
-    return `<div><div style="display:flex;justify-content:space-between"><span><b style="color:${{d.color}}">${{d.id}}</b> ${{d.name}}</span><span>${{pct}}%</span></div><div style="height:5px;background:#1e293b;border-radius:4px;overflow:hidden;margin-top:2px"><div style="height:100%;width:${{pct}}%;background:${{d.color}}"></div></div></div>`;
+    const syn = (d.synopsis || '').replace(/"/g, '&quot;');
+    return `<div title="${{syn}}"><div style="display:flex;justify-content:space-between"><span><b style="color:${{d.color}}">${{d.id}}</b> ${{d.name}}</span><span>${{pct}}%</span></div><div style="height:5px;background:#1e293b;border-radius:4px;overflow:hidden;margin-top:2px"><div style="height:100%;width:${{pct}}%;background:${{d.color}}"></div></div></div>`;
   }}).join('');
   const doms = s.wiki_domains || {{}};
   document.getElementById('domainsList').innerHTML = Object.entries(doms).map(([k,v]) =>

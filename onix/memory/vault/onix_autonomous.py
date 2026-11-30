@@ -1068,9 +1068,12 @@ if __name__ == "__main__":
             neural_tel: dict[str, Any] = {
                 "version": ONIX_VERSION,
                 "layers": 256,
+                "dimensions": 10,
                 "synapses": 65536,
-                "tensor_6d_micro_synapses": 2359296,
-                "geometry": "4D Tesseract (4x4x4x4)",
+                "tensor_10d_micro_synapses": 3932160,
+                "tensor_6d_micro_synapses": 3932160,
+                "pfit_tracts": 48,
+                "geometry": "4D Tesseract (4x4x4x4) + 10D Decadimensional Tensor",
             }
             try:
                 from skills.interlaced_neural_core import _carregar_estado
