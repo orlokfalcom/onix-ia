@@ -33,7 +33,7 @@ def processar_d10_memoria_episodica(texto: str) -> dict[str, Any]:
     try:
         from semantic_memory import SemanticMemory  # type: ignore[import-not-found]
         sem = SemanticMemory(use_ollama=False)
-        hits = sem.buscar(p[:120], limite=3) if hasattr(sem, "buscar") else []
+        hits = sem.buscar(p[:120], top_k=3) if hasattr(sem, "buscar") else []
         episodios_encontrados = len(hits)
         if hits:
             primeiro = hits[0]

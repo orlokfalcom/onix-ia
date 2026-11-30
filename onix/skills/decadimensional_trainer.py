@@ -294,7 +294,7 @@ def treinar_decadimensional(
     from interlaced_neural_core import STATE_FILE, executar_rede_100_camadas  # type: ignore[import-not-found]
 
     st_target = state_path if state_path is not None else STATE_FILE
-    n_epocas = max(1, min(5, int(epocas)))
+    n_epocas = max(1, min(5, epocas))
     max_prompts = 1 if modo_rapido else 3
 
     # Baseline antes do treino
