@@ -184,6 +184,16 @@ def _calcular_ganhos_6d_por_conteudo(texto: str, sinais: dict[str, Any]) -> list
         ganhos[4] = min(0.88, ganhos[4] + 0.20)
     if (sinais.get("domain_info") or {}).get("domain") in {"matematica", "computacao"}:
         ganhos[1] = min(0.88, ganhos[1] + 0.20)
+    if sinais.get("temporal_signal"):
+        ganhos[2] = min(0.90, ganhos[2] + 0.26)
+    if sinais.get("governance_signal"):
+        ganhos[3] = min(0.92, ganhos[3] + 0.30)
+    if sinais.get("metacog_signal"):
+        ganhos[5] = min(0.90, ganhos[5] + 0.28)
+    if sinais.get("empathy_signal") and len(ganhos) > 6:
+        ganhos[6] = min(0.90, ganhos[6] + 0.24)
+    if sinais.get("evolution_signal") and len(ganhos) > 9:
+        ganhos[9] = min(0.92, ganhos[9] + 0.24)
     return [round(g, 4) for g in ganhos]
 
 
@@ -673,16 +683,23 @@ def executar_rede_100_camadas(
             mean_myel_in /= len(pfit_srcs)
             pfit_gain = max(0.20, min(0.34, 0.22 + 0.08 * (mean_myel_in - 0.8)))
 
+        # Pré-calcula fluxo cross-dimensional 10×10 uma única vez por dimensão (6× menos operações no loop interno)
+        cross_dim_vals = [
+            sum((0.55 * _CROSS_DIM_MIX[k_d][k] + 0.45 * attn_10x10[k_d][k]) * dim_means[k] for k in range(num_dims))
+            for k_d in range(num_dims)
+        ]
+        # Pré-calcula broadcast Global Workspace Rich-Club se for hub
+        gw_vec: Optional[list[float]] = None
+        if eh_hub and hub_states:
+            inv_h = 1.0 / float(len(hub_states))
+            gw_vec = [sum(hs[d] for hs in hub_states) * inv_h for d in range(VEC_DIM)]
+
+        _tanh = math.tanh
         h_novo: list[float] = []
         for d in range(VEC_DIM):
             dim_idx = d // DIM_SLICE
             sub_idx = d % DIM_SLICE
-            mix_row = _CROSS_DIM_MIX[dim_idx]
-            att_row = attn_10x10[dim_idx]
-            fluxo_cross_dim = sum(
-                (0.55 * mix_row[k] + 0.45 * att_row[k]) * dim_means[k]
-                for k in range(num_dims)
-            )
+            fluxo_cross_dim = cross_dim_vals[dim_idx]
             dense_all_to_all = dense_prefix_sum[d] * inv_i
             comb = (
                 0.86 * (
@@ -704,18 +721,17 @@ def executar_rede_100_camadas(
                 for src_l, d_src, d_dst in deep_md_list:
                     if d_dst == dim_idx:
                         val_src = estados_h[src_l][d_src * DIM_SLICE + sub_idx]
-                        soma_deep += math.tanh(val_src * (1.0 + abs(h_seq[d])))
+                        soma_deep += _tanh(val_src * (1.0 + abs(h_seq[d])))
                         cnt_deep += 1
                 if cnt_deep > 0:
                     comb = 0.78 * comb + 0.22 * (soma_deep / cnt_deep)
             if pfit_weights:
                 pfit_val = sum(estados_h[s][d] * w_tr for s, w_tr in pfit_weights)
                 comb = (1.0 - pfit_gain) * comb + pfit_gain * pfit_val
-            if eh_hub and hub_states:
-                gw_val = sum(hs[d] for hs in hub_states) / len(hub_states)
-                comb = 0.82 * comb + 0.18 * gw_val
+            if gw_vec is not None:
+                comb = 0.82 * comb + 0.18 * gw_vec[d]
 
-            ativado = math.tanh(comb * 1.18 + b_sens * 0.25 + ganhos_10d[dim_idx] * 0.22)
+            ativado = _tanh(comb * 1.18 + b_sens * 0.25 + ganhos_10d[dim_idx] * 0.22)
             val = gate * ativado + (1.0 - gate) * h_seq[d]
             h_novo.append(val)
 
@@ -823,9 +839,11 @@ def executar_rede_100_camadas(
     dim_dominante = dims_ord[0][0]
     dim_secundaria = dims_ord[1][0] if len(dims_ord) > 1 else dim_dominante
 
-    topo_info = descrever_topologia_100_camadas()
-    total_sinapses_vivas = topo_info["total_synapses"]
-    total_micro_sinapses_10d = topo_info["total_tensor_synapses_10d"]
+    _, _static_edges, _ = _construir_espinha_dorsal_estatica()
+    total_sinapses_vivas = TOTAL_LAYERS * TOTAL_LAYERS
+    total_micro_sinapses_10d = total_sinapses_vivas * VEC_DIM
+    _wiki_br_cnt = len(estado.get("wiki_associative_bridges", [])) if isinstance(estado.get("wiki_associative_bridges"), list) else 0
+    visual_edges_count = len(_static_edges) + _wiki_br_cnt
 
     blocos_ord = sorted(energias_bloco.items(), key=lambda kv: kv[1], reverse=True)
     top_blocos = [b for b, _ in blocos_ord[:3]]
@@ -894,7 +912,7 @@ def executar_rede_100_camadas(
         "interlaced_synapses": total_sinapses_vivas,
         "tensor_10d_micro_synapses": total_micro_sinapses_10d,
         "tensor_6d_micro_synapses": total_micro_sinapses_10d,  # retrocompatibilidade
-        "structural_backbone_edges": topo_info["visual_edges_count"],
+        "structural_backbone_edges": visual_edges_count,
         "deep_multidim_bridges": len(DEEP_MULTIDIM_BRIDGES),
         "pfit_tracts_count": len(PFIT_TRACTS),
         "pfit_integration_score": pfit_integration_score,
@@ -918,6 +936,36 @@ def executar_rede_100_camadas(
         "metacognitive_convergence": convergencia_metacognitiva,
         "total_passes": int(estado.get("total_passes", 0)),
         "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+    }
+
+
+def consolidar_apice_ewc(state_path: Path = STATE_FILE) -> dict[str, Any]:
+    """
+    Ancora os pesos sinápticos ótimos atuais em `ewc_anchor` e consolida a importância EWC
+    para fixar o ápice de eficiência sem deriva de volta ao estado inicial.
+    """
+    estado = _carregar_estado(state_path)
+    bias = estado.get("hebbian_bias")
+    if not isinstance(bias, list) or len(bias) != TOTAL_LAYERS:
+        bias = [0.0] * TOTAL_LAYERS
+    ewc_imp = estado.get("ewc_importance")
+    if not isinstance(ewc_imp, list) or len(ewc_imp) != TOTAL_LAYERS:
+        ewc_imp = [0.0] * TOTAL_LAYERS
+
+    estado["ewc_anchor"] = [round(float(b), 4) for b in bias]
+    estado["ewc_importance"] = [round(min(1.0, max(0.25, float(imp) * 1.15 + 0.10)), 4) for imp in ewc_imp]
+    nm = estado.get("neuromodulators")
+    if not isinstance(nm, dict):
+        nm = {"dopamine": 0.5, "acetylcholine": 0.5, "norepinephrine": 0.5}
+    nm["dopamine"] = round(min(0.92, float(nm.get("dopamine", 0.5)) + 0.15), 4)
+    estado["neuromodulators"] = nm
+    estado["peak_consolidated_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    _salvar_estado(estado, state_path)
+    return {
+        "ok": True,
+        "anchored_layers": TOTAL_LAYERS,
+        "mean_ewc_importance": round(sum(estado["ewc_importance"]) / TOTAL_LAYERS, 4),
+        "dopamine": nm["dopamine"],
     }
 
 

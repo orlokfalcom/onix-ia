@@ -74,7 +74,7 @@ CURRICULO_10D: dict[str, dict[str, Any]] = {
     "D2": {
         "key": "temporal_contexto",
         "name": "Temporal & Contexto",
-        "signals": {},
+        "signals": {"temporal_signal": True},
         "prompts": [
             "compare passado, presente e consequências futuras de 3ª ordem na evolução tecnológica",
             "construa uma cronologia contextual das tendências históricas em computação distribuída",
@@ -84,7 +84,7 @@ CURRICULO_10D: dict[str, dict[str, Any]] = {
     "D3": {
         "key": "executiva_etica",
         "name": "Executiva & Ética",
-        "signals": {},
+        "signals": {"governance_signal": True},
         "prompts": [
             "organize um plano executivo com governança ética, privacidade e princípio do menor privilégio",
             "defina critérios de decisão transparente e conformidade legal LGPD para IA local",
@@ -104,7 +104,7 @@ CURRICULO_10D: dict[str, dict[str, Any]] = {
     "D5": {
         "key": "metacognitiva",
         "name": "Metacognição & Criativa",
-        "signals": {},
+        "signals": {"metacog_signal": True},
         "prompts": [
             "crie uma analogia criativa entre música, filosofia e arquitetura de sistemas cognitivos",
             "realize auto-reflexão epistêmica para detectar pontos cegos e calibrar hipóteses",
@@ -114,7 +114,7 @@ CURRICULO_10D: dict[str, dict[str, Any]] = {
     "D6": {
         "key": "emocional_social",
         "name": "Emocional, Empatia & Social",
-        "signals": {},
+        "signals": {"empathy_signal": True},
         "prompts": [
             "como acolher e apoiar uma equipe frustrada com empatia, escuta ativa e clareza humana",
             "calibre o tom emocional e social de uma conversa sensível com respeito e colaboração",
@@ -144,7 +144,7 @@ CURRICULO_10D: dict[str, dict[str, Any]] = {
     "D9": {
         "key": "evolucao_quantica",
         "name": "Evolução Autônoma & Síntese 10D",
-        "signals": {"wiki_hits": 2},
+        "signals": {"wiki_hits": 2, "evolution_signal": True},
         "prompts": [
             "orquestre auto-evolução contínua com neuroplasticidade BCM/EWC e mielinização P-FIT 48 tratos",
             "execute síntese decadimensional 10D integrando o Tesseracto 4D e o conectoma de 256 camadas",
