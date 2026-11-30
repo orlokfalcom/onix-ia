@@ -1,6 +1,6 @@
 # ONIX — Ecossistema de IA Autônoma, Núcleo Decadimensional (10D) & Rede Mesh P2P
 
-> **Zero dependência de APIs externas • Núcleo Neural 10D (256 Camadas • 3,93M Micro-Sinapses) • Trato P-FIT (48 Tratos / 4 Fascículos) • Interação por Voz • Multi-SO • Modo Eco • 78 Skills Verificadas**
+> **Zero dependência de APIs externas • Núcleo Neural 10D (256 Camadas • 3,93M Micro-Sinapses) • Trato P-FIT (48 Tratos / 4 Fascículos) • Interação por Voz • Multi-SO • Modo Eco • 79 Skills Verificadas**
 
 ---
 
@@ -46,7 +46,7 @@ O coração cognitivo da ONIX ([onix/skills/interlaced_neural_core.py](onix/skil
 | **D8** | Ciber-Imunidade & Zero-Trust | `onix/skills/d8_cyber_immunity_zerotrust_engine.py` | Protege o sistema com defesa Zero-Trust, detecção OWASP/LLM/CVE, vigilância imunológica e integridade SHA-256. |
 | **D9** | Evolução Autônoma & Síntese 10D | `onix/skills/d9_autonomous_evolution_10d_engine.py` | Orquestra auto-evolução contínua, neuroplasticidade BCM/EWC, mielinização P-FIT (48 tratos) e convergência 10D. |
 
-Para detalhes arquiteturais completos, consulte [docs/ARQUITETURA_10D_PFIT.md](docs/ARQUITETURA_10D_PFIT.md) e o mapa interativo em [docs/neural_map.html](docs/neural_map.html).
+Para a documentação técnica completa de todo o projeto (catálogo das 79 skills, memória, segurança, Rede Mesh, Android e deploy), consulte **[docs/DOCUMENTACAO_COMPLETA.md](docs/DOCUMENTACAO_COMPLETA.md)**, a referência do núcleo em **[docs/ARQUITETURA_10D_PFIT.md](docs/ARQUITETURA_10D_PFIT.md)** e o mapa interativo em **[docs/neural_map.html](docs/neural_map.html)**.
 
 ---
 
@@ -61,10 +61,10 @@ A ONIX possui interação bidirecional por voz (escuta + fala):
 ## Estrutura do Projeto
 
 - `onix/` — Núcleo autônomo (`onix_autonomous.py`, `ONIX.exe`, `config.yaml`, `system_prompt.md`, `run_onix.bat`, `run_onix.sh`, `Dockerfile`)
-  - `onix/skills/` — **78 skills modulares** (Núcleo Decadimensional 10D, Motores `D0..D9`, Sintetizador 10D, Hub de Neuroplasticidade, Mapa Neural 4D/10D, Voz Jarvis TTS/STT, Pipeline Neural Paralelo, Memória Semântica, GraphRAG, Ciência de Dados CRISP-DM, Estúdio Criador PNG/SVG/PDF/DOCX, Escudo Cibernético FIM SHA-256, Auditor DevSecOps OWASP, Rede Mesh P2P HMAC-SHA256, Fábrica de Modelos Próprios, RBAC + Tokens)
-  - `onix/memory/` — Fila de objetivos, diário, base SQLite, estado neuroplástico (`neural_100_state.json`), grafo, dataset de fine-tuning e cofre SHA-256
+  - `onix/skills/` — **79 skills modulares** (Núcleo Decadimensional 10D, Motores `D0..D9`, Sintetizador 10D, Treinador Multi-Enciclopédico, Hub de Neuroplasticidade, Mapa Neural 4D/10D, Voz Jarvis TTS/STT, Pipeline Neural Paralelo, Memória Semântica, GraphRAG, Ciência de Dados CRISP-DM, Estúdio Criador PNG/SVG/PDF/DOCX, Escudo Cibernético FIM SHA-256, Auditor DevSecOps OWASP, Rede Mesh P2P HMAC-SHA256, Fábrica de Modelos Próprios, RBAC + Tokens)
+  - `onix/memory/` — Fila de objetivos, diário, bases SQLite FTS5, estado neuroplástico (`neural_100_state.json`), grafo, datasets de fine-tuning e cofre SHA-256
   - `onix/models/` — Modelos offline locais do Ollama (`qwen2.5-coder:1.5b`, `qwen2.5:0.5b`, `nomic-embed-text`, `onix-core`, `onix-coder`, `onix-scientist`, `onix-shield`)
-- `docs/` — Documentação técnica ([ARQUITETURA_10D_PFIT.md](docs/ARQUITETURA_10D_PFIT.md)) e Mapa Neural 4D/10D interativo ([neural_map.html](docs/neural_map.html))
+- `docs/` — Documentação completa ([DOCUMENTACAO_COMPLETA.md](docs/DOCUMENTACAO_COMPLETA.md)), referência do núcleo ([ARQUITETURA_10D_PFIT.md](docs/ARQUITETURA_10D_PFIT.md)) e Mapa Neural 4D/10D interativo ([neural_map.html](docs/neural_map.html))
 - `onix.pyz` — Pacote executável portátil universal (Python 3.10+ puro, sem dependências `pip`)
 - `onix_android/` — Projeto Android Kotlin/Gradle para compilar `ONIX-Cell-User.apk`
 - `apresentacao_investidores/` — Pacote executivo para investidores (`.html`, `.md`, `.docx`, `.pdf`)

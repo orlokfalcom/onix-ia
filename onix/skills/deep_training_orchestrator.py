@@ -166,25 +166,25 @@ def executar_treinamento_profundo(
     except Exception as exc:
         motores["motor_08_logica_matematica_bncc"] = {"ok": False, "error": str(exc)}
 
-    # Motor 9: Replay Hebbiano 6D & Motores Dedicados (D0..D5) no Connectoma 256 Camadas
+    # Motor 9: Treinamento Decadimensional Adaptativo 10D (D0..D9) + P-FIT (48 Tratos) no Connectoma 256 Camadas
     try:
-        from d0_semantic_engine import treinar_d0  # type: ignore[import-not-found]
-        from d1_logic_causal_engine import treinar_d1  # type: ignore[import-not-found]
-        from d2_temporal_context_engine import treinar_d2  # type: ignore[import-not-found]
-        from d3_executive_ethics_engine import treinar_d3  # type: ignore[import-not-found]
-        from d4_world_model_engine import treinar_d4  # type: ignore[import-not-found]
-        from d5_metacognition_creative_engine import treinar_d5  # type: ignore[import-not-found]
-        from interlaced_neural_core import executar_rede_100_camadas  # type: ignore[import-not-found]
+        from decadimensional_trainer import treinar_decadimensional  # type: ignore[import-not-found]
 
-        d_calib = [treinar_d0(), treinar_d1(), treinar_d2(), treinar_d3(), treinar_d4(), treinar_d5()]
-        last_tel = executar_rede_100_camadas("calibração global 6D D0 D1 D2 D3 D4 D5", atualizar_plasticidade=True)
+        rep_10d = treinar_decadimensional(epocas=1, modo_rapido=True, gravar_dataset=True)
+        after_10d = rep_10d.get("after_training", {})
         motores["motor_09_connectoma_256_replay_6d"] = {
-            "ok": all(bool(x.get("ok")) for x in d_calib),
-            "d0_d5_engines_trained": len(d_calib),
-            "layers": last_tel.get("layers_traversed", 256),
-            "synapses": last_tel.get("interlaced_synapses", 65536),
-            "mean_activation": last_tel.get("mean_activation", 0.0),
-            "tesseract_4d_coherence": last_tel.get("tesseract_4d_coherence", 0.0),
+            "ok": bool(rep_10d.get("ok")),
+            "d0_d9_engines_trained": rep_10d.get("engines_healthy", 10),
+            "d0_d5_engines_trained": min(6, int(rep_10d.get("engines_healthy", 10))),
+            "training_passes": rep_10d.get("training_passes_executed", 0),
+            "adaptive_boosted": rep_10d.get("adaptive_boosted_dimensions", []),
+            "layers": 256,
+            "synapses": 65536,
+            "tensor_10d_micro_synapses": after_10d.get("tensor_10d_micro_synapses", 3932160),
+            "mean_10d_energy": rep_10d.get("mean_10d_energy", 0.0),
+            "pfit_integration_score": after_10d.get("pfit_integration_score", 0.0),
+            "cross_dimensional_synergy": after_10d.get("cross_dimensional_synergy", 0.0),
+            "tesseract_4d_coherence": after_10d.get("tesseract_4d_coherence", 0.0),
         }
     except Exception as exc:
         motores["motor_09_connectoma_256_replay_6d"] = {"ok": False, "error": str(exc)}

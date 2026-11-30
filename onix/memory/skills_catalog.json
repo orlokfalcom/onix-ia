@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-30T10:33:29",
-  "count": 79,
+  "generated_at": "2026-11-30T10:40:43",
+  "count": 80,
   "mtime_signature": {
     "ai_cross_evolution.py": 1795988188591220900,
     "ai_mastery_engine.py": 1795988188593222200,
@@ -30,8 +30,9 @@
     "d9_autonomous_evolution_10d_engine.py": 1796048441540405300,
     "data_profiler.py": 1795988273066074000,
     "data_science_engine.py": 1795988188626219900,
+    "decadimensional_trainer.py": 1796045942260397300,
     "deep_researcher.py": 1795988188628218000,
-    "deep_training_orchestrator.py": 1795988188630218400,
+    "deep_training_orchestrator.py": 1796045988916294300,
     "desktop_system_bridge.py": 1795988188631218500,
     "desktop_window.py": 1795988188633218200,
     "dev_engineering_skills.py": 1795988188635219200,
@@ -1276,6 +1277,37 @@
       "updated_at": "2026-11-29T18:36:28"
     },
     {
+      "name": "decadimensional_trainer",
+      "path": "skills/decadimensional_trainer.py",
+      "summary": "ONIX Skill — Treinador Decadimensional Adaptativo 10D (decadimensional_trainer.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "treinar_decadimensional",
+          "params": [
+            "epocas",
+            "modo_rapido",
+            "state_path",
+            "report_path",
+            "dataset_path",
+            "gravar_dataset"
+          ],
+          "description": "Executa treinamento adaptativo completo em todos os 10 aspectos decadimensionais (D0..D9),"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida treinamento adaptativo completo nas 10 dimensões (D0..D9) em diretório temporário."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-30T10:39:02"
+    },
+    {
       "name": "deep_researcher",
       "path": "skills/deep_researcher.py",
       "summary": "ONIX Skill — Pesquisa Profunda Local / Deep Research (deep_researcher.py)",
@@ -1350,7 +1382,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-11-30T10:39:48"
     },
     {
       "name": "desktop_system_bridge",
