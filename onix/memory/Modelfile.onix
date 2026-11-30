@@ -102,7 +102,7 @@ Para **todo** objetivo recebido (do usuário ou autogerado a partir de `memory/q
 
 ## Conhecimento Destilado do Disco Local
 - Raiz analisada: E:\documentos\GitHub\onix-ia\onix
-- Arquivos indexados: 2657 (22000 chunks)
+- Arquivos indexados: 2657 (22047 chunks)
 - Distribuição de materiais: {".py": 85, ".md": 15, ".json": 14, ".yaml": 2, ".toml": 1, ".bat": 1, ".sh": 1, ".txt": 1}
-- Termos-chave do domínio: reason, to_idx, from_idx, https, github, agent, url, language, onix, license, llm, updated_at, feature_for_onix, stars, description
+- Termos-chave do domínio: github, https, agent, onix, language, multi, url, updated_at, repo, category, fetched_live, stars, tópicos, recurso, integrado
 """

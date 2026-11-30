@@ -922,7 +922,6 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--web", action="store_true", help="Inicia painel web universal (qualquer SO/navegador).")
     parser.add_argument("--desktop", action="store_true", help="Abre a ONIX em janela própria nativa (independente de navegador).")
     parser.add_argument("--jarvis", action="store_true", help="Inicia assistente pessoal interativo com voz pré-configurada.")
-    parser.add_argument("--voice", action="store_true", help="Inicia conversa contínua mãos-livres por voz (microfone + TTS).")
     parser.add_argument("--speak", action="store_true", default=True, help="Síntese de voz offline (TTS) pré-ativada por padrão.")
     parser.add_argument("--no-speak", action="store_true", help="Desativa a síntese de voz offline (TTS).")
     parser.add_argument("--host", default="127.0.0.1", help="Endereço do painel web (padrão: 127.0.0.1; use 0.0.0.0 para rede local).")
@@ -1340,16 +1339,15 @@ if __name__ == "__main__":
         except Exception:
             pass
         sys.exit(0)
-    if args.jarvis or args.voice:
-        from skills.jarvis_core import falar_tts, gerar_briefing_jarvis, interpretar_comando_jarvis, ouvir_voz_unificado
+    if args.jarvis:
+        from skills.jarvis_core import falar_tts, gerar_briefing_jarvis, interpretar_comando_jarvis
         from skills.neural_pipeline import processar_neural
 
-        modo_maos_livres = bool(args.voice)
         briefing = gerar_briefing_jarvis("orlokfalcom")
         print("\n=== ONIX • ASSISTENTE DE VOZ ===")
         print(briefing)
         if voz_ativa:
-            falar_tts(briefing, async_mode=not modo_maos_livres)
+            falar_tts(briefing, async_mode=True)
         hist_j: list[dict[str, str]] = [
             {
                 "role": "system",
@@ -1359,45 +1357,17 @@ if __name__ == "__main__":
                 ),
             }
         ]
-        if modo_maos_livres:
-            print("\n[Modo Voz Contínua ativo] Fale no microfone (diga 'sair' ou pressione Ctrl+C para encerrar).")
-        else:
-            print("\nDigite seu comando, pressione [Enter] ou digite '/voz' para falar no microfone ('sair' encerra):")
+        print("\nDigite seus comandos (ou 'sair' para encerrar):")
         while True:
             try:
-                if modo_maos_livres:
-                    print("\n🎙️ Ouvindo você...")
-                    res_voz = ouvir_voz_unificado(timeout_s=6, owner="orlokfalcom")
-                    if not res_voz.get("ok") or not res_voz.get("text"):
-                        print(f"[Voz] {res_voz.get('reason', 'Nenhuma fala detectada.')}")
-                        if res_voz.get("fallback") == "speech_privacy":
-                            print("[Voz] Alternando para modo híbrido (digite ou pressione Enter para tentar microfone).")
-                            modo_maos_livres = False
-                        continue
-                    entrada = str(res_voz["text"]).strip()
-                    print(f"Você (voz) > {entrada}")
-                else:
-                    raw_in = input("\nVocê (Enter=🎙️) > ").strip()
-                    if not raw_in or raw_in.lower() in {"/voz", "/mic", "falar"}:
-                        print("🎙️ Ouvindo você...")
-                        res_voz = ouvir_voz_unificado(timeout_s=6, owner="orlokfalcom")
-                        if not res_voz.get("ok") or not res_voz.get("text"):
-                            print(f"[Voz] {res_voz.get('reason', 'Nenhuma fala detectada.')}")
-                            continue
-                        entrada = str(res_voz["text"]).strip()
-                        print(f"Você (voz) > {entrada}")
-                    else:
-                        entrada = raw_in
+                entrada = input("\nVocê > ").strip()
             except (EOFError, KeyboardInterrupt):
-                print("\nONIX Assistente de Voz encerrado.")
+                print("\nONIX J.A.R.V.I.S. encerrado.")
                 break
             if not entrada:
                 continue
-            if entrada.lower() in {"sair", "exit", "quit", "encerrar", "parar conversa"}:
-                despedida = "Até logo! Sistemas em modo de espera."
-                print(despedida)
-                if voz_ativa:
-                    falar_tts(despedida, async_mode=False)
+            if entrada.lower() in {"sair", "exit", "quit"}:
+                print("Até logo! Sistemas em modo de espera.")
                 break
             cmd = interpretar_comando_jarvis(entrada, owner="orlokfalcom", executar_acoes=True)
             if cmd and cmd.get("handled"):
@@ -1409,7 +1379,7 @@ if __name__ == "__main__":
                 hist_j.append({"role": "assistant", "content": resp})
             print(f"\nONIX > {resp}")
             if voz_ativa:
-                falar_tts(resp, async_mode=not modo_maos_livres)
+                falar_tts(resp, async_mode=True)
         sys.exit(0)
     if args.chat:
         sys.exit(

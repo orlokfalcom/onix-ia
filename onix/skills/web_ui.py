@@ -425,41 +425,19 @@ async function atualizarStatus() {
 let jarvisVozAtiva = true;
 let jarvisEscutaAtiva = false;
 let jarvisRec = null;
-let onixFalandoAgora = false;
 
 function falarResposta(texto) {
-  if (!jarvisVozAtiva) return;
-  const limpo = limparTextoSemHtml(texto).slice(0, 700);
-  if (!limpo) return;
-  if (!('speechSynthesis' in window)) {
-    fetch('/api/voice/speak', {
-      method: 'POST',
-      headers: headersAuth(),
-      body: JSON.stringify({ text: limpo })
-    }).catch(() => {});
-    return;
-  }
+  if (!jarvisVozAtiva || !('speechSynthesis' in window)) return;
   try {
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(limpo);
+    const u = new SpeechSynthesisUtterance(limparTextoSemHtml(texto).slice(0, 500));
     u.lang = 'pt-BR';
     u.rate = 1.05;
     const vozes = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
     const vozPt = vozes.find(v => /pt[-_]BR/i.test(v.lang)) || vozes.find(v => /^pt/i.test(v.lang));
     if (vozPt) u.voice = vozPt;
-    u.onstart = () => {
-      onixFalandoAgora = true;
-      if (jarvisRec) { try { jarvisRec.stop(); } catch (e) {} }
-    };
-    u.onend = () => {
-      onixFalandoAgora = false;
-      if (jarvisEscutaAtiva && jarvisRec) {
-        setTimeout(() => { try { jarvisRec.start(); } catch (e) {} }, 250);
-      }
-    };
-    u.onerror = () => { onixFalandoAgora = false; };
     window.speechSynthesis.speak(u);
-  } catch (e) { onixFalandoAgora = false; }
+  } catch (e) {}
 }
 
 const modosOnixLista = [
@@ -488,32 +466,14 @@ function alternarVozJarvis() {
   if (jarvisVozAtiva) falarResposta('Modo de voz da ONIX ativado. À sua disposição.');
 }
 
-async function falarComMicrofone() {
-  const btn = document.getElementById('btnMic');
-  const inp = document.getElementById('input');
+function falarComMicrofone() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR || (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1')) {
-    // Fallback automático para o microfone nativo do servidor ONIX
-    if (btn) btn.textContent = '🔴';
-    try {
-      const r = await fetch('/api/voice/listen', { method: 'POST', headers: headersAuth(), body: JSON.stringify({ timeout_s: 6 }) });
-      const d = await r.json();
-      if (r.ok && d.ok && d.text) {
-        if (inp) inp.value = d.text;
-        enviar();
-      } else {
-        addMsg('onix', '🎙️ ' + (d.reason || d.error || 'Nenhuma fala detectada.'));
-      }
-    } catch (e) {
-      addMsg('onix', '🎙️ Falha ao acessar o microfone: ' + e.message);
-    } finally {
-      if (btn) btn.textContent = '🎙️';
-    }
-    return;
-  }
+  if (!SR) { alert('Reconhecimento de voz não suportado neste navegador (use Chrome ou Edge).'); return; }
   const rec = new SR();
   rec.lang = 'pt-BR';
   rec.interimResults = true;
+  const btn = document.getElementById('btnMic');
+  const inp = document.getElementById('input');
   if (btn) btn.textContent = '🔴';
   rec.onresult = (ev) => {
     let textoFinal = '';
@@ -557,20 +517,16 @@ function alternarEscutaJarvis() {
   jarvisRec.continuous = true;
   jarvisRec.interimResults = false;
   jarvisRec.onresult = (ev) => {
-    if (onixFalandoAgora) return;
     const res = ev.results[ev.results.length - 1];
     if (!res || !res.isFinal) return;
     const frase = String(res[0].transcript || '').trim();
-    if (!frase) return;
-    if (/^(parar escuta|desativar escuta|sil[êe]ncio)$/i.test(frase)) {
-      alternarEscutaJarvis();
-      return;
+    if (/\\b(onix|jarvis)\\b/i.test(frase)) {
+      document.getElementById('input').value = frase;
+      enviar();
     }
-    document.getElementById('input').value = frase;
-    enviar();
   };
   jarvisRec.onend = () => {
-    if (jarvisEscutaAtiva && jarvisRec && !onixFalandoAgora) { try { jarvisRec.start(); } catch (e) {} }
+    if (jarvisEscutaAtiva && jarvisRec) { try { jarvisRec.start(); } catch (e) {} }
   };
   jarvisRec.start();
 }
@@ -1425,47 +1381,6 @@ def criar_servidor(
                     return
                 removido = voice_mgr.remover_voz(usr["username"])
                 self._send_json({"removed": removido, "username": usr["username"]})
-                return
-
-            if rota == "/api/voice/listen":
-                usr = self._exigir_auth()
-                if not usr:
-                    return
-                if usr.get("role") != "admin" and self._client_ip() not in {"127.0.0.1", "::1"}:
-                    self._send_json({"error": "Captura pelo microfone local do servidor é restrita ao Administrador/localhost."}, code=403)
-                    return
-                try:
-                    try:
-                        from skills.jarvis_core import ouvir_voz_unificado
-                    except ImportError:
-                        from jarvis_core import ouvir_voz_unificado  # type: ignore[import-not-found]
-                    timeout_s = max(2, min(12, int(dados.get("timeout_s", 6))))
-                    res_listen = ouvir_voz_unificado(timeout_s=timeout_s, owner=usr["username"])
-                    self._send_json(res_listen)
-                except Exception as exc:
-                    self._send_json({"ok": False, "error": str(exc)}, code=500)
-                return
-
-            if rota == "/api/voice/speak":
-                usr = self._exigir_auth()
-                if not usr:
-                    return
-                if usr.get("role") != "admin" and self._client_ip() not in {"127.0.0.1", "::1"}:
-                    self._send_json({"error": "Síntese de voz no servidor é restrita ao Administrador/localhost."}, code=403)
-                    return
-                texto_fala = str(dados.get("text", "")).strip()
-                if not texto_fala:
-                    self._send_json({"ok": False, "error": "Texto vazio."}, code=400)
-                    return
-                try:
-                    try:
-                        from skills.jarvis_core import falar_tts
-                    except ImportError:
-                        from jarvis_core import falar_tts  # type: ignore[import-not-found]
-                    ok_tts = falar_tts(texto_fala, async_mode=True)
-                    self._send_json({"ok": ok_tts})
-                except Exception as exc:
-                    self._send_json({"ok": False, "error": str(exc)}, code=500)
                 return
 
             if rota == "/api/mesh/execute":

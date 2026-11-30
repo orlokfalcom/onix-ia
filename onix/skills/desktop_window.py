@@ -63,7 +63,6 @@ def abrir_janela_onix(
             obter_data_hora_certa,
             obter_modo_onix,
             ouvir_microfone_nativo,
-            ouvir_voz_unificado,
         )
     except ImportError:
         from jarvis_core import (  # type: ignore[import-not-found]
@@ -73,7 +72,6 @@ def abrir_janela_onix(
             obter_data_hora_certa,
             obter_modo_onix,
             ouvir_microfone_nativo,
-            ouvir_voz_unificado,
         )
 
     try:
@@ -264,91 +262,6 @@ def abrir_janela_onix(
         )
 
     btn_voz.configure(command=_toggle_voz)
-
-    estado["conversa_voz"] = False
-    btn_conversa = tk.Button(
-        chips,
-        text="🗣️ Conversa: OFF",
-        bg="#182030",
-        fg="#ffffff",
-        relief="flat",
-        padx=10,
-        pady=4,
-        cursor="hand2",
-    )
-
-    def _loop_conversa_voz() -> None:
-        dono = str((estado.get("user") or {}).get("username") or "orlokfalcom")
-        falhas_consecutivas = 0
-        while estado.get("conversa_voz"):
-            res_v = ouvir_voz_unificado(timeout_s=6, owner=dono)
-            if not estado.get("conversa_voz"):
-                break
-            if res_v.get("ok") and res_v.get("text"):
-                falhas_consecutivas = 0
-                texto_falado = str(res_v["text"]).strip()
-                root.after(0, lambda t=texto_falado: _append_chat("Você (voz)", t, "user"))
-                if texto_falado.lower() in {"parar conversa", "encerrar conversa", "desativar voz", "sair"}:
-                    estado["conversa_voz"] = False
-                    root.after(
-                        0,
-                        lambda: (
-                            btn_conversa.configure(text="🗣️ Conversa: OFF", bg="#182030"),
-                            _append_chat("ONIX", "Conversa contínua por voz encerrada.", "onix"),
-                        ),
-                    )
-                    if estado["voz"]:
-                        falar_tts("Conversa contínua por voz encerrada.", async_mode=True)
-                    break
-                try:
-                    res = on_chat(texto_falado, estado["session_id"], estado["user"])
-                    resp = str(res.get("reply") or res.get("output") or res.get("error") or "Sem resposta.")
-                except Exception as exc:
-                    resp = f"Erro ao processar: {exc}"
-                resp_limpa = limpar_resposta_sem_html(resp)
-                root.after(0, lambda r=resp_limpa: _append_chat("ONIX", r, "onix"))
-                if estado["voz"]:
-                    falar_tts(resp_limpa, async_mode=False)
-            else:
-                if res_v.get("fallback") == "speech_privacy":
-                    motivo = str(res_v.get("reason") or "Ative o reconhecimento de fala nas Configurações do Windows.")
-                    estado["conversa_voz"] = False
-                    root.after(
-                        0,
-                        lambda m=motivo: (
-                            btn_conversa.configure(text="🗣️ Conversa: OFF", bg="#182030"),
-                            _append_chat("ONIX • Voz", m, "onix"),
-                        ),
-                    )
-                    break
-                falhas_consecutivas += 1
-                if falhas_consecutivas >= 3:
-                    motivo = str(res_v.get("reason") or "Nenhuma fala detectada.")
-                    estado["conversa_voz"] = False
-                    root.after(
-                        0,
-                        lambda m=motivo: (
-                            btn_conversa.configure(text="🗣️ Conversa: OFF", bg="#182030"),
-                            _append_chat("ONIX • Voz", f"Conversa pausada: {m}", "onix"),
-                        ),
-                    )
-                    break
-
-    def _toggle_conversa_voz() -> None:
-        estado["conversa_voz"] = not estado.get("conversa_voz", False)
-        if estado["conversa_voz"]:
-            estado["voz"] = True
-            btn_voz.configure(text="🔊 Voz: ON", bg="#1e3a8a")
-            btn_conversa.configure(text="🔴 Conversa: ON", bg="#991b1b")
-            _append_chat("ONIX • Voz", "Modo conversa por voz ativado. Pode falar comigo (diga 'parar conversa' para encerrar).", "onix")
-            falar_tts("Modo conversa por voz ativado. Pode falar comigo.", async_mode=False)
-            threading.Thread(target=_loop_conversa_voz, daemon=True).start()
-        else:
-            btn_conversa.configure(text="🗣️ Conversa: OFF", bg="#182030")
-            _append_chat("ONIX • Voz", "Conversa por voz desativada.", "onix")
-
-    btn_conversa.configure(command=_toggle_conversa_voz)
-    btn_conversa.pack(side="left", padx=(0, 6))
 
     def _enviar_texto(texto_externo: Optional[str] = None) -> None:
         texto = (texto_externo if texto_externo is not None else entrada.get()).strip()
@@ -956,14 +869,9 @@ def abrir_janela_onix(
 
                     tocar_sinal_onix("reply", async_mode=True)
                     vad_info = analise.get("vad") or {}
-                    dica_priv = (
-                        f"\nDica Windows: {res_sapi.get('reason')}"
-                        if res_sapi.get("fallback") == "speech_privacy"
-                        else ""
-                    )
                     msg_cap = (
                         f"{ident_txt}Áudio capturado com VAD adaptativo + Log-Mel 32 bandas "
-                        f"(RMS={analise['rms']}, fala={int(float(vad_info.get('speech_ratio', 0)) * 100)}%, trecho={vad_info.get('trimmed_ms', 0)}ms).{dica_priv}\n"
+                        f"(RMS={analise['rms']}, fala={int(float(vad_info.get('speech_ratio', 0)) * 100)}%, trecho={vad_info.get('trimmed_ms', 0)}ms).\n"
                         "Use '🧬 Cadastrar Voz' / '🔍 Verificar Voz' ou instale whisper.cpp/faster-whisper para transcrição livre offline."
                     )
                     root.after(0, lambda: (btn_mic.configure(text="🎙️ Falar", state="normal"), _append_chat("ONIX • Voz Autônoma", msg_cap, "onix")))

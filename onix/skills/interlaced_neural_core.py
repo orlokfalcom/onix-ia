@@ -28,67 +28,57 @@ import argparse
 import hashlib
 import json
 import math
-import os
 import re
 import sys
-import tempfile
-import threading
 import time
 from pathlib import Path
 from typing import Any, Optional
-
-_STATE_LOCK = threading.RLock()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 MEMORY_DIR = BASE_DIR / "memory"
 STATE_FILE = MEMORY_DIR / "neural_100_state.json"
 
 TOTAL_LAYERS = 256  # Geometria Tesseracto 4D Completo: 4(X) × 4(Y) × 4(Z) × 4(W) = 256 camadas entrelaçadas
-VEC_DIM = 60        # 10 dimensões (Decadimensional D0..D9) × 6 sub-canais = 60D por camada (256×10×6 = 15.360 unidades tensoriais)
+VEC_DIM = 36        # 6 dimensões × 6 sub-canais = 36D por camada (256×6×6 = 9.216 unidades tensoriais)
 FLOW_DIMENSIONS: list[dict[str, Any]] = [
-    {"id": "D0", "key": "semantica",          "name": "Semântica & Conceitual",          "color": "#38bdf8", "triggers": ("o que é", "significa", "defina", "conceito", "idioma", "palavra", "linguagem", "semântica", "semantica", "linguística", "linguistica", "wikipedia", "enciclopédia", "literatura", "resuma")},
-    {"id": "D1", "key": "logica_causal",      "name": "Lógica & Causal",                 "color": "#818cf8", "triggers": ("lógica", "logica", "causa", "efeito", "sat", "tautologia", "bhaskara", "equação", "calcule", "prova", "por que", "matemática")},
-    {"id": "D2", "key": "temporal_contexto",  "name": "Temporal & Contexto",             "color": "#34d399", "triggers": ("história", "historia", "temporal", "contexto", "futuro", "passado", "antes", "depois", "quando", "evolução", "tendência", "consequência", "cronologia")},
-    {"id": "D3", "key": "executiva_etica",    "name": "Executiva & Ética",               "color": "#f59e0b", "triggers": ("ética", "etica", "lei", "direito", "privacidade", "executar", "organizar", "decisão", "governança", "responsabilidade", "compliance")},
-    {"id": "D4", "key": "modelo_mundo",       "name": "Modelo de Mundo & Espaço",        "color": "#ec4899", "triggers": ("física", "fisica", "espaço", "espaco", "geometria", "gravidade", "planeta", "clima", "energia", "biologia", "mundo", "realidade", "quântica")},
-    {"id": "D5", "key": "metacognitiva",      "name": "Metacognição & Criativa",         "color": "#22d3ee", "triggers": ("crie", "criar", "imagine", "analogia", "arte", "música", "filosofia", "estratégia", "inovar", "design", "compare", "hipótese", "metacognição")},
-    {"id": "D6", "key": "emocional_social",   "name": "Emocional, Empatia & Social",     "color": "#fb7185", "triggers": ("sentir", "emoção", "emocao", "empatia", "psicologia", "social", "humano", "relacionamento", "persuasão", "comunicação", "ansiedade", "apoio")},
-    {"id": "D7", "key": "sensorial_vocal",    "name": "Sensorial, Voz & Multimodal",     "color": "#a78bfa", "triggers": ("voz", "falar", "ouvir", "microfone", "áudio", "audio", "imagem", "visão", "visao", "som", "vídeo", "video", "multimodal")},
-    {"id": "D8", "key": "ciber_imunidade",    "name": "Ciber-Imunidade & Zero-Trust",    "color": "#f97316", "triggers": ("segurança", "seguranca", "owasp", "cve", "ataque", "vulnerabilidade", "firewall", "hmac", "criptografia", "escudo", "hacker", "zero-trust")},
-    {"id": "D9", "key": "evolucao_quantica",  "name": "Evolução Autônoma & Síntese 10D", "color": "#10b981", "triggers": ("neuroplasticidade", "conectoma", "evoluir", "aprender", "autônomo", "autonomo", "decadimensional", "10d", "p-fit", "singularidade", "otimizar")},
+    {"id": "D0", "key": "semantica",          "name": "Semântica & Conceitual",  "color": "#38bdf8", "triggers": ("o que é", "significa", "defina", "conceito", "idioma", "palavra", "linguagem", "semântica", "semantica", "linguística", "linguistica", "wikipedia", "enciclopédia", "literatura", "resuma")},
+    {"id": "D1", "key": "logica_causal",      "name": "Lógica & Causal",         "color": "#818cf8", "triggers": ("lógica", "logica", "causa", "efeito", "sat", "tautologia", "bhaskara", "equação", "calcule", "prova", "por que", "matemática")},
+    {"id": "D2", "key": "temporal_contexto",  "name": "Temporal & Contexto",     "color": "#34d399", "triggers": ("história", "historia", "temporal", "contexto", "futuro", "passado", "antes", "depois", "quando", "evolução", "tendência", "consequência", "cronologia")},
+    {"id": "D3", "key": "executiva_etica",    "name": "Executiva & Ética",       "color": "#f59e0b", "triggers": ("ética", "etica", "segurança", "seguranca", "lei", "direito", "owasp", "privacidade", "executar", "organizar", "decisão", "proteger")},
+    {"id": "D4", "key": "modelo_mundo",       "name": "Modelo de Mundo & Espaço","color": "#ec4899", "triggers": ("física", "fisica", "espaço", "espaco", "geometria", "gravidade", "planeta", "clima", "energia", "biologia", "mundo", "realidade", "quântica")},
+    {"id": "D5", "key": "metacognitiva",      "name": "Metacognição & Criativa", "color": "#22d3ee", "triggers": ("crie", "criar", "imagine", "analogia", "arte", "música", "filosofia", "estratégia", "inovar", "design", "compare", "hipótese", "metacognição")},
 ]
-DIM_SLICE = VEC_DIM // len(FLOW_DIMENSIONS)  # 6 sub-canais por dimensão (10 × 6 = 60D)
+DIM_SLICE = VEC_DIM // len(FLOW_DIMENSIONS)  # 6 sub-canais por dimensão
 
-# Matriz 10×10 base de acoplamento entre dimensões (combinada com Atenção Dot-Product 10×10 Dinâmica)
-_CROSS_DIM_MIX: tuple[tuple[float, ...], ...] = tuple(
-    tuple(0.55 if r == c else 0.05 for c in range(10))
-    for r in range(10)
+# Matriz 6×6 base de acoplamento entre dimensões (combinada com Atenção Dot-Product Dinâmica)
+_CROSS_DIM_MIX: tuple[tuple[float, ...], ...] = (
+    (0.68, 0.08, 0.06, 0.06, 0.06, 0.06),  # D0 Semântica
+    (0.08, 0.68, 0.06, 0.06, 0.06, 0.06),  # D1 Lógica/Causal
+    (0.06, 0.06, 0.70, 0.06, 0.06, 0.06),  # D2 Temporal/Contexto
+    (0.06, 0.07, 0.06, 0.69, 0.05, 0.07),  # D3 Executiva/Ética
+    (0.07, 0.06, 0.06, 0.05, 0.70, 0.06),  # D4 Modelo de Mundo
+    (0.06, 0.07, 0.06, 0.06, 0.06, 0.69),  # D5 Metacognitiva/Criativa
 )
 
-# 120 Ligações Multidimensionais Profundas cobrindo TODAS as 10 dimensões (D0..D9) de L001 a L256
+# 96 Ligações Multidimensionais Profundas cobrindo TODOS os pares (d_origem != d_destino) de L001 a L256
 DEEP_MULTIDIM_BRIDGES: list[tuple[int, int, int, int]] = [
-    (3, 0, 23, 1), (5, 0, 35, 4), (7, 1, 47, 5), (9, 2, 59, 0), (11, 3, 71, 8), (13, 4, 83, 5),
+    (3, 0, 23, 1), (5, 0, 35, 4), (7, 1, 47, 5), (9, 2, 59, 0), (11, 3, 71, 3), (13, 4, 83, 5),
     (15, 0, 45, 2), (17, 1, 57, 3), (19, 2, 69, 4), (21, 3, 81, 5), (24, 4, 64, 1), (26, 5, 76, 0),
     (28, 0, 58, 4), (30, 1, 70, 5), (32, 2, 72, 3), (34, 3, 84, 1), (36, 4, 86, 2), (38, 5, 88, 0),
-    (40, 0, 90, 5), (42, 1, 92, 4), (44, 2, 94, 3), (46, 3, 96, 1), (48, 4, 98, 0), (50, 5, 100, 9),
-    (6, 6, 66, 5), (12, 7, 72, 0), (18, 8, 78, 3), (22, 9, 82, 4), (27, 6, 87, 7), (33, 8, 93, 9),
-    (4, 7, 44, 0), (8, 6, 58, 1), (14, 8, 64, 3), (20, 9, 80, 5), (35, 4, 95, 9), (55, 5, 99, 6),
-    (16, 8, 102, 3), (25, 1, 106, 2), (31, 2, 110, 5), (37, 3, 114, 4), (43, 4, 118, 0), (49, 5, 122, 1),
-    (52, 6, 116, 7), (58, 7, 120, 4), (62, 8, 124, 1), (68, 9, 126, 2), (74, 4, 127, 3), (82, 5, 128, 9),
-    # 48 Hiper-Pontes conectando L001..L128 aos Hiperplanos Superiores B12..B16 (L129..L256)
+    (40, 0, 90, 5), (42, 1, 92, 4), (44, 2, 94, 3), (46, 3, 96, 1), (48, 4, 98, 0), (50, 5, 100, 3),
+    (6, 4, 66, 5), (12, 5, 72, 0), (18, 0, 78, 1), (22, 1, 82, 4), (27, 2, 87, 5), (33, 3, 93, 0),
+    (4, 5, 44, 0), (8, 4, 58, 1), (14, 2, 64, 3), (20, 0, 80, 5), (35, 4, 95, 1), (55, 5, 99, 2),
+    (16, 0, 102, 3), (25, 1, 106, 2), (31, 2, 110, 5), (37, 3, 114, 4), (43, 4, 118, 0), (49, 5, 122, 1),
+    (52, 0, 116, 5), (58, 1, 120, 4), (62, 2, 124, 1), (68, 3, 126, 2), (74, 4, 127, 3), (82, 5, 128, 0),
+    # 48 Hiper-Pontes 6D adicionais conectando L001..L128 aos Hiperplanos Superiores B12..B16 (L129..L256)
     (10, 0, 132, 1), (14, 1, 136, 4), (18, 2, 140, 5), (22, 3, 144, 2), (26, 4, 148, 0), (30, 5, 152, 3),
-    (34, 6, 156, 7), (38, 7, 160, 5), (42, 8, 164, 1), (46, 9, 168, 4), (50, 4, 172, 3), (54, 5, 178, 0),
+    (34, 0, 156, 2), (38, 1, 160, 5), (42, 2, 164, 1), (46, 3, 168, 4), (50, 4, 172, 3), (54, 5, 178, 0),
     (58, 0, 182, 4), (62, 1, 186, 2), (66, 2, 190, 3), (70, 3, 194, 5), (74, 4, 198, 1), (78, 5, 204, 4),
-    (82, 6, 208, 3), (86, 7, 212, 0), (90, 8, 216, 4), (94, 9, 220, 1), (98, 4, 224, 5), (100, 9, 230, 8),
+    (82, 0, 208, 3), (86, 1, 212, 0), (90, 2, 216, 4), (94, 3, 220, 1), (98, 4, 224, 5), (100, 5, 230, 2),
     (104, 0, 162, 1), (108, 1, 174, 4), (112, 2, 188, 5), (116, 3, 200, 0), (120, 4, 214, 2), (124, 5, 228, 3),
-    (128, 6, 192, 5), (134, 7, 196, 2), (138, 8, 202, 4), (142, 9, 210, 1), (146, 4, 218, 5), (150, 5, 226, 0),
+    (128, 0, 192, 5), (134, 1, 196, 2), (138, 2, 202, 4), (142, 3, 210, 1), (146, 4, 218, 5), (150, 5, 226, 0),
     (154, 1, 232, 5), (160, 4, 235, 0), (166, 2, 238, 1), (172, 3, 241, 4), (180, 4, 244, 5), (188, 5, 247, 2),
-    (196, 0, 249, 3), (204, 1, 251, 5), (212, 8, 253, 9), (220, 6, 254, 7), (228, 7, 255, 9), (230, 9, 256, 9),
-    # 24 Hiper-Pontes Decadimensionais exclusivas (D6..D9 <-> D0..D5 e D6..D9)
-    (2, 7, 32, 0), (6, 6, 40, 3), (12, 8, 52, 9), (19, 9, 68, 1), (29, 6, 84, 5), (39, 7, 94, 6),
-    (47, 8, 108, 3), (56, 9, 118, 2), (65, 6, 134, 0), (75, 7, 146, 4), (85, 8, 166, 9), (95, 9, 176, 5),
-    (106, 6, 190, 3), (116, 7, 204, 0), (126, 8, 216, 8), (136, 9, 226, 1), (148, 6, 234, 6), (158, 7, 238, 7),
-    (168, 8, 242, 8), (178, 9, 246, 9), (192, 6, 250, 5), (206, 7, 252, 0), (218, 8, 254, 3), (232, 9, 256, 4),
+    (196, 0, 249, 3), (204, 1, 251, 5), (212, 3, 253, 4), (220, 2, 254, 0), (228, 4, 255, 1), (230, 5, 256, 5),
 ]
 
 
@@ -145,35 +135,14 @@ MACRO_BLOCKS: list[dict[str, Any]] = [
     {"id": "B16", "start": 231, "end": 256, "area": "Córtex de Superinteligência 6D", "name": "Síntese 6D & Criatividade",      "color": "#d946ef", "roles": ["fusao_d0_semantica", "fusao_d1_logica", "fusao_d2_temporal", "fusao_d3_etica", "fusao_d4_mundo", "fusao_d5_metacog", "atencao_cruzada_6x6", "sinergia_tensorial", "pensamento_lateral", "metafora_conceitual", "sintese_artistica", "inovacao_cientifica", "arquitetura_sistemas", "planejamento_estrategico", "auto_reflexao_profunda", "deteccao_ponto_cego", "correcao_epistemica", "verificacao_formal_final", "harmonia_estetica", "clareza_expositiva", "empatia_contextual", "sabedoria_pratica", "autonomia_soberana", "convergencia_universal", "omega_workspace_6d", "hub_superinteligencia"]},
 ]
 
-# 48 Tratos Frontoparietais P-FIT organizados nos 4 fascículos de substância branca de alto QI (Jung & Haier):
-#   - SLF (Fascículo Longitudinal Superior): raciocínio fluido, lógica e integração parieto-frontal dorsal;
-#   - Arcuate (Fascículo Arqueado): linguagem, semântica, voz e síntese executiva;
-#   - IFOF (Fascículo Fronto-Occipital Inferior): acesso enciclopédico/semântico ventral e abstração 6D;
-#   - Cingulum (Fascículo do Cíngulo / ACC): controle executivo, ética, defesa e neuroplasticidade.
-PFIT_BUNDLES: dict[str, list[tuple[int, int]]] = {
-    "SLF": [
-        (5, 35), (10, 40), (35, 75), (40, 80), (35, 160), (40, 178),
-        (126, 178), (152, 204), (178, 230), (204, 256), (126, 256), (160, 240),
-    ],
-    "Arcuate": [
-        (8, 72), (25, 75), (30, 80), (45, 75), (50, 80), (50, 190),
-        (72, 140), (80, 240), (110, 236), (132, 244), (168, 252), (190, 256),
-    ],
-    "IFOF": [
-        (4, 48), (12, 64), (20, 215), (48, 120), (55, 85), (60, 90),
-        (60, 204), (68, 184), (75, 230), (118, 215), (144, 224), (215, 256),
-    ],
-    "Cingulum": [
-        (16, 86), (18, 96), (70, 95), (80, 100), (85, 148), (90, 126),
-        (95, 250), (100, 152), (100, 256), (148, 218), (196, 250), (218, 256),
-    ],
-}
+# 28 Tratos Frontoparietais P-FIT (vias expressas de alta inteligência de L001 a L256)
 PFIT_TRACTS: list[tuple[int, int]] = [
-    pair for _bundle_pairs in PFIT_BUNDLES.values() for pair in _bundle_pairs
+    (5, 35), (10, 40), (25, 75), (30, 80), (35, 75), (40, 80),
+    (45, 75), (50, 80), (55, 85), (60, 90), (70, 95), (80, 100),
+    (90, 126), (100, 152), (35, 160), (40, 178), (50, 190), (60, 204),
+    (20, 215), (75, 230), (80, 240), (95, 250), (100, 256), (126, 178),
+    (152, 204), (178, 230), (204, 256), (126, 256),
 ]
-PFIT_TRACT_BUNDLE: dict[tuple[int, int], str] = {
-    pair: bname for bname, bpairs in PFIT_BUNDLES.items() for pair in bpairs
-}
 
 # 18 Retornos Recorrentes Hipocampais / Metacognitivos (Top-Down Predictive Coding L256 -> L010)
 RECURRENT_TRACTS: list[tuple[int, int]] = [
@@ -207,48 +176,19 @@ def _sigmoid(x: float) -> float:
 
 
 def _codificar_entrada_16d(texto: str) -> list[float]:
-    """Projeta qualquer texto em um vetor determinístico normalizado 36D (unigramas + bigramas sem acento)."""
-    limpo = _sem_acento((texto or "").lower())
-    tokens = re.findall(r"[a-z0-9]+", limpo)
+    """Projeta qualquer texto em um vetor determinístico normalizado de 16 dimensões."""
+    tokens = re.findall(r"[a-zA-ZÀ-ÿ0-9]+", (texto or "").lower())
     vec = [0.0] * VEC_DIM
     if not tokens:
         return vec
-    # Codifica unigramas com projeção dupla (reduz colisões) e bigramas para estrutura contextual
     for idx, tok in enumerate(tokens[:64]):
         h = hashlib.blake2b(tok.encode("utf-8"), digest_size=8).digest()
-        pos1 = h[0] % VEC_DIM
-        pos2 = (h[2] + (h[3] << 2)) % VEC_DIM
-        sinal1 = 1.0 if (h[1] & 1) == 0 else -1.0
-        sinal2 = 1.0 if (h[1] & 2) == 0 else -1.0
-        peso = 1.0 / (1.0 + 0.04 * idx)
-        vec[pos1] += sinal1 * peso
-        vec[pos2] += 0.55 * sinal2 * peso
-        if idx + 1 < len(tokens[:64]):
-            bg = f"{tok}_{tokens[idx + 1]}"
-            hb = hashlib.blake2b(bg.encode("utf-8"), digest_size=4).digest()
-            pos_b = hb[0] % VEC_DIM
-            sinal_b = 1.0 if (hb[1] & 1) == 0 else -1.0
-            vec[pos_b] += 0.45 * sinal_b * peso
+        pos = h[0] % VEC_DIM
+        sinal = 1.0 if (h[1] & 1) == 0 else -1.0
+        peso = 1.0 / (1.0 + 0.05 * idx)
+        vec[pos] += sinal * peso
     norm = math.sqrt(sum(v * v for v in vec)) or 1.0
     return [round(v / norm, 5) for v in vec]
-
-
-def _atencao_cruzada_6x6(dim_slices: list[list[float]]) -> list[list[float]]:
-    """Calcula matriz 6×6 de Atenção Dot-Product Escalonada entre as 6 dimensões cognitivas D0..D5."""
-    n = len(dim_slices)
-    inv_sqrt_d = 1.0 / math.sqrt(max(1, DIM_SLICE))
-    att: list[list[float]] = []
-    for i in range(n):
-        qi = dim_slices[i]
-        scores = [
-            sum(a * b for a, b in zip(qi, dim_slices[j])) * inv_sqrt_d
-            for j in range(n)
-        ]
-        max_s = max(scores)
-        exps = [math.exp(max(-10.0, min(10.0, s - max_s))) for s in scores]
-        soma = sum(exps) or 1.0
-        att.append([e / soma for e in exps])
-    return att
 
 
 def _pesos_camada(layer_idx: int) -> tuple[float, float, float, float]:
@@ -262,15 +202,15 @@ def _pesos_camada(layer_idx: int) -> tuple[float, float, float, float]:
     return (w_seq / soma, w_s2 / soma, w_s5 / soma, w_s10 / soma)
 
 
-_STATIC_TOPO_CACHE: Optional[tuple[list[dict[str, Any]], list[dict[str, Any]], set[tuple[str, str, str]]]] = None
-
-
-def _construir_espinha_dorsal_estatica() -> tuple[list[dict[str, Any]], list[dict[str, Any]], set[tuple[str, str, str]]]:
-    """Constrói e memoriza em cache a topologia estática (256 camadas + tratos estruturais)."""
-    global _STATIC_TOPO_CACHE
-    if _STATIC_TOPO_CACHE is not None:
-        return _STATIC_TOPO_CACHE
-
+def descrever_topologia_100_camadas() -> dict[str, Any]:
+    """
+    Retorna a topologia completa do Connectoma de 100 Camadas Entrelaçadas:
+      - 382 sinapses multi-escala (strides 1, 2, 5, 10)
+      - 50 pontes do Corpo Caloso (Hemisfério Esquerdo Analítico <-> Direito Holístico)
+      - 45 conexões Rich-Club Global Workspace (hubs L10..L100 totalmente interligados)
+      - 12 tratos Frontoparietais P-FIT de alta banda
+      - 7 conexões recorrentes Top-Down (Codificação Preditiva / Metacognição)
+    """
     layers: list[dict[str, Any]] = []
     edges: list[dict[str, Any]] = []
     edge_keys: set[tuple[str, str, str]] = set()
@@ -319,7 +259,7 @@ def _construir_espinha_dorsal_estatica() -> tuple[list[dict[str, Any]], list[dic
     for idx in range(1, TOTAL_LAYERS, 2):
         _add_edge(idx, idx + 1, "corpus_callosum", 1)
 
-    # 3. Trato Frontoparietal P-FIT (48 vias expressas mielinizadas em 4 fascículos: SLF, Arcuate, IFOF, Cingulum)
+    # 3. Trato Frontoparietal P-FIT (28 vias expressas de alto QI)
     for src, dst in PFIT_TRACTS:
         _add_edge(src, dst, "pfit_frontoparietal", dst - src)
 
@@ -331,6 +271,15 @@ def _construir_espinha_dorsal_estatica() -> tuple[list[dict[str, Any]], list[dic
     # 5. Codificação Preditiva Top-Down (18 retornos recorrentes hipocampais / ACC)
     for src, dst in RECURRENT_TRACTS:
         _add_edge(src, dst, "top_down_recurrent", src - dst)
+
+    # 6. Pontes Associativas Dinâmicas derivadas do grafo de links da Wikipedia
+    estado_salvo = _carregar_estado()
+    for br in estado_salvo.get("wiki_associative_bridges", []):
+        if isinstance(br, dict):
+            s_i = int(br.get("from_idx", 0))
+            d_i = int(br.get("to_idx", 0))
+            if 1 <= s_i <= TOTAL_LAYERS and 1 <= d_i <= TOTAL_LAYERS and s_i != d_i:
+                _add_edge(s_i, d_i, "wiki_associative_bridge", abs(d_i - s_i))
 
     # 7. Ligações Multidimensionais Profundas (96 hiper-pontes cross-layer × cross-dimension 6D)
     for src_l, _d_src, dst_l, _d_dst in DEEP_MULTIDIM_BRIDGES:
@@ -350,34 +299,6 @@ def _construir_espinha_dorsal_estatica() -> tuple[list[dict[str, Any]], list[dic
     for idx_n, alvo_l in enumerate(_alvos_b10):
         origem_b10 = 91 + (idx_n % 10)
         _add_edge(origem_b10, alvo_l, "neuroplasticity_master_tract", abs(alvo_l - origem_b10))
-
-    _STATIC_TOPO_CACHE = (layers, edges, edge_keys)
-    return _STATIC_TOPO_CACHE
-
-
-def descrever_topologia_100_camadas() -> dict[str, Any]:
-    """
-    Retorna a topologia completa do Connectoma Tesseracto 4D de 256 Camadas Entrelaçadas
-    (usando cache estático para máxima velocidade em inferência).
-    """
-    base_layers, base_edges, base_keys = _construir_espinha_dorsal_estatica()
-    edges = list(base_edges)
-    edge_keys = set(base_keys)
-
-    # 6. Pontes Associativas Dinâmicas derivadas do grafo de links da Wikipedia
-    estado_salvo = _carregar_estado()
-    for br in estado_salvo.get("wiki_associative_bridges", []):
-        if isinstance(br, dict):
-            s_i = int(br.get("from_idx", 0))
-            d_i = int(br.get("to_idx", 0))
-            if 1 <= s_i <= TOTAL_LAYERS and 1 <= d_i <= TOTAL_LAYERS and s_i != d_i:
-                a, b = f"L{s_i:03d}", f"L{d_i:03d}"
-                k = (a, b, "wiki_associative_bridge")
-                if k not in edge_keys:
-                    edge_keys.add(k)
-                    edges.append({"from": a, "to": b, "kind": "wiki_associative_bridge", "stride": abs(d_i - s_i)})
-
-    layers = base_layers
 
     contagem_tipos: dict[str, int] = {}
     for e in edges:
@@ -415,42 +336,22 @@ def descrever_topologia_100_camadas() -> dict[str, Any]:
 
 
 def _carregar_estado(state_path: Path = STATE_FILE) -> dict[str, Any]:
-    with _STATE_LOCK:
-        if state_path.is_file():
-            try:
-                d = json.loads(state_path.read_text(encoding="utf-8"))
-                if isinstance(d, dict):
-                    return d
-            except Exception:
-                pass
-    return {
-        "total_passes": 0,
-        "hebbian_bias": [0.0] * TOTAL_LAYERS,
-        "bcm_theta": [0.30] * TOTAL_LAYERS,
-        "synaptic_importance": [0.0] * TOTAL_LAYERS,
-        "consolidated_anchors": [0.0] * TOTAL_LAYERS,
-        "neuromodulators": {"dopamine": 0.5, "acetylcholine": 0.5, "norepinephrine": 0.5},
-        "block_couplings": {},
-        "last_active_blocks": [],
-    }
+    if state_path.is_file():
+        try:
+            d = json.loads(state_path.read_text(encoding="utf-8"))
+            if isinstance(d, dict):
+                return d
+        except Exception:
+            pass
+    return {"total_passes": 0, "hebbian_bias": [0.0] * TOTAL_LAYERS, "last_active_blocks": []}
 
 
 def _salvar_estado(estado: dict[str, Any], state_path: Path = STATE_FILE) -> None:
-    with _STATE_LOCK:
-        try:
-            state_path.parent.mkdir(parents=True, exist_ok=True)
-            fd, tmp_name = tempfile.mkstemp(dir=str(state_path.parent), prefix=".neural_state_", suffix=".tmp")
-            try:
-                with os.fdopen(fd, "w", encoding="utf-8") as fh:
-                    fh.write(json.dumps(estado, ensure_ascii=False))
-                os.replace(tmp_name, state_path)
-            except Exception:
-                try:
-                    os.unlink(tmp_name)
-                except OSError:
-                    pass
-        except OSError:
-            pass
+    try:
+        state_path.parent.mkdir(parents=True, exist_ok=True)
+        state_path.write_text(json.dumps(estado, ensure_ascii=False), encoding="utf-8")
+    except OSError:
+        pass
 
 
 def executar_rede_100_camadas(
@@ -495,15 +396,6 @@ def executar_rede_100_camadas(
         "B16": 0.38,
     }
 
-    # Acoplamento STDP aprendido entre macro-blocos alimenta a atenção talâmica em tempo real
-    couplings_stdp = estado.get("block_couplings")
-    if isinstance(couplings_stdp, dict):
-        for par_blk, peso_c in couplings_stdp.items():
-            if "->" in str(par_blk):
-                b_src, b_dst = str(par_blk).split("->", 1)
-                if b_src in boost_bloco and b_dst in boost_bloco:
-                    boost_bloco[b_dst] = min(0.65, boost_bloco[b_dst] + 0.08 * float(peso_c) * boost_bloco[b_src])
-
     # Mapa rápido camada -> bloco e tamanho por bloco
     camada_para_bloco: dict[int, dict[str, Any]] = {}
     tamanho_bloco: dict[str, int] = {}
@@ -512,10 +404,7 @@ def executar_rede_100_camadas(
         for _idx_b in range(int(_blk["start"]), int(_blk["end"]) + 1):
             camada_para_bloco[_idx_b] = _blk
 
-    # Mapa de entradas expressas P-FIT (com mielinização adaptativa) e Ligações Multidimensionais Profundas
-    pfit_myel = estado.get("pfit_myelination")
-    if not isinstance(pfit_myel, dict):
-        pfit_myel = {}
+    # Mapa de entradas expressas P-FIT e Ligações Multidimensionais Profundas por camada destino
     pfit_in: dict[int, list[int]] = {}
     for s, d in PFIT_TRACTS:
         pfit_in.setdefault(d, []).append(s)
@@ -561,37 +450,17 @@ def executar_rede_100_camadas(
 
         h_novo: list[float] = []
         rot = i % VEC_DIM
-        # Fluxo multidimensional 6D: Atenção Dot-Product 6×6 combinada com matriz base + ligações profundas
-        dim_slices = [h_seq[k * DIM_SLICE : (k + 1) * DIM_SLICE] for k in range(num_dims)]
-        dim_means = [sum(sl) / DIM_SLICE for sl in dim_slices]
-        att_6x6 = _atencao_cruzada_6x6(dim_slices)
+        # Fluxo multidimensional 6D: médias por dimensão + ligações multidimensionais profundas (bilinear)
+        dim_means = [
+            sum(h_seq[k * DIM_SLICE : (k + 1) * DIM_SLICE]) / DIM_SLICE
+            for k in range(num_dims)
+        ]
         deep_md_list = deep_md_in.get(i, [])
-
-        # Pesos de atenção mielinizada para os tratos expressos P-FIT que chegam nesta camada
-        pfit_weights: list[tuple[int, float]] = []
-        pfit_gain = 0.0
-        if pfit_srcs:
-            norm_q = math.sqrt(sum(v * v for v in h_seq)) or 1.0
-            raw_ws: list[tuple[int, float]] = []
-            soma_w = 0.0
-            for s in pfit_srcs:
-                hs = estados_h[s]
-                norm_s = math.sqrt(sum(v * v for v in hs)) or 1.0
-                cos_sim = (sum(a * b for a, b in zip(h_seq, hs)) / (norm_q * norm_s) + 1.0) * 0.5
-                miel = max(0.5, min(1.8, float(pfit_myel.get(f"{s}->{i}", 1.0))))
-                w_att = max(0.05, cos_sim * miel)
-                raw_ws.append((s, w_att))
-                soma_w += w_att
-            pfit_weights = [(s, w / soma_w) for s, w in raw_ws]
-            # Largura de banda dinâmica P-FIT (0.20 a 0.34 conforme demanda executiva/lógica)
-            pfit_gain = min(0.34, 0.20 + 0.14 * min(1.0, b_sens + ganhos_6d[1] * 0.35))
-
         for d in range(VEC_DIM):
             dim_idx = d // DIM_SLICE
             sub_idx = d % DIM_SLICE
             mix_row = _CROSS_DIM_MIX[dim_idx]
-            att_row = att_6x6[dim_idx]
-            fluxo_cross_dim = sum((0.60 * mix_row[k] + 0.40 * att_row[k]) * dim_means[k] for k in range(num_dims))
+            fluxo_cross_dim = sum(mix_row[k] * dim_means[k] for k in range(num_dims))
             # Integração densa all-to-all (média ponderada de TODAS as camadas 1..i-1 + auto-sinapse)
             dense_all_to_all = dense_prefix_sum[d] * inv_i
             comb = (
@@ -619,9 +488,9 @@ def executar_rede_100_camadas(
                         cnt_deep += 1
                 if cnt_deep > 0:
                     comb = 0.78 * comb + 0.22 * (soma_deep / cnt_deep)
-            if pfit_weights:
-                pfit_val = sum(w_att * estados_h[s][d] for s, w_att in pfit_weights)
-                comb = (1.0 - pfit_gain) * comb + pfit_gain * pfit_val
+            if pfit_srcs:
+                pfit_val = sum(estados_h[s][d] for s in pfit_srcs) / len(pfit_srcs)
+                comb = 0.80 * comb + 0.20 * pfit_val
             if eh_hub and hub_states:
                 # Global Workspace Rich-Club: integra broadcast dos hubs anteriores
                 gw_val = sum(hs[d] for hs in hub_states) / len(hub_states)
@@ -729,58 +598,14 @@ def executar_rede_100_camadas(
     blocos_ord = sorted(energias_bloco.items(), key=lambda kv: kv[1], reverse=True)
     top_blocos = [b for b, _ in blocos_ord[:3]]
 
-    # --- FASE 4: Neuroplasticidade BCM + Homeostase + Consolidação Elástica (EWC) ---
-    bcm_theta = estado.get("bcm_theta")
-    if not isinstance(bcm_theta, list) or len(bcm_theta) != TOTAL_LAYERS:
-        bcm_theta = [0.30] * TOTAL_LAYERS
-    syn_imp = estado.get("synaptic_importance")
-    if not isinstance(syn_imp, list) or len(syn_imp) != TOTAL_LAYERS:
-        syn_imp = [0.0] * TOTAL_LAYERS
-    anchors = estado.get("consolidated_anchors")
-    if not isinstance(anchors, list) or len(anchors) != TOTAL_LAYERS:
-        anchors = [0.0] * TOTAL_LAYERS
-    neuromod = estado.get("neuromodulators")
-    if not isinstance(neuromod, dict):
-        neuromod = {"dopamine": 0.5, "acetylcholine": 0.5, "norepinephrine": 0.5}
-
-    da = max(0.1, min(1.0, float(neuromod.get("dopamine", 0.5))))
-    ach = max(0.1, min(1.0, float(neuromod.get("acetylcholine", 0.5))))
-    ne = max(0.1, min(1.0, float(neuromod.get("norepinephrine", 0.5))))
-    # Taxa efetiva de plasticidade modulada por dopamina (recompensa) e acetilcolina (atenção/novidade)
-    eta_eff = round(0.014 * (0.65 + 0.50 * da + 0.35 * ach), 5)
-
+    # --- FASE 4: Neuroplasticidade Hebbiana Persistente ---
     if atualizar_plasticidade:
-        # 4.1 Atualização BCM (limiar deslizante θ_M evita saturação e preserva sensibilidade sináptica)
+        eta = 0.012
         for i in range(TOTAL_LAYERS):
-            e_i = energias_camada[i]
-            th_i = float(bcm_theta[i])
-            w_i = float(bias_list[i])
-            imp_i = max(0.0, min(1.0, float(syn_imp[i])))
-            anc_i = float(anchors[i])
-
-            # Regra BCM: LTP quando E_i > θ_i, LTD suave quando E_i < θ_i
-            delta_bcm = eta_eff * e_i * (e_i - th_i)
-            # Força elástica EWC protege memórias consolidadas contra esquecimento catastrófico
-            ewc_pull = -0.015 * imp_i * (w_i - anc_i)
-            novo_b = w_i * 0.996 + delta_bcm + ewc_pull
+            novo_b = float(bias_list[i]) * 0.995 + eta * (energias_camada[i] - 0.3)
             bias_list[i] = round(max(-0.5, min(0.5, novo_b)), 4)
-
-            # Limiar deslizante BCM acompanha atividade quadrática média da camada
-            novo_th = 0.92 * th_i + 0.08 * max(0.12, min(0.85, (e_i * e_i) / 0.35))
-            bcm_theta[i] = round(max(0.12, min(0.85, novo_th)), 4)
-
-        # 4.2 Escalonamento Sináptico Homeostático (mantém excitabilidade global equilibrada)
-        media_bias = sum(bias_list) / TOTAL_LAYERS
-        if abs(media_bias) > 0.06:
-            correcao_h = 0.05 * media_bias
-            bias_list = [round(max(-0.5, min(0.5, b - correcao_h)), 4) for b in bias_list]
-
         estado["total_passes"] = int(estado.get("total_passes", 0)) + 1
         estado["hebbian_bias"] = bias_list
-        estado["bcm_theta"] = bcm_theta
-        estado["synaptic_importance"] = syn_imp
-        estado["consolidated_anchors"] = anchors
-        estado["neuromodulators"] = {"dopamine": round(da, 3), "acetylcholine": round(ach, 3), "norepinephrine": round(ne, 3)}
         estado["last_active_blocks"] = top_blocos
         estado["last_coherence"] = coerencia_hemisferica
         estado["last_metacognitive_convergence"] = convergencia_metacognitiva
@@ -788,10 +613,6 @@ def executar_rede_100_camadas(
         estado["last_cross_dim_synergy"] = sinergia_nd
         estado["last_dominant_dimension"] = dim_dominante
         _salvar_estado(estado, state_path)
-
-    media_bias_final = sum(float(b) for b in bias_list) / TOTAL_LAYERS
-    equilibrio_homeostatico = round(max(0.0, min(1.0, 1.0 - abs(media_bias_final) * 2.0)), 4)
-    bcm_media = round(sum(float(t) for t in bcm_theta) / TOTAL_LAYERS, 4)
 
     return {
         "connectome_model": "Tesseracto 4D Completo (256 Camadas 4×4×4×4 • 65.536 Sinapses • 2.359.296 Micro-Sinapses 6D)",
@@ -815,10 +636,6 @@ def executar_rede_100_camadas(
         "mean_activation": round(sum(energias_camada) / TOTAL_LAYERS, 4),
         "hemispheric_coherence": coerencia_hemisferica,
         "metacognitive_convergence": convergencia_metacognitiva,
-        "bcm_mean_threshold": bcm_media,
-        "homeostatic_balance": equilibrio_homeostatico,
-        "plasticity_rate_eff": eta_eff,
-        "neuromodulators": {"dopamine": round(da, 3), "acetylcholine": round(ach, 3), "norepinephrine": round(ne, 3)},
         "total_passes": int(estado.get("total_passes", 0)),
         "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
