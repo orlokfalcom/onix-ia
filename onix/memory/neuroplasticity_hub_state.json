@@ -1,21 +1,21 @@
 {
-  "timestamp": "2026-11-30T14:12:58.691631+00:00",
+  "timestamp": "2026-11-30T13:38:00.630091+00:00",
   "structures_linked": 10,
   "structures_healthy": 10,
   "integration_pct": 100.0,
-  "latency_ms": 1307.9,
+  "latency_ms": 1395.1,
   "structures": {
     "connectoma_4d": {
       "ok": true,
       "layers": 256,
       "synapses": 65536,
       "wiki_bridges": 64,
-      "tesseract_coherence": 0.9934,
-      "metacognitive_convergence": 0.9843
+      "tesseract_coherence": 0.9901,
+      "metacognitive_convergence": 0.9855
     },
     "wikipedia_enciclopedia": {
       "ok": true,
-      "articles": 286,
+      "articles": 293,
       "domains": 28
     },
     "evolucao_outras_ias": {
@@ -25,12 +25,12 @@
     },
     "qualidade_dados_rlhf": {
       "ok": true,
-      "clean_records": 376,
+      "clean_records": 396,
       "quality_pct": 100.0
     },
     "reforco_modelo_mundo": {
       "ok": true,
-      "samples": 51,
+      "samples": 53,
       "avg_reward": 1.0
     },
     "logica_formal_e_bncc": {
@@ -50,8 +50,8 @@
     },
     "conhecimento_global_noticias": {
       "ok": true,
-      "stored_items": 101,
-      "active_sources": 11
+      "stored_items": 158,
+      "active_sources": 12
     }
   }
 }

@@ -104,7 +104,7 @@ Para **todo** objetivo recebido (do usuário ou autogerado a partir de `memory/q
 
 ## Conhecimento Destilado do Disco Local
 - Raiz analisada: E:\documentos\GitHub\onix-ia\onix
-- Arquivos indexados: 2685 (22341 chunks)
-- Distribuição de materiais: {".py": 178, ".json": 16, ".md": 15, ".yaml": 2, ".toml": 1, ".bat": 1, ".sh": 1, ".txt": 1}
-- Termos-chave do domínio: skills, get, str, to_idx, reason, from_idx, float, len, not, list, total_layers, dict, sum, name, int
+- Arquivos indexados: 2691 (22422 chunks)
+- Distribuição de materiais: {".py": 182, ".json": 18, ".md": 15, ".yaml": 2, ".toml": 1, ".bat": 1, ".sh": 1, ".txt": 1}
+- Termos-chave do domínio: str, get, not, dict, type, found, ignore, len, float, any, round, list, onix, int, estado
 """

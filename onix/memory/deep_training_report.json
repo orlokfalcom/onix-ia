@@ -1,31 +1,31 @@
 {
   "ok": true,
-  "timestamp": "2026-11-30T14:13:00.722960+00:00",
+  "timestamp": "2026-11-30T13:37:59.233458+00:00",
   "mode": "offline_deep",
   "engines_total": 10,
   "engines_healthy": 10,
   "training_score_pct": 100.0,
-  "latency_ms": 42726.9,
+  "latency_ms": 46665.5,
   "engines": {
     "motor_01_disco_graphrag": {
       "ok": true,
-      "files_indexed": 2685,
-      "files_updated": 8
+      "files_indexed": 2691,
+      "files_updated": 23
     },
     "motor_02_memoria_semantica": {
       "ok": true,
-      "records_est": 169
+      "records_est": 177
     },
     "motor_03_wikipedia": {
       "ok": true,
       "learned_now": 0,
-      "total_articles": 286,
+      "total_articles": 293,
       "domains": 28
     },
     "motor_04_noticias_ciencia_global": {
       "ok": true,
-      "total_stored": 101,
-      "sources_active": 11
+      "total_stored": 158,
+      "sources_active": 12
     },
     "motor_05_evolucao_cruzada_ias": {
       "ok": true,
@@ -34,12 +34,12 @@
     },
     "motor_06_curadoria_rlhf": {
       "ok": true,
-      "records_clean": 376,
-      "quality_pct": 98.9
+      "records_clean": 396,
+      "quality_pct": 98.8
     },
     "motor_07_modelo_mundo_rl": {
       "ok": true,
-      "samples": 25,
+      "samples": 26,
       "avg_reward": 1.0
     },
     "motor_08_logica_matematica_bncc": {
@@ -60,10 +60,10 @@
       "layers": 256,
       "synapses": 65536,
       "tensor_10d_micro_synapses": 6291456,
-      "mean_10d_energy": 0.8662,
-      "pfit_integration_score": 0.9929,
-      "cross_dimensional_synergy": 0.5341,
-      "tesseract_4d_coherence": 0.9927
+      "mean_10d_energy": 0.8351,
+      "pfit_integration_score": 0.9939,
+      "cross_dimensional_synergy": 0.5604,
+      "tesseract_4d_coherence": 0.9908
     },
     "motor_10_neuroplasticidade_seguranca": {
       "ok": true,

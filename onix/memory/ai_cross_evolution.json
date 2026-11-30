@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T13:41:53.542394+00:00",
+  "updated_at": "2026-11-30T13:36:38.304944+00:00",
   "online_sources": [
     "HuggingFace"
   ],
@@ -17,7 +17,7 @@
   ],
   "trait_counts": {
     "reasoning_cot": 1,
-    "moe_efficiency": 3
+    "moe_efficiency": 4
   },
   "sample_discoveries": [
     {
@@ -64,10 +64,10 @@
     },
     {
       "source": "HuggingFace",
-      "name": "nvidia/Nemotron-Labs-Image-30B-A3B",
-      "summary": "pipeline=text-to-image | tags=transformers, safetensors, nemotron_h, text-generation, nvidia",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B"
+      "name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+      "summary": "pipeline=image-text-to-text | tags=gguf, llama.cpp, inkling2, uncensored, lora",
+      "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF"
     }
   ],
-  "neural_coherence_after": 0.9918
+  "neural_coherence_after": 0.9844
 }
