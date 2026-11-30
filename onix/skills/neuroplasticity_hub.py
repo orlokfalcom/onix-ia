@@ -51,6 +51,13 @@ _EVENTO_PARA_BLOCOS: dict[str, list[str]] = {
     "hyper_6d_synthesis": ["B10", "B12", "B16"],
     "scenario_4d_simulated": ["B10", "B11", "B14"],
     "global_knowledge_absorbed": ["B05", "B07", "B10", "B14"],
+    "episodic_memory_consolidated": ["B05", "B10", "B13"],
+    "motor_procedural_executed": ["B03", "B10", "B15"],
+    "attention_salience_focused": ["B01", "B08", "B10", "B12"],
+    "motivation_dopamine_rewarded": ["B09", "B10", "B16"],
+    "interoception_homeostasis_regulated": ["B02", "B10", "B14"],
+    "imagination_dream_simulated": ["B06", "B10", "B15", "B16"],
+    "omnidirectional_16d_plasticity": ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B09", "B10", "B11", "B12", "B13", "B14", "B15", "B16"],
 }
 
 
@@ -81,7 +88,7 @@ def notificar_evento_neuroplasticidade(
         for blk in MACRO_BLOCKS:
             if blk["id"] in blocos_alvo:
                 for idx_l in range(int(blk["start"]), int(blk["end"]) + 1):
-                    bias[idx_l - 1] = round(max(-0.5, min(0.5, float(bias[idx_l - 1]) + delta)), 4)
+                    bias[idx_l - 1] = round(max(-0.65, min(0.65, float(bias[idx_l - 1]) + delta)), 4)
         st["hebbian_bias"] = bias
         ev_counts = st.get("fluent_events", {})
         if not isinstance(ev_counts, dict):
@@ -261,6 +268,75 @@ def executar_ciclo_neuroplasticidade_total(
     return relatorio
 
 
+def ampliar_neuroplasticidade_maxima(
+    rodadas: int = 4,
+    exportar_mapa: bool = True,
+) -> dict[str, Any]:
+    """
+    Amplia a neuroplasticidade ao máximo seguro (BCM + STDP + EWC + P-FIT 48 tratos + B10..B16):
+      1. Eleva `plasticity_gain` para 2.25 e calibra neuromoduladores (DA=0.90, ACh=0.88, NE=0.80);
+      2. Potencia todos os 16 macro-blocos (B01..B16) em malha fechada com B10;
+      3. Executa múltiplas rodadas de consolidação sináptica P-FIT (teto 2.20) e ancora via EWC;
+      4. Executa pulso completo nas 10 estruturas vitais e atualiza o Mapa Neural 4D.
+    """
+    t0 = time.perf_counter()
+    from interlaced_neural_core import (  # type: ignore[import-not-found]
+        STATE_FILE,
+        _carregar_estado,
+        _salvar_estado,
+        consolidar_apice_ewc,
+        executar_rede_100_camadas,
+    )
+
+    st = _carregar_estado(STATE_FILE)
+    st["plasticity_gain"] = 2.25
+    st["neuromodulators"] = {
+        "dopamine": 0.90,
+        "acetylcholine": 0.88,
+        "norepinephrine": 0.80,
+    }
+    _salvar_estado(st, STATE_FILE)
+
+    notificar_evento_neuroplasticidade(
+        "omnidirectional_16d_plasticity",
+        sucesso=True,
+        detalhe="Ampliação máxima de neuroplasticidade 16D (BCM+STDP+EWC+P-FIT)",
+    )
+
+    estimulos_16d = [
+        "Potenciação sináptica máxima D0..D5: semântica, lógica causal, temporalidade, ética, modelo de mundo e metacognição criativa.",
+        "Potenciação sináptica máxima D6..D10: empatia social, voz multimodal, ciber-imunidade zero-trust, síntese 16D e memória episódica.",
+        "Potenciação sináptica máxima D11..D15: coordenação motora procedural, atenção seletiva talâmica, motivação dopaminérgica, homeostase e imaginação DMN.",
+    ]
+    ultimo_net: dict[str, Any] = {}
+    total_passes_exec = 0
+    for _ in range(max(1, min(8, rodadas))):
+        for est in estimulos_16d:
+            ultimo_net = executar_rede_100_camadas(est, atualizar_plasticidade=True)
+            total_passes_exec += 1
+
+    ewc_info = consolidar_apice_ewc(state_path=STATE_FILE)
+    ciclo = executar_ciclo_neuroplasticidade_total(incluir_online=False, exportar_mapa=exportar_mapa)
+    st_final = _carregar_estado(STATE_FILE)
+    pfit_m = st_final.get("pfit_myelination", {})
+    mean_myel = round(sum(float(v) for v in pfit_m.values()) / max(1, len(pfit_m)), 4) if isinstance(pfit_m, dict) and pfit_m else 1.0
+
+    return {
+        "ok": True,
+        "plasticity_gain": st_final.get("plasticity_gain", 2.25),
+        "neuromodulators": st_final.get("neuromodulators", {}),
+        "passes_executed": total_passes_exec,
+        "pfit_integration_score": ultimo_net.get("pfit_integration_score", 0.0),
+        "pfit_mean_myelination": mean_myel,
+        "tesseract_4d_coherence": ultimo_net.get("tesseract_4d_coherence", 0.0),
+        "metacognitive_convergence": ultimo_net.get("metacognitive_convergence", 0.0),
+        "cross_dim_synergy": ultimo_net.get("cross_dim_synergy", 0.0),
+        "ewc_consolidation": ewc_info,
+        "hub_integration_pct": ciclo.get("integration_pct", 0.0),
+        "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+    }
+
+
 def self_test() -> bool:
     """Valida pulso de neuroplasticidade omnidirecional + barramento fluente com segurança."""
     ev_sec = notificar_evento_neuroplasticidade("security_threat_blocked", sucesso=True, detalhe="teste_imunologico")
@@ -275,6 +351,7 @@ def self_test() -> bool:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Hub Mestre de Neuroplasticidade & Evolução Omnidirecional da ONIX.")
     parser.add_argument("--pulse", action="store_true", help="Executa pulso completo de neuroplasticidade nas 9 estruturas.")
+    parser.add_argument("--max", action="store_true", help="Amplia a neuroplasticidade ao máximo (BCM+STDP+EWC+P-FIT 2.2x).")
     parser.add_argument("--online", action="store_true", help="Inclui coleta online (Wikipedia + HuggingFace/GitHub/arXiv).")
     parser.add_argument("--test", action="store_true", help="Executa autoteste.")
     args = parser.parse_args()
@@ -283,6 +360,9 @@ def main() -> int:
         ok = self_test()
         print("neuroplasticity_hub self_test:", "OK" if ok else "FALHA")
         return 0 if ok else 1
+    if args.max:
+        print(json.dumps(ampliar_neuroplasticidade_maxima(rodadas=4, exportar_mapa=True), ensure_ascii=False, indent=2))
+        return 0
     print(json.dumps(executar_ciclo_neuroplasticidade_total(incluir_online=args.online, exportar_mapa=True), ensure_ascii=False, indent=2))
     return 0
 
