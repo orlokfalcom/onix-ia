@@ -1,7 +1,7 @@
 # ONIX — Documentação Técnica Completa do Projeto
 
 > **Plataforma de Inteligência Artificial Autônoma, Local-First, Núcleo Decadimensional (10D), Voz Bidirecional, Cibersegurança Zero-Trust e Rede Mesh P2P**
-> **100% Python stdlib no núcleo** • **79 Skills Modulares Verificadas** • **0 Alertas de Segurança AST**
+> **100% Python stdlib no núcleo** • **81 Skills Modulares Verificadas** • **164.931 Parâmetros Treináveis Reais** • **0 Alertas de Segurança AST**
 
 ---
 
@@ -123,14 +123,16 @@ flowchart LR
 
 ---
 
-## 5. Catálogo Completo das 79 Skills Modulares
+## 5. Catálogo Completo das 81 Skills Modulares
 
 Todas as skills residem em `onix/skills/` e são verificáveis via `python onix/skills/skill_registry.py verify`.
 
-### 5.1 Núcleo Neural, Dimensões 10D, Tesseracto 4D & MoE (20 skills)
+### 5.1 Núcleo Neural, Banco 164k Parâmetros, Dimensões 10D, Tesseracto 4D & MoE (22 skills)
 | Arquivo | Função |
 | :--- | :--- |
-| `interlaced_neural_core.py` | Núcleo Neural Decadimensional (10D) de 256 camadas, Tesseracto 4D, P-FIT (48 tratos / 4 fascículos) e neuroplasticidade BCM/EWC. |
+| `interlaced_neural_core.py` | Núcleo Neural Decadimensional (10D) de 256 camadas, Tesseracto 4D, P-FIT (48 tratos / 4 fascículos), 164.931 parâmetros treináveis e ancoragem EWC. |
+| `neural_param_bank.py` | Banco binário `float32` (`neural_10d_params.bin`, ~640 KB) com **163.856 parâmetros treináveis** (`W_chan`, `B_chan`, `BCM/EWC`, `W_block 60×60`, `W_cross 10×10`, `W_pfit`, `W_deep`, `W_stdp 16×16`). |
+| `decadimensional_trainer.py` | Treinador Decadimensional Adaptativo (`--train`, `--peak`, `--epochs`) com currículo 10D (`D0..D9`), balanceamento automático e ancoragem EWC de ápice. |
 | `hyper_6d_synthesizer.py` | Orquestrador de Síntese Decadimensional (10D / 6D) que delega a `D0..D9` e ranqueia dimensões por energia real. |
 | `neuroplasticity_hub.py` | Hub Mestre de Neuroplasticidade & Evolução Omnidirecional (malha fechada entre `B10` e todas as estruturas). |
 | `neural_pipeline.py` | Pipeline Neural Paralelo de Alta Velocidade (Camada 0 reflexo + Camada 1 sensores paralelos + Camada 2 córtex). |
@@ -242,7 +244,7 @@ Todas as skills residem em `onix/skills/` e são verificáveis via `python onix/
 
 | Categoria | Arquivos Principais | Finalidade |
 | :--- | :--- | :--- |
-| **Estado Neural 10D & Plasticidade** | `neural_100_state.json`, `neuroplasticity_hub_state.json` | Pesos Hebbianos/BCM, limiares `bcm_theta`, importância/âncoras EWC, mielinização dos 48 tratos P-FIT, acoplamentos STDP e neuromoduladores. |
+| **Estado Neural 10D & Parâmetros** | `neural_10d_params.bin` (640 KB), `neural_100_state.json`, `neuroplasticity_hub_state.json`, `decadimensional_training_report.json` | **164.931 parâmetros treináveis** (`163.856` float32 + `1.075` escalares), limiares BCM, âncoras EWC, mielinização P-FIT (48 tratos), STDP e relatórios 10D. |
 | **Enciclopédias & Pesquisa** | `wikipedia_knowledge.db`, `multi_encyclopedia_knowledge.db`, `global_knowledge_news.db`, `research_reports/` | Bases SQLite WAL + FTS5 para consulta offline em `< 15 ms` + dossiês Markdown de Deep Research. |
 | **Memória Semântica & Grafo** | `semantic_memory.db`, `knowledge_graph.db`, `knowledge_base.db`, `chat_history.db` | RAG vetorial/TF-IDF, GraphRAG (entidades e relações) e histórico persistente por usuário. |
 | **Datasets de Destilação** | `training_dataset.jsonl`, `onix_wiki_dataset.jsonl`, `onix_encyclopedia_dataset.jsonl`, `evolution_feed.jsonl` | Datasets estruturados prontos para fine-tuning local (LoRA/QLoRA/Ollama Modelfile). |

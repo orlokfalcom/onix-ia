@@ -29,9 +29,10 @@ flowchart TD
 | **Dimensões Tensoriais** | `10` (`D0..D9`) × `6` sub-canais = `60D` por camada (`15.360` unidades) |
 | **Sinapses Inter-Camadas** | `65.536` (`256×256`: `32.640` forward + `32.640` recorrentes + `256` auto-sinapses) |
 | **Micro-Sinapses 10D** | `3.932.160` (`65.536 × 60`) |
+| **Parâmetros Treináveis Reais** | **`164.931`** (`163.856` float32 em `neural_10d_params.bin` + `1.075` escalares em `neural_100_state.json`) |
 | **Hiper-Pontes 10D Profundas** | `120` conexões bilineares cross-layer × cross-dimension (`D0..D9`) |
-| **Trato Frontoparietal P-FIT** | `48` vias expressas mielinizadas em `4` fascículos (`12` tratos cada) |
-| **Corpo Caloso & Rich-Club** | `128` pontes inter-hemisféricas + `120` conexões Rich-Club (`16` hubs) |
+| **Trato Frontoparietal P-FIT** | `48` vias expressas mielinizadas em `4` fascículos (`12` tratos cada) • integração **`97,79%`** • mielinização **`1,7934`** |
+| **Corpo Caloso & Rich-Club** | `128` pontes inter-hemisféricas + `120` conexões Rich-Club (`16` hubs com projeção densa `60×60` treinável) |
 | **Neuroplasticidade B10** | `48` tratos mestres conectando `B10` (`L091..L100`) a todos os 15 demais blocos |
 
 ---

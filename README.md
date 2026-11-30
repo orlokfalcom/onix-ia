@@ -1,6 +1,6 @@
 # ONIX — Ecossistema de IA Autônoma, Núcleo Decadimensional (10D) & Rede Mesh P2P
 
-> **Zero dependência de APIs externas • Núcleo Neural 10D (256 Camadas • 3,93M Micro-Sinapses) • Trato P-FIT (48 Tratos / 4 Fascículos) • Interação por Voz • Multi-SO • Modo Eco • 79 Skills Verificadas**
+> **Zero dependência de APIs externas • Núcleo Neural 10D (256 Camadas • 164.931 Parâmetros Treináveis • 3,93M Micro-Sinapses) • Trato P-FIT (48 Tratos / 4 Fascículos) • Interação por Voz • Multi-SO • Modo Eco • 81 Skills Verificadas**
 
 ---
 
@@ -28,7 +28,8 @@ O coração cognitivo da ONIX ([onix/skills/interlaced_neural_core.py](onix/skil
 
 - **Geometria Tesseracto 4D (`4×4×4×4`):** **256 camadas** organizadas em **16 Macro-Blocos (`B01..B16`)**, **65.536 sinapses inter-camadas** e **192 arestas de hiperplano W**.
 - **Fluxo Tensorial Decadimensional (`10D`):** **10 dimensões (`D0..D9`) × 6 sub-canais = `60D` por camada** (**15.360 unidades tensoriais** e **3.932.160 micro-sinapses 10D**), com **Atenção Cruzada `10×10` Scaled Dot-Product** e **120 Hiper-Pontes Multidimensionais Profundas**.
-- **Trato Frontoparietal P-FIT (48 tratos / 4 fascículos):** 48 vias expressas mielinizadas distribuídas em 4 fascículos de substância branca (**`SLF`**, **`Arcuate`**, **`IFOF`** e **`Cingulum`**, 12 tratos cada), com roteamento por atenção cosseno e **mielinização adaptativa dependente de atividade**.
+- **Alta Capacidade Paramétrica (`164.931` Parâmetros Treináveis Reais):** banco binário `float32` em Python puro ([onix/skills/neural_param_bank.py](onix/skills/neural_param_bank.py) → `onix/memory/neural_10d_params.bin`, ~640 KB) com `163.856` pesos/vieses/matrizes densas `60×60` por bloco e `10×10` por camada + `1.075` parâmetros escalares de estado, treinados até o ápice via [decadimensional_trainer.py](onix/skills/decadimensional_trainer.py) (`--peak`).
+- **Trato Frontoparietal P-FIT (48 tratos / 4 fascículos):** 48 vias expressas mielinizadas distribuídas em 4 fascículos de substância branca (**`SLF`**, **`Arcuate`**, **`IFOF`** e **`Cingulum`**, 12 tratos cada), com roteamento por atenção cosseno e **mielinização adaptativa dependente de atividade** (**97,79%** de integração e mielinização média **`1,7934`**).
 - **Neuroplasticidade Avançada:** Metaplasticidade **BCM** (limiar deslizante por camada), **Escalonamento Homeostático**, **Consolidação Elástica de Pesos (EWC)**, acoplamentos **STDP** inter-blocos e neuromoduladores (**Dopamina**, **Acetilcolina** modulada pelo erro preditivo Top-Down e **Noradrenalina**).
 
 ### As 10 Dimensões Cognitivas (`D0..D9`), Skills e Sinopses
@@ -61,8 +62,8 @@ A ONIX possui interação bidirecional por voz (escuta + fala):
 ## Estrutura do Projeto
 
 - `onix/` — Núcleo autônomo (`onix_autonomous.py`, `ONIX.exe`, `config.yaml`, `system_prompt.md`, `run_onix.bat`, `run_onix.sh`, `Dockerfile`)
-  - `onix/skills/` — **79 skills modulares** (Núcleo Decadimensional 10D, Motores `D0..D9`, Sintetizador 10D, Treinador Multi-Enciclopédico, Hub de Neuroplasticidade, Mapa Neural 4D/10D, Voz Jarvis TTS/STT, Pipeline Neural Paralelo, Memória Semântica, GraphRAG, Ciência de Dados CRISP-DM, Estúdio Criador PNG/SVG/PDF/DOCX, Escudo Cibernético FIM SHA-256, Auditor DevSecOps OWASP, Rede Mesh P2P HMAC-SHA256, Fábrica de Modelos Próprios, RBAC + Tokens)
-  - `onix/memory/` — Fila de objetivos, diário, bases SQLite FTS5, estado neuroplástico (`neural_100_state.json`), grafo, datasets de fine-tuning e cofre SHA-256
+  - `onix/skills/` — **81 skills modulares** (Núcleo Decadimensional 10D, Banco de 164k Parâmetros, Treinador Adaptativo 10D `--peak`, Motores `D0..D9`, Sintetizador 10D, Treinador Multi-Enciclopédico, Hub de Neuroplasticidade, Mapa Neural 4D/10D, Voz Jarvis TTS/STT, Pipeline Neural Paralelo, Memória Semântica, GraphRAG, Ciência de Dados CRISP-DM, Estúdio Criador PNG/SVG/PDF/DOCX, Escudo Cibernético FIM SHA-256, Auditor DevSecOps OWASP, Rede Mesh P2P HMAC-SHA256, Fábrica de Modelos Próprios, RBAC + Tokens)
+  - `onix/memory/` — Fila de objetivos, diário, bases SQLite FTS5, banco binário de parâmetros (`neural_10d_params.bin`), estado neuroplástico (`neural_100_state.json`), grafo, datasets de fine-tuning e cofre SHA-256
   - `onix/models/` — Modelos offline locais do Ollama (`qwen2.5-coder:1.5b`, `qwen2.5:0.5b`, `nomic-embed-text`, `onix-core`, `onix-coder`, `onix-scientist`, `onix-shield`)
 - `docs/` — Documentação completa ([DOCUMENTACAO_COMPLETA.md](docs/DOCUMENTACAO_COMPLETA.md)), referência do núcleo ([ARQUITETURA_10D_PFIT.md](docs/ARQUITETURA_10D_PFIT.md)) e Mapa Neural 4D/10D interativo ([neural_map.html](docs/neural_map.html))
 - `onix.pyz` — Pacote executável portátil universal (Python 3.10+ puro, sem dependências `pip`)

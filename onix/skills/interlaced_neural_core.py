@@ -593,7 +593,21 @@ def executar_rede_100_camadas(
         "B16": 0.40,
     }
 
-    # Retroalimentação de acoplamentos STDP inter-blocos (quando presentes no estado)
+    # Carrega o Banco de 163.856 Parâmetros Treináveis float32 (neural_param_bank)
+    param_buf = None
+    param_bin_path = MEMORY_DIR / "neural_10d_params.bin" if state_path == STATE_FILE else state_path.with_suffix(".params.bin")
+    _bank_mod = None
+    try:
+        skills_dir_s = str(Path(__file__).resolve().parent)
+        if skills_dir_s not in sys.path:
+            sys.path.insert(0, skills_dir_s)
+        import neural_param_bank as _bank_mod  # type: ignore[import-not-found]
+        param_buf = _bank_mod.carregar_banco(param_bin_path)
+    except Exception:
+        param_buf = None
+        _bank_mod = None
+
+    # Retroalimentação de acoplamentos STDP inter-blocos (estado JSON + matriz STDP 16×16)
     block_couplings = estado.get("block_couplings")
     if isinstance(block_couplings, dict) and block_couplings:
         for pair_key, weight in block_couplings.items():
@@ -604,11 +618,19 @@ def executar_rede_100_camadas(
                         boost_bloco[dst_b] = min(0.65, boost_bloco[dst_b] + 0.06 * max(0.0, float(weight)))
                 except (ValueError, TypeError):
                     pass
+    if param_buf is not None and _bank_mod is not None:
+        _off_stdp = _bank_mod.OFF_W_STDP
+        for b_idx, _blk_s in enumerate(MACRO_BLOCKS):
+            bid_s = _blk_s["id"]
+            col_in = sum(param_buf[_off_stdp + r * 16 + b_idx] for r in range(16)) / 16.0
+            boost_bloco[bid_s] = min(0.68, boost_bloco[bid_s] + 0.08 * col_in)
 
-    # Mapa rápido camada -> bloco e tamanho por bloco
+    # Mapa rápido camada -> bloco, índice de bloco e tamanho por bloco
     camada_para_bloco: dict[int, dict[str, Any]] = {}
+    bloco_para_idx: dict[str, int] = {}
     tamanho_bloco: dict[str, int] = {}
-    for _blk in MACRO_BLOCKS:
+    for _b_pos, _blk in enumerate(MACRO_BLOCKS):
+        bloco_para_idx[_blk["id"]] = _b_pos
         tamanho_bloco[_blk["id"]] = len(_blk["roles"])
         for _idx_b in range(int(_blk["start"]), int(_blk["end"]) + 1):
             camada_para_bloco[_idx_b] = _blk
@@ -683,11 +705,18 @@ def executar_rede_100_camadas(
             mean_myel_in /= len(pfit_srcs)
             pfit_gain = max(0.20, min(0.34, 0.22 + 0.08 * (mean_myel_in - 0.8)))
 
-        # Pré-calcula fluxo cross-dimensional 10×10 uma única vez por dimensão (6× menos operações no loop interno)
-        cross_dim_vals = [
-            sum((0.55 * _CROSS_DIM_MIX[k_d][k] + 0.45 * attn_10x10[k_d][k]) * dim_means[k] for k in range(num_dims))
-            for k_d in range(num_dims)
-        ]
+        # Pré-calcula fluxo cross-dimensional 10×10 usando matriz aprendida por camada (25.600 params) + Atenção 10×10
+        if param_buf is not None and _bank_mod is not None:
+            _wc_base = _bank_mod.OFF_W_CROSS + (i - 1) * 100
+            cross_dim_vals = [
+                sum((0.55 * param_buf[_wc_base + k_d * num_dims + k] + 0.45 * attn_10x10[k_d][k]) * dim_means[k] for k in range(num_dims))
+                for k_d in range(num_dims)
+            ]
+        else:
+            cross_dim_vals = [
+                sum((0.55 * _CROSS_DIM_MIX[k_d][k] + 0.45 * attn_10x10[k_d][k]) * dim_means[k] for k in range(num_dims))
+                for k_d in range(num_dims)
+            ]
         # Pré-calcula broadcast Global Workspace Rich-Club se for hub
         gw_vec: Optional[list[float]] = None
         if eh_hub and hub_states:
@@ -695,6 +724,9 @@ def executar_rede_100_camadas(
             gw_vec = [sum(hs[d] for hs in hub_states) * inv_h for d in range(VEC_DIM)]
 
         _tanh = math.tanh
+        _u_base = (i - 1) * VEC_DIM
+        _off_w_ch = (_bank_mod.OFF_W_CHAN + _u_base) if _bank_mod is not None else 0
+        _off_b_ch = (_bank_mod.OFF_B_CHAN + _u_base) if _bank_mod is not None else 0
         h_novo: list[float] = []
         for d in range(VEC_DIM):
             dim_idx = d // DIM_SLICE
@@ -731,9 +763,16 @@ def executar_rede_100_camadas(
             if gw_vec is not None:
                 comb = 0.82 * comb + 0.18 * gw_vec[d]
 
+            if param_buf is not None:
+                comb = comb * param_buf[_off_w_ch + d] + param_buf[_off_b_ch + d] * 0.25
+
             ativado = _tanh(comb * 1.18 + b_sens * 0.25 + ganhos_10d[dim_idx] * 0.22)
             val = gate * ativado + (1.0 - gate) * h_seq[d]
             h_novo.append(val)
+
+        # Projeção densa treinável 60×60 por macro-bloco (57.600 params) nos 16 hubs Rich-Club
+        if eh_hub and param_buf is not None and _bank_mod is not None:
+            h_novo = _bank_mod.aplicar_projecao_bloco_60x60(param_buf, bloco_para_idx[blk["id"]], h_novo, blend=0.18)
 
         # Normalização de camada anti-saturação (preserva especialização D0..D9 em 256 camadas)
         mu_l = sum(h_novo) / VEC_DIM
@@ -900,15 +939,24 @@ def executar_rede_100_camadas(
         estado["last_pfit_integration"] = pfit_integration_score
         _salvar_estado(estado, state_path)
 
+        if param_buf is not None and _bank_mod is not None:
+            energias_bloco_list = [energias_bloco.get(b["id"], 0.4) for b in MACRO_BLOCKS]
+            _bank_mod.atualizar_parametros_online(param_buf, estados_h, energias_bloco_list, eta=eta_eff * 0.35)
+            _bank_mod.salvar_banco(param_buf, param_bin_path)
+
     pfit_mean_myel = round(
         sum(float(pfit_myel.get(f"{s}->{d}", 1.0)) for s, d in PFIT_TRACTS) / max(1, len(PFIT_TRACTS)),
         4,
     )
+    bank_params_n = _bank_mod.TOTAL_BANK_PARAMS if _bank_mod is not None else 0
+    scalar_params_n = TOTAL_LAYERS * 4 + len(PFIT_TRACTS) + 3
+    trainable_params_total = bank_params_n + scalar_params_n
 
     return {
-        "connectome_model": "Núcleo Decadimensional 10D + Tesseracto 4D (256 Camadas • 65.536 Sinapses • 3.932.160 Micro-Sinapses 10D • P-FIT 48 Tratos)",
+        "connectome_model": "Núcleo Decadimensional 10D + Tesseracto 4D (256 Camadas • 65.536 Sinapses • 3.932.160 Micro-Sinapses 10D • P-FIT 48 Tratos • 164.931 Parâmetros Treináveis)",
         "layers_traversed": TOTAL_LAYERS,
         "dimensions_count": num_dims,
+        "trainable_parameters_count": trainable_params_total,
         "interlaced_synapses": total_sinapses_vivas,
         "tensor_10d_micro_synapses": total_micro_sinapses_10d,
         "tensor_6d_micro_synapses": total_micro_sinapses_10d,  # retrocompatibilidade
@@ -961,9 +1009,25 @@ def consolidar_apice_ewc(state_path: Path = STATE_FILE) -> dict[str, Any]:
     estado["neuromodulators"] = nm
     estado["peak_consolidated_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     _salvar_estado(estado, state_path)
+
+    bank_anchored = 0
+    try:
+        skills_dir_s = str(Path(__file__).resolve().parent)
+        if skills_dir_s not in sys.path:
+            sys.path.insert(0, skills_dir_s)
+        import neural_param_bank as _bm  # type: ignore[import-not-found]
+        p_bin = MEMORY_DIR / "neural_10d_params.bin" if state_path == STATE_FILE else state_path.with_suffix(".params.bin")
+        p_buf = _bm.carregar_banco(p_bin)
+        _bm.ancorar_ewc_banco(p_buf)
+        _bm.salvar_banco(p_buf, p_bin)
+        bank_anchored = _bm.TOTAL_BANK_PARAMS
+    except Exception:
+        pass
+
     return {
         "ok": True,
         "anchored_layers": TOTAL_LAYERS,
+        "anchored_bank_parameters": bank_anchored,
         "mean_ewc_importance": round(sum(estado["ewc_importance"]) / TOTAL_LAYERS, 4),
         "dopamine": nm["dopamine"],
     }

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-30T10:40:43",
-  "count": 80,
+  "generated_at": "2026-11-30T11:05:09",
+  "count": 81,
   "mtime_signature": {
     "ai_cross_evolution.py": 1795988188591220900,
     "ai_mastery_engine.py": 1795988188593222200,
@@ -30,7 +30,7 @@
     "d9_autonomous_evolution_10d_engine.py": 1796048441540405300,
     "data_profiler.py": 1795988273066074000,
     "data_science_engine.py": 1795988188626219900,
-    "decadimensional_trainer.py": 1796045942260397300,
+    "decadimensional_trainer.py": 1796046945762310500,
     "deep_researcher.py": 1795988188628218000,
     "deep_training_orchestrator.py": 1796045988916294300,
     "desktop_system_bridge.py": 1795988188631218500,
@@ -45,7 +45,7 @@
     "healthcheck.py": 1795988273109672100,
     "human_interaction_skills.py": 1795988188648219300,
     "hyper_6d_synthesizer.py": 1796045526419265100,
-    "interlaced_neural_core.py": 1796045527141222000,
+    "interlaced_neural_core.py": 1796047464103470200,
     "jarvis_core.py": 1795988188654219400,
     "knowledge_graph.py": 1795988188655217900,
     "log_analyzer.py": 1795988188657217000,
@@ -58,6 +58,7 @@
     "multi_agent_orchestrator.py": 1795988188669218300,
     "multi_encyclopedia_trainer.py": 1796045450237024300,
     "neural_map_visualizer.py": 1796045527365313100,
+    "neural_param_bank.py": 1796047142924864200,
     "neural_pipeline.py": 1795988188673217000,
     "neuroplasticity_hub.py": 1795988188674215600,
     "offline_brain.py": 1795988188677218100,
@@ -1295,6 +1296,14 @@
           "description": "Executa treinamento adaptativo completo em todos os 10 aspectos decadimensionais (D0..D9),"
         },
         {
+          "name": "treinar_ate_apice",
+          "params": [
+            "max_rodadas",
+            "state_path"
+          ],
+          "description": "Treina iterativamente com parada antecipada até atingir o ápice de eficiência:"
+        },
+        {
           "name": "self_test",
           "params": [],
           "description": "Valida treinamento adaptativo completo nas 10 dimensões (D0..D9) em diretório temporário."
@@ -1305,7 +1314,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T10:39:02"
+      "updated_at": "2026-11-30T10:55:45"
     },
     {
       "name": "deep_researcher",
@@ -2016,6 +2025,13 @@
           "description": "Executa o ciclo cognitivo completo Decadimensional (10D) de 256 camadas:"
         },
         {
+          "name": "consolidar_apice_ewc",
+          "params": [
+            "state_path"
+          ],
+          "description": "Ancora os pesos sinápticos ótimos atuais em `ewc_anchor` e consolida a importância EWC"
+        },
+        {
           "name": "aprimorar_ligacoes_com_wikipedia",
           "params": [
             "aprender_neurociencia",
@@ -2034,7 +2050,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T10:32:07"
+      "updated_at": "2026-11-30T11:04:24"
     },
     {
       "name": "jarvis_core",
@@ -2546,6 +2562,74 @@
         }
       ],
       "updated_at": "2026-11-30T10:32:07"
+    },
+    {
+      "name": "neural_param_bank",
+      "path": "skills/neural_param_bank.py",
+      "summary": "ONIX Skill — Banco de Parâmetros Treináveis de Alta Capacidade 10D (neural_param_bank.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "carregar_banco",
+          "params": [
+            "bin_path"
+          ],
+          "description": "Carrega o buffer float32 de 163.856 parâmetros (com cache em RAM)."
+        },
+        {
+          "name": "salvar_banco",
+          "params": [
+            "buf",
+            "bin_path"
+          ],
+          "description": "Persiste atomicamente o buffer float32 em disco."
+        },
+        {
+          "name": "aplicar_projecao_bloco_60x60",
+          "params": [
+            "buf",
+            "block_idx",
+            "vec",
+            "blend"
+          ],
+          "description": "Aplica a matriz densa treinável 60×60 do macro-bloco (0..15) ao vetor 60D da camada hub."
+        },
+        {
+          "name": "atualizar_parametros_online",
+          "params": [
+            "buf",
+            "estados_h",
+            "energias_bloco_list",
+            "eta"
+          ],
+          "description": "Atualiza online os 163.856 parâmetros via BCM + EWC (unidades), Hebbian/Oja (matrizes"
+        },
+        {
+          "name": "ancorar_ewc_banco",
+          "params": [
+            "buf"
+          ],
+          "description": "Ancora todos os 15.360 ganhos `W_chan` em `EWC_anc_u` para fixar o ápice."
+        },
+        {
+          "name": "estatisticas_banco",
+          "params": [
+            "bin_path"
+          ],
+          "description": ""
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-30T10:59:02"
     },
     {
       "name": "neural_pipeline",
