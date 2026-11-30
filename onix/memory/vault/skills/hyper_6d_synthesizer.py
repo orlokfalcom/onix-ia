@@ -139,6 +139,7 @@ def sintetizar_6d(
         "dominant_dimension": tel["dominant_dimension"],
         "secondary_dimension": tel["secondary_dimension"],
         "cross_dimensional_synergy": tel["cross_dimensional_synergy"],
+        "quantum_entanglement": tel.get("quantum_entanglement", {}),
         "tesseract_4d_coherence": tel["tesseract_4d_coherence"],
         "top_active_blocks": tel["top_active_blocks"],
         "dimensions_ranked": dimensoes_ord,
@@ -150,11 +151,17 @@ def formatar_sintese_6d(res: dict[str, Any]) -> str:
     """Formata a síntese Decadimensional (10D) em markdown limpo e direto para o usuário."""
     dims_n = int(res.get("dimensions_count", len(res.get("dimensions_ranked", []))))
     micro_n = int(res.get("tensor_10d_micro_synapses", res.get("tensor_6d_micro_synapses", 3932160)))
+    qe = res.get("quantum_entanglement") or {}
+    q_str = (
+        f" | **Ganho Quântico 16D:** `{qe.get('quantum_reasoning_gain', 1.0):.2f}x` "
+        f"(Coerência Bell: `{qe.get('mean_bell_coherence', 0.0):.2%}`)"
+        if qe else ""
+    )
     linhas = [
         f"**Síntese {dims_n}D Decadimensional Profunda** ({res['connectome_layers']} camadas • "
         f"{res['interlaced_synapses']:,} sinapses • {micro_n:,} micro-sinapses {dims_n}D)".replace(",", "."),
         f"- **Dimensão dominante:** `{res['dominant_dimension']}` | **Secundária:** `{res['secondary_dimension']}` "
-        f"| **Sinergia {dims_n}D:** `{res['cross_dimensional_synergy']:.2%}` | **Coerência 4D:** `{res['tesseract_4d_coherence']:.2%}`",
+        f"| **Sinergia {dims_n}D:** `{res['cross_dimensional_synergy']:.2%}` | **Coerência 4D:** `{res['tesseract_4d_coherence']:.2%}`{q_str}",
         "",
     ]
     for d in res["dimensions_ranked"]:

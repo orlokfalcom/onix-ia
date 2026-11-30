@@ -415,6 +415,17 @@ def treinar_decadimensional(
         except Exception:
             pass
 
+    quantum_info: dict[str, Any] = {}
+    try:
+        from quantum_entanglement_engine import entrelacar_estado_16d, treinar_entrelacamento_16d  # type: ignore[import-not-found]
+        if state_path is None:
+            quantum_info = treinar_entrelacamento_16d(rodadas=3)
+        else:
+            e_vec = [float(dim_metrics.get(f"D{k}", {}).get("mean_energy", 0.78)) for k in range(16)]
+            quantum_info = entrelacar_estado_16d(e_vec, persistir=False)
+    except Exception:
+        quantum_info = last_tel.get("quantum_entanglement", {}) if isinstance(last_tel.get("quantum_entanglement"), dict) else {}
+
     motores_ok = sum(1 for v in dim_metrics.values() if v.get("motor_ok"))
     energia_media_10d = round(
         sum(v["mean_energy"] for v in dim_metrics.values()) / max(1, len(dim_metrics)),
@@ -447,6 +458,7 @@ def treinar_decadimensional(
             "tensor_10d_micro_synapses": last_tel.get("tensor_10d_micro_synapses", 3932160),
             "total_passes": last_tel.get("total_passes", 0),
         },
+        "quantum_entanglement": quantum_info,
         "dimensions_report": dim_metrics,
         "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
