@@ -34,13 +34,13 @@ if str(SKILLS_DIR) not in sys.path:
     sys.path.insert(0, str(SKILLS_DIR))
 
 _TRIGGER_6D_RE = re.compile(
-    r"\b(an[aá]lise\s*6d|fluxo\s*6d|6\s*dimens[oõ]es|multidimensional|sintetize\s+em\s+6d|vis[aã]o\s+6d|s[ií]ntese\s+6d)\b",
+    r"\b(an[aá]lise\s*(?:6d|10d)|fluxo\s*(?:6d|10d)|(?:6|10)\s*dimens[oõ]es|multidimensional|decadimensional|sintetize\s+em\s*(?:6d|10d)|vis[aã]o\s*(?:6d|10d)|s[ií]ntese\s*(?:6d|10d))\b",
     re.IGNORECASE,
 )
 
 
 def _analisar_dimensao(dim_key: str, prompt: str, sinais: dict[str, Any]) -> str:
-    """Delega cada dimensão (D0..D5) para seu motor dedicado, com fallback local seguro."""
+    """Delega cada dimensão (D0..D9) para seu motor dedicado, com síntese especializada."""
     p_limpo = (prompt or "").strip()
     try:
         if dim_key == "semantica":
@@ -58,10 +58,22 @@ def _analisar_dimensao(dim_key: str, prompt: str, sinais: dict[str, Any]) -> str
         if dim_key == "modelo_mundo":
             from d4_world_model_engine import processar_d4_modelo_mundo  # type: ignore[import-not-found]
             return str(processar_d4_modelo_mundo(p_limpo, domain_info=sinais.get("domain_info"))["summary"])
+        if dim_key == "emocional_social":
+            from d6_emotional_empathy_social_engine import processar_d6_emocional_social  # type: ignore[import-not-found]
+            return str(processar_d6_emocional_social(p_limpo)["summary"])
+        if dim_key == "sensorial_vocal":
+            from d7_sensory_voice_multimodal_engine import processar_d7_sensorial_vocal  # type: ignore[import-not-found]
+            return str(processar_d7_sensorial_vocal(p_limpo, sinais=sinais)["summary"])
+        if dim_key == "ciber_imunidade":
+            from d8_cyber_immunity_zerotrust_engine import processar_d8_ciber_imunidade  # type: ignore[import-not-found]
+            return str(processar_d8_ciber_imunidade(p_limpo, sinais=sinais)["summary"])
+        if dim_key == "evolucao_quantica":
+            from d9_autonomous_evolution_10d_engine import processar_d9_evolucao_10d  # type: ignore[import-not-found]
+            return str(processar_d9_evolucao_10d(p_limpo, sinais=sinais)["summary"])
         from d5_metacognition_creative_engine import processar_d5_metacognicao  # type: ignore[import-not-found]
         return str(processar_d5_metacognicao(p_limpo)["summary"])
     except Exception:
-        return f"Análise multidimensional na dimensão '{dim_key}' para '{p_limpo[:80]}'."
+        return f"Análise decadimensional na dimensão '{dim_key}' para '{p_limpo[:80]}'."
 
 
 def sintetizar_6d(
@@ -89,6 +101,8 @@ def sintetizar_6d(
             "id": dcfg["id"],
             "key": key,
             "name": dcfg["name"],
+            "skill": dcfg.get("skill", ""),
+            "synopsis": dcfg.get("synopsis", ""),
             "energy": round(energia, 4),
             "attention_gain": round(ganho, 4),
             "insight": _analisar_dimensao(key, prompt, sinais),
@@ -99,8 +113,11 @@ def sintetizar_6d(
         "ok": True,
         "prompt": prompt,
         "connectome_layers": tel["layers_traversed"],
+        "dimensions_count": tel.get("dimensions_count", len(dimensoes_ord)),
         "interlaced_synapses": tel["interlaced_synapses"],
-        "tensor_6d_micro_synapses": tel.get("tensor_6d_micro_synapses", 2359296),
+        "tensor_10d_micro_synapses": tel.get("tensor_10d_micro_synapses", 3932160),
+        "tensor_6d_micro_synapses": tel.get("tensor_6d_micro_synapses", 3932160),
+        "pfit_integration_score": tel.get("pfit_integration_score", 0.0),
         "dominant_dimension": tel["dominant_dimension"],
         "secondary_dimension": tel["secondary_dimension"],
         "cross_dimensional_synergy": tel["cross_dimensional_synergy"],
@@ -112,12 +129,14 @@ def sintetizar_6d(
 
 
 def formatar_sintese_6d(res: dict[str, Any]) -> str:
-    """Formata a síntese 6D em markdown limpo e direto para o usuário."""
+    """Formata a síntese Decadimensional (10D) em markdown limpo e direto para o usuário."""
+    dims_n = int(res.get("dimensions_count", len(res.get("dimensions_ranked", []))))
+    micro_n = int(res.get("tensor_10d_micro_synapses", res.get("tensor_6d_micro_synapses", 3932160)))
     linhas = [
-        f"**Síntese 6D Multidimensional Profunda** ({res['connectome_layers']} camadas • "
-        f"{res['interlaced_synapses']:,} sinapses • {res['tensor_6d_micro_synapses']:,} micro-sinapses 6D)".replace(",", "."),
+        f"**Síntese {dims_n}D Decadimensional Profunda** ({res['connectome_layers']} camadas • "
+        f"{res['interlaced_synapses']:,} sinapses • {micro_n:,} micro-sinapses {dims_n}D)".replace(",", "."),
         f"- **Dimensão dominante:** `{res['dominant_dimension']}` | **Secundária:** `{res['secondary_dimension']}` "
-        f"| **Sinergia 6D:** `{res['cross_dimensional_synergy']:.2%}` | **Coerência 4D:** `{res['tesseract_4d_coherence']:.2%}`",
+        f"| **Sinergia {dims_n}D:** `{res['cross_dimensional_synergy']:.2%}` | **Coerência 4D:** `{res['tesseract_4d_coherence']:.2%}`",
         "",
     ]
     for d in res["dimensions_ranked"]:
@@ -126,7 +145,7 @@ def formatar_sintese_6d(res: dict[str, Any]) -> str:
 
 
 def responder_sintese_6d_se_aplicavel(prompt: str, sinais_sensoriais: Optional[dict[str, Any]] = None) -> Optional[str]:
-    """Ativa resposta completa de Síntese 6D quando o usuário pede análise multidimensional/6D."""
+    """Ativa resposta completa de Síntese 10D quando o usuário pede análise multidimensional/6D/10D."""
     if not _TRIGGER_6D_RE.search(prompt or ""):
         return None
     res = sintetizar_6d(prompt, sinais_sensoriais=sinais_sensoriais)
@@ -134,14 +153,15 @@ def responder_sintese_6d_se_aplicavel(prompt: str, sinais_sensoriais: Optional[d
 
 
 def self_test() -> bool:
-    """Valida a síntese 6D sobre o connectoma 256 camadas / 65.536 sinapses."""
-    res = sintetizar_6d("análise 6d sobre segurança OWASP, lógica causal e futuro da IA local")
+    """Valida a síntese Decadimensional 10D sobre o connectoma 256 camadas / 65.536 sinapses."""
+    res = sintetizar_6d("análise 10d sobre segurança OWASP, lógica causal e futuro da IA local")
     assert res["ok"] is True
     assert res["connectome_layers"] == 256
     assert res["interlaced_synapses"] == 65536
-    assert len(res["dimensions_ranked"]) == 6
-    txt = responder_sintese_6d_se_aplicavel("faça uma análise 6d de energia renovável e física")
-    assert txt is not None and "Síntese 6D" in txt and "D4" in txt
+    assert res["tensor_10d_micro_synapses"] == 3932160
+    assert len(res["dimensions_ranked"]) == 10
+    txt = responder_sintese_6d_se_aplicavel("faça uma análise 10d de energia renovável e física")
+    assert txt is not None and "Síntese 10D" in txt and "D4" in txt and "D9" in txt
     assert responder_sintese_6d_se_aplicavel("bom dia") is None
     return True
 

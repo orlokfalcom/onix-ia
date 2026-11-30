@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "timestamp": "2026-11-30T13:32:33.626800+00:00",
+  "sources_queried": 11,
+  "sources_active": 5,
+  "active_source_names": [
+    "OpenAlex (Acadêmico)",
+    "Stanford Encyclopedia of Philosophy",
+    "Wikidata",
+    "Wikilivros",
+    "Wikiversidade"
+  ],
+  "items_fetched_now": 41,
+  "new_items_stored": 41,
+  "total_stored": 41,
+  "semantic_memory_added": 24,
+  "source_report": {
+    "Wikilivros": {
+      "status": "ok",
+      "items_fetched": 9
+    },
+    "OpenAlex (Acadêmico)": {
+      "status": "ok",
+      "items_fetched": 12
+    },
+    "Wikiversidade": {
+      "status": "ok",
+      "items_fetched": 9
+    },
+    "Internet Archive": {
+      "status": "err_URLError",
+      "items_fetched": 0
+    },
+    "Citizendium": {
+      "status": "http_403",
+      "items_fetched": 0
+    },
+    "Wikidata": {
+      "status": "ok",
+      "items_fetched": 8
+    },
+    "Wikcionário": {
+      "status": "err_TimeoutError",
+      "items_fetched": 0
+    },
+    "Encyclopedia Britannica": {
+      "status": "http_403",
+      "items_fetched": 0
+    },
+    "Baidu Baike": {
+      "status": "http_403",
+      "items_fetched": 0
+    },
+    "Scholarpedia": {
+      "status": "err_URLError",
+      "items_fetched": 0
+    },
+    "Stanford Encyclopedia of Philosophy": {
+      "status": "ok",
+      "items_fetched": 3
+    }
+  },
+  "neural_10d_replay": {
+    "dominant_dimension": "semantica",
+    "pfit_integration_score": 0.9788,
+    "pfit_mean_myelination": 1.1502,
+    "cross_dimensional_synergy": 0.5727,
+    "total_passes": 195
+  },
+  "latency_ms": 63741.52
+}
