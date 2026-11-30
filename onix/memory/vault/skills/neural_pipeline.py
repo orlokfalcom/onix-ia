@@ -376,6 +376,23 @@ def processar_neural(
         pass
 
     try:
+        from poe_multi_bot_orchestrator import responder_poe_se_aplicavel  # type: ignore[import-not-found]
+        _txt_poe = responder_poe_se_aplicavel(texto)
+        if _txt_poe:
+            res_poe = {
+                "reply": _txt_poe,
+                "backend": "poe_multi_bot_orchestrator",
+                "model": "onix-poe-16d",
+                "layer": "L0.6_poe_multi_bot",
+                "confidence": "ALTA",
+                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+            }
+            _disparar_consolidacao(on_consolidar, res_poe)
+            return res_poe
+    except Exception:
+        pass
+
+    try:
         from reasoning_engine import resolver_sequencia_logica  # type: ignore[import-not-found]
         seq_res = resolver_sequencia_logica(texto)
         if seq_res is not None:
