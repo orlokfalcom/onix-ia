@@ -107,8 +107,8 @@ def self_test() -> bool:
     """Valida roteamento MoE Top-K sobre os 16 Macro-Blocos (256 camadas)."""
     r1 = rotear_especialistas_moe("auditoria owasp seguranca cve e protecao", top_k=4)
     assert r1["ok"] is True
-    assert r1["layers_used"] == 256
-    assert r1["synapses_used"] == 65536
+    assert r1["layers_used"] == 512
+    assert r1["synapses_used"] == 262144
     assert len(r1["selected_experts"]) == 4
     soma_w = sum(e["gating_weight"] for e in r1["selected_experts"])
     assert 0.98 <= soma_w <= 1.02

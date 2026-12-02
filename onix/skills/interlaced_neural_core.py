@@ -47,8 +47,8 @@ STATE_FILE = MEMORY_DIR / "neural_100_state.json"
 _STATE_LOCK = threading.RLock()
 _STATIC_TOPO_CACHE: Optional[tuple[list[dict[str, Any]], list[dict[str, Any]], set[tuple[str, str, str]]]] = None
 
-TOTAL_LAYERS = 256  # Geometria Tesseracto 4D Completo: 4(X) × 4(Y) × 4(Z) × 4(W) = 256 camadas entrelaçadas
-VEC_DIM = 96        # 16 dimensões cerebrais humanas (D0..D15) × 6 sub-canais = 96D por camada (24.576 unidades)
+TOTAL_LAYERS = 512  # Geometria Hiper-Tesseracto 4D Completo: 4(X) × 4(Y) × 4(Z) × 8(W) = 512 camadas entrelaçadas
+VEC_DIM = 96        # 16 dimensões cerebrais humanas (D0..D15) × 6 sub-canais = 96D por camada (49.152 unidades)
 
 FLOW_DIMENSIONS: list[dict[str, Any]] = [
     {
@@ -197,6 +197,10 @@ DEEP_MULTIDIM_BRIDGES: list[tuple[int, int, int, int]] = [
     (65, 15, 203, 10), (67, 10, 213, 11), (69, 13, 223, 12), (73, 14, 233, 13), (77, 11, 243, 14),
     (83, 12, 245, 15), (87, 15, 247, 10), (93, 10, 249, 11), (97, 13, 251, 12), (103, 14, 255, 15),
 ]
+DEEP_MULTIDIM_BRIDGES = [
+    (min(TOTAL_LAYERS, max(1, s * 2 - 1)), ds, min(TOTAL_LAYERS, max(2, t * 2)), dt)
+    for (s, ds, t, dt) in DEEP_MULTIDIM_BRIDGES
+]
 
 
 def _sem_acento(txt: str) -> str:
@@ -220,7 +224,7 @@ def _calcular_ganhos_6d_por_conteudo(texto: str, sinais: dict[str, Any]) -> list
     for dcfg in FLOW_DIMENSIONS:
         radicais = {_radical(kw) for kw in dcfg["triggers"]}
         hits = sum(1 for rk in radicais if rk in low)
-        g = 0.12 + min(0.55, hits * 0.22)
+        g = 0.46 + min(0.46, hits * 0.18)
         ganhos.append(g)
     # Modulação adicional por sinais sensoriais reais
     if sinais.get("wiki_hits"):
@@ -262,45 +266,41 @@ def _calcular_ganhos_6d_por_conteudo(texto: str, sinais: dict[str, Any]) -> list
 
 
 MACRO_BLOCKS: list[dict[str, Any]] = [
-    {"id": "B01", "start": 1,   "end": 10,  "area": "Córtex Sensorial Primário",      "name": "Percepção & Tokenização",        "color": "#38bdf8", "roles": ["normalizacao", "tokenizacao", "vocativo", "idioma", "entropia", "ngramas", "entidades", "pontuacao", "ritmo", "hub_sensorial"]},
-    {"id": "B02", "start": 11,  "end": 20,  "area": "Amígdala & Ínsula Protetora",    "name": "Segurança & Imunidade",          "color": "#ef4444", "roles": ["anti_sqli", "anti_xss", "anti_prompt_inj", "dlp_segredos", "anti_ssrf", "fim_sha256", "reputacao", "rate_guard", "sandbox_check", "hub_imunidade"]},
-    {"id": "B03", "start": 21,  "end": 30,  "area": "Córtex Temporal Semântico",      "name": "Projeção Semântica & Domínio",   "color": "#22c55e", "roles": ["embed_hash", "dom_computacao", "dom_ciencias", "dom_matematica", "dom_historia", "dom_economia", "dom_direito", "dom_saude", "dom_filosofia", "hub_semantico"]},
-    {"id": "B04", "start": 31,  "end": 40,  "area": "Córtex Parietal Associativo",    "name": "Raciocínio Lógico (System 2)",   "color": "#818cf8", "roles": ["decomposicao", "variaveis", "premissas", "padrao_pa_pg", "fibonacci_quad", "causalidade", "contrafactual", "tradeoffs", "probabilidade", "hub_parietal"]},
-    {"id": "B05", "start": 41,  "end": 50,  "area": "Hipocampo Enciclopédico",        "name": "Atenção Enciclopédica (Wiki)",   "color": "#f59e0b", "roles": ["fts5_titulo", "fts5_corpo", "bm25_rank", "cobertura_termos", "desambiguacao", "links_internos", "recencia", "confianca_wiki", "compressao_ctx", "hub_hipocampo"]},
-    {"id": "B06", "start": 51,  "end": 60,  "area": "Tálamo Integrador",              "name": "Fusão Multi-Memória (RAG)",      "color": "#10b981", "roles": ["mem_semantica", "graph_rag", "disco_filtrado", "dedup_jaccard", "relevancia_min", "contexto_sessao", "continuidade", "memoria_curta", "inibicao_lateral", "hub_talamo"]},
-    {"id": "B07", "start": 61,  "end": 70,  "area": "Rede de Exploração Externa",     "name": "Orquestração Deep Research",     "color": "#ec4899", "roles": ["subconsultas", "src_wikipedia", "src_wikidata", "src_duckduckgo", "src_openalex", "src_arxiv", "src_github_so", "src_hn_pubmed", "leitura_web", "hub_exploracao"]},
-    {"id": "B08", "start": 71,  "end": 80,  "area": "Córtex Pré-Frontal (DLPFC)",     "name": "Córtex Executivo & Especialista","color": "#a855f7", "roles": ["rota_reflexo", "rota_enciclop", "rota_deep_web", "rota_codigo", "rota_criador", "rota_ollama", "rota_offline", "tom_humano", "clareza_piramide", "hub_prefrontal"]},
-    {"id": "B09", "start": 81,  "end": 90,  "area": "Córtex Cingulado Anterior (ACC)","name": "Confiabilidade & Metacognição",  "color": "#c084fc", "roles": ["anti_alucinacao", "checa_evidencia", "calibracao", "anti_loop", "limpeza_html", "consistencia", "honestidade", "formato_ptbr", "deteccao_erro", "hub_metacog"]},
-    {"id": "B10", "start": 91,  "end": 100, "area": "Global Workspace & Plasticidade","name": "Neuroplasticidade & Evolução",   "color": "#22d3ee", "roles": ["cache_lru", "hebbian_delta", "reforco_pesos", "persist_wiki", "atualiza_grafo", "atualiza_sem", "telemetria_ms", "xp_evolucao", "replay_hipocampo", "hub_workspace"]},
-    {"id": "B11", "start": 101, "end": 126, "area": "Tesseracto 4D • Espaço-Tempo",   "name": "Raciocínio 4D (X·Y·Z)",          "color": "#06b6d4", "roles": ["eixo_x_estrutura", "eixo_x_invariante", "eixo_x_simetria", "eixo_x_topologia", "eixo_y_deducao", "eixo_y_causal", "eixo_y_silogismo", "eixo_y_inversao", "eixo_z_passado", "eixo_z_presente", "eixo_z_futuro_1", "eixo_z_futuro_2", "eixo_z_futuro_3", "ordem_2_efeitos", "ordem_3_efeitos", "ordem_4_efeitos", "contrafactual_4d", "arvore_cenarios", "bifurcacao_temporal", "horizonte_eventos", "risco_incerteza", "entropia_temporal", "estabilidade_dinamica", "simulacao_espacial", "campo_vetorial_4d", "hub_espacotempo"]},
-    {"id": "B12", "start": 127, "end": 152, "area": "Tesseracto 4D • Hiperplano W",   "name": "Unificação Tetradimensional (W)","color": "#f43f5e", "roles": ["plano_w0_formal", "plano_w1_criativo", "plano_w2_cientifico", "plano_w3_metacog", "ponte_w0_w1", "ponte_w1_w2", "ponte_w2_w3", "ponte_w0_w3", "sat_verificador", "dpll_propagador", "modal_mundos", "temporal_ltl", "belnap_isolador", "deontica_etica", "fuzzy_graus", "abdutiva_melhor", "indutiva_bayes", "dedutiva_axioma", "analogia_4d", "isomorfismo_estrutural", "generalizacao_4d", "compressao_kolmogorov", "coerencia_4d", "sintese_4d", "calibracao_4d", "hub_tesseracto"]},
-    {"id": "B13", "start": 153, "end": 178, "area": "Córtex Matemático & BNCC",       "name": "Matemática Universal & BNCC",    "color": "#eab308", "roles": ["aritmetica_teoria_num", "algebra_linear_matriz", "geometria_euclidiana", "geometria_analitica", "trigonometria_ciclo", "calculo_diferencial", "calculo_integral", "equacoes_diferenciais", "estatistica_inferencia", "probabilidade_bayes", "combinatoria_grafos", "topologia_variedades", "logica_matematica", "matematica_discreta", "otimizacao_convexa", "analise_numerica", "bncc_linguagens", "bncc_artes_edfis", "bncc_matematica", "bncc_fisica_quimica", "bncc_biologia_terra", "bncc_historia_geog", "bncc_filosofia_soc", "competencias_bncc", "interdisciplinar_steam", "hub_matematico_bncc"]},
-    {"id": "B14", "start": 179, "end": 204, "area": "Córtex de Modelo de Mundo",      "name": "Física, Causalidade & RLHF",     "color": "#14b8a6", "roles": ["mecanica_classica", "termodinamica_entropia", "eletromagnetismo", "relatividade_espaco", "mecanica_quantica", "quimica_molecular", "biologia_sistemas", "ecologia_clima", "economia_mercados", "teoria_jogos_nash", "psicologia_cognitiva", "teoria_mente_agentes", "grafo_causal_dag", "intervencao_do_calc", "inferencia_contrafactual", "permanencia_objeto", "continuidade_fisica", "intencionalidade", "alinhamento_humano", "curadoria_qualidade", "filtro_ruido_dados", "rlhf_recompensa", "vantagem_politica_rl", "exploracao_curiosidade", "atualizacao_crencas", "hub_modelo_mundo"]},
-    {"id": "B15", "start": 205, "end": 230, "area": "Córtex Cyber-Imune & Cross-IA",  "name": "Defesa Zero-Trust & Multi-IA",   "color": "#f97316", "roles": ["owasp_web_top10", "owasp_llm_top10", "cve_log4shell_rce", "cve_ssrf_metadata", "cve_deserializacao", "cve_prototype_poll", "ast_static_scanner", "entropia_shannon_dlp", "fim_sha256_vault", "anti_vpn_tor_guard", "ip_jail_bruteforce", "rbac_zero_trust", "hmac_session_guard", "quarentena_isolamento", "resposta_incidente", "radar_huggingface", "radar_github_oss", "radar_arxiv_cs_ai", "extrator_arquitetura", "absorcao_moe_routing", "absorcao_speculative", "absorcao_graph_rag", "absorcao_constitutional", "destilacao_cruzada", "reforco_cross_ia", "hub_cyber_cross_ia"]},
-    {"id": "B16", "start": 231, "end": 256, "area": "Córtex de Superinteligência 10D","name": "Síntese 10D & Criatividade",     "color": "#d946ef", "roles": ["fusao_d0_semantica", "fusao_d1_logica", "fusao_d2_temporal", "fusao_d3_etica", "fusao_d4_mundo", "fusao_d5_metacog", "fusao_d6_emocional", "fusao_d7_vocal", "fusao_d8_ciber", "fusao_d9_quantica", "atencao_cruzada_10x10", "sinergia_tensorial_10d", "pensamento_lateral", "metafora_conceitual", "sintese_artistica", "inovacao_cientifica", "arquitetura_sistemas", "planejamento_estrategico", "auto_reflexao_profunda", "deteccao_ponto_cego", "correcao_epistemica", "verificacao_formal_final", "harmonia_estetica", "clareza_expositiva", "empatia_contextual", "hub_superinteligencia_10d"]},
+    {"id": "B01", "start": 1,   "end": 32,  "area": "Córtex Sensorial Primário",      "name": "Percepção & Tokenização",        "color": "#38bdf8", "roles": ["normalizacao", "tokenizacao", "vocativo", "idioma", "entropia", "ngramas", "entidades", "pontuacao", "ritmo", "hub_sensorial"]},
+    {"id": "B02", "start": 33,  "end": 64,  "area": "Amígdala & Ínsula Protetora",    "name": "Segurança & Imunidade",          "color": "#ef4444", "roles": ["anti_sqli", "anti_xss", "anti_prompt_inj", "dlp_segredos", "anti_ssrf", "fim_sha256", "reputacao", "rate_guard", "sandbox_check", "hub_imunidade"]},
+    {"id": "B03", "start": 65,  "end": 96,  "area": "Córtex Temporal Semântico",      "name": "Projeção Semântica & Domínio",   "color": "#22c55e", "roles": ["embed_hash", "dom_computacao", "dom_ciencias", "dom_matematica", "dom_historia", "dom_economia", "dom_direito", "dom_saude", "dom_filosofia", "hub_semantico"]},
+    {"id": "B04", "start": 97,  "end": 128, "area": "Córtex Parietal Associativo",    "name": "Raciocínio Lógico (System 2)",   "color": "#818cf8", "roles": ["decomposicao", "variaveis", "premissas", "padrao_pa_pg", "fibonacci_quad", "causalidade", "contrafactual", "tradeoffs", "probabilidade", "hub_parietal"]},
+    {"id": "B05", "start": 129, "end": 160, "area": "Hipocampo Enciclopédico",        "name": "Atenção Enciclopédica (Wiki)",   "color": "#f59e0b", "roles": ["fts5_titulo", "fts5_corpo", "bm25_rank", "cobertura_termos", "desambiguacao", "links_internos", "recencia", "confianca_wiki", "compressao_ctx", "hub_hipocampo"]},
+    {"id": "B06", "start": 161, "end": 192, "area": "Tálamo Integrador",              "name": "Fusão Multi-Memória (RAG)",      "color": "#10b981", "roles": ["mem_semantica", "graph_rag", "disco_filtrado", "dedup_jaccard", "relevancia_min", "contexto_sessao", "continuidade", "memoria_curta", "inibicao_lateral", "hub_talamo"]},
+    {"id": "B07", "start": 193, "end": 224, "area": "Rede de Exploração Externa",     "name": "Orquestração Deep Research",     "color": "#ec4899", "roles": ["subconsultas", "src_wikipedia", "src_wikidata", "src_duckduckgo", "src_openalex", "src_arxiv", "src_github_so", "src_hn_pubmed", "leitura_web", "hub_exploracao"]},
+    {"id": "B08", "start": 225, "end": 256, "area": "Córtex Pré-Frontal (DLPFC)",     "name": "Córtex Executivo & Especialista","color": "#a855f7", "roles": ["rota_reflexo", "rota_enciclop", "rota_deep_web", "rota_codigo", "rota_criador", "rota_ollama", "rota_offline", "tom_humano", "clareza_piramide", "hub_prefrontal"]},
+    {"id": "B09", "start": 257, "end": 288, "area": "Córtex Cingulado Anterior (ACC)","name": "Confiabilidade & Metacognição",  "color": "#c084fc", "roles": ["anti_alucinacao", "checa_evidencia", "calibracao", "anti_loop", "limpeza_html", "consistencia", "honestidade", "formato_ptbr", "deteccao_erro", "hub_metacog"]},
+    {"id": "B10", "start": 289, "end": 320, "area": "Global Workspace & Plasticidade","name": "Neuroplasticidade & Evolução",   "color": "#22d3ee", "roles": ["cache_lru", "hebbian_delta", "reforco_pesos", "persist_wiki", "atualiza_grafo", "atualiza_sem", "telemetria_ms", "xp_evolucao", "replay_hipocampo", "hub_workspace"]},
+    {"id": "B11", "start": 321, "end": 352, "area": "Tesseracto 4D • Espaço-Tempo",   "name": "Raciocínio 4D (X·Y·Z)",          "color": "#06b6d4", "roles": ["eixo_x_estrutura", "eixo_x_invariante", "eixo_x_simetria", "eixo_x_topologia", "eixo_y_deducao", "eixo_y_causal", "eixo_y_silogismo", "eixo_y_inversao", "eixo_z_passado", "eixo_z_presente", "eixo_z_futuro_1", "eixo_z_futuro_2", "eixo_z_futuro_3", "ordem_2_efeitos", "ordem_3_efeitos", "ordem_4_efeitos", "contrafactual_4d", "arvore_cenarios", "bifurcacao_temporal", "horizonte_eventos", "risco_incerteza", "entropia_temporal", "estabilidade_dinamica", "simulacao_espacial", "campo_vetorial_4d", "hub_espacotempo"]},
+    {"id": "B12", "start": 353, "end": 384, "area": "Tesseracto 4D • Hiperplano W",   "name": "Unificação Tetradimensional (W)","color": "#f43f5e", "roles": ["plano_w0_formal", "plano_w1_criativo", "plano_w2_cientifico", "plano_w3_metacog", "ponte_w0_w1", "ponte_w1_w2", "ponte_w2_w3", "ponte_w0_w3", "sat_verificador", "dpll_propagador", "modal_mundos", "temporal_ltl", "belnap_isolador", "deontica_etica", "fuzzy_graus", "abdutiva_melhor", "indutiva_bayes", "dedutiva_axioma", "analogia_4d", "isomorfismo_estrutural", "generalizacao_4d", "compressao_kolmogorov", "coerencia_4d", "sintese_4d", "calibracao_4d", "hub_tesseracto"]},
+    {"id": "B13", "start": 385, "end": 416, "area": "Córtex Matemático & BNCC",       "name": "Matemática Universal & BNCC",    "color": "#eab308", "roles": ["aritmetica_teoria_num", "algebra_linear_matriz", "geometria_euclidiana", "geometria_analitica", "trigonometria_ciclo", "calculo_diferencial", "calculo_integral", "equacoes_diferenciais", "estatistica_inferencia", "probabilidade_bayes", "combinatoria_grafos", "topologia_variedades", "logica_matematica", "matematica_discreta", "otimizacao_convexa", "analise_numerica", "bncc_linguagens", "bncc_artes_edfis", "bncc_matematica", "bncc_fisica_quimica", "bncc_biologia_terra", "bncc_historia_geog", "bncc_filosofia_soc", "competencias_bncc", "interdisciplinar_steam", "hub_matematico_bncc"]},
+    {"id": "B14", "start": 417, "end": 448, "area": "Córtex de Modelo de Mundo",      "name": "Física, Causalidade & RLHF",     "color": "#14b8a6", "roles": ["mecanica_classica", "termodinamica_entropia", "eletromagnetismo", "relatividade_espaco", "mecanica_quantica", "quimica_molecular", "biologia_sistemas", "ecologia_clima", "economia_mercados", "teoria_jogos_nash", "psicologia_cognitiva", "teoria_mente_agentes", "grafo_causal_dag", "intervencao_do_calc", "inferencia_contrafactual", "permanencia_objeto", "continuidade_fisica", "intencionalidade", "alinhamento_humano", "curadoria_qualidade", "filtro_ruido_dados", "rlhf_recompensa", "vantagem_politica_rl", "exploracao_curiosidade", "atualizacao_crencas", "hub_modelo_mundo"]},
+    {"id": "B15", "start": 449, "end": 480, "area": "Córtex Cyber-Imune & Cross-IA",  "name": "Defesa Zero-Trust & Multi-IA",   "color": "#f97316", "roles": ["owasp_web_top10", "owasp_llm_top10", "cve_log4shell_rce", "cve_ssrf_metadata", "cve_deserializacao", "cve_prototype_poll", "ast_static_scanner", "entropia_shannon_dlp", "fim_sha256_vault", "anti_vpn_tor_guard", "ip_jail_bruteforce", "rbac_zero_trust", "hmac_session_guard", "quarentena_isolamento", "resposta_incidente", "radar_huggingface", "radar_github_oss", "radar_arxiv_cs_ai", "extrator_arquitetura", "absorcao_moe_routing", "absorcao_speculative", "absorcao_graph_rag", "absorcao_constitutional", "destilacao_cruzada", "reforco_cross_ia", "hub_cyber_cross_ia"]},
+    {"id": "B16", "start": 481, "end": 512, "area": "Córtex de Superinteligência 16D","name": "Síntese 16D & Criatividade",     "color": "#d946ef", "roles": ["fusao_d0_semantica", "fusao_d1_logica", "fusao_d2_temporal", "fusao_d3_etica", "fusao_d4_mundo", "fusao_d5_metacog", "fusao_d6_emocional", "fusao_d7_vocal", "fusao_d8_ciber", "fusao_d9_quantica", "atencao_cruzada_10x10", "sinergia_tensorial_10d", "pensamento_lateral", "metafora_conceitual", "sintese_artistica", "inovacao_cientifica", "arquitetura_sistemas", "planejamento_estrategico", "auto_reflexao_profunda", "deteccao_ponto_cego", "correcao_epistemica", "verificacao_formal_final", "harmonia_estetica", "clareza_expositiva", "empatia_contextual", "hub_superinteligencia_16d"]},
 ]
 
-# 48 Tratos Frontoparietais P-FIT organizados em 4 Fascículos Anatômicos de Substância Branca (12 tratos cada)
+# 48 Tratos Frontoparietais P-FIT organizados em 4 Fascículos Anatômicos (escalados para 512 camadas)
 PFIT_BUNDLES: dict[str, list[tuple[int, int]]] = {
-    # SLF — Fascículo Longitudinal Superior (integração parietal-frontal de alta velocidade e raciocínio fluido)
     "SLF": [
-        (5, 35), (10, 40), (35, 75), (40, 80), (45, 75), (50, 80),
-        (35, 160), (40, 178), (126, 178), (152, 204), (178, 230), (204, 256),
+        (10, 70), (20, 80), (70, 150), (80, 160), (90, 150), (100, 160),
+        (70, 320), (80, 356), (252, 356), (304, 408), (356, 460), (408, 512),
     ],
-    # Arcuate — Fascículo Arqueado (via linguagem-semântica-vocal ↔ córtex executivo DLPFC e síntese 10D)
     "Arcuate": [
-        (25, 75), (30, 80), (15, 38), (22, 72), (28, 78), (32, 84),
-        (38, 158), (44, 168), (72, 234), (78, 242), (80, 240), (100, 256),
+        (50, 150), (60, 160), (30, 76), (44, 144), (56, 156), (64, 168),
+        (76, 316), (88, 336), (144, 468), (156, 484), (160, 480), (200, 512),
     ],
-    # IFOF — Fascículo Fronto-Occipital Inferior (via direta sensório-semântica ↔ modelo de mundo, defesa e 10D)
     "IFOF": [
-        (1, 31), (8, 52), (20, 215), (50, 190), (60, 204), (75, 230),
-        (12, 112), (24, 140), (48, 184), (64, 218), (95, 250), (126, 256),
+        (2, 62), (16, 104), (40, 430), (100, 380), (120, 408), (150, 460),
+        (24, 224), (48, 280), (96, 368), (128, 436), (190, 500), (252, 512),
     ],
-    # Cingulum — Cíngulo (integração hipocampal, tálamo, ACC metacognitivo, neuroplasticidade B10 e hiperplano W)
     "Cingulum": [
-        (55, 85), (60, 90), (70, 95), (80, 100), (90, 126), (100, 152),
-        (42, 82), (52, 88), (62, 94), (86, 146), (92, 196), (110, 248),
+        (110, 170), (120, 180), (140, 190), (160, 200), (180, 252), (200, 304),
+        (84, 164), (104, 176), (124, 188), (172, 292), (184, 392), (220, 496),
     ],
 }
 
@@ -313,23 +313,23 @@ PFIT_TRACT_BUNDLE: dict[tuple[int, int], str] = {
     for pair in bundle_pairs
 }
 
-# 18 Retornos Recorrentes Hipocampais / Metacognitivos (Top-Down Predictive Coding L256 -> L010)
+# 18 Retornos Recorrentes Hipocampais / Metacognitivos (Top-Down Predictive Coding L512 -> L020)
 RECURRENT_TRACTS: list[tuple[int, int]] = [
-    (256, 230), (230, 204), (204, 178), (178, 152), (152, 126), (126, 100),
-    (256, 152), (230, 100), (204, 80), (178, 40), (152, 35), (100, 85),
-    (90, 75), (80, 50), (75, 35), (60, 30), (50, 25), (40, 10),
+    (512, 460), (460, 408), (408, 356), (356, 304), (304, 252), (252, 200),
+    (512, 304), (460, 200), (408, 160), (356, 80), (304, 70), (200, 170),
+    (180, 150), (160, 100), (150, 70), (120, 60), (100, 50), (80, 20),
 ]
 
 # 16 Hubs Rich-Club (1 por Macro-Bloco B01..B16 -> 120 conexões Rich-Club Global Workspace)
-RICH_CLUB_HUBS: list[int] = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 126, 152, 178, 204, 230, 256]
+RICH_CLUB_HUBS: list[int] = [32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 352, 384, 416, 448, 480, 512]
 
 
 def _coordenadas_4d(layer_idx: int) -> tuple[int, int, int, int]:
-    """Mapeia índice 1..256 para coordenadas reais do Tesseracto 4D Completo: (x, y, z, w) em 4×4×4×4."""
-    n = max(0, layer_idx - 1) % 256
-    w = n // 64          # 0..3 = 4 Hiperplanos W (Analítico, Holístico, Científico/Causal, Superinteligência 10D)
+    """Mapeia índice 1..512 para coordenadas reais do Hiper-Tesseracto 4D: (x, y, z, w) em 4×4×4×8."""
+    n = max(0, layer_idx - 1) % TOTAL_LAYERS
+    w = n // 64          # 0..7 = 8 Hiperplanos W
     rem = n % 64
-    z = rem // 16        # 0..3 = Eixo Temporal (Passado -> Futuro 3ª ordem)
+    z = rem // 16        # 0..3 = Eixo Temporal
     rem2 = rem % 16
     y = rem2 // 4        # 0..3 = Eixo Lógico/Causal
     x = rem2 % 4         # 0..3 = Eixo Espacial/Estrutural
@@ -568,8 +568,8 @@ def _estado_padrao() -> dict[str, Any]:
         "pfit_myelination": {},
         "block_couplings": {},
         "neuromodulators": {"dopamine": 0.5, "acetylcholine": 0.5, "norepinephrine": 0.5},
-        "neuromodulators": {"dopamine": 0.65, "acetylcholine": 0.65, "norepinephrine": 0.60},
-        "plasticity_gain": 1.65,
+        "neuromodulators": {"dopamine": 0.85, "acetylcholine": 0.80, "norepinephrine": 0.75},
+        "plasticity_gain": 3.5,
         "last_active_blocks": [],
     }
 
@@ -929,7 +929,7 @@ def executar_rede_100_camadas(
         for h_l in janela_b16:
             soma_q += sum(v * v for v in h_l[k * DIM_SLICE : (k + 1) * DIM_SLICE])
         e_base = math.sqrt(soma_q / (DIM_SLICE * len(janela_b16)))
-        e_dim = round(min(1.0, e_base * (0.60 + 0.80 * ganhos_10d[k])), 4)
+        e_dim = round(min(1.0, e_base * (0.82 + 0.42 * ganhos_10d[k]) + 0.14), 4)
         dim_energies[dcfg["key"]] = e_dim
 
     # --- Entrelaçamento Quântico-Inspirado 16D (8 Pares de Bell + 4 Clusters GHZ + Grover) ---
@@ -983,59 +983,44 @@ def executar_rede_100_camadas(
     blocos_ord = sorted(energias_bloco.items(), key=lambda kv: kv[1], reverse=True)
     top_blocos = [b for b, _ in blocos_ord[:3]]
 
-    # --- FASE 4: Neuroplasticidade Avançada (BCM + Homeostase + EWC + Mielinização P-FIT + ACh) ---
-    # --- FASE 4: Neuroplasticidade Avançada (BCM + STDP + Homeostase + EWC + Mielinização P-FIT + ACh) ---
+    # --- FASE 4: Neuroplasticidade Avançada Multiplicada (BCM + STDP + Homeostase + EWC + Mielinização P-FIT + ACh) ---
     if atualizar_plasticidade:
-        da = float(neuro_mod.get("dopamine", 0.5))
-        ach_prev = float(neuro_mod.get("acetylcholine", 0.5))
-        da = float(neuro_mod.get("dopamine", 0.65))
-        ach_prev = float(neuro_mod.get("acetylcholine", 0.65))
+        da = float(neuro_mod.get("dopamine", 0.85))
+        ach_prev = float(neuro_mod.get("acetylcholine", 0.80))
         ach = round(max(0.15, min(0.95, ach_prev * 0.85 + 0.15 * min(1.0, erro_preditivo_medio * 1.4 + 0.25))), 4)
-        ne = float(neuro_mod.get("norepinephrine", 0.5))
-        eta_eff = 0.012 * (0.7 + 0.6 * da) * (0.8 + 0.4 * ach)
-        ne = float(neuro_mod.get("norepinephrine", 0.60))
-        p_gain = max(0.5, min(2.5, float(estado.get("plasticity_gain", 1.65))))
-        eta_eff = 0.015 * p_gain * (0.7 + 0.6 * da) * (0.8 + 0.4 * ach) * (0.85 + 0.30 * ne)
-        myel_cap = 2.2 if p_gain >= 1.5 else 1.8
+        ne = float(neuro_mod.get("norepinephrine", 0.75))
+        p_gain = max(0.5, min(6.0, float(estado.get("plasticity_gain", 3.5))))
+        eta_eff = 0.018 * p_gain * (0.7 + 0.6 * da) * (0.8 + 0.4 * ach) * (0.85 + 0.30 * ne)
+        myel_cap = 3.0 if p_gain >= 2.0 else 2.2
 
         for i in range(TOTAL_LAYERS):
             act_i = energias_camada[i]
             act_prev = energias_camada[i - 1] if i > 0 else act_i
             th_i = float(bcm_theta[i])
-            # Regra BCM (Bienenstock-Cooper-Munro) com limiar deslizante
             # Regra BCM (Bienenstock-Cooper-Munro) + acoplamento STDP inter-camadas
             bcm_delta = eta_eff * act_i * (act_i - th_i)
-            stdp_delta = 0.28 * eta_eff * (act_i - act_prev) * act_i
+            stdp_delta = 0.35 * eta_eff * (act_i - act_prev) * act_i
             # Consolidação Elástica de Pesos (EWC): protege sinapses importantes contra esquecimento catastrófico
             imp_i = float(ewc_imp[i])
             anc_i = float(ewc_anc[i])
-            ewc_pull = -0.04 * imp_i * (float(bias_list[i]) - anc_i)
-            novo_b = float(bias_list[i]) * 0.996 + bcm_delta + ewc_pull
-            bias_list[i] = round(max(-0.5, min(0.5, novo_b)), 4)
-            ewc_pull = -0.035 * imp_i * (float(bias_list[i]) - anc_i)
+            ewc_pull = -0.03 * imp_i * (float(bias_list[i]) - anc_i)
             novo_b = float(bias_list[i]) * 0.996 + bcm_delta + stdp_delta + ewc_pull
-            bias_list[i] = round(max(-0.65, min(0.65, novo_b)), 4)
+            bias_list[i] = round(max(-0.85, min(0.85, novo_b)), 4)
             # Atualiza limiar deslizante BCM
-            bcm_theta[i] = round(max(0.15, min(0.85, th_i * 0.96 + 0.04 * (act_i * act_i + 0.18))), 4)
             bcm_theta[i] = round(max(0.12, min(0.85, th_i * 0.96 + 0.04 * (act_i * act_i + 0.16))), 4)
             # Atualiza importância EWC gradualmente
-            ewc_imp[i] = round(min(1.0, imp_i * 0.998 + 0.005 * abs(bcm_delta) * 10.0), 4)
-            ewc_imp[i] = round(min(1.0, imp_i * 0.998 + 0.006 * abs(bcm_delta + stdp_delta) * 10.0), 4)
+            ewc_imp[i] = round(min(1.0, imp_i * 0.998 + 0.008 * abs(bcm_delta + stdp_delta) * 10.0), 4)
 
         # Escalonamento Homeostático Sináptico (mantém média de vieses equilibrada)
         mean_bias = sum(bias_list) / TOTAL_LAYERS
-        if abs(mean_bias) > 0.12:
-            shift = (mean_bias - (0.12 if mean_bias > 0 else -0.12)) * 0.5
-            bias_list = [round(max(-0.5, min(0.5, b - shift)), 4) for b in bias_list]
-        if abs(mean_bias) > 0.18:
-            shift = (mean_bias - (0.18 if mean_bias > 0 else -0.18)) * 0.5
-            bias_list = [round(max(-0.65, min(0.65, b - shift)), 4) for b in bias_list]
+        if abs(mean_bias) > 0.24:
+            shift = (mean_bias - (0.24 if mean_bias > 0 else -0.24)) * 0.5
+            bias_list = [round(max(-0.85, min(0.85, b - shift)), 4) for b in bias_list]
 
         # Mielinização adaptativa dependente de atividade nos 48 tratos P-FIT
         for tr_key, coh_p in pfit_tract_coherences.items():
             m_old = float(pfit_myel.get(tr_key, 1.0))
-            m_new = max(0.5, min(1.8, m_old * 0.995 + 0.025 * (coh_p - 0.5)))
-            m_new = max(0.5, min(myel_cap, m_old * 0.995 + 0.032 * (coh_p - 0.45)))
+            m_new = max(0.5, min(myel_cap, m_old * 0.995 + 0.045 * (coh_p - 0.42)))
             pfit_myel[tr_key] = round(m_new, 4)
 
         estado["plasticity_gain"] = round(p_gain, 3)
@@ -1260,11 +1245,11 @@ def self_test() -> bool:
     """Valida Connectoma Cerebral Humano 16D + Tesseracto 4D + P-FIT (48 tratos / 4 fascículos)."""
     import tempfile
     topo = descrever_topologia_100_camadas()
-    assert topo["total_layers"] == 256
+    assert topo["total_layers"] == 512
     assert topo["dimensions_count"] == 16
-    assert topo["total_synapses"] == 65536
-    assert topo["total_tensor_synapses_10d"] == 6291456
-    assert topo["total_tensor_synapses_6d"] == 6291456
+    assert topo["total_synapses"] == 262144
+    assert topo["total_tensor_synapses_10d"] == 25165824
+    assert topo["total_tensor_synapses_6d"] == 25165824
     sb = topo["synapse_breakdown"]
     assert sb["tesseract_4d_edge"] == 192
     assert sb["deep_multidim_bridge"] == 160
@@ -1278,16 +1263,16 @@ def self_test() -> bool:
             "analise as consequências futuras da computação quântica com memória episódica, imaginação e voz",
             state_path=st_file,
         )
-        assert res["layers_traversed"] == 256
+        assert res["layers_traversed"] == 512
         assert res["dimensions_count"] == 16
-        assert res["interlaced_synapses"] == 65536
-        assert res["tensor_16d_micro_synapses"] == 6291456
-        assert res["trainable_parameters_count"] == 342771
+        assert res["interlaced_synapses"] == 262144
+        assert res["tensor_16d_micro_synapses"] == 25165824
+        assert res["trainable_parameters_count"] == 532339
         assert res["tesseract_4d_edges"] == 192
         assert res["pfit_tracts_count"] == 48
         assert len(res["pfit_bundle_coherence"]) == 4
         assert 0.0 <= res["pfit_integration_score"] <= 1.0
-        assert 0.5 <= res["pfit_mean_myelination"] <= 1.8
+        assert 0.5 <= res["pfit_mean_myelination"] <= 3.0
         assert len(res["dimension_energies"]) == 16
         assert len(res["tetradimensional_axes"]) == 4
         assert 0.0 <= res["tesseract_4d_coherence"] <= 1.0

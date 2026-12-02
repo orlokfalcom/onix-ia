@@ -125,7 +125,7 @@ def rotear_especialistas_moe(
 def self_test() -> bool:
     """Valida roteamento MoE sobre os 16 macro-blocos (256 camadas)."""
     r1 = rotear_especialistas_moe("calcule bhaskara e derivada segundo a bncc")
-    assert r1["connectome_layers"] == 256
+    assert r1["connectome_layers"] == 512
     assert "bncc_math_analyzer" in r1["recommended_skills"]
 
     r2 = rotear_especialistas_moe("auditoria owasp cve log4shell e protecao de seguranca")

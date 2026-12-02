@@ -127,8 +127,8 @@ def self_test() -> bool:
     """Valida simulação 4D no connectoma 256 camadas."""
     sim = simular_cenarios_4d("simule cenários 4d para escalar arquitetura local")
     assert sim["ok"] is True
-    assert sim["layers_traversed"] == 256
-    assert sim["synapses_used"] == 65536
+    assert sim["layers_traversed"] == 512
+    assert sim["synapses_used"] == 262144
     assert len(sim["branches"]) == 3
     assert 0.0 <= sim["estimated_risk"] <= 1.0
     txt = responder_simulacao_4d_se_aplicavel("simule cenários 4d de migração")

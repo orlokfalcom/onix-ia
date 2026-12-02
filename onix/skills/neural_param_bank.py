@@ -38,8 +38,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 MEMORY_DIR = BASE_DIR / "memory"
 PARAM_BIN_FILE = MEMORY_DIR / "neural_16d_params.bin"
 
-MAGIC = b"ONX16DP2"
-LAYERS = 256
+MAGIC = b"ONX16DP3"
+LAYERS = 512
 VEC_DIM = 96
 NUM_DIMS = 16
 NUM_BLOCKS = 16
