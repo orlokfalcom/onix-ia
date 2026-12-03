@@ -1,14 +1,14 @@
 {
-  "synced_at": "2026-11-30T10:41:50",
+  "synced_at": "2026-12-03T09:48:50",
   "total_repositories": 22,
-  "fetched_live_count": 16,
+  "fetched_live_count": 22,
   "repositories": [
     {
       "repo": "ollama/ollama",
       "category": "Inference Engine",
       "feature_for_onix": "Execução local-first de LLMs e embeddings em CPU ou GPU sem depender de nuvem.",
       "fetched_live": true,
-      "stars": 188636,
+      "stars": 188986,
       "language": "Go",
       "license": "MIT",
       "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
@@ -28,7 +28,7 @@
         "ollama",
         "qwen"
       ],
-      "updated_at": "2026-11-29",
+      "updated_at": "2026-12-03",
       "url": "https://github.com/ollama/ollama"
     },
     {
@@ -36,14 +36,14 @@
       "category": "Inference Engine",
       "feature_for_onix": "Quantização GGUF e inferência eficiente em CPU/ARM/hardware modesto.",
       "fetched_live": true,
-      "stars": 136765,
+      "stars": 137118,
       "language": "C++",
       "license": "MIT",
       "description": "LLM inference in C/C++",
       "topics": [
         "ggml"
       ],
-      "updated_at": "2026-11-30",
+      "updated_at": "2026-12-03",
       "url": "https://github.com/ggml-org/llama.cpp"
     },
     {
@@ -51,7 +51,7 @@
       "category": "Web Automation",
       "feature_for_onix": "Interação autônoma com páginas web e fluxos visuais via DOM.",
       "fetched_live": true,
-      "stars": 122409,
+      "stars": 122665,
       "language": "Python",
       "license": "MIT",
       "description": "Browser Use: open source browser agent infrastructure",
@@ -74,7 +74,7 @@
         "web-automation",
         "web-scraping"
       ],
-      "updated_at": "2026-11-30",
+      "updated_at": "2026-12-03",
       "url": "https://github.com/browser-use/browser-use"
     },
     {
@@ -82,7 +82,7 @@
       "category": "LLM / MoE",
       "feature_for_onix": "Eficiência Mixture-of-Experts para alta qualidade com baixo custo computacional.",
       "fetched_live": true,
-      "stars": 104944,
+      "stars": 104961,
       "language": "Python",
       "license": "MIT",
       "description": "",
@@ -95,7 +95,7 @@
       "category": "Coding Agent",
       "feature_for_onix": "Engenharia de software autônoma em sandbox com edição, testes e terminal.",
       "fetched_live": true,
-      "stars": 94623,
+      "stars": 94814,
       "language": "TypeScript",
       "license": "MIT",
       "description": "🙌 OpenHands: AI-Driven Development",
@@ -110,15 +110,28 @@
         "llm",
         "openai"
       ],
-      "updated_at": "2026-11-30",
+      "updated_at": "2026-12-03",
       "url": "https://github.com/OpenHands/OpenHands"
+    },
+    {
+      "repo": "modelcontextprotocol/servers",
+      "category": "Tool Protocol (MCP)",
+      "feature_for_onix": "Protocolo padronizado MCP para conectar agentes a arquivos, Git, bancos e APIs.",
+      "fetched_live": true,
+      "stars": 92481,
+      "language": "TypeScript",
+      "license": "NOASSERTION",
+      "description": "Model Context Protocol Reference Servers",
+      "topics": [],
+      "updated_at": "2026-11-30",
+      "url": "https://github.com/modelcontextprotocol/servers"
     },
     {
       "repo": "deepseek-ai/DeepSeek-R1",
       "category": "LLM / Reasoning",
       "feature_for_onix": "Raciocínio Chain-of-Thought nativo e auto-verificação antes de responder.",
       "fetched_live": true,
-      "stars": 92055,
+      "stars": 92061,
       "language": "N/A",
       "license": "MIT",
       "description": "",
@@ -127,11 +140,52 @@
       "url": "https://github.com/deepseek-ai/DeepSeek-R1"
     },
     {
+      "repo": "cline/cline",
+      "category": "Coding Agent",
+      "feature_for_onix": "Agente de desenvolvimento iterativo com leitura/escrita controlada e aprovação segura.",
+      "fetched_live": true,
+      "stars": 72046,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "description": "Autonomous coding agent as an SDK, IDE extension, or CLI assistant.",
+      "topics": [],
+      "updated_at": "2026-12-03",
+      "url": "https://github.com/cline/cline"
+    },
+    {
+      "repo": "mem0ai/mem0",
+      "category": "Agent Memory",
+      "feature_for_onix": "Recuperação multi-sinal combinando vetores semânticos, lexical e grafo de entidades.",
+      "fetched_live": true,
+      "stars": 69995,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "description": "The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.",
+      "topics": [
+        "agentic-memory",
+        "agentic-memory-system",
+        "agents",
+        "ai",
+        "ai-agents",
+        "chatgpt",
+        "genai",
+        "llm",
+        "long-term-memory",
+        "memory",
+        "memory-management",
+        "python",
+        "rag",
+        "state-management"
+      ],
+      "updated_at": "2026-11-27",
+      "url": "https://github.com/mem0ai/mem0"
+    },
+    {
       "repo": "microsoft/autogen",
       "category": "Multi-Agent",
       "feature_for_onix": "Colaboração conversacional entre agentes e execução iterativa de código.",
       "fetched_live": true,
-      "stars": 61962,
+      "stars": 61968,
       "language": "Python",
       "license": "CC-BY-4.0",
       "description": "A programming framework for agentic AI",
@@ -155,7 +209,7 @@
       "category": "Multi-Agent",
       "feature_for_onix": "Equipes multi-agente baseadas em papéis (Pesquisador, Arquiteto, Engenheiro, Revisor).",
       "fetched_live": true,
-      "stars": 61388,
+      "stars": 61468,
       "language": "Python",
       "license": "MIT",
       "description": "Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks.",
@@ -166,7 +220,7 @@
         "aiagentframework",
         "llms"
       ],
-      "updated_at": "2026-11-30",
+      "updated_at": "2026-12-03",
       "url": "https://github.com/crewAIInc/crewAI"
     },
     {
@@ -174,7 +228,7 @@
       "category": "Coding Agent",
       "feature_for_onix": "Edição multi-arquivo orientada a Git com diffs limpos e validação automática.",
       "fetched_live": true,
-      "stars": 50323,
+      "stars": 50347,
       "language": "Python",
       "license": "Apache-2.0",
       "description": "aider is AI pair programming in your terminal",
@@ -201,7 +255,7 @@
       "category": "Agent Orchestration",
       "feature_for_onix": "Grafos cíclicos com estado persistente, checkpoints e controle determinístico.",
       "fetched_live": true,
-      "stars": 45624,
+      "stars": 45766,
       "language": "Python",
       "license": "MIT",
       "description": "Build resilient agents.",
@@ -225,20 +279,54 @@
         "python",
         "rag"
       ],
-      "updated_at": "2026-11-30",
+      "updated_at": "2026-12-03",
       "url": "https://github.com/langchain-ai/langgraph"
+    },
+    {
+      "repo": "stanfordnlp/dspy",
+      "category": "Self-Optimization",
+      "feature_for_onix": "Otimização programática de prompts e pipelines baseada em métricas reais (Evals).",
+      "fetched_live": true,
+      "stars": 39355,
+      "language": "Python",
+      "license": "MIT",
+      "description": "DSPy: The framework for programming—not prompting—language models",
+      "topics": [],
+      "updated_at": "2026-12-03",
+      "url": "https://github.com/stanfordnlp/dspy"
+    },
+    {
+      "repo": "microsoft/graphrag",
+      "category": "GraphRAG",
+      "feature_for_onix": "Extração de entidades e relações em grafo para raciocínio multi-salto sobre documentos.",
+      "fetched_live": true,
+      "stars": 36815,
+      "language": "Python",
+      "license": "MIT",
+      "description": "A modular graph-based Retrieval-Augmented Generation (RAG) system",
+      "topics": [
+        "gpt",
+        "gpt-4",
+        "gpt4",
+        "graphrag",
+        "llm",
+        "llms",
+        "rag"
+      ],
+      "updated_at": "2026-12-01",
+      "url": "https://github.com/microsoft/graphrag"
     },
     {
       "repo": "huggingface/smolagents",
       "category": "Code-as-Actions",
       "feature_for_onix": "Agentes minimalistas que expressam ações diretamente como código Python seguro.",
       "fetched_live": true,
-      "stars": 30601,
+      "stars": 30645,
       "language": "Python",
       "license": "Apache-2.0",
       "description": "🤗 smolagents: a barebones library for agents that think in code.",
       "topics": [],
-      "updated_at": "2026-11-30",
+      "updated_at": "2026-12-02",
       "url": "https://github.com/huggingface/smolagents"
     },
     {
@@ -246,7 +334,7 @@
       "category": "LLM / Coding & General",
       "feature_for_onix": "Modelos open-weight Apache 2.0 otimizados para inferência local e código.",
       "fetched_live": true,
-      "stars": 27782,
+      "stars": 27796,
       "language": "Python",
       "license": "N/A",
       "description": "Qwen3 is the large language model series developed by Qwen team, Alibaba Cloud.",
@@ -255,11 +343,29 @@
       "url": "https://github.com/QwenLM/Qwen3"
     },
     {
+      "repo": "letta-ai/letta",
+      "category": "Agent Memory",
+      "feature_for_onix": "Memória estilo sistema operacional (core memory + archival storage entre sessões).",
+      "fetched_live": true,
+      "stars": 25635,
+      "language": "N/A",
+      "license": "Apache-2.0",
+      "description": "Platform for stateful agents: AI with advanced memory that can learn and self-improve over time.",
+      "topics": [
+        "ai",
+        "ai-agents",
+        "llm",
+        "llm-agent"
+      ],
+      "updated_at": "2026-10-18",
+      "url": "https://github.com/letta-ai/letta"
+    },
+    {
       "repo": "pydantic/pydantic-ai",
       "category": "Type-Safe Agents",
       "feature_for_onix": "Validação estrita de entradas/saídas e contratos tipados para reduzir alucinações.",
       "fetched_live": true,
-      "stars": 21472,
+      "stars": 21520,
       "language": "Python",
       "license": "MIT",
       "description": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end.",
@@ -272,7 +378,7 @@
         "pydantic",
         "python"
       ],
-      "updated_at": "2026-11-30",
+      "updated_at": "2026-12-03",
       "url": "https://github.com/pydantic/pydantic-ai"
     },
     {
@@ -280,12 +386,12 @@
       "category": "Autonomous Agent",
       "feature_for_onix": "Agente contínuo `operative`, traces locais e loop de auto-melhoria.",
       "fetched_live": true,
-      "stars": 19635,
+      "stars": 20002,
       "language": "Python",
       "license": "Apache-2.0",
       "description": "Personal AI, On Personal Devices",
       "topics": [],
-      "updated_at": "2026-11-30",
+      "updated_at": "2026-12-03",
       "url": "https://github.com/open-jarvis/OpenJarvis"
     },
     {
@@ -306,91 +412,13 @@
       "category": "LLM / Foundation",
       "feature_for_onix": "Janelas de contexto extensas e compatibilidade universal em runtimes locais.",
       "fetched_live": true,
-      "stars": 7731,
+      "stars": 7732,
       "language": "Python",
       "license": "NOASSERTION",
       "description": "Utilities intended for use with Llama models.",
       "topics": [],
       "updated_at": "2026-02-11",
       "url": "https://github.com/meta-llama/llama-models"
-    },
-    {
-      "repo": "cline/cline",
-      "category": "Coding Agent",
-      "feature_for_onix": "Agente de desenvolvimento iterativo com leitura/escrita controlada e aprovação segura.",
-      "fetched_live": false,
-      "stars": 0,
-      "language": "N/A",
-      "license": "N/A",
-      "description": "",
-      "topics": [],
-      "updated_at": "",
-      "url": "https://github.com/cline/cline"
-    },
-    {
-      "repo": "letta-ai/letta",
-      "category": "Agent Memory",
-      "feature_for_onix": "Memória estilo sistema operacional (core memory + archival storage entre sessões).",
-      "fetched_live": false,
-      "stars": 0,
-      "language": "N/A",
-      "license": "N/A",
-      "description": "",
-      "topics": [],
-      "updated_at": "",
-      "url": "https://github.com/letta-ai/letta"
-    },
-    {
-      "repo": "mem0ai/mem0",
-      "category": "Agent Memory",
-      "feature_for_onix": "Recuperação multi-sinal combinando vetores semânticos, lexical e grafo de entidades.",
-      "fetched_live": false,
-      "stars": 0,
-      "language": "N/A",
-      "license": "N/A",
-      "description": "",
-      "topics": [],
-      "updated_at": "",
-      "url": "https://github.com/mem0ai/mem0"
-    },
-    {
-      "repo": "stanfordnlp/dspy",
-      "category": "Self-Optimization",
-      "feature_for_onix": "Otimização programática de prompts e pipelines baseada em métricas reais (Evals).",
-      "fetched_live": false,
-      "stars": 0,
-      "language": "N/A",
-      "license": "N/A",
-      "description": "",
-      "topics": [],
-      "updated_at": "",
-      "url": "https://github.com/stanfordnlp/dspy"
-    },
-    {
-      "repo": "modelcontextprotocol/servers",
-      "category": "Tool Protocol (MCP)",
-      "feature_for_onix": "Protocolo padronizado MCP para conectar agentes a arquivos, Git, bancos e APIs.",
-      "fetched_live": false,
-      "stars": 0,
-      "language": "N/A",
-      "license": "N/A",
-      "description": "",
-      "topics": [],
-      "updated_at": "",
-      "url": "https://github.com/modelcontextprotocol/servers"
-    },
-    {
-      "repo": "microsoft/graphrag",
-      "category": "GraphRAG",
-      "feature_for_onix": "Extração de entidades e relações em grafo para raciocínio multi-salto sobre documentos.",
-      "fetched_live": false,
-      "stars": 0,
-      "language": "N/A",
-      "license": "N/A",
-      "description": "",
-      "topics": [],
-      "updated_at": "",
-      "url": "https://github.com/microsoft/graphrag"
     }
   ]
 }

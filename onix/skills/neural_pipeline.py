@@ -415,6 +415,40 @@ def processar_neural(
         pass
 
     try:
+        from auto_heal_evolve_engine import responder_auto_aprimoramento_se_aplicavel  # type: ignore[import-not-found]
+        _txt_ah = responder_auto_aprimoramento_se_aplicavel(texto)
+        if _txt_ah:
+            res_ah = {
+                "reply": _txt_ah,
+                "backend": "auto_heal_evolve_engine",
+                "model": "onix-auto-heal-16d",
+                "layer": "L0.6_auto_heal_evolve",
+                "confidence": "ALTA",
+                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+            }
+            _disparar_consolidacao(on_consolidar, res_ah)
+            return res_ah
+    except Exception:
+        pass
+
+    try:
+        from auto_data_connector import responder_fontes_dados_se_aplicavel  # type: ignore[import-not-found]
+        _txt_dc = responder_fontes_dados_se_aplicavel(texto)
+        if _txt_dc:
+            res_dc = {
+                "reply": _txt_dc,
+                "backend": "auto_data_connector",
+                "model": "onix-data-mesh",
+                "layer": "L0.6_auto_data_connector",
+                "confidence": "ALTA",
+                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+            }
+            _disparar_consolidacao(on_consolidar, res_dc)
+            return res_dc
+    except Exception:
+        pass
+
+    try:
         from reasoning_engine import resolver_sequencia_logica  # type: ignore[import-not-found]
         seq_res = resolver_sequencia_logica(texto)
         if seq_res is not None:

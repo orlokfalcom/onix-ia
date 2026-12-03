@@ -198,6 +198,23 @@ class ContinuousEvolver:
         except Exception:
             pass
 
+        # 9. Auto-Diagnóstico & Auto-Correção de Bugs (AST + Estados JSON + Alinhamento 512L)
+        try:
+            from auto_heal_evolve_engine import diagnosticar_e_corrigir_bugs  # type: ignore[import-not-found]
+            ah_res = diagnosticar_e_corrigir_bugs(corrigir_automaticamente=True)
+            resumo_partes.append(f"AutoHeal={'OK' if ah_res['ok'] else 'ALERTA'} ({len(ah_res['repairs_applied'])} reparos)")
+        except Exception:
+            pass
+
+        # 10. Conector Contínuo & Automático de Fontes de Dados (CrossRef, WorldBank, PubMed, HN, Open-Meteo, Wikimedia)
+        if online_radar:
+            try:
+                from auto_data_connector import sincronizar_fontes_continuamente  # type: ignore[import-not-found]
+                dc_res = sincronizar_fontes_continuamente(max_sources=4, timeout_s=4.5)
+                resumo_partes.append(f"Fontes={dc_res['sources_connected']}/{dc_res['sources_checked']} (+{dc_res['new_items_ingested']})")
+            except Exception:
+                pass
+
         self.last_run_at = dt.datetime.now().strftime("%H:%M:%S")
         self.last_summary = " | ".join(resumo_partes) or "Ciclo concluído em Modo Eco."
         self._registrar_evento(self.last_summary)
