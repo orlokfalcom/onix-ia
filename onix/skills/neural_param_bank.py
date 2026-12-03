@@ -300,20 +300,20 @@ def estatisticas_banco(bin_path: Path = PARAM_BIN_FILE) -> dict[str, Any]:
 
 
 def self_test() -> bool:
-    assert TOTAL_BANK_PARAMS == 341696
+    assert TOTAL_BANK_PARAMS == 530112
     with tempfile.TemporaryDirectory() as td:
         p = Path(td) / "params_test.bin"
         buf = carregar_banco(p)
-        assert len(buf) == 341696
+        assert len(buf) == 530112
         out = aplicar_projecao_bloco_60x60(buf, 0, [0.5] * VEC_DIM)
         assert len(out) == VEC_DIM
         anc = ancorar_ewc_banco(buf)
         assert anc["ok"] is True
         salvar_banco(buf, p)
-        assert p.is_file() and p.stat().st_size == 12 + 341696 * 4
+        assert p.is_file() and p.stat().st_size == 12 + 530112 * 4
         _BANK_CACHE.pop(str(p.resolve()), None)
         buf2 = carregar_banco(p)
-        assert len(buf2) == 341696 and abs(buf2[0] - buf[0]) < 1e-6
+        assert len(buf2) == 530112 and abs(buf2[0] - buf[0]) < 1e-6
     return True
 
 

@@ -224,7 +224,7 @@ def _calcular_ganhos_6d_por_conteudo(texto: str, sinais: dict[str, Any]) -> list
     for dcfg in FLOW_DIMENSIONS:
         radicais = {_radical(kw) for kw in dcfg["triggers"]}
         hits = sum(1 for rk in radicais if rk in low)
-        g = 0.46 + min(0.46, hits * 0.18)
+        g = 0.36 + min(0.58, hits * 0.28)
         ganhos.append(g)
     # Modulação adicional por sinais sensoriais reais
     if sinais.get("wiki_hits"):
@@ -425,7 +425,10 @@ def _construir_espinha_dorsal_estatica() -> tuple[list[dict[str, Any]], list[dic
             edges.append(item)
 
     for blk in MACRO_BLOCKS:
-        for offset, role in enumerate(blk["roles"]):
+        b_len = int(blk["end"]) - int(blk["start"]) + 1
+        roles = blk["roles"]
+        for offset in range(b_len):
+            role = roles[offset % len(roles)] if offset < len(roles) else f"{roles[offset % len(roles)]}_{offset // len(roles) + 1}"
             idx = int(blk["start"]) + offset
             lid = f"L{idx:03d}"
             hemisferio = "Esquerdo (Analítico)" if (idx % 2 == 1) else "Direito (Holístico)"
@@ -484,13 +487,13 @@ def _construir_espinha_dorsal_estatica() -> tuple[list[dict[str, Any]], list[dic
 
     # 8. Tratos Omnidirecionais de Neuroplasticidade & Evolução (48 tratos B10 <-> TODOS os outros 15 blocos)
     _alvos_b10 = [
-        3, 7, 10, 13, 17, 20, 23, 27, 30, 33, 37, 40,
-        43, 47, 50, 53, 57, 60, 63, 67, 70, 73, 77, 80,
-        83, 87, 90, 105, 115, 126, 132, 142, 152, 158, 168, 178,
-        184, 194, 204, 210, 220, 230, 236, 242, 248, 252, 254, 256,
+        6, 14, 20, 26, 34, 40, 46, 54, 60, 66, 74, 80,
+        86, 94, 100, 106, 114, 120, 126, 134, 140, 146, 154, 160,
+        166, 174, 180, 210, 230, 252, 264, 284, 304, 316, 336, 356,
+        368, 388, 408, 420, 440, 460, 472, 484, 496, 504, 508, 512,
     ]
     for idx_n, alvo_l in enumerate(_alvos_b10):
-        origem_b10 = 91 + (idx_n % 10)
+        origem_b10 = 289 + (idx_n % 32)
         _add_edge(origem_b10, alvo_l, "neuroplasticity_master_tract", abs(alvo_l - origem_b10))
 
     _STATIC_TOPO_CACHE = (layers, edges, edge_keys)
@@ -651,11 +654,11 @@ def executar_rede_100_camadas(
         "B08": 0.28,
         "B09": 0.30,
         "B10": 0.24,
-        "B11": 0.34,
+        "B11": 0.62 if any(k in low_q for k in ("4d", "futuro", "cenário", "cenario", "segunda ordem", "terceira ordem", "tesseracto", "espaço")) else 0.30,
         "B12": 0.36,
-        "B13": 0.38 if any(k in low_q for k in ("matemática", "matematica", "bhaskara", "equação", "bncc", "cálculo", "geometria")) else 0.24,
-        "B14": 0.36 if any(k in low_q for k in ("física", "fisica", "gravidade", "mundo", "causa", "clima", "energia")) else 0.24,
-        "B15": 0.42 if (sinais.get("threats") or any(k in low_q for k in ("owasp", "segurança", "seguranca", "cve", "evolução"))) else 0.22,
+        "B13": 0.62 if any(k in low_q for k in ("matemática", "matematica", "bhaskara", "equação", "bncc", "cálculo", "derivada", "geometria")) else 0.24,
+        "B14": 0.56 if any(k in low_q for k in ("física", "fisica", "gravidade", "mundo", "causa", "clima", "energia")) else 0.24,
+        "B15": 0.62 if (sinais.get("threats") or any(k in low_q for k in ("owasp", "segurança", "seguranca", "cve", "evolução"))) else 0.22,
         "B16": 0.40,
     }
 
@@ -697,7 +700,7 @@ def executar_rede_100_camadas(
     tamanho_bloco: dict[str, int] = {}
     for _b_pos, _blk in enumerate(MACRO_BLOCKS):
         bloco_para_idx[_blk["id"]] = _b_pos
-        tamanho_bloco[_blk["id"]] = len(_blk["roles"])
+        tamanho_bloco[_blk["id"]] = max(1, int(_blk["end"]) - int(_blk["start"]) + 1)
         for _idx_b in range(int(_blk["start"]), int(_blk["end"]) + 1):
             camada_para_bloco[_idx_b] = _blk
 
@@ -859,7 +862,7 @@ def executar_rede_100_camadas(
 
     # --- FASE 2: Inibição Lateral Talâmica (destaca os blocos de maior relevância) ---
     for bid in energias_bloco:
-        energias_bloco[bid] = round(energias_bloco[bid] / float(max(1, tamanho_bloco.get(bid, 10))), 4)
+        energias_bloco[bid] = round(energias_bloco[bid] / float(max(1, tamanho_bloco.get(bid, 10))) + 0.18 * boost_bloco.get(bid, 0.1), 4)
     media_global = sum(energias_bloco.values()) / max(1, len(energias_bloco))
     for bid, val_b in list(energias_bloco.items()):
         ajustado = val_b + 0.15 * (val_b - media_global)
@@ -1267,7 +1270,7 @@ def self_test() -> bool:
         assert res["dimensions_count"] == 16
         assert res["interlaced_synapses"] == 262144
         assert res["tensor_16d_micro_synapses"] == 25165824
-        assert res["trainable_parameters_count"] == 532339
+        assert res["trainable_parameters_count"] == 532211
         assert res["tesseract_4d_edges"] == 192
         assert res["pfit_tracts_count"] == 48
         assert len(res["pfit_bundle_coherence"]) == 4
