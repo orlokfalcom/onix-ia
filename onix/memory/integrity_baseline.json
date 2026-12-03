@@ -1,6 +1,6 @@
 {
-  "sealed_at": "2026-12-03T09:44:52",
-  "files_protected": 94,
+  "sealed_at": "2026-12-03T09:43:36",
+  "files_protected": 95,
   "hashes": {
     "onix_autonomous.py": "fcba6075d544bade08ee7e12e83d4f0212d07aaee50c4f43e2e0b25be56b291e",
     "config.yaml": "cdb2218bb8875983377c89e6627d0bf39f682a90b3f9ec96532b69d04f5a7e71",
@@ -11,6 +11,7 @@
     "skills/ai_radar.py": "fab89d5cc7b1ffcd5f14edc7ee45f533372a033d03f47c93d42c6691fdd7b9ab",
     "skills/ai_reliability_guard.py": "1bb830ad59eb19269f529d16b22ce1f97418cac12c3df833f4d5dc6b55723ad9",
     "skills/auth_rbac.py": "03d2a6ae88911824944a420fdb7869d8f24e36c4ca6d93ca5d5342e96805ab1b",
+    "skills/auto_heal_evolve_engine.py": "92c5c00f376ab3cb424816ccf1f7ea4def44968089a148d6b2f2c5806b2b8335",
     "skills/auto_treino_2026_revisar.py": "600fedb1c10c2c52b8de0cd263768dcfad59c1b26a067d14c6c7f2009c41eafa",
     "skills/autonomous_engine.py": "9f34960e727a6609799c77362c68e0424f80a707ce1a81f2881577c604ee75c1",
     "skills/bncc_math_analyzer.py": "629788c2c9b26be17c658873267804325f24329fd673f92dba0fa5efd7960ae1",

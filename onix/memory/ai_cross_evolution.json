@@ -1,25 +1,41 @@
 {
-  "updated_at": "2026-11-30T13:36:38.304944+00:00",
+  "updated_at": "2026-12-03T13:42:22.849480+00:00",
   "online_sources": [
     "HuggingFace"
   ],
   "discoveries_count": 8,
   "absorbed_traits": [
+    "Percepção Multimodal Integrada (Texto + Voz + Visão/OCR)",
     "Raciocínio Passo-a-Passo Verificável & Test-Time Compute",
     "Eficiência Computacional (MoE, Quantização e Inferência Rápida)"
   ],
   "boosted_blocks": [
+    "B01",
     "B04",
+    "B06",
     "B08",
     "B10",
     "B11",
     "B12"
   ],
   "trait_counts": {
+    "multimodal_voice": 1,
     "reasoning_cot": 1,
-    "moe_efficiency": 4
+    "moe_efficiency": 2
   },
   "sample_discoveries": [
+    {
+      "source": "HuggingFace",
+      "name": "Amazon-FMR/Ergo",
+      "summary": "pipeline=text-generation | tags=transformers, safetensors, ergo, text-generation, conversational",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo"
+    },
+    {
+      "source": "HuggingFace",
+      "name": "baidu/Unlimited-SVG",
+      "summary": "pipeline=image-text-to-text | tags=transformers, safetensors, deepseek_vl_v2, feature-extraction, baidu",
+      "url": "https://huggingface.co/baidu/Unlimited-SVG"
+    },
     {
       "source": "HuggingFace",
       "name": "thinkingmachines/Inkling-2-Mini",
@@ -34,27 +50,9 @@
     },
     {
       "source": "HuggingFace",
-      "name": "SulphurAI/Sulphur-3",
-      "summary": "pipeline=general | tags=minimax-h3, base_model:MiniMaxAI/MiniMax-H3, base_model:finetune:MiniMaxAI/MiniMax-H3, license:other, region:us",
-      "url": "https://huggingface.co/SulphurAI/Sulphur-3"
-    },
-    {
-      "source": "HuggingFace",
-      "name": "unsloth/Inkling-2-Mini-GGUF",
-      "summary": "pipeline=image-text-to-text | tags=gguf, conversational, image-text-to-text, moe, unsloth",
-      "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF"
-    },
-    {
-      "source": "HuggingFace",
       "name": "kandinskylab/Kandinsky-ImageSR-2.0",
       "summary": "pipeline=image-to-image | tags=diffusers, safetensors, super-resolution, image-super-resolution, kandinsky",
       "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0"
-    },
-    {
-      "source": "HuggingFace",
-      "name": "Lightricks/LTX-2.5",
-      "summary": "pipeline=image-to-video | tags=diffusion-single-file, image-to-video, text-to-video, video-to-video, image-text-to-video",
-      "url": "https://huggingface.co/Lightricks/LTX-2.5"
     },
     {
       "source": "HuggingFace",
@@ -64,10 +62,16 @@
     },
     {
       "source": "HuggingFace",
-      "name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-      "summary": "pipeline=image-text-to-text | tags=gguf, llama.cpp, inkling2, uncensored, lora",
-      "url": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF"
+      "name": "Lightricks/LTX-2.5",
+      "summary": "pipeline=image-to-video | tags=diffusion-single-file, image-to-video, text-to-video, video-to-video, image-text-to-video",
+      "url": "https://huggingface.co/Lightricks/LTX-2.5"
+    },
+    {
+      "source": "HuggingFace",
+      "name": "SulphurAI/Sulphur-3",
+      "summary": "pipeline=general | tags=minimax-h3, base_model:MiniMaxAI/MiniMax-H3, base_model:finetune:MiniMaxAI/MiniMax-H3, license:other, region:us",
+      "url": "https://huggingface.co/SulphurAI/Sulphur-3"
     }
   ],
-  "neural_coherence_after": 0.9844
+  "neural_coherence_after": 0.9622
 }
