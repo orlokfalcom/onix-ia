@@ -13,3 +13,4 @@ Formato:
 - [x] [auto-treino 2026-11-20 15:11] Revisar e expandir os testes das skills atuais em `./skills/`, registrando as melhorias em linguagem humana no diário.
 - [x] [auto-treino 2026-11-28 20:57] Revisar e expandir os testes das skills atuais em `./skills/`, registrando as melhorias em linguagem humana no diário.
 - [x] [auto-treino 2026-11-28 20:57] Revisar e expandir os testes das skills atuais em `./skills/`, registrando as melhorias em linguagem humana no diário.
+- [ ] [auto-evolução 2026-12-03 10:01] Revisar e expandir os testes das skills atuais em `./skills/`, registrando as melhorias em linguagem humana no diário.

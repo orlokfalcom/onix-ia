@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T12:50:02.111026+00:00",
+  "updated_at": "2026-12-03T13:03:55.568587+00:00",
   "sources": [
     {
       "id": "crossref_ai",
@@ -8,7 +8,7 @@
       "url": "https://api.crossref.org/works?query=artificial+intelligence+neuroscience&rows=4",
       "kind": "crossref",
       "enabled": true,
-      "last_ok_at": "2026-12-03T12:50:01.530464+00:00",
+      "last_ok_at": "2026-12-03T13:03:53.437326+00:00",
       "last_status": "connected"
     },
     {
@@ -18,7 +18,7 @@
       "url": "https://api.worldbank.org/v2/country/WLD/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=4",
       "kind": "worldbank",
       "enabled": true,
-      "last_ok_at": "2026-12-03T12:50:01.673150+00:00",
+      "last_ok_at": "2026-12-03T13:03:53.608187+00:00",
       "last_status": "connected"
     },
     {
@@ -28,7 +28,7 @@
       "url": "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=5",
       "kind": "hn_algolia",
       "enabled": true,
-      "last_ok_at": "2026-12-03T12:50:02.052435+00:00",
+      "last_ok_at": "2026-12-03T13:03:54.023979+00:00",
       "last_status": "connected"
     },
     {
@@ -39,6 +39,26 @@
       "kind": "pubmed",
       "enabled": true,
       "last_status": "offline_or_err:URLError"
+    },
+    {
+      "id": "open_meteo_global",
+      "name": "Open-Meteo Climate Telemetry",
+      "domain": "clima",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=-23.55&longitude=-46.63&current_weather=true",
+      "kind": "open_meteo",
+      "enabled": true,
+      "last_ok_at": "2026-12-03T13:03:54.600584+00:00",
+      "last_status": "connected"
+    },
+    {
+      "id": "wikimedia_featured",
+      "name": "Wikimedia REST Featured",
+      "domain": "enciclopedia",
+      "url": "https://pt.wikipedia.org/api/rest_v1/page/random/summary",
+      "kind": "wiki_summary",
+      "enabled": true,
+      "last_ok_at": "2026-12-03T13:03:55.567979+00:00",
+      "last_status": "connected"
     }
   ]
 }

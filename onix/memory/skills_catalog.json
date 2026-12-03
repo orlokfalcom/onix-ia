@@ -1,12 +1,14 @@
 {
-  "generated_at": "2026-11-30T10:39:14",
-  "count": 87,
+  "generated_at": "2026-12-03T10:01:18",
+  "count": 93,
   "mtime_signature": {
     "ai_cross_evolution.py": 1795988188591220900,
     "ai_mastery_engine.py": 1795988188593222200,
     "ai_radar.py": 1795988188594221900,
     "ai_reliability_guard.py": 1795988188596221000,
     "auth_rbac.py": 1795988188597221400,
+    "auto_data_connector.py": 1796301902583194000,
+    "auto_heal_evolve_engine.py": 1796305211707275100,
     "auto_treino_2026_revisar.py": 1795988272993782100,
     "autonomous_engine.py": 1795988188600220300,
     "bncc_math_analyzer.py": 1795988188601220000,
@@ -15,7 +17,7 @@
     "code_quality_audit.py": 1795988273007518400,
     "cognitive_growth_pillars.py": 1795988188607221400,
     "cognitive_router.py": 1795988188609221300,
-    "continuous_evolver.py": 1795988188611220700,
+    "continuous_evolver.py": 1796302744711017000,
     "creator_studio.py": 1795988188612220200,
     "cyber_shield.py": 1795988188613220100,
     "d0_semantic_engine.py": 1795988188615220800,
@@ -36,7 +38,7 @@
     "d9_autonomous_evolution_10d_engine.py": 1796048441540405300,
     "data_profiler.py": 1795988273066074000,
     "data_science_engine.py": 1795988188626219900,
-    "decadimensional_trainer.py": 1796045473204020900,
+    "decadimensional_trainer.py": 1796212264406294200,
     "deep_researcher.py": 1795988188628218000,
     "deep_training_orchestrator.py": 1796045988916294300,
     "desktop_system_bridge.py": 1795988188631218500,
@@ -45,13 +47,15 @@
     "devsecops_auditor.py": 1795988188636218200,
     "disk_trainer.py": 1795988188638218500,
     "doc_synthesizer.py": 1795988273099198600,
+    "fast_learning_accelerator.py": 1796302711812730400,
     "formal_logic_engine.py": 1795988188641218100,
     "global_news_knowledge_absorber.py": 1795988188643219200,
+    "hackerai_security_copilot.py": 1796046025178731500,
     "hardware_profile.py": 1795988188645218700,
     "healthcheck.py": 1795988273109672100,
     "human_interaction_skills.py": 1795988188648219300,
-    "hyper_6d_synthesizer.py": 1796048564905891700,
-    "interlaced_neural_core.py": 1796048565472404200,
+    "hyper_6d_synthesizer.py": 1796212285117285300,
+    "interlaced_neural_core.py": 1796303295655046200,
     "jarvis_core.py": 1795988188654219400,
     "knowledge_graph.py": 1795988188655217900,
     "log_analyzer.py": 1795988188657217000,
@@ -59,27 +63,29 @@
     "model_forge.py": 1795988188661217700,
     "model_router.py": 1795988188662218200,
     "moe_block_router.py": 1795988188664215200,
-    "moe_cortex_router.py": 1795988188665217600,
-    "moe_neural_router.py": 1795988188667217200,
+    "moe_cortex_router.py": 1796212217528935500,
+    "moe_neural_router.py": 1796212236778200500,
     "multi_agent_orchestrator.py": 1795988188669218300,
     "multi_encyclopedia_trainer.py": 1796045450237024300,
-    "neural_map_visualizer.py": 1796048566106541400,
-    "neural_param_bank.py": 1796048566754498500,
-    "neural_pipeline.py": 1795988188673217000,
-    "neuroplasticity_hub.py": 1795988188674215600,
+    "neural_map_visualizer.py": 1796212176737360800,
+    "neural_param_bank.py": 1796302121497558000,
+    "neural_pipeline.py": 1796302737660550100,
+    "neuroplasticity_hub.py": 1796215697395323700,
     "offline_brain.py": 1795988188677218100,
     "onix_hub.py": 1795988188679215800,
     "online_ai_bridge.py": 1795988188681216400,
     "platform_compat.py": 1795988188682216300,
+    "poe_multi_bot_orchestrator.py": 1796045500753145100,
     "project_enhancer.py": 1795988188683215500,
     "prompt_optimizer.py": 1795988188685216100,
+    "quantum_entanglement_engine.py": 1796048240053632400,
     "reasoning_engine.py": 1795988188687219900,
     "safety_guard.py": 1795988188689215300,
     "semantic_memory.py": 1795988188692216300,
     "skill_registry.py": 1795988188694215400,
     "skill_sync_mesh.py": 1795988188696213800,
     "standalone_voice.py": 1795988188698213900,
-    "tesseract_4d_simulator.py": 1795988188699214500,
+    "tesseract_4d_simulator.py": 1796212246024135500,
     "tesseract_scenario_simulator.py": 1795988188701214800,
     "threat_intel_defense.py": 1795988188703215200,
     "token_manager.py": 1795988188705217300,
@@ -312,6 +318,120 @@
         }
       ],
       "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "auto_data_connector",
+      "path": "skills/auto_data_connector.py",
+      "summary": "ONIX Skill — Conector Contínuo & Automático de Fontes de Dados (auto_data_connector.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "validar_url_segura",
+          "params": [
+            "url"
+          ],
+          "description": "Valida HTTPS estrito e bloqueia IPs privados/loopback/link-local (anti-SSRF)."
+        },
+        {
+          "name": "carregar_catalogo_fontes",
+          "params": [
+            "sources_path"
+          ],
+          "description": "Carrega fontes nativas + fontes descobertas/registradas."
+        },
+        {
+          "name": "registrar_nova_fonte",
+          "params": [
+            "source_id",
+            "name",
+            "url",
+            "domain",
+            "kind",
+            "sources_path"
+          ],
+          "description": "Registra uma nova fonte de dados HTTPS validada para ingestão contínua."
+        },
+        {
+          "name": "sincronizar_fontes_continuamente",
+          "params": [
+            "max_sources",
+            "timeout_s",
+            "sources_path",
+            "db_path"
+          ],
+          "description": "Conecta continuamente às fontes de dados habilitadas, ingere novos registros"
+        },
+        {
+          "name": "responder_fontes_dados_se_aplicavel",
+          "params": [
+            "prompt"
+          ],
+          "description": "Hook para `neural_pipeline.py`: sincroniza ou lista conexões contínuas de dados."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida bloqueio anti-SSRF, registro de nova fonte, normalização JSON e persistência FTS5."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-03T09:45:02"
+    },
+    {
+      "name": "auto_heal_evolve_engine",
+      "path": "skills/auto_heal_evolve_engine.py",
+      "summary": "ONIX Skill — Motor de Auto-Treinamento, Auto-Aprimoramento & Auto-Correção de Bugs",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "diagnosticar_e_corrigir_bugs",
+          "params": [
+            "skills_dir",
+            "memory_dir",
+            "corrigir_automaticamente"
+          ],
+          "description": "Inspeciona código Python (AST + compilação) e arquivos de estado JSON,"
+        },
+        {
+          "name": "executar_auto_treinamento",
+          "params": [
+            "modo_rapido",
+            "state_path"
+          ],
+          "description": "Executa auto-treinamento adaptativo focado nas dimensões de menor eficiência"
+        },
+        {
+          "name": "ciclo_auto_aprimoramento_completo",
+          "params": [
+            "modo_rapido",
+            "persistir",
+            "report_path"
+          ],
+          "description": "Orquestra o ciclo fechado de Auto-Correção de Bugs + Auto-Treinamento + Auto-Aprimoramento."
+        },
+        {
+          "name": "responder_auto_aprimoramento_se_aplicavel",
+          "params": [
+            "prompt"
+          ],
+          "description": "Hook para `neural_pipeline.py`: executa auto-correção e auto-treino sob demanda."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida diagnóstico AST, reparo automático de JSON corrompido e auto-treino isolado."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-03T10:40:11"
     },
     {
       "name": "auto_treino_2026_revisar",
@@ -698,7 +818,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-03T09:59:04"
     },
     {
       "name": "creator_studio",
@@ -1506,7 +1626,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T10:31:13"
+      "updated_at": "2026-12-02T08:51:04"
     },
     {
       "name": "deep_researcher",
@@ -1884,6 +2004,75 @@
       "updated_at": "2026-11-29T18:37:53"
     },
     {
+      "name": "fast_learning_accelerator",
+      "path": "skills/fast_learning_accelerator.py",
+      "summary": "ONIX Skill — Acelerador de Aprendizado Rápido & Eficiente (fast_learning_accelerator.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "destilar_texto_em_chunks",
+          "params": [
+            "texto",
+            "max_chunks"
+          ],
+          "description": "Destila um texto longo nos trechos de maior densidade informacional (chunking rápido),"
+        },
+        {
+          "name": "registrar_item_sm2",
+          "params": [
+            "concept",
+            "summary",
+            "dimension",
+            "quality",
+            "db_path"
+          ],
+          "description": "Registra ou atualiza um card de aprendizado com algoritmo SM-2 (quality 0..5)."
+        },
+        {
+          "name": "revisar_fila_sm2",
+          "params": [
+            "limite",
+            "db_path"
+          ],
+          "description": "Recupera cards vencidos ou de menor fator de facilidade para revisão ativa rápida."
+        },
+        {
+          "name": "selecionar_focos_incerteza",
+          "params": [
+            "top_n",
+            "report_path"
+          ],
+          "description": "Aprendizado Ativo (Uncertainty Sampling):"
+        },
+        {
+          "name": "ciclo_aprendizado_rapido",
+          "params": [
+            "texto_fonte",
+            "db_path"
+          ],
+          "description": "Executa um ciclo rápido (< 3s) de aprendizado eficiente:"
+        },
+        {
+          "name": "responder_aprendizado_rapido_se_aplicavel",
+          "params": [
+            "prompt"
+          ],
+          "description": "Hook para `neural_pipeline.py`: executa aprendizado rápido e revisão espaçada sob demanda."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida destilação por densidade, algoritmo SM-2 e ciclo rápido isolado."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-03T09:58:31"
+    },
+    {
       "name": "formal_logic_engine",
       "path": "skills/formal_logic_engine.py",
       "summary": "ONIX Skill — Motor Neuro-Simbólico de Lógica Formal (7 Ramos) (formal_logic_engine.py)",
@@ -2029,6 +2218,63 @@
         }
       ],
       "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "hackerai_security_copilot",
+      "path": "skills/hackerai_security_copilot.py",
+      "summary": "ONIX Skill — Copiloto de Cibersegurança Defensiva & Auditoria Autorizada estilo HackerAI",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "validar_escopo_autorizado",
+          "params": [
+            "alvo"
+          ],
+          "description": "Garante que qualquer auditoria opere exclusivamente em código/caminhos locais"
+        },
+        {
+          "name": "hunt_vulnerabilidades_codigo",
+          "params": [
+            "alvo_dir",
+            "max_files"
+          ],
+          "description": "Hunt Mode (HackerAI Defensivo): varredura estática somente leitura em arquivos"
+        },
+        {
+          "name": "auditar_config_seguranca",
+          "params": [
+            "workspace"
+          ],
+          "description": "Verifica higiene DevSecOps local (FIM, .gitignore, cabeçalhos recomendados)."
+        },
+        {
+          "name": "gerar_relatorio_seguranca",
+          "params": [
+            "alvo_dir",
+            "persistir",
+            "report_path"
+          ],
+          "description": "Gera relatório consolidado estilo HackerAI (Hunt Mode + Higiene DevSecOps)."
+        },
+        {
+          "name": "responder_hackerai_se_aplicavel",
+          "params": [
+            "prompt"
+          ],
+          "description": "Hook para `neural_pipeline.py`: ativa auditoria defensiva estilo HackerAI sob demanda."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida Hunt Mode, bloqueio de escopo externo, higiene e relatório isolado."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-30T10:40:25"
     },
     {
       "name": "hardware_profile",
@@ -2193,7 +2439,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T11:22:44"
+      "updated_at": "2026-12-02T08:51:25"
     },
     {
       "name": "interlaced_neural_core",
@@ -2242,7 +2488,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T11:22:45"
+      "updated_at": "2026-12-03T10:08:15"
     },
     {
       "name": "jarvis_core",
@@ -2607,7 +2853,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-02T08:50:17"
     },
     {
       "name": "moe_neural_router",
@@ -2636,7 +2882,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-02T08:50:36"
     },
     {
       "name": "multi_agent_orchestrator",
@@ -2753,7 +2999,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T11:22:46"
+      "updated_at": "2026-12-02T08:49:36"
     },
     {
       "name": "neural_param_bank",
@@ -2821,7 +3067,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T11:22:46"
+      "updated_at": "2026-12-03T09:48:41"
     },
     {
       "name": "neural_pipeline",
@@ -2858,7 +3104,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-03T09:58:57"
     },
     {
       "name": "neuroplasticity_hub",
@@ -2884,6 +3130,14 @@
           "description": "Executa um pulso unificado de neuroplasticidade interligando todas as"
         },
         {
+          "name": "ampliar_neuroplasticidade_maxima",
+          "params": [
+            "rodadas",
+            "exportar_mapa"
+          ],
+          "description": "Amplia a neuroplasticidade ao máximo seguro (BCM + STDP + EWC + P-FIT 48 tratos + B10..B16):"
+        },
+        {
           "name": "self_test",
           "params": [],
           "description": "Valida pulso de neuroplasticidade omnidirecional + barramento fluente com segurança."
@@ -2894,7 +3148,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-02T09:48:17"
     },
     {
       "name": "offline_brain",
@@ -3129,6 +3383,98 @@
       "updated_at": "2026-11-29T18:36:28"
     },
     {
+      "name": "poe_multi_bot_orchestrator",
+      "path": "skills/poe_multi_bot_orchestrator.py",
+      "summary": "ONIX Skill — Orquestrador Multi-Bot & Criador de Apps estilo Poe.com (poe_multi_bot_orchestrator.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "listar_bots",
+          "params": [
+            "bots_path"
+          ],
+          "description": "Retorna todos os bots integrados e customizados estilo Poe.com."
+        },
+        {
+          "name": "criar_bot_customizado",
+          "params": [
+            "nome",
+            "system_prompt",
+            "dimensions",
+            "description",
+            "compute_cost",
+            "bots_path"
+          ],
+          "description": "Cria e persiste um bot customizado estilo Poe.com com prompt de sistema e foco 16D."
+        },
+        {
+          "name": "gerenciar_orcamento_compute",
+          "params": [
+            "custo",
+            "budget_path",
+            "limite_diario"
+          ],
+          "description": "Gerencia o orçamento de Compute Points estilo Poe.com com rastreio diário."
+        },
+        {
+          "name": "sugerir_followups",
+          "params": [
+            "prompt",
+            "bot_nome"
+          ],
+          "description": "Gera 3 chips de follow-up contextuais estilo Poe.com para continuar o diálogo."
+        },
+        {
+          "name": "gerar_canvas_app",
+          "params": [
+            "prompt",
+            "salvar",
+            "artifacts_dir"
+          ],
+          "description": "Criador de Apps / Canvas HTML interativo estilo Poe.com (100% local e seguro)."
+        },
+        {
+          "name": "invocar_bot",
+          "params": [
+            "bot_nome",
+            "prompt",
+            "bots_path",
+            "budget_path",
+            "salvar_app"
+          ],
+          "description": "Invoca um bot específico (integrado ou customizado) pelo nome ou @handle."
+        },
+        {
+          "name": "comparar_bots",
+          "params": [
+            "prompt",
+            "bots",
+            "bots_path",
+            "budget_path"
+          ],
+          "description": "Modo Comparação Multi-Bot estilo Poe.com:"
+        },
+        {
+          "name": "responder_poe_se_aplicavel",
+          "params": [
+            "prompt"
+          ],
+          "description": "Hook para o `neural_pipeline.py`: ativa recursos estilo Poe.com sob demanda."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida bots customizados, @menções, comparação multi-bot, Canvas App e orçamento."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-30T10:31:40"
+    },
+    {
       "name": "project_enhancer",
       "path": "skills/project_enhancer.py",
       "summary": "ONIX Skill — Aprimorador Autônomo de Projetos (project_enhancer.py)",
@@ -3221,6 +3567,44 @@
         }
       ],
       "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "quantum_entanglement_engine",
+      "path": "skills/quantum_entanglement_engine.py",
+      "summary": "ONIX Skill — Motor de Entrelaçamento Quântico-Inspirado 16D (quantum_entanglement_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "entrelacar_estado_16d",
+          "params": [
+            "dim_energies_list",
+            "dim_gains_list",
+            "intensidade_grover",
+            "persistir",
+            "state_path"
+          ],
+          "description": "Executa entrelaçamento quântico-inspirado em C^16 sobre as 16 dimensões (D0..D15):"
+        },
+        {
+          "name": "treinar_entrelacamento_16d",
+          "params": [
+            "rodadas",
+            "state_path"
+          ],
+          "description": "Treina e calibra o entrelaçamento quântico 16D sobre o estado atual do conectoma,"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida superposição em C^16, 8 pares de Bell, clusters GHZ e persistência isolada."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-30T11:17:20"
     },
     {
       "name": "reasoning_engine",
@@ -3567,7 +3951,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-02T08:50:46"
     },
     {
       "name": "tesseract_scenario_simulator",

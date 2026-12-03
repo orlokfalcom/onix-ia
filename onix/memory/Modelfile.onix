@@ -103,8 +103,8 @@ Para **todo** objetivo recebido (do usuário ou autogerado a partir de `memory/q
 5. **Honestidade operacional:** nunca invente saídas de testes ou execuções; relate apenas resultados reais verificados.
 
 ## Conhecimento Destilado do Disco Local
-- Raiz analisada: E:\documentos\GitHub\onix-ia\onix
-- Arquivos indexados: 2699 (22517 chunks)
-- Distribuição de materiais: {".py": 82, ".json": 17, ".md": 15, ".yaml": 2, ".toml": 1, ".bat": 1, ".sh": 1, ".txt": 1}
-- Termos-chave do domínio: reason, from_idx, to_idx, https, github, agent, llm, python, agents, url, language, onix, updated_at, deepseek, llama
+- Raiz analisada: E:\documentos\GitHub\onix-ia
+- Arquivos indexados: 2970 (24789 chunks)
+- Distribuição de materiais: {".py": 250, ".md": 56, ".php": 36, ".json": 34, ".js": 33, ".html": 24, ".tsx": 17, ".txt": 13, ".sh": 9, ".css": 8, ".sql": 5, ".bat": 4, ".yaml": 3, ".toml": 2, ".yml": 2}
+- Termos-chave do domínio: kind, stride, div, text, color, font, name, label, style, span, width, border, size, href, btn
 """
