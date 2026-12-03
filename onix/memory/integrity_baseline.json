@@ -1,5 +1,5 @@
 {
-  "sealed_at": "2026-12-03T09:59:35",
+  "sealed_at": "2026-12-03T10:06:54",
   "files_protected": 97,
   "hashes": {
     "onix_autonomous.py": "5893dcd7d7d52e45c601ee19efb98f69c98aec76244a615ce0e306242603edbf",
@@ -39,7 +39,7 @@
     "skills/d6_emotional_empathy_social_engine.py": "fad8b8322d1d9f53b6f84b7f9ea91463715ab39c5a42c52d668cf39c7e530bf4",
     "skills/d7_sensory_voice_multimodal_engine.py": "0f12c7c0703911ae1d302c46aeeb194048e75bd019ff1563a61ed6bfcfe4d356",
     "skills/d8_cyber_immunity_zerotrust_engine.py": "ae3259475c20535d9bf3cee6587ab54db1e84dcb245d08147ba5cef689ab3ccc",
-    "skills/d9_autonomous_evolution_10d_engine.py": "977651092c3e294e8b640ba19315d4840b294a1d1a4b9a397427bffb49e940d9",
+    "skills/d9_autonomous_evolution_10d_engine.py": "3a8094c37f6c7c39fbcc0d6f37392e9af1dd1a2c58b00ac61f864580dec7911b",
     "skills/data_profiler.py": "6f3c9929a9aee2fd8a7f23557fba5b706fd5b5518e6d88c994921fe35b5a52d4",
     "skills/data_science_engine.py": "9602fdb4977e3f5b7edf96e695a5a124736e4900b9aef080fec361fa78f0bac8",
     "skills/decadimensional_trainer.py": "be992bfc10ebc8192b2cef1540125c58d8da7b2a8c89766e75455848a4719bbc",

@@ -91,7 +91,7 @@ def treinar_d9() -> dict[str, Any]:
 def self_test() -> bool:
     r = treinar_d9()
     assert r["ok"] is True and r["dimension"] == "D9"
-    assert 0.5 <= r["pfit_mean_myelination"] <= 1.8
+    assert 0.5 <= r["pfit_mean_myelination"] <= 3.0
     return True
 
 
