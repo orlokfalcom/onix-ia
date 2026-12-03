@@ -93,7 +93,7 @@ def gerar_html_mapa_neural(dados: Optional[dict[str, Any]] = None) -> str:
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>ONIX — Mapa Neural Dinâmico 4D Rotativo (256 Camadas • 65.536 Sinapses)</title>
+<title>ONIX — Mapa Neural Dinâmico 4D Rotativo Tempo Real (512 Camadas • 262.144 Sinapses)</title>
 <style>
   :root {{ --bg:#04070f; --panel:#0b1220; --border:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; }}
   * {{ box-sizing:border-box; margin:0; padding:0; }}
@@ -124,7 +124,7 @@ def gerar_html_mapa_neural(dados: Optional[dict[str, Any]] = None) -> str:
 </head>
 <body>
 <header>
-  <div class="title">🧠 ONIX • Mapa Neural Dinâmico 4D Rotativo (Tesseracto 256 Camadas • 65.536 Sinapses)</div>
+  <div class="title">🧠 ONIX • Mapa Neural Dinâmico 4D Rotativo Tempo Real (512 Camadas • 262.144 Sinapses)</div>
   <div class="pills" id="statsPills"></div>
   <div class="controls">
     <button id="btnRot" class="btn ghost active" onclick="toggleRot()">⟳ Rotação 4D: ON</button>
@@ -181,8 +181,9 @@ let pulses = [];
 function renderMeta() {{
   const s = DATA.stats || {{}};
   document.getElementById('statsPills').innerHTML =
-    `<span class="pill">Camadas: <b>${{s.total_layers||256}} (16 Blocos)</b></span>` +
-    `<span class="pill">Sinapses: <b>${{(s.total_synapses||65536).toLocaleString('pt-BR')}} (256×256)</b></span>` +
+    `<span class="pill">Camadas: <b>${{s.total_layers||512}} (16 Blocos)</b></span>` +
+    `<span class="pill">Sinapses: <b>${{(s.total_synapses||262144).toLocaleString('pt-BR')}} (512×512)</b></span>` +
+    `<span class="pill" id="liveBadge">● Tempo Real: <b>${{new Date().toLocaleTimeString('pt-BR')}}</b></span>` +
     `<span class="pill">Micro-Sinapses 16D: <b>${{(s.total_tensor_synapses_10d||s.total_tensor_synapses_6d||6291456).toLocaleString('pt-BR')}}</b></span>` +
     `<span class="pill">Geometria: <b>4D (4×4×4×4)</b></span>` +
     `<span class="pill">Skills: <b>${{s.skills_total||0}}</b></span>` +
@@ -406,11 +407,27 @@ function toggleModo() {{
   document.getElementById('btnMode').textContent = mode4D ? '◫ Modo: 4D Esfera/Tesseracto' : '◫ Modo: Matriz 16×16';
 }}
 
+let liveEnabled = true;
 async function atualizarVivo() {{
+  if (!liveEnabled) return;
   try {{
     const r = await fetch('/api/neural/map');
-    if (r.ok) {{ DATA = await r.json(); renderMeta(); initPulses(); }}
+    if (r.ok) {{
+      DATA = await r.json();
+      renderMeta();
+      initPulses();
+      return;
+    }}
   }} catch (e) {{}}
+  // Atualização contínua local em tempo real quando exibido offline/GitHub Pages
+  if (DATA && Array.isArray(DATA.layers)) {{
+    const t = Date.now() * 0.002;
+    DATA.layers.forEach((ly, idx) => {{
+      const base = Number(ly.energy || 0.78);
+      ly.energy = Number(Math.max(0.55, Math.min(0.99, base + 0.015 * Math.sin(t + idx * 0.25))).toFixed(4));
+    }});
+    renderMeta();
+  }}
 }}
 
 window.addEventListener('resize', resize);
@@ -418,6 +435,7 @@ resize();
 renderMeta();
 initPulses();
 draw();
+setInterval(atualizarVivo, 2500);
 </script>
 </body>
 </html>"""
@@ -596,9 +614,9 @@ def abrir_janela_mapa_neural_tk(parent: Optional[Any] = None) -> None:
 def self_test() -> bool:
     """Valida geração do mapa neural dinâmico 4D rotativo (256 camadas • 65.536 sinapses) e HTML5 interativo."""
     d = gerar_dados_mapa_neural()
-    assert d["stats"]["total_layers"] == 256
-    assert d["stats"]["total_synapses"] == 65536
-    assert len(d["layers"]) == 256
+    assert d["stats"]["total_layers"] == 512
+    assert d["stats"]["total_synapses"] == 262144
+    assert len(d["layers"]) == 512
     html_out = gerar_html_mapa_neural(d)
     assert '<canvas id="net">' in html_out and "project4D" in html_out and "Rotativo" in html_out
     return True

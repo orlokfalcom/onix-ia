@@ -540,7 +540,7 @@ def self_test() -> bool:
         assert rep["dimensions_trained"] == 16
         assert rep["engines_healthy"] == 16
         assert len(rep["adaptive_boosted_dimensions"]) == 3
-        assert rep["after_training"]["tensor_10d_micro_synapses"] == 6291456
+        assert rep["after_training"]["tensor_10d_micro_synapses"] == 25165824
         assert (td_p / "dataset_10d.jsonl").is_file()
     return True
 

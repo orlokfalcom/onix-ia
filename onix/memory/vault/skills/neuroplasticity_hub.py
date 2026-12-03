@@ -88,7 +88,7 @@ def notificar_evento_neuroplasticidade(
         for blk in MACRO_BLOCKS:
             if blk["id"] in blocos_alvo:
                 for idx_l in range(int(blk["start"]), int(blk["end"]) + 1):
-                    bias[idx_l - 1] = round(max(-0.65, min(0.65, float(bias[idx_l - 1]) + delta)), 4)
+                    bias[idx_l - 1] = round(max(-0.85, min(0.85, float(bias[idx_l - 1]) + delta)), 4)
         st["hebbian_bias"] = bias
         ev_counts = st.get("fluent_events", {})
         if not isinstance(ev_counts, dict):
@@ -289,11 +289,11 @@ def ampliar_neuroplasticidade_maxima(
     )
 
     st = _carregar_estado(STATE_FILE)
-    st["plasticity_gain"] = 2.25
+    st["plasticity_gain"] = 5.0
     st["neuromodulators"] = {
-        "dopamine": 0.90,
-        "acetylcholine": 0.88,
-        "norepinephrine": 0.80,
+        "dopamine": 0.96,
+        "acetylcholine": 0.92,
+        "norepinephrine": 0.88,
     }
     _salvar_estado(st, STATE_FILE)
 

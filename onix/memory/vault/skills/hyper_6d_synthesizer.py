@@ -181,9 +181,9 @@ def self_test() -> bool:
     """Valida a síntese Cerebral Completa 16D sobre o connectoma 256 camadas / 65.536 sinapses."""
     res = sintetizar_6d("análise 16d sobre segurança OWASP, memória episódica, imaginação e futuro da IA local")
     assert res["ok"] is True
-    assert res["connectome_layers"] == 256
-    assert res["interlaced_synapses"] == 65536
-    assert res["tensor_10d_micro_synapses"] == 6291456
+    assert res["connectome_layers"] == 512
+    assert res["interlaced_synapses"] == 262144
+    assert res["tensor_10d_micro_synapses"] == 25165824
     assert len(res["dimensions_ranked"]) == 16
     txt = responder_sintese_6d_se_aplicavel("faça uma análise 16d de energia renovável e física")
     assert txt is not None and "Síntese 16D" in txt and "D4" in txt and "D15" in txt
