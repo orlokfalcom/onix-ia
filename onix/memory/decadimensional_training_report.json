@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "timestamp": "2026-12-03T13:03:52.830689+00:00",
+  "timestamp": "2026-12-03T13:36:46.579690+00:00",
   "mode": "quick_10d",
   "dimensions_trained": 16,
   "engines_healthy": 16,
@@ -11,64 +11,64 @@
     "D10",
     "D9"
   ],
-  "mean_10d_energy": 0.8269,
+  "mean_10d_energy": 0.8261,
   "baseline": {
-    "pfit_integration_score": 0.9711,
+    "pfit_integration_score": 0.9705,
     "pfit_mean_myelination": 3.0,
-    "cross_dimensional_synergy": 0.668,
-    "tesseract_4d_coherence": 0.9248
+    "cross_dimensional_synergy": 0.6619,
+    "tesseract_4d_coherence": 0.9153
   },
   "after_training": {
-    "pfit_integration_score": 0.9772,
+    "pfit_integration_score": 0.9777,
     "pfit_bundle_coherence": {
       "SLF": 0.9896,
-      "Arcuate": 0.9712,
-      "IFOF": 0.9653,
-      "Cingulum": 0.9827
+      "Arcuate": 0.9714,
+      "IFOF": 0.9662,
+      "Cingulum": 0.9836
     },
     "pfit_mean_myelination": 3.0,
-    "cross_dimensional_synergy": 0.6704,
-    "tesseract_4d_coherence": 0.9346,
-    "metacognitive_convergence": 0.939,
+    "cross_dimensional_synergy": 0.6658,
+    "tesseract_4d_coherence": 0.9344,
+    "metacognitive_convergence": 0.9385,
     "tensor_10d_micro_synapses": 25165824,
-    "total_passes": 1554
+    "total_passes": 1597
   },
   "quantum_entanglement": {
     "ok": true,
     "rounds": 3,
     "entanglement_entropy": 0.9985,
     "phase_coherence": 1.0,
-    "quantum_reasoning_gain": 1.2551,
-    "mean_bell_coherence": 0.9958,
+    "quantum_reasoning_gain": 1.2545,
+    "mean_bell_coherence": 0.9961,
     "bell_pairs_coherence": {
-      "D0<->D10": 0.999,
-      "D1<->D3": 0.9982,
-      "D2<->D15": 0.9889,
-      "D4<->D11": 0.9963,
-      "D5<->D12": 0.9903,
+      "D0<->D10": 0.9994,
+      "D1<->D3": 0.9983,
+      "D2<->D15": 0.9893,
+      "D4<->D11": 0.9962,
+      "D5<->D12": 0.9916,
       "D6<->D14": 1.0,
-      "D7<->D13": 0.9997,
-      "D8<->D9": 0.9943
+      "D7<->D13": 0.9995,
+      "D8<->D9": 0.9945
     },
     "entangled_energies": {
-      "D0": 0.7087,
-      "D1": 0.8087,
-      "D2": 0.8822,
-      "D3": 0.7409,
-      "D4": 0.8444,
-      "D5": 0.8413,
-      "D6": 0.6453,
-      "D7": 0.6067,
-      "D8": 0.6205,
-      "D9": 0.7189,
-      "D10": 0.7527,
-      "D11": 0.7438,
-      "D12": 0.6856,
-      "D13": 0.5858,
-      "D14": 0.6481,
-      "D15": 0.7055
+      "D0": 0.7161,
+      "D1": 0.8141,
+      "D2": 0.8849,
+      "D3": 0.7471,
+      "D4": 0.8491,
+      "D5": 0.847,
+      "D6": 0.6524,
+      "D7": 0.6143,
+      "D8": 0.6236,
+      "D9": 0.7204,
+      "D10": 0.7501,
+      "D11": 0.7468,
+      "D12": 0.7001,
+      "D13": 0.5875,
+      "D14": 0.6479,
+      "D15": 0.7102
     },
-    "latency_ms": 73.9
+    "latency_ms": 51.62
   },
   "dimensions_report": {
     "D0": {
@@ -76,8 +76,8 @@
       "name": "Semântica & Conceitual",
       "motor_ok": true,
       "samples_trained": 1,
-      "mean_energy": 0.9313,
-      "peak_energy": 0.9313,
+      "mean_energy": 0.9446,
+      "peak_energy": 0.9446,
       "last_summary": "Núcleo conceitual [defina, conceito, epistemologia, linguagem, semântica]"
     },
     "D1": {
@@ -85,8 +85,8 @@
       "name": "Lógica & Causal",
       "motor_ok": true,
       "samples_trained": 1,
-      "mean_energy": 0.9377,
-      "peak_energy": 0.9377,
+      "mean_energy": 0.9498,
+      "peak_energy": 0.9498,
       "last_summary": "Cadeia lógico-causal e premissas estruturadas."
     },
     "D2": {
@@ -94,8 +94,8 @@
       "name": "Temporal & Contexto",
       "motor_ok": true,
       "samples_trained": 1,
-      "mean_energy": 0.9889,
-      "peak_energy": 0.9889,
+      "mean_energy": 0.9892,
+      "peak_energy": 0.9892,
       "last_summary": "Horizonte [longo_prazo] — projeção de curto prazo (validação), médio prazo (adaptação) e longo prazo (efeitos de 2ª/3ª ordem). Contexto atual: Fremantle Prison"
     },
     "D3": {
@@ -103,8 +103,8 @@
       "name": "Executiva & Ética",
       "motor_ok": true,
       "samples_trained": 1,
-      "mean_energy": 0.9419,
-      "peak_energy": 0.9419,
+      "mean_energy": 0.952,
+      "peak_energy": 0.952,
       "last_summary": "Risco Zero-Trust=BAIXO (0 ameaças). Conformidade ética, privacidade e plano executivo validados."
     },
     "D4": {
@@ -112,8 +112,8 @@
       "name": "Modelo de Mundo & Espaço",
       "motor_ok": true,
       "samples_trained": 1,
-      "mean_energy": 0.8093,
-      "peak_energy": 0.8093,
+      "mean_energy": 0.8259,
+      "peak_energy": 0.8259,
       "last_summary": "Aterramento no modelo de mundo (domínio 'fisica'): invariantes físicos/espaciais, limites de recursos e restrições reais de ambiente."
     },
     "D5": {
@@ -121,8 +121,8 @@
       "name": "Metacognição & Criativa",
       "motor_ok": true,
       "samples_trained": 1,
-      "mean_energy": 0.928,
-      "peak_energy": 0.928,
+      "mean_energy": 0.9392,
+      "peak_energy": 0.9392,
       "last_summary": "Metacognição & Criatividade: Escopo suficiente para síntese transversal e verificação de coerência. Conexão por analogia transversal entre domínios e calibração de confiança."
     },
     "D6": {
@@ -130,8 +130,8 @@
       "name": "Emocional, Empatia & Social",
       "motor_ok": true,
       "samples_trained": 1,
-      "mean_energy": 0.9224,
-      "peak_energy": 0.9224,
+      "mean_energy": 0.9212,
+      "peak_energy": 0.9212,
       "last_summary": "Emocional & Social: valência sensível/apoio (colaborativo/interpessoal); tom recomendado: acolhedor, calmo e orientado à solução."
     },
     "D7": {
@@ -139,8 +139,8 @@
       "name": "Sensorial, Voz & Multimodal",
       "motor_ok": true,
       "samples_trained": 1,
-      "mean_energy": 0.8081,
-      "peak_energy": 0.8081,
+      "mean_energy": 0.813,
+      "peak_energy": 0.813,
       "last_summary": "Sensorial & Vocal: modalidades=[texto, voz/TTS-STT, visual/gráfico], cadência direta para fala natural (~5.8s estimados de fala)."
     },
     "D8": {
@@ -148,8 +148,8 @@
       "name": "Ciber-Imunidade & Zero-Trust",
       "motor_ok": true,
       "samples_trained": 1,
-      "mean_energy": 0.6749,
-      "peak_energy": 0.6749,
+      "mean_energy": 0.6778,
+      "peak_energy": 0.6778,
       "last_summary": "Ciber-Imunidade Zero-Trust: risco=ALTO (1 alertas, vigilância=1.00). Ativar contenção Zero-Trust, sanitização estrita e registro imunológico."
     },
     "D9": {
@@ -157,10 +157,10 @@
       "name": "Evolução Autônoma & Síntese 16D",
       "motor_ok": true,
       "samples_trained": 1,
-      "mean_energy": 0.6497,
-      "peak_energy": 0.6497,
-      "last_summary": "Evolução Autônoma & Síntese 10D: estágio consolidado/auto-evolutivo (passes=1542, P-FIT=0.98, mielinização=3.00, sinergia 10D=60.97%).",
-      "post_boost_energy": 0.6372,
+      "mean_energy": 0.6383,
+      "peak_energy": 0.6383,
+      "last_summary": "Evolução Autônoma & Síntese 10D: estágio consolidado/auto-evolutivo (passes=1585, P-FIT=0.98, mielinização=3.00, sinergia 10D=60.60%).",
+      "post_boost_energy": 0.6303,
       "boosted": true
     },
     "D10": {
@@ -168,10 +168,10 @@
       "name": "Memória Episódica & Autobiográfica",
       "motor_ok": true,
       "samples_trained": 1,
-      "mean_energy": 0.6398,
-      "peak_energy": 0.6398,
+      "mean_energy": 0.6179,
+      "peak_energy": 0.6179,
       "last_summary": "Memória Episódica (Hipocampo): 3 episódio(s) recuperado(s); consolidação associativa ativa.",
-      "post_boost_energy": 0.6386,
+      "post_boost_energy": 0.62,
       "boosted": true
     },
     "D11": {
@@ -179,10 +179,10 @@
       "name": "Motora, Coordenação & Ação Procedural",
       "motor_ok": true,
       "samples_trained": 1,
-      "mean_energy": 0.597,
-      "peak_energy": 0.597,
+      "mean_energy": 0.5691,
+      "peak_energy": 0.5691,
       "last_summary": "Motora & Procedural (Cerebelo): execução procedural coordenada (1 gatilhos de ação; feedback fino ativo).",
-      "post_boost_energy": 0.599,
+      "post_boost_energy": 0.5718,
       "boosted": true
     },
     "D12": {
@@ -190,8 +190,8 @@
       "name": "Atenção Seletiva, Saliência & Vigília",
       "motor_ok": true,
       "samples_trained": 1,
-      "mean_energy": 0.7708,
-      "peak_energy": 0.7708,
+      "mean_energy": 0.75,
+      "peak_energy": 0.75,
       "last_summary": "Atenção & Saliência (Tálamo): vigília ALTA (foco prioritário); foco nos termos ['prioridade', 'urgente', 'mantenha', 'foco']."
     },
     "D13": {
@@ -199,8 +199,8 @@
       "name": "Motivação, Recompensa & Curiosidade",
       "motor_ok": true,
       "samples_trained": 1,
-      "mean_energy": 0.8209,
-      "peak_energy": 0.8209,
+      "mean_energy": 0.8171,
+      "peak_energy": 0.8171,
       "last_summary": "Motivação & Recompensa (Dopamina=0.92): exploração curiosa ativa com persistência orientada a metas."
     },
     "D14": {
@@ -208,19 +208,19 @@
       "name": "Interocepção, Homeostase & Autorregulação",
       "motor_ok": true,
       "samples_trained": 1,
-      "mean_energy": 0.8511,
-      "peak_energy": 0.8511,
-      "last_summary": "Interocepção & Homeostase (Ínsula/Hipotálamo): ajuste homeostático recomendado (CPUs=4, viés médio=+0.236, Modo Eco ativo)."
+      "mean_energy": 0.8483,
+      "peak_energy": 0.8483,
+      "last_summary": "Interocepção & Homeostase (Ínsula/Hipotálamo): ajuste homeostático recomendado (CPUs=4, viés médio=+0.237, Modo Eco ativo)."
     },
     "D15": {
       "key": "imaginacao_dmn",
       "name": "Imaginação, Sonho & Simulação DMN",
       "motor_ok": true,
       "samples_trained": 1,
-      "mean_energy": 0.9587,
-      "peak_energy": 0.9587,
+      "mean_energy": 0.9641,
+      "peak_energy": 0.9641,
       "last_summary": "Imaginação & DMN (Sonho/Contrafactual): simulação contrafactual expansiva (DMN ativa); geração de cenários alternativos e síntese criativa."
     }
   },
-  "latency_ms": 40119.65
+  "latency_ms": 31437.7
 }

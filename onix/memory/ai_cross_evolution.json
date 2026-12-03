@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T12:48:52.435452+00:00",
+  "updated_at": "2026-12-03T13:36:11.804542+00:00",
   "online_sources": [
     "HuggingFace"
   ],
@@ -73,5 +73,5 @@
       "url": "https://huggingface.co/SulphurAI/Sulphur-3"
     }
   ],
-  "neural_coherence_after": 0.957
+  "neural_coherence_after": 0.9408
 }

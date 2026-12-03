@@ -1,29 +1,29 @@
 # Ecossistema Global de IAs Open-Source no GitHub (Base ONIX)
 
-Sincronizado em 2026-12-03T09:48:50 (22/22 repositórios consultados ao vivo via GitHub API).
+Sincronizado em 2026-12-03T10:36:09 (22/22 repositórios consultados ao vivo via GitHub API).
 
 | Repositório | Categoria | Estrelas | Linguagem | Licença | Característica absorvida pela ONIX |
 |---|---|---:|---|---|---|
-| [ollama/ollama](https://github.com/ollama/ollama) | Inference Engine | 188.986 | Go | MIT | Execução local-first de LLMs e embeddings em CPU ou GPU sem depender de nuvem. |
-| [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | Inference Engine | 137.118 | C++ | MIT | Quantização GGUF e inferência eficiente em CPU/ARM/hardware modesto. |
-| [browser-use/browser-use](https://github.com/browser-use/browser-use) | Web Automation | 122.665 | Python | MIT | Interação autônoma com páginas web e fluxos visuais via DOM. |
-| [deepseek-ai/DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3) | LLM / MoE | 104.961 | Python | MIT | Eficiência Mixture-of-Experts para alta qualidade com baixo custo computacional. |
-| [All-Hands-AI/OpenHands](https://github.com/OpenHands/OpenHands) | Coding Agent | 94.814 | TypeScript | MIT | Engenharia de software autônoma em sandbox com edição, testes e terminal. |
-| [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | Tool Protocol (MCP) | 92.481 | TypeScript | NOASSERTION | Protocolo padronizado MCP para conectar agentes a arquivos, Git, bancos e APIs. |
+| [ollama/ollama](https://github.com/ollama/ollama) | Inference Engine | 188.991 | Go | MIT | Execução local-first de LLMs e embeddings em CPU ou GPU sem depender de nuvem. |
+| [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | Inference Engine | 137.124 | C++ | MIT | Quantização GGUF e inferência eficiente em CPU/ARM/hardware modesto. |
+| [browser-use/browser-use](https://github.com/browser-use/browser-use) | Web Automation | 122.667 | Python | MIT | Interação autônoma com páginas web e fluxos visuais via DOM. |
+| [deepseek-ai/DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3) | LLM / MoE | 104.962 | Python | MIT | Eficiência Mixture-of-Experts para alta qualidade com baixo custo computacional. |
+| [All-Hands-AI/OpenHands](https://github.com/OpenHands/OpenHands) | Coding Agent | 94.816 | TypeScript | MIT | Engenharia de software autônoma em sandbox com edição, testes e terminal. |
+| [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | Tool Protocol (MCP) | 92.484 | TypeScript | NOASSERTION | Protocolo padronizado MCP para conectar agentes a arquivos, Git, bancos e APIs. |
 | [deepseek-ai/DeepSeek-R1](https://github.com/deepseek-ai/DeepSeek-R1) | LLM / Reasoning | 92.061 | N/A | MIT | Raciocínio Chain-of-Thought nativo e auto-verificação antes de responder. |
 | [cline/cline](https://github.com/cline/cline) | Coding Agent | 72.046 | TypeScript | Apache-2.0 | Agente de desenvolvimento iterativo com leitura/escrita controlada e aprovação segura. |
-| [mem0ai/mem0](https://github.com/mem0ai/mem0) | Agent Memory | 69.995 | Python | Apache-2.0 | Recuperação multi-sinal combinando vetores semânticos, lexical e grafo de entidades. |
-| [microsoft/autogen](https://github.com/microsoft/autogen) | Multi-Agent | 61.968 | Python | CC-BY-4.0 | Colaboração conversacional entre agentes e execução iterativa de código. |
-| [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) | Multi-Agent | 61.468 | Python | MIT | Equipes multi-agente baseadas em papéis (Pesquisador, Arquiteto, Engenheiro, Revisor). |
-| [Aider-AI/aider](https://github.com/Aider-AI/aider) | Coding Agent | 50.347 | Python | Apache-2.0 | Edição multi-arquivo orientada a Git com diffs limpos e validação automática. |
-| [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | Agent Orchestration | 45.766 | Python | MIT | Grafos cíclicos com estado persistente, checkpoints e controle determinístico. |
+| [mem0ai/mem0](https://github.com/mem0ai/mem0) | Agent Memory | 69.997 | Python | Apache-2.0 | Recuperação multi-sinal combinando vetores semânticos, lexical e grafo de entidades. |
+| [microsoft/autogen](https://github.com/microsoft/autogen) | Multi-Agent | 61.969 | Python | CC-BY-4.0 | Colaboração conversacional entre agentes e execução iterativa de código. |
+| [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) | Multi-Agent | 61.469 | Python | MIT | Equipes multi-agente baseadas em papéis (Pesquisador, Arquiteto, Engenheiro, Revisor). |
+| [Aider-AI/aider](https://github.com/Aider-AI/aider) | Coding Agent | 50.346 | Python | Apache-2.0 | Edição multi-arquivo orientada a Git com diffs limpos e validação automática. |
+| [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | Agent Orchestration | 45.769 | Python | MIT | Grafos cíclicos com estado persistente, checkpoints e controle determinístico. |
 | [stanfordnlp/dspy](https://github.com/stanfordnlp/dspy) | Self-Optimization | 39.355 | Python | MIT | Otimização programática de prompts e pipelines baseada em métricas reais (Evals). |
 | [microsoft/graphrag](https://github.com/microsoft/graphrag) | GraphRAG | 36.815 | Python | MIT | Extração de entidades e relações em grafo para raciocínio multi-salto sobre documentos. |
-| [huggingface/smolagents](https://github.com/huggingface/smolagents) | Code-as-Actions | 30.645 | Python | Apache-2.0 | Agentes minimalistas que expressam ações diretamente como código Python seguro. |
+| [huggingface/smolagents](https://github.com/huggingface/smolagents) | Code-as-Actions | 30.648 | Python | Apache-2.0 | Agentes minimalistas que expressam ações diretamente como código Python seguro. |
 | [QwenLM/Qwen3](https://github.com/QwenLM/Qwen3) | LLM / Coding & General | 27.796 | Python | N/A | Modelos open-weight Apache 2.0 otimizados para inferência local e código. |
 | [letta-ai/letta](https://github.com/letta-ai/letta) | Agent Memory | 25.635 | N/A | Apache-2.0 | Memória estilo sistema operacional (core memory + archival storage entre sessões). |
 | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) | Type-Safe Agents | 21.520 | Python | MIT | Validação estrita de entradas/saídas e contratos tipados para reduzir alucinações. |
-| [open-jarvis/OpenJarvis](https://github.com/open-jarvis/OpenJarvis) | Autonomous Agent | 20.002 | Python | Apache-2.0 | Agente contínuo `operative`, traces locais e loop de auto-melhoria. |
+| [open-jarvis/OpenJarvis](https://github.com/open-jarvis/OpenJarvis) | Autonomous Agent | 20.006 | Python | Apache-2.0 | Agente contínuo `operative`, traces locais e loop de auto-melhoria. |
 | [QwenLM/Qwen2.5-Coder](https://github.com/QwenLM/Qwen3-Coder) | LLM / Coding | 16.876 | Python | N/A | Especialista compacto em engenharia de software local (1.5B a 32B). |
 | [meta-llama/llama-models](https://github.com/meta-llama/llama-models) | LLM / Foundation | 7.732 | Python | NOASSERTION | Janelas de contexto extensas e compatibilidade universal em runtimes locais. |
 
