@@ -215,6 +215,14 @@ class ContinuousEvolver:
             except Exception:
                 pass
 
+        # 11. Acelerador de Aprendizado Rápido (SM-2 + Active Learning por Incerteza)
+        try:
+            from fast_learning_accelerator import ciclo_aprendizado_rapido  # type: ignore[import-not-found]
+            fl_res = ciclo_aprendizado_rapido()
+            resumo_partes.append(f"FastLearn={fl_res['sm2_total_cards']}cards")
+        except Exception:
+            pass
+
         self.last_run_at = dt.datetime.now().strftime("%H:%M:%S")
         self.last_summary = " | ".join(resumo_partes) or "Ciclo concluído em Modo Eco."
         self._registrar_evento(self.last_summary)

@@ -449,6 +449,23 @@ def processar_neural(
         pass
 
     try:
+        from fast_learning_accelerator import responder_aprendizado_rapido_se_aplicavel  # type: ignore[import-not-found]
+        _txt_fl = responder_aprendizado_rapido_se_aplicavel(texto)
+        if _txt_fl:
+            res_fl = {
+                "reply": _txt_fl,
+                "backend": "fast_learning_accelerator",
+                "model": "onix-sm2-active-learn",
+                "layer": "L0.6_fast_learning_accelerator",
+                "confidence": "ALTA",
+                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+            }
+            _disparar_consolidacao(on_consolidar, res_fl)
+            return res_fl
+    except Exception:
+        pass
+
+    try:
         from reasoning_engine import resolver_sequencia_logica  # type: ignore[import-not-found]
         seq_res = resolver_sequencia_logica(texto)
         if seq_res is not None:
