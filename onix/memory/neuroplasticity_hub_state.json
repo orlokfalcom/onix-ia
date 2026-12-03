@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-12-03T13:08:39.272836+00:00",
+  "timestamp": "2026-12-03T13:10:53.058514+00:00",
   "structures_linked": 10,
   "structures_healthy": 10,
   "integration_pct": 100.0,
-  "latency_ms": 2220.7,
+  "latency_ms": 6054.9,
   "structures": {
     "connectoma_4d": {
       "ok": true,
       "layers": 512,
       "synapses": 262144,
       "wiki_bridges": 64,
-      "tesseract_coherence": 0.9874,
-      "metacognitive_convergence": 0.9647
+      "tesseract_coherence": 0.9772,
+      "metacognitive_convergence": 0.9625
     },
     "wikipedia_enciclopedia": {
       "ok": true,
@@ -30,7 +30,7 @@
     },
     "reforco_modelo_mundo": {
       "ok": true,
-      "samples": 58,
+      "samples": 59,
       "avg_reward": 1.0
     },
     "logica_formal_e_bncc": {
