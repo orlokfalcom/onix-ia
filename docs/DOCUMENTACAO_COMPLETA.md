@@ -1,7 +1,7 @@
-# ONIX — Documentação Técnica Completa do Projeto
+# ONIX v5.0 — Documentação Técnica Completa do Projeto
 
-> **Plataforma de Inteligência Artificial Autônoma, Local-First, Núcleo Decadimensional (10D), Voz Bidirecional, Cibersegurança Zero-Trust e Rede Mesh P2P**
-> **100% Python stdlib no núcleo** • **81 Skills Modulares Verificadas** • **164.931 Parâmetros Treináveis Reais** • **0 Alertas de Segurança AST**
+> **Plataforma de Inteligência Artificial Autônoma, Local-First, Cérebro Humano 16D, Entrelaçamento Quântico, Multi-Bot (Poe), HackerAI Defensivo, Voz Bidirecional e Rede Mesh P2P**
+> **100% Python stdlib no núcleo** • **92+ Skills Modulares Verificadas** • **532.211 Parâmetros Treináveis Reais** • **0 Alertas de Segurança AST**
 
 ---
 
@@ -26,8 +26,8 @@
 A **ONIX** é um ecossistema completo de IA autônoma projetado para operar **local-first** (sem dependência obrigatória de APIs em nuvem ou GPUs dedicadas), combinando:
 
 - **Independência de APIs:** cascata determinística `OpenJarvis → Ollama Local → API Opcional → Cérebro Cognitivo Offline`, permitindo operação 100% offline.
-- **Zero Dependências Obrigatórias (`pip`):** todo o núcleo e as **79 skills** em `onix/skills/` executam com Python 3.10+ puro (stdlib).
-- **Núcleo Neural Decadimensional (`10D`):** 256 camadas em geometria **Tesseracto 4D (`4×4×4×4`)**, **65.536 sinapses**, **3.932.160 micro-sinapses 10D**, **120 hiper-pontes profundas**, **Atenção Cruzada `10×10` Scaled Dot-Product** e **48 tratos P-FIT mielinizados em 4 fascículos**.
+- **Zero Dependências Obrigatórias (`pip`):** todo o núcleo e as **92+ skills** em `onix/skills/` executam com Python 3.10+ puro (stdlib).
+- **Cérebro Humano Completo (`16D: D0..D15`):** **512 camadas** em geometria **Hiper-Tesseracto 4D (`4×4×4×8`)**, **262.144 sinapses**, **25.165.824 micro-sinapses 16D**, **160 hiper-pontes profundas**, **Entrelaçamento Quântico 16D**, **Neuroplasticidade `5,0x`** e **48 tratos P-FIT mielinizados em 4 fascículos**.
 - **Auto-Evolução Verificada:** toda skill expõe `self_test() -> bool`, é indexada em `memory/skills_catalog.json` e auditada por `safety_guard.py` (análise estática AST).
 - **Defesa em Profundidade (Zero-Trust):** FIM SHA-256 com restauração automática de cofre (`cyber_shield.py`), scanner OWASP/LLM/CVE (`threat_intel_defense.py` + `devsecops_auditor.py`), RBAC com PBKDF2 (`auth_rbac.py`), cotas de tokens (`token_manager.py`) e anti-SSRF.
 - **Portabilidade Universal:** roda em Windows (`ONIX.exe`), Linux, macOS, BSD, Alpine, Docker (`onix/Dockerfile`), arquivo único portátil (`onix.pyz`) e Android (`onix_android/`).

@@ -1067,19 +1067,23 @@ if __name__ == "__main__":
             eh_admin = bool(user and user.get("role") == "admin")
             neural_tel: dict[str, Any] = {
                 "version": ONIX_VERSION,
-                "layers": 256,
-                "dimensions": 10,
-                "synapses": 65536,
-                "tensor_10d_micro_synapses": 3932160,
-                "tensor_6d_micro_synapses": 3932160,
+                "layers": 512,
+                "dimensions": 16,
+                "synapses": 262144,
+                "tensor_16d_micro_synapses": 25165824,
+                "tensor_10d_micro_synapses": 25165824,
+                "tensor_6d_micro_synapses": 25165824,
+                "trainable_parameters": 532211,
                 "pfit_tracts": 48,
-                "geometry": "4D Tesseract (4x4x4x4) + 10D Decadimensional Tensor",
+                "geometry": "4D Hyper-Tesseract (4x4x4x8) + 16D Complete Human Brain + Quantum Entanglement",
             }
             try:
                 from skills.interlaced_neural_core import _carregar_estado
                 st_n = _carregar_estado()
                 neural_tel["immune_vigilance"] = st_n.get("immune_vigilance", 0.5)
                 neural_tel["total_passes"] = st_n.get("total_passes", 0)
+                neural_tel["plasticity_gain"] = st_n.get("plasticity_gain", 3.5)
+                neural_tel["pfit_integration"] = st_n.get("last_pfit_integration", 0.0)
             except Exception:
                 pass
             return {

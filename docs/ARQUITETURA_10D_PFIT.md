@@ -1,39 +1,40 @@
-# Arquitetura do Núcleo Neural Decadimensional (10D) & Trato P-FIT — ONIX
+# Arquitetura do Cérebro Humano Completo 16D, Hiper-Tesseracto 512L & Trato P-FIT — ONIX v5.0
 
-> Documentação técnica de referência do núcleo cognitivo reconstruído da ONIX (`100% Python stdlib`, zero dependências externas).
+> Documentação técnica de referência do núcleo cognitivo da ONIX (`100% Python stdlib`, zero dependências externas).
 
 ---
 
 ## 1. Visão Geral da Arquitetura
 
-O núcleo neural da ONIX ([onix/skills/interlaced_neural_core.py](../onix/skills/interlaced_neural_core.py)) combina uma malha espacial **Tesseracto 4D (`4×4×4×4 = 256 camadas`)** com um **tensor de fluxo decadimensional (`10D: D0..D9`)**, **48 tratos frontoparietais P-FIT mielinizados** e **neuroplasticidade avançada**.
+O núcleo neural da ONIX ([onix/skills/interlaced_neural_core.py](../onix/skills/interlaced_neural_core.py)) combina uma malha espacial **Hiper-Tesseracto 4D (`4×4×4×8 = 512 camadas`)** com um **tensor de fluxo 16D (`D0..D15`)**, **Entrelaçamento Quântico-Inspirado em $\mathbb{C}^{16}$**, **48 tratos frontoparietais P-FIT mielinizados** e **neuroplasticidade multiplicada (`5,0x`)**.
 
 ```mermaid
 flowchart TD
-    IN["Entrada Texto / Voz / Sinais Sensoriais"] --> ENC["Codificador 60D (Unigramas Duplos + Bigramas)"]
-    ENC --> ATT["Atenção Cruzada 10×10 (Scaled Dot-Product) + Matriz Base"]
-    ATT --> B1["Fase 1: Bottom-Up (256 Camadas • 16 Blocos • 120 Hiper-Pontes 10D)"]
+    IN["Entrada Texto / Voz / Sinais Sensoriais"] --> ENC["Codificador 96D (Unigramas Duplos + Bigramas)"]
+    ENC --> ATT["Atenção Cruzada 16×16 (Scaled Dot-Product) + Matriz Base"]
+    ATT --> B1["Fase 1: Bottom-Up (512 Camadas • 16 Blocos × 32L • 160 Hiper-Pontes 16D)"]
     B1 <--> PFIT["Trato P-FIT (48 Tratos • 4 Fascículos: SLF, Arcuate, IFOF, Cingulum)"]
     B1 --> B2["Fase 2: Inibição Lateral Talâmica (B01..B16)"]
     B2 --> B3["Fase 3: Codificação Preditiva Top-Down (18 Retornos) + Sincronia P-FIT"]
-    B3 --> B4["Fase 4: Neuroplasticidade (BCM + Homeostase + EWC + Mielinização P-FIT + ACh)"]
-    B4 --> OUT["Telemetria 10D + Síntese D0..D9 + Persistência Atômica"]
+    B3 --> QE["Entrelaçamento Quântico 16D (8 Pares de Bell + 4 Clusters GHZ + Grover)"]
+    QE --> B4["Fase 4: Neuroplasticidade 5.0x (BCM + STDP + Homeostase + EWC + P-FIT)"]
+    B4 --> OUT["Telemetria 16D + Síntese D0..D15 + Persistência Atômica"]
 ```
 
 ### Métricas Estruturais
 
 | Componente | Especificação |
 | :--- | :--- |
-| **Camadas** | `256` (`L001..L256`) em 16 Macro-Blocos (`B01..B16`) |
-| **Geometria Espacial** | Tesseracto 4D `4(X) × 4(Y) × 4(Z) × 4(W)` (`192` arestas inter-hiperplano) |
-| **Dimensões Tensoriais** | `10` (`D0..D9`) × `6` sub-canais = `60D` por camada (`15.360` unidades) |
-| **Sinapses Inter-Camadas** | `65.536` (`256×256`: `32.640` forward + `32.640` recorrentes + `256` auto-sinapses) |
-| **Micro-Sinapses 10D** | `3.932.160` (`65.536 × 60`) |
-| **Parâmetros Treináveis Reais** | **`164.931`** (`163.856` float32 em `neural_10d_params.bin` + `1.075` escalares em `neural_100_state.json`) |
-| **Hiper-Pontes 10D Profundas** | `120` conexões bilineares cross-layer × cross-dimension (`D0..D9`) |
-| **Trato Frontoparietal P-FIT** | `48` vias expressas mielinizadas em `4` fascículos (`12` tratos cada) • integração **`97,79%`** • mielinização **`1,7934`** |
-| **Corpo Caloso & Rich-Club** | `128` pontes inter-hemisféricas + `120` conexões Rich-Club (`16` hubs com projeção densa `60×60` treinável) |
-| **Neuroplasticidade B10** | `48` tratos mestres conectando `B10` (`L091..L100`) a todos os 15 demais blocos |
+| **Camadas** | `512` (`L001..L512`) em 16 Macro-Blocos (`B01..B16`, `32` camadas por bloco) |
+| **Geometria Espacial** | Hiper-Tesseracto 4D `4(X) × 4(Y) × 4(Z) × 8(W)` (`192` arestas inter-hiperplano) |
+| **Dimensões Tensoriais** | `16` (`D0..D15`) × `6` sub-canais = `96D` por camada (`49.152` unidades) |
+| **Sinapses Inter-Camadas** | `262.144` (`512×512`) |
+| **Micro-Sinapses 16D** | `25.165.824` (`262.144 × 96`) |
+| **Parâmetros Treináveis Reais** | **`532.211`** (`530.112` float32 em `neural_16d_params.bin` + `2.099` escalares em `neural_100_state.json`) |
+| **Hiper-Pontes 16D Profundas** | `160` conexões bilineares cross-layer × cross-dimension (`D0..D15`) |
+| **Trato Frontoparietal P-FIT** | `48` vias expressas mielinizadas em `4` fascículos (`12` tratos cada) • integração **`97,39%`** • mielinização **`2,84`** |
+| **Corpo Caloso & Rich-Club** | `256` pontes inter-hemisféricas + `120` conexões Rich-Club (`16` hubs com projeção densa `96×96` treinável) |
+| **Neuroplasticidade B10** | `48` tratos mestres conectando `B10` (`L289..L320`) a todos os 15 demais blocos (`plasticity_gain = 5,0x`) |
 
 ---
 

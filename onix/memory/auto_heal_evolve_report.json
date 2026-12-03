@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "timestamp": "2026-12-03T12:52:54.068026+00:00",
+  "bug_diagnosis_and_heal": {
+    "ok": true,
+    "files_checked": 93,
+    "syntax_errors": [],
+    "unreachable_excepts": [],
+    "json_repaired": [],
+    "repairs_applied": [],
+    "latency_ms": 2292.87
+  },
+  "self_training": {
+    "ok": true,
+    "dimensions_trained": 16,
+    "mean_10d_energy": 0.8148,
+    "adaptive_boosted": [
+      "D11",
+      "D10",
+      "D12"
+    ],
+    "pfit_integration_score": 0.9739,
+    "quantum_gain": 1.2556,
+    "latency_ms": 135207.02
+  },
+  "total_latency_ms": 137500.99
+}
