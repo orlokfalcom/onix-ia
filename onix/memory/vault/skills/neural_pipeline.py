@@ -729,15 +729,24 @@ def processar_neural(
                 else:
                     modelo_usado = "qwen2.5:0.5b"
 
+                sys_hum = (
+                    "Você é a ONIX, assistente inteligente em português do Brasil. "
+                    "Responda de forma direta, precisa e estritamente relacionada ao que o usuário perguntou. "
+                    "Nunca invente fatos; se não souber, diga com clareza."
+                )
+                try:
+                    from human_precision_calibrator import construir_diretiva_humana_e_precisao  # type: ignore[import-not-found]
+                    dir_h = construir_diretiva_humana_e_precisao(texto)
+                    if dir_h.get("system_prompt"):
+                        sys_hum = dir_h["system_prompt"]
+                except Exception:
+                    pass
+
                 eco_threads = int(os.environ.get("ONIX_ECO_THREADS", "2"))
                 msgs = list(historico[-4:]) if historico else [
                     {
                         "role": "system",
-                        "content": (
-                            "Você é a ONIX, assistente inteligente em português do Brasil. "
-                            "Responda de forma direta, precisa e estritamente relacionada ao que o usuário perguntou. "
-                            "Nunca invente fatos; se não souber, diga com clareza."
-                        ),
+                        "content": sys_hum,
                     }
                 ]
                 # Prompt enxuto para máxima velocidade e precisão em CPU (sem poluir o contexto)
@@ -789,11 +798,26 @@ def processar_neural(
     except Exception:
         pass
 
+    precision_score = 0.75
+    human_calibrated = False
+    try:
+        from human_precision_calibrator import calibrar_resposta_humana_e_precisa  # type: ignore[import-not-found]
+        evids_cal = [h["excerpt"] for h in sensorial["disk_hits"][:3]] + list(trechos_ctx[:3])
+        cal_h = calibrar_resposta_humana_e_precisa(texto, resposta, evidencias=evids_cal, confianca_atual=confianca)
+        resposta = cal_h["reply"]
+        confianca = cal_h["confidence"]
+        precision_score = float(cal_h.get("precision_score", 0.75))
+        human_calibrated = bool(cal_h.get("human_calibrated", True))
+    except Exception:
+        pass
+
     resultado = {
         "reply": resposta,
         "backend": backend_usado,
         "model": modelo_usado,
         "confidence": confianca,
+        "precision_score": precision_score,
+        "human_calibrated": human_calibrated,
         "layer": "L2_cortex",
         "rag_sources": len(trechos_ctx),
         "sensory_hits": len(sensorial["disk_hits"]) + len(sensorial["semantic_hits"]) + len(sensorial["graph_hits"]),
