@@ -1,6 +1,6 @@
 {
-  "sealed_at": "2026-12-03T10:10:12",
-  "files_protected": 98,
+  "sealed_at": "2026-12-04T10:24:30",
+  "files_protected": 99,
   "hashes": {
     "onix_autonomous.py": "5893dcd7d7d52e45c601ee19efb98f69c98aec76244a615ce0e306242603edbf",
     "config.yaml": "cdb2218bb8875983377c89e6627d0bf39f682a90b3f9ec96532b69d04f5a7e71",
@@ -89,6 +89,7 @@
     "skills/semantic_memory.py": "f6141a6239211e4f77f93f8a39001234765927670f5ca3cf3c85c95928115473",
     "skills/skill_registry.py": "f595c3d97d41c849dae645169bf410f570dda1d8876c2b0f80e4dad6e4f0ac68",
     "skills/skill_sync_mesh.py": "7231fe240caf3cd6ec9ca206b58be9acfeb071e82ad8033d0bc64d3b9fc805f4",
+    "skills/spec_pdf_generator.py": "e9dbe9c92c24f75b7a59e8da64aff1e5d600d54f04af7e6008dd5fcaed864d7a",
     "skills/standalone_voice.py": "8584819cfac58e88fb72d59b075cc5c56af01375f3e051bdd75c7f961e27eb67",
     "skills/tesseract_4d_simulator.py": "7321f294d76c15f537824ec4941fa3b76a39dbb71e28b20afa6c0873585ba87a",
     "skills/tesseract_scenario_simulator.py": "ee1a51280b6db2bf74648d3540678a7ebfa375110fcd088525982a9fccdd5346",
