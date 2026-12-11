@@ -38,16 +38,14 @@ SENT_RE = re.compile(r"(?<=[.!?])\s+|\n+")
 WORD_RE = re.compile(r"[a-zA-ZÀ-ÿ0-9_]{4,}")
 
 
-def remover_repeticao_degenerativa(texto: str) -> tuple[str, bool]:
-    """Suprime loops repetitivos gerados por LLMs preservando o conteúdo útil."""
-    partes = [p.strip() for p in SENT_RE.split(texto.strip()) if p.strip()]
+def _deduplicar_paragrafo(paragrafo: str) -> tuple[str, bool]:
+    """Deduplica sentenças repetidas dentro de um único parágrafo preservando a formatação."""
+    partes = [p.strip() for p in re.split(r"(?<=[.!?])\s+", paragrafo.strip()) if p.strip()]
     if len(partes) <= 1:
-        return texto.strip(), False
-
+        return paragrafo.strip(), False
     limpas: list[str] = []
     vistas: set[str] = set()
     removeu = False
-
     for p in partes:
         chave = re.sub(r"\s+", " ", p.lower()).strip(" .!?,;:")
         if len(chave) >= 12 and chave in vistas:
@@ -55,8 +53,46 @@ def remover_repeticao_degenerativa(texto: str) -> tuple[str, bool]:
             continue
         vistas.add(chave)
         limpas.append(p)
-
     return " ".join(limpas), removeu
+
+
+def remover_repeticao_degenerativa(texto: str) -> tuple[str, bool]:
+    """Suprime loops repetitivos preservando parágrafos, listas Markdown e blocos de código."""
+    if not texto or not texto.strip():
+        return "", False
+
+    segmentos = re.split(r"(```[\s\S]*?```)", texto.strip())
+    saida: list[str] = []
+    removeu_algum = False
+    linhas_vistas: set[str] = set()
+
+    for idx, seg in enumerate(segmentos):
+        if idx % 2 == 1:
+            # Bloco de código cercado: preserva 100% da indentação e linhas originais
+            saida.append(seg)
+            continue
+
+        linhas_out: list[str] = []
+        for linha in seg.splitlines():
+            s = linha.strip()
+            if not s:
+                if linhas_out and linhas_out[-1] != "":
+                    linhas_out.append("")
+                continue
+            limpa, rem = _deduplicar_paragrafo(s)
+            if rem:
+                removeu_algum = True
+            chave_ln = re.sub(r"\s+", " ", limpa.lower()).strip(" .!?,;:")
+            if len(chave_ln) >= 16 and chave_ln in linhas_vistas:
+                removeu_algum = True
+                continue
+            linhas_vistas.add(chave_ln)
+            linhas_out.append(limpa)
+        saida.append("\n".join(linhas_out))
+
+    resultado = "\n".join(p for p in saida if p != "").strip()
+    resultado = re.sub(r"\n{3,}", "\n\n", resultado)
+    return resultado, removeu_algum
 
 
 def aplicar_dlp_saida(texto: str) -> tuple[str, int]:
