@@ -87,7 +87,7 @@ def _cache_set(chave: str, val: dict[str, Any]) -> None:
 # Camada 0 — Reflexo Sináptico (respostas em < 5ms)
 # ==============================================================================
 
-def _camada_reflexo(texto: str) -> Optional[dict[str, Any]]:
+def _camada_reflexo(texto: str, usar_cache: bool = True) -> Optional[dict[str, Any]]:
     """Responde instantaneamente números aleatórios (sem cache), saudações, cálculos AST e cache."""
     limpo = texto.strip()
     chave = _normalizar_chave(limpo)
@@ -106,16 +106,21 @@ def _camada_reflexo(texto: str) -> Optional[dict[str, Any]]:
     except Exception:
         pass
 
-    cached = _cache_get(chave)
-    if cached is not None:
-        cached["layer"] = "L0_cache"
-        return cached
+    if usar_cache:
+        cached = _cache_get(chave)
+        if cached is not None:
+            cached["layer"] = "L0_cache"
+            return cached
 
     if GREETING_RE.match(limpo):
         return {
             "reply": (
-                "Olá! Sou a ONIX em modo neural paralelo. Posso responder dúvidas, "
-                "criar e testar códigos Python, analisar dados ou auditar segurança. "
+                "Olá! Sou a **ONIX**, sua assistente inteligente.\n\n"
+                "Posso ajudar você com:\n"
+                "- **Programação e código** (Python, JavaScript, SQL, revisão e debug)\n"
+                "- **Dúvidas e explicações** sobre ciência, tecnologia, história e conhecimento geral\n"
+                "- **Produtividade** (lembretes, planejamento, resumos de texto e arquivos)\n"
+                "- **Cálculos, lógica e segurança defensiva**\n\n"
                 "O que você gostaria de fazer agora?"
             ),
             "backend": "neural_reflex",
@@ -169,6 +174,9 @@ def _executar_camada_sensorial(texto: str) -> dict[str, Any]:
 
     def _n_disco() -> list[dict[str, Any]]:
         try:
+            from offline_brain import _eh_pergunta_sobre_arquivos_locais  # type: ignore[import-not-found]
+            if not _eh_pergunta_sobre_arquivos_locais(texto):
+                return []
             from disk_trainer import buscar_conhecimento  # type: ignore[import-not-found]
             return buscar_conhecimento(texto, top_k=2)
         except Exception:
@@ -226,6 +234,7 @@ def processar_neural(
     historico: Optional[list[dict[str, str]]] = None,
     preferencia_backend: str = "auto",
     on_consolidar: Optional[Callable[[dict[str, Any]], None]] = None,
+    incognito: bool = False,
 ) -> dict[str, Any]:
     """
     Processa uma entrada através das 3 camadas neurais paralelas para máxima
@@ -234,7 +243,7 @@ def processar_neural(
     t0 = time.perf_counter()
 
     # Camada 0: Reflexo instantâneo (< 5ms)
-    reflexo = _camada_reflexo(texto)
+    reflexo = _camada_reflexo(texto, usar_cache=not incognito)
     if reflexo is not None:
         reflexo["latency_ms"] = round((time.perf_counter() - t0) * 1000.0, 1)
         return reflexo
@@ -296,207 +305,192 @@ def processar_neural(
     except Exception:
         pass
 
-    # Camada 0.6: Capacidades do Connectoma 256 camadas — Síntese 6D explícita e Simulação 4D de Cenários
-    try:
-        from hyper_6d_synthesizer import responder_sintese_6d_se_aplicavel  # type: ignore[import-not-found]
-        _txt_6d = responder_sintese_6d_se_aplicavel(texto)
-        if _txt_6d:
-            res_6d = {
-                "reply": _txt_6d,
-                "backend": "hyper_6d_synthesizer",
-                "model": "onix-connectome-256",
-                "layer": "L0.6_hyper_6d_synthesis",
-                "confidence": "ALTA",
-                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
-            }
-            try:
-                from neuroplasticity_hub import notificar_evento_neuroplasticidade  # type: ignore[import-not-found]
-                notificar_evento_neuroplasticidade("hyper_6d_synthesis", sucesso=True, detalhe=texto[:120])
-            except Exception:
-                pass
-            _disparar_consolidacao(on_consolidar, res_6d)
-            return res_6d
-    except Exception:
-        pass
+    # Camada 0.6: Especialistas 16D acionados sob demanda (por gatilho rápido, sem overhead em chat comum)
+    _low06 = texto.lower()
+    if any(k in _low06 for k in ("6d", "10d", "16d", "síntese multidimensional", "sintese multidimensional", "hiperdimensional")):
+        try:
+            from hyper_6d_synthesizer import responder_sintese_6d_se_aplicavel  # type: ignore[import-not-found]
+            _txt_6d = responder_sintese_6d_se_aplicavel(texto)
+            if _txt_6d:
+                res_6d = {
+                    "reply": _txt_6d,
+                    "backend": "hyper_6d_synthesizer",
+                    "model": "onix-connectome-256",
+                    "layer": "L0.6_hyper_6d_synthesis",
+                    "confidence": "ALTA",
+                    "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+                }
+                _disparar_consolidacao(on_consolidar, res_6d)
+                return res_6d
+        except Exception:
+            pass
 
-    try:
-        from tesseract_4d_simulator import responder_simulacao_4d_se_aplicavel  # type: ignore[import-not-found]
-        _txt_4d = responder_simulacao_4d_se_aplicavel(texto)
-        if _txt_4d:
-            res_4d = {
-                "reply": _txt_4d,
-                "backend": "tesseract_4d_simulator",
-                "model": "onix-connectome-256",
-                "layer": "L0.6_tesseract_4d_scenarios",
-                "confidence": "ALTA",
-                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
-            }
-            try:
-                from neuroplasticity_hub import notificar_evento_neuroplasticidade  # type: ignore[import-not-found]
-                notificar_evento_neuroplasticidade("scenario_4d_simulated", sucesso=True, detalhe=texto[:120])
-            except Exception:
-                pass
-            _disparar_consolidacao(on_consolidar, res_4d)
-            return res_4d
-    except Exception:
-        pass
+    if any(k in _low06 for k in ("4d", "tesseract", "simular cenário", "simular cenario", "simulação 4d", "simulacao 4d")):
+        try:
+            from tesseract_4d_simulator import responder_simulacao_4d_se_aplicavel  # type: ignore[import-not-found]
+            _txt_4d = responder_simulacao_4d_se_aplicavel(texto)
+            if _txt_4d:
+                res_4d = {
+                    "reply": _txt_4d,
+                    "backend": "tesseract_4d_simulator",
+                    "model": "onix-connectome-256",
+                    "layer": "L0.6_tesseract_4d_scenarios",
+                    "confidence": "ALTA",
+                    "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+                }
+                _disparar_consolidacao(on_consolidar, res_4d)
+                return res_4d
+        except Exception:
+            pass
 
-    try:
-        from global_news_knowledge_absorber import responder_noticias_mundo_se_aplicavel  # type: ignore[import-not-found]
-        _txt_gl = responder_noticias_mundo_se_aplicavel(texto)
-        if _txt_gl:
-            res_gl = {
-                "reply": _txt_gl,
-                "backend": "global_news_knowledge_absorber",
-                "model": "onix-global-knowledge",
-                "layer": "L0.6_global_news_knowledge",
-                "confidence": "ALTA",
-                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
-            }
-            _disparar_consolidacao(on_consolidar, res_gl)
-            return res_gl
-    except Exception:
-        pass
+    if any(k in _low06 for k in ("notícia", "noticia", "notícias", "noticias", "manchete", "jornal", "acontecendo no mundo")):
+        try:
+            from global_news_knowledge_absorber import responder_noticias_mundo_se_aplicavel  # type: ignore[import-not-found]
+            _txt_gl = responder_noticias_mundo_se_aplicavel(texto)
+            if _txt_gl:
+                res_gl = {
+                    "reply": _txt_gl,
+                    "backend": "global_news_knowledge_absorber",
+                    "model": "onix-global-knowledge",
+                    "layer": "L0.6_global_news_knowledge",
+                    "confidence": "ALTA",
+                    "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+                }
+                _disparar_consolidacao(on_consolidar, res_gl)
+                return res_gl
+        except Exception:
+            pass
 
-    try:
-        from deep_training_orchestrator import responder_treinamento_se_aplicavel  # type: ignore[import-not-found]
-        _txt_tr = responder_treinamento_se_aplicavel(texto)
-        if _txt_tr:
-            res_tr = {
-                "reply": _txt_tr,
-                "backend": "deep_training_orchestrator",
-                "model": "onix-deep-trainer-10x",
-                "layer": "L0.6_deep_training",
-                "confidence": "EXATA",
-                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
-            }
-            _disparar_consolidacao(on_consolidar, res_tr)
-            return res_tr
-    except Exception:
-        pass
+    if any(k in _low06 for k in ("treinamento profundo", "auto-treinar", "treinar onix", "treinar modelo")):
+        try:
+            from deep_training_orchestrator import responder_treinamento_se_aplicavel  # type: ignore[import-not-found]
+            _txt_tr = responder_treinamento_se_aplicavel(texto)
+            if _txt_tr:
+                res_tr = {
+                    "reply": _txt_tr,
+                    "backend": "deep_training_orchestrator",
+                    "model": "onix-deep-trainer-10x",
+                    "layer": "L0.6_deep_training",
+                    "confidence": "EXATA",
+                    "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+                }
+                _disparar_consolidacao(on_consolidar, res_tr)
+                return res_tr
+        except Exception:
+            pass
 
-    try:
-        from poe_multi_bot_orchestrator import responder_poe_se_aplicavel  # type: ignore[import-not-found]
-        _txt_poe = responder_poe_se_aplicavel(texto)
-        if _txt_poe:
-            res_poe = {
-                "reply": _txt_poe,
-                "backend": "poe_multi_bot_orchestrator",
-                "model": "onix-poe-16d",
-                "layer": "L0.6_poe_multi_bot",
-                "confidence": "ALTA",
-                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
-            }
-            _disparar_consolidacao(on_consolidar, res_poe)
-            return res_poe
-    except Exception:
-        pass
+    if any(k in _low06 for k in ("poe", "multi-bot", "multibot", "canvas app", "@bot")):
+        try:
+            from poe_multi_bot_orchestrator import responder_poe_se_aplicavel  # type: ignore[import-not-found]
+            _txt_poe = responder_poe_se_aplicavel(texto)
+            if _txt_poe:
+                res_poe = {
+                    "reply": _txt_poe,
+                    "backend": "poe_multi_bot_orchestrator",
+                    "model": "onix-poe-16d",
+                    "layer": "L0.6_poe_multi_bot",
+                    "confidence": "ALTA",
+                    "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+                }
+                _disparar_consolidacao(on_consolidar, res_poe)
+                return res_poe
+        except Exception:
+            pass
 
-    try:
-        from hackerai_security_copilot import responder_hackerai_se_aplicavel  # type: ignore[import-not-found]
-        _txt_hai = responder_hackerai_se_aplicavel(texto)
-        if _txt_hai:
-            res_hai = {
-                "reply": _txt_hai,
-                "backend": "hackerai_security_copilot",
-                "model": "onix-hackerai-d8",
-                "layer": "L0.6_hackerai_security_copilot",
-                "confidence": "ALTA",
-                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
-            }
-            try:
-                from neuroplasticity_hub import notificar_evento_neuroplasticidade  # type: ignore[import-not-found]
-                notificar_evento_neuroplasticidade("security_threat_blocked", sucesso=True, detalhe=texto[:120])
-            except Exception:
-                pass
-            _disparar_consolidacao(on_consolidar, res_hai)
-            return res_hai
-    except Exception:
-        pass
+    if any(k in _low06 for k in ("hackerai", "hunt mode", "auditoria de segurança", "auditoria de seguranca", "owasp", "pentest", "vulnerabilidade")):
+        try:
+            from hackerai_security_copilot import responder_hackerai_se_aplicavel  # type: ignore[import-not-found]
+            _txt_hai = responder_hackerai_se_aplicavel(texto)
+            if _txt_hai:
+                res_hai = {
+                    "reply": _txt_hai,
+                    "backend": "hackerai_security_copilot",
+                    "model": "onix-hackerai-d8",
+                    "layer": "L0.6_hackerai_security_copilot",
+                    "confidence": "ALTA",
+                    "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+                }
+                _disparar_consolidacao(on_consolidar, res_hai)
+                return res_hai
+        except Exception:
+            pass
 
-    try:
-        from auto_heal_evolve_engine import responder_auto_aprimoramento_se_aplicavel  # type: ignore[import-not-found]
-        _txt_ah = responder_auto_aprimoramento_se_aplicavel(texto)
-        if _txt_ah:
-            res_ah = {
-                "reply": _txt_ah,
-                "backend": "auto_heal_evolve_engine",
-                "model": "onix-auto-heal-16d",
-                "layer": "L0.6_auto_heal_evolve",
-                "confidence": "ALTA",
-                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
-            }
-            _disparar_consolidacao(on_consolidar, res_ah)
-            return res_ah
-    except Exception:
-        pass
+    if any(k in _low06 for k in ("auto-corrigir", "autocorrigir", "auto-aprimorar", "auto heal", "curar bugs")):
+        try:
+            from auto_heal_evolve_engine import responder_auto_aprimoramento_se_aplicavel  # type: ignore[import-not-found]
+            _txt_ah = responder_auto_aprimoramento_se_aplicavel(texto)
+            if _txt_ah:
+                res_ah = {
+                    "reply": _txt_ah,
+                    "backend": "auto_heal_evolve_engine",
+                    "model": "onix-auto-heal-16d",
+                    "layer": "L0.6_auto_heal_evolve",
+                    "confidence": "ALTA",
+                    "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+                }
+                _disparar_consolidacao(on_consolidar, res_ah)
+                return res_ah
+        except Exception:
+            pass
 
-    try:
-        from auto_data_connector import responder_fontes_dados_se_aplicavel  # type: ignore[import-not-found]
-        _txt_dc = responder_fontes_dados_se_aplicavel(texto)
-        if _txt_dc:
-            res_dc = {
-                "reply": _txt_dc,
-                "backend": "auto_data_connector",
-                "model": "onix-data-mesh",
-                "layer": "L0.6_auto_data_connector",
-                "confidence": "ALTA",
-                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
-            }
-            _disparar_consolidacao(on_consolidar, res_dc)
-            return res_dc
-    except Exception:
-        pass
+    if any(k in _low06 for k in ("fontes de dados", "conector de dados", "data mesh")):
+        try:
+            from auto_data_connector import responder_fontes_dados_se_aplicavel  # type: ignore[import-not-found]
+            _txt_dc = responder_fontes_dados_se_aplicavel(texto)
+            if _txt_dc:
+                res_dc = {
+                    "reply": _txt_dc,
+                    "backend": "auto_data_connector",
+                    "model": "onix-data-mesh",
+                    "layer": "L0.6_auto_data_connector",
+                    "confidence": "ALTA",
+                    "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+                }
+                _disparar_consolidacao(on_consolidar, res_dc)
+                return res_dc
+        except Exception:
+            pass
 
-    try:
-        from fast_learning_accelerator import responder_aprendizado_rapido_se_aplicavel  # type: ignore[import-not-found]
-        _txt_fl = responder_aprendizado_rapido_se_aplicavel(texto)
-        if _txt_fl:
-            res_fl = {
-                "reply": _txt_fl,
-                "backend": "fast_learning_accelerator",
-                "model": "onix-sm2-active-learn",
-                "layer": "L0.6_fast_learning_accelerator",
-                "confidence": "ALTA",
-                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
-            }
-            _disparar_consolidacao(on_consolidar, res_fl)
-            return res_fl
-    except Exception:
-        pass
+    if any(k in _low06 for k in ("flashcard", "revisão espaçada", "revisao espacada", "sm-2", "aprendizado rápido")):
+        try:
+            from fast_learning_accelerator import responder_aprendizado_rapido_se_aplicavel  # type: ignore[import-not-found]
+            _txt_fl = responder_aprendizado_rapido_se_aplicavel(texto)
+            if _txt_fl:
+                res_fl = {
+                    "reply": _txt_fl,
+                    "backend": "fast_learning_accelerator",
+                    "model": "onix-sm2-active-learn",
+                    "layer": "L0.6_fast_learning_accelerator",
+                    "confidence": "ALTA",
+                    "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+                }
+                _disparar_consolidacao(on_consolidar, res_fl)
+                return res_fl
+        except Exception:
+            pass
 
-    try:
-        from reasoning_engine import resolver_sequencia_logica  # type: ignore[import-not-found]
-        seq_res = resolver_sequencia_logica(texto)
-        if seq_res is not None:
-            res_seq = {
-                "reply": seq_res["reply"],
-                "backend": "reasoning_engine",
-                "model": "onix-logic-exact",
-                "layer": "L0.5_deterministic_logic",
-                "rule": seq_res["rule"],
-                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
-            }
-            _cache_set(_normalizar_chave(texto), res_seq)
-            _disparar_consolidacao(on_consolidar, res_seq)
-            return res_seq
-    except Exception:
-        pass
+    if any(k in _low06 for k in ("sequência", "sequencia", "próximo número", "proximo numero", "padrão numérico", "padrao numerico")) or re.search(r"\d+\s*,\s*\d+\s*,\s*\d+", texto):
+        try:
+            from reasoning_engine import resolver_sequencia_logica  # type: ignore[import-not-found]
+            seq_res = resolver_sequencia_logica(texto)
+            if seq_res is not None:
+                res_seq = {
+                    "reply": seq_res["reply"],
+                    "backend": "reasoning_engine",
+                    "model": "onix-logic-exact",
+                    "layer": "L0.5_deterministic_logic",
+                    "rule": seq_res["rule"],
+                    "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+                }
+                if not incognito:
+                    _cache_set(_normalizar_chave(texto), res_seq)
+                    _disparar_consolidacao(on_consolidar, res_seq)
+                return res_seq
+        except Exception:
+            pass
 
-    # Camada 1: Sensorial paralela (6 neurônios simultâneos) + Connectoma 256 Camadas + Roteamento MoE 16×256
+    # Camada 1: Sensorial paralela (6 neurônios simultâneos)
     sensorial = _executar_camada_sensorial(texto)
-    neural_100_info: dict[str, Any] = {}
-    moe_info: dict[str, Any] = {}
-    try:
-        from interlaced_neural_core import executar_rede_100_camadas  # type: ignore[import-not-found]
-        neural_100_info = executar_rede_100_camadas(texto, sinais_sensoriais=sensorial)
-        from moe_neural_router import rotear_especialistas_moe  # type: ignore[import-not-found]
-        moe_info = rotear_especialistas_moe(texto, sinais_sensoriais=sensorial, top_k=4, telemetry=neural_100_info)
-    except Exception:
-        if not neural_100_info:
-            neural_100_info = {"layers_traversed": 256, "interlaced_synapses": 65536}
-    if moe_info:
-        neural_100_info["moe_recommended_skills"] = moe_info.get("recommended_skills", [])
     criticos = [a for a in sensorial["threats"] if a.get("severity") == "CRITICAL"]
     if criticos:
         res_blk = {
@@ -535,7 +529,7 @@ def processar_neural(
         _add_ctx("Grafo", g, 160)
     bloco_ctx = "\n".join(trechos_ctx)
 
-    # Camada 1.25: Córtex Enciclopédico Instantâneo (Wikipedia local aprendida em < 15 ms, 100% offline)
+    # Camada 1.25: Córtex Enciclopédico Instantâneo (apenas para perguntas definicionais/conceituais quando nenhum LLM externo foi priorizado)
     dom_info = sensorial.get("domain_info") or {}
     wiki_hits = sensorial.get("wiki_hits") or []
     low_chk = texto.lower()
@@ -544,14 +538,23 @@ def processar_neural(
         for k in (
             "criar imagem", "gerar imagem", "salvar em pdf", "salvar em docx",
             "criar software", "criar skill", "gerar código", "gerar codigo", "escrever script",
-            "pesquisa profunda", "busca profunda", "pesquise profundamente", "deep research",
-            "dossiê", "dossie", "aprofunde", "na internet", "na web", "no google", "online",
+            "crie uma função", "crie uma funcao", "criar função", "criar funcao", "função em", "funcao em",
+            "faça um código", "faca um codigo", "escreva uma função", "escreva uma funcao", "implemente",
+            "validar cpf", "validar email", "capital d", "pesquisa profunda", "busca profunda",
+            "pesquise profundamente", "deep research", "dossiê", "dossie", "aprofunde",
+            "na internet", "na web", "no google", "online",
         )
     )
-    if wiki_hits and not pede_acao_especial and float(wiki_hits[0].get("score", 0.0)) >= 55.0:
+    eh_definicao = bool(
+        re.match(
+            r"^(?:(?:oi|ol[áa])\s+)?(?:[oô]nix[\s,:!-]+)?(?:o\s+que\s+[eé]|o\s+que\s+s[ãa]o|quem\s+(?:foi|[eé])|defina|explique\s+o\s+que\s+[eé]|fale\s+sobre|significado\s+de)\b",
+            low_chk.strip(),
+        )
+    )
+    if wiki_hits and eh_definicao and not pede_acao_especial and float(wiki_hits[0].get("score", 0.0)) >= 55.0:
         melhor_w = wiki_hits[0]
         res_wiki = {
-            "reply": f"{melhor_w['title']}:\n{melhor_w['summary']}\nFonte: {melhor_w['url']}",
+            "reply": f"### {melhor_w['title']}\n\n{melhor_w['summary']}\n\nFonte: {melhor_w['url']}",
             "backend": "onix_encyclopedia",
             "model": "onix-wiki-cortex",
             "layer": "L1.25_encyclopedia_cortex",
@@ -559,8 +562,9 @@ def processar_neural(
             "confidence": "ALTA",
             "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
         }
-        _cache_set(_normalizar_chave(texto), res_wiki)
-        _disparar_consolidacao(on_consolidar, res_wiki)
+        if not incognito:
+            _cache_set(_normalizar_chave(texto), res_wiki)
+            _disparar_consolidacao(on_consolidar, res_wiki)
         return res_wiki
 
     # Camada 1.5: Pesquisa Profunda Online (Deep Research em 10 fontes) ou Pesquisa Multi-Fontes
@@ -695,91 +699,145 @@ def processar_neural(
         except Exception:
             pass
 
-    # Camada 2: Córtex Executivo (Ollama rápido em Modo Eco ou fallback offline instantâneo)
+    # Camada 2: Córtex Executivo (Ollama / Provedor LLM configurado / Offline Brain aprimorado)
     resposta = ""
     backend_usado = "offline_brain"
     modelo_usado = "onix-offline"
 
-    if preferencia_backend in {"auto", "ollama"}:
+    llm_cfg: dict[str, Any] = {"provider": "auto", "temperature": 0.35, "max_tokens": 900, "web_fallback": True}
+    try:
+        from llm_config import carregar_config_llm, chamar_provedor_chat  # type: ignore[import-not-found]
+        llm_cfg = carregar_config_llm()
+    except Exception:
+        chamar_provedor_chat = None  # type: ignore[assignment]
+
+    prov_cfg = str(llm_cfg.get("provider", "auto")).lower()
+
+    # Prepara system prompt calibrado e histórico de mensagens
+    modo_onix = "FOCO"
+    try:
+        from jarvis_core import obter_modo_onix  # type: ignore[import-not-found]
+        modo_onix = obter_modo_onix()
+    except Exception:
+        pass
+
+    sys_hum = (
+        "Você é a ONIX, assistente inteligente em português do Brasil. "
+        "Responda de forma clara, bem estruturada (use Markdown limpo para listas e blocos de código quando útil), "
+        "precisa e estritamente relacionada ao que o usuário perguntou. "
+        "Nunca invente fatos; se não souber, diga com clareza."
+    )
+    try:
+        from human_precision_calibrator import construir_diretiva_humana_e_precisao  # type: ignore[import-not-found]
+        dir_h = construir_diretiva_humana_e_precisao(texto)
+        if dir_h.get("system_prompt"):
+            sys_hum = dir_h["system_prompt"]
+    except Exception:
+        pass
+
+    partes_prompt = []
+    if bloco_ctx:
+        partes_prompt.append(f"Contexto relevante:\n{bloco_ctx}")
+    partes_prompt.append(texto)
+    prompt_final = "\n\n".join(partes_prompt) if len(partes_prompt) > 1 else texto
+
+    msgs_llm: list[dict[str, str]] = [{"role": "system", "content": sys_hum}]
+    if historico:
+        for h_item in historico[-8:]:
+            if h_item.get("role") in {"user", "assistant"} and h_item.get("content"):
+                msgs_llm.append({"role": h_item["role"], "content": str(h_item["content"])})
+    msgs_llm.append({"role": "user", "content": prompt_final})
+
+    # 2A. Provedor externo/API escolhido explicitamente (OpenAI, Gemini, Anthropic, Groq, DeepSeek, etc.)
+    if (
+        preferencia_backend != "standalone"
+        and prov_cfg not in {"auto", "ollama", "offline"}
+        and chamar_provedor_chat is not None
+    ):
+        res_api = chamar_provedor_chat(msgs_llm, cfg=llm_cfg, timeout_s=35.0)
+        if res_api and res_api.get("reply"):
+            resposta = res_api["reply"]
+            backend_usado = f"llm_{res_api['provider']}"
+            modelo_usado = res_api["model"]
+
+    # 2B. Ollama Local (com auto-seleção real dos modelos instalados + perfil de hardware)
+    if not resposta and preferencia_backend in {"auto", "ollama"} and prov_cfg in {"auto", "ollama"}:
         try:
             from autonomous_engine import _chamar_ollama_chat, detectar_backend  # type: ignore[import-not-found]
-            info = detectar_backend(preferencia=preferencia_backend)
+            ollama_url_cfg = str(llm_cfg.get("base_url") or "").strip() or None
+            info = detectar_backend(preferencia=preferencia_backend, ollama_url=ollama_url_cfg)
             if info["backend"] == "ollama":
-                modo_onix = "FOCO"
                 plano_rac: dict[str, Any] = {"complexity": "simples", "reasoning_guide": "", "prefer_specialist_model": False}
-                try:
-                    from jarvis_core import obter_modo_onix  # type: ignore[import-not-found]
-                    modo_onix = obter_modo_onix()
-                except Exception:
-                    pass
                 try:
                     from reasoning_engine import construir_plano_raciocinio  # type: ignore[import-not-found]
                     plano_rac = construir_plano_raciocinio(texto, modo=modo_onix)
                 except Exception:
                     pass
 
-                # Seleciona modelo treinado especialista quando disponível no Ollama local
-                modelos_disp = set(info.get("ollama_models") or [])
-                if modo_onix == "DEV" and "onix-dev:latest" in modelos_disp:
+                modelos_disp = list(info.get("ollama_models") or [])
+                modelos_set = set(modelos_disp)
+                modelo_cfg = str(llm_cfg.get("model") or "").strip()
+                if modelo_cfg and (not modelos_set or modelo_cfg in modelos_set):
+                    modelo_usado = modelo_cfg
+                elif modo_onix == "DEV" and "onix-dev:latest" in modelos_set:
                     modelo_usado = "onix-dev:latest"
-                elif plano_rac.get("prefer_specialist_model") and "onix-omni:latest" in modelos_disp:
+                elif plano_rac.get("prefer_specialist_model") and "onix-omni:latest" in modelos_set:
                     modelo_usado = "onix-omni:latest"
-                elif "onix-core:latest" in modelos_disp:
+                elif "onix-core:latest" in modelos_set:
                     modelo_usado = "onix-core:latest"
+                elif "qwen2.5-coder:1.5b" in modelos_set:
+                    modelo_usado = "qwen2.5-coder:1.5b"
+                elif "qwen2.5:0.5b" in modelos_set:
+                    modelo_usado = "qwen2.5:0.5b"
+                elif modelos_disp:
+                    modelo_usado = modelos_disp[0]
                 else:
                     modelo_usado = "qwen2.5:0.5b"
 
-                sys_hum = (
-                    "Você é a ONIX, assistente inteligente em português do Brasil. "
-                    "Responda de forma direta, precisa e estritamente relacionada ao que o usuário perguntou. "
-                    "Nunca invente fatos; se não souber, diga com clareza."
-                )
+                hw_opts: dict[str, Any] = {"num_ctx": 2048, "num_predict": int(llm_cfg.get("max_tokens", 900)), "temperature": float(llm_cfg.get("temperature", 0.35))}
                 try:
-                    from human_precision_calibrator import construir_diretiva_humana_e_precisao  # type: ignore[import-not-found]
-                    dir_h = construir_diretiva_humana_e_precisao(texto)
-                    if dir_h.get("system_prompt"):
-                        sys_hum = dir_h["system_prompt"]
+                    from hardware_profile import calcular_perfil  # type: ignore[import-not-found]
+                    perf = calcular_perfil()
+                    o_hw = perf.get("ollama_options") or {}
+                    hw_opts["num_gpu"] = o_hw.get("num_gpu", 0)
+                    hw_opts["num_thread"] = o_hw.get("num_thread", max(2, (os.cpu_count() or 2) // 2))
                 except Exception:
-                    pass
+                    hw_opts["num_thread"] = int(os.environ.get("ONIX_ECO_THREADS", "2"))
 
-                eco_threads = int(os.environ.get("ONIX_ECO_THREADS", "2"))
-                msgs = list(historico[-4:]) if historico else [
-                    {
-                        "role": "system",
-                        "content": sys_hum,
-                    }
-                ]
-                # Prompt enxuto para máxima velocidade e precisão em CPU (sem poluir o contexto)
-                partes_prompt = []
-                if bloco_ctx:
-                    partes_prompt.append(f"Contexto relevante:\n{bloco_ctx}")
-                partes_prompt.append(texto)
-                prompt_final = "\n\n".join(partes_prompt) if len(partes_prompt) > 1 else texto
-                msgs.append({"role": "user", "content": prompt_final})
                 resposta = _chamar_ollama_chat(
                     info["ollama_url"],
                     modelo_usado,
-                    msgs,
-                    timeout_s=20,
-                    ollama_options={
-                        "num_gpu": 0,
-                        "num_ctx": 1024,
-                        "num_predict": 220,
-                        "num_thread": eco_threads,
-                    },
+                    msgs_llm,
+                    timeout_s=45,
+                    ollama_options=hw_opts,
                 )
                 if resposta:
                     backend_usado = "ollama_neural"
         except Exception:
             resposta = ""
 
+    # 2C. Em modo auto, se Ollama não respondeu, tenta provedor de API configurado via env/settings
+    if (
+        not resposta
+        and preferencia_backend in {"auto", "openai_api"}
+        and prov_cfg == "auto"
+        and chamar_provedor_chat is not None
+    ):
+        res_api2 = chamar_provedor_chat(msgs_llm, cfg=llm_cfg, timeout_s=35.0)
+        if res_api2 and res_api2.get("reply"):
+            resposta = res_api2["reply"]
+            backend_usado = f"llm_{res_api2['provider']}"
+            modelo_usado = res_api2["model"]
+
     if not resposta:
         try:
             from offline_brain import responder_offline  # type: ignore[import-not-found]
-            r_off = responder_offline(texto)
+            r_off = responder_offline(texto, permitir_web=bool(llm_cfg.get("web_fallback", True)))
             resposta = str(r_off.get("answer", ""))
+            if r_off.get("intent"):
+                backend_usado = f"onix_{r_off['intent']}"
         except Exception:
-            resposta = "Pronta para ajudar! Pode detalhar um pouco mais o que deseja?"
+            resposta = "Estou pronta para ajudar! Pode detalhar um pouco mais o que você precisa?"
 
     # Camada 2.5: Barreira anti-erros clássicos de IAs (loops, DLP de segredos e calibração)
     confianca = "ESTIMADA"
@@ -824,8 +882,9 @@ def processar_neural(
         "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
     }
 
-    _cache_set(_normalizar_chave(texto), resultado)
-    _disparar_consolidacao(on_consolidar, resultado, pergunta_orig=texto)
+    if not incognito:
+        _cache_set(_normalizar_chave(texto), resultado)
+        _disparar_consolidacao(on_consolidar, resultado, pergunta_orig=texto)
     return resultado
 
 

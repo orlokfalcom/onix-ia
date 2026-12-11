@@ -124,18 +124,27 @@ def calibrar_resposta_humana_e_precisa(
     if txt_limpo:
         txt = txt_limpo[0].upper() + txt_limpo[1:] if len(txt_limpo) > 1 else txt_limpo
 
-    # 2. Deduplica linhas/parágrafos repetidos mantendo ordem
+    # 2. Deduplica linhas/parágrafos repetidos mantendo ordem e preservando blocos de código (indentação intacta)
     vistos: set[str] = set()
     paragrafos_ok: list[str] = []
+    em_codigo = False
     for p in txt.splitlines():
-        chave = re.sub(r"\s+", " ", p.strip().lower())
+        stripped = p.strip()
+        if stripped.startswith("```"):
+            em_codigo = not em_codigo
+            paragrafos_ok.append(stripped)
+            continue
+        if em_codigo:
+            paragrafos_ok.append(p.rstrip())
+            continue
+        chave = re.sub(r"\s+", " ", stripped.lower())
         if not chave:
             if paragrafos_ok and paragrafos_ok[-1] != "":
                 paragrafos_ok.append("")
             continue
         if chave not in vistos:
             vistos.add(chave)
-            paragrafos_ok.append(p.strip())
+            paragrafos_ok.append(stripped)
     txt = "\n".join(paragrafos_ok).strip()
 
     # 3. Validação empática breve quando usuário demonstra frustração e resposta foi seca

@@ -175,7 +175,7 @@ def _carregar_web_ui() -> Any:
 # Constantes e configurações padrão
 # ==============================================================================
 
-ONIX_VERSION = "3.0"
+ONIX_VERSION = "5.0"
 DEFAULT_CONFIG = BASE_DIR / "config.yaml"
 SYSTEM_PROMPT_FILE = BASE_DIR / "system_prompt.md"
 MEMORY_DIR = BASE_DIR / "memory"
@@ -1062,8 +1062,16 @@ if __name__ == "__main__":
         except Exception:
             vpn_guard_srv = None
 
+        _status_cache: dict[str, Any] = {"ts": 0.0, "skills_count": 0, "hardware": {}, "os": {}}
+
         def _status(session_id: str = "", user: Optional[dict[str, Any]] = None) -> dict[str, Any]:
-            cat = indexar_skills(skills_dir=SKILLS_DIR, catalog_path=MEMORY_DIR / "skills_catalog.json") if indexar_skills is not None else {"count": 0}
+            agora_m = time.monotonic()
+            if (agora_m - float(_status_cache["ts"])) > 30.0 or not _status_cache["os"]:
+                cat = indexar_skills(skills_dir=SKILLS_DIR, catalog_path=MEMORY_DIR / "skills_catalog.json") if indexar_skills is not None else {"count": 0}
+                _status_cache["skills_count"] = cat.get("count", 0)
+                _status_cache["hardware"] = calcular_perfil() if calcular_perfil is not None else {}
+                _status_cache["os"] = detectar_ambiente()
+                _status_cache["ts"] = agora_m
             eh_admin = bool(user and user.get("role") == "admin")
             neural_tel: dict[str, Any] = {
                 "version": ONIX_VERSION,
@@ -1086,12 +1094,19 @@ if __name__ == "__main__":
                 neural_tel["pfit_integration"] = st_n.get("last_pfit_integration", 0.0)
             except Exception:
                 pass
+            llm_pub: dict[str, Any] = {}
+            try:
+                from skills.llm_config import obter_config_publica
+                llm_pub = obter_config_publica()
+            except Exception:
+                pass
             return {
                 "version": ONIX_VERSION,
-                "os": detectar_ambiente(),
-                "hardware": calcular_perfil() if calcular_perfil is not None else {},
+                "os": _status_cache["os"],
+                "hardware": _status_cache["hardware"],
                 "backend": detectar_backend(args.backend, args.jarvis_bin),
-                "skills_count": cat.get("count", 0),
+                "llm_provider": llm_pub.get("provider", "auto"),
+                "skills_count": _status_cache["skills_count"],
                 "neural_core": neural_tel,
                 "tokens": token_mgr.resumo(session_id or None) if token_mgr is not None else {},
                 "mesh": mesh_node.status() if (mesh_node is not None and eh_admin) else {},
@@ -1114,8 +1129,10 @@ if __name__ == "__main__":
             texto: str,
             session_id: str,
             user: Optional[dict[str, Any]] = None,
+            incognito: bool = False,
         ) -> dict[str, Any]:
             t0 = time.perf_counter()
+            dono_atual = user["username"] if (user and user.get("username")) else "orlokfalcom"
 
             # Verifica cota diária de tokens do usuário autenticado
             if auth_mgr is not None and user is not None:
@@ -1145,7 +1162,6 @@ if __name__ == "__main__":
             # Intérprete instantâneo estilo J.A.R.V.I.S. (briefing, hora, lembretes, cálculos, abrir apps/sites)
             try:
                 from skills.jarvis_core import interpretar_comando_jarvis
-                dono_atual = user["username"] if (user and user.get("username")) else "orlokfalcom"
                 cmd_jarvis = interpretar_comando_jarvis(texto, owner=dono_atual, executar_acoes=True)
                 if cmd_jarvis and cmd_jarvis.get("handled"):
                     resp_j = str(cmd_jarvis["reply"])
@@ -1153,12 +1169,28 @@ if __name__ == "__main__":
                     in_j = estimar_tokens(texto) if estimar_tokens else max(1, len(texto) // 4)
                     out_j = estimar_tokens(resp_j) if estimar_tokens else max(1, len(resp_j) // 4)
                     tk_j = {"input_tokens": in_j, "output_tokens": out_j, "tokens_per_sec": round(out_j / max(dur_j, 0.01), 2)}
-                    return {"reply": resp_j, "backend": "jarvis_core", "model": "onix-jarvis", "cell": "local", "tokens": tk_j}
+                    if not incognito and history_mgr is not None:
+                        try:
+                            history_mgr.registrar_mensagem(dono_atual, session_id, "user", texto, backend="user")
+                            history_mgr.registrar_mensagem(dono_atual, session_id, "assistant", resp_j, backend="jarvis_core")
+                        except Exception:
+                            pass
+                    if auth_mgr is not None and user is not None:
+                        auth_mgr.verificar_e_consumir_cota(user["username"], in_j + out_j)
+                    return {
+                        "reply": resp_j,
+                        "backend": "jarvis_core",
+                        "model": "onix-jarvis",
+                        "cell": "local",
+                        "latency_ms": round(dur_j * 1000.0, 1),
+                        "incognito": incognito,
+                        "tokens": tk_j,
+                    }
             except Exception:
                 pass
 
             # Delegação automática para célula Mesh mais potente, se houver na rede
-            if mesh_node is not None:
+            if mesh_node is not None and not incognito:
                 melhor = mesh_node.escolher_melhor_celula()
                 if melhor is not None:
                     remoto = mesh_node.delegar_para_peer(melhor, texto)
@@ -1175,27 +1207,40 @@ if __name__ == "__main__":
                     "parceira estratégica, calma, lúcida e proativa. Responda em texto limpo, sem tags HTML."
                 )
 
-            hist = sessoes_chat.setdefault(
-                session_id,
-                [{"role": "system", "content": sys_prompt_onix}],
-            )
+            sess_key = f"{dono_atual}:{session_id}"
+            if sess_key not in sessoes_chat:
+                hist_init: list[dict[str, str]] = [{"role": "system", "content": sys_prompt_onix}]
+                # Hidrata contexto recente do SQLite ao retomar conversa existente
+                if not incognito and history_mgr is not None:
+                    try:
+                        prev_msgs = history_mgr.obter_mensagens(dono_atual, session_id, limit=12)
+                        for pm in prev_msgs[-8:]:
+                            if pm.get("role") in {"user", "assistant"} and pm.get("content"):
+                                hist_init.append({"role": pm["role"], "content": pm["content"]})
+                    except Exception:
+                        pass
+                sessoes_chat[sess_key] = hist_init
+            hist = sessoes_chat[sess_key]
             hist[0] = {"role": "system", "content": sys_prompt_onix}
             if ajustar_historico_ao_contexto is not None:
-                hist_ctx, _ = ajustar_historico_ao_contexto(hist, max_tokens_contexto=1536, reserva_resposta=384)
+                hist_ctx, _ = ajustar_historico_ao_contexto(hist, max_tokens_contexto=2048, reserva_resposta=512)
             else:
-                hist_ctx = hist[-6:]
+                hist_ctx = hist[-8:]
 
             chat_ativo["busy"] = True
+            confianca_usada = "ALTA"
             try:
                 from skills.neural_pipeline import processar_neural
                 res_neural = processar_neural(
                     texto=texto,
                     historico=hist_ctx,
                     preferencia_backend=args.backend,
+                    incognito=incognito,
                 )
                 resposta = str(res_neural.get("reply", ""))
                 backend_usado = str(res_neural.get("backend", "neural"))
                 modelo_usado = str(res_neural.get("model", "onix-neural"))
+                confianca_usada = str(res_neural.get("confidence", "ALTA"))
             except Exception:
                 backend_usado = "offline_brain"
                 modelo_usado = "onix-offline"
@@ -1205,11 +1250,12 @@ if __name__ == "__main__":
 
             hist.append({"role": "user", "content": texto})
             hist.append({"role": "assistant", "content": resposta})
-            if history_mgr is not None:
+            if len(hist) > 41:
+                sessoes_chat[sess_key] = [hist[0]] + hist[-40:]
+            if not incognito and history_mgr is not None:
                 try:
-                    dono_h = user["username"] if (user and user.get("username")) else "orlokfalcom"
-                    history_mgr.registrar_mensagem(dono_h, session_id, "user", texto, backend="user")
-                    history_mgr.registrar_mensagem(dono_h, session_id, "assistant", resposta, backend=backend_usado)
+                    history_mgr.registrar_mensagem(dono_atual, session_id, "user", texto, backend="user")
+                    history_mgr.registrar_mensagem(dono_atual, session_id, "assistant", resposta, backend=backend_usado)
                 except Exception:
                     pass
             dur = time.perf_counter() - t0
@@ -1217,12 +1263,21 @@ if __name__ == "__main__":
             out_tok = estimar_tokens(resposta) if estimar_tokens else max(1, len(resposta) // 4)
             tk_info = (
                 token_mgr.registrar(session_id, modelo_usado, in_tok, out_tok, dur)
-                if token_mgr is not None
+                if (token_mgr is not None and not incognito)
                 else {"input_tokens": in_tok, "output_tokens": out_tok, "tokens_per_sec": round(out_tok / max(dur, 0.01), 2)}
             )
             if auth_mgr is not None and user is not None:
                 auth_mgr.verificar_e_consumir_cota(user["username"], in_tok + out_tok)
-            return {"reply": resposta, "backend": backend_usado, "model": modelo_usado, "cell": "local", "tokens": tk_info}
+            return {
+                "reply": resposta,
+                "backend": backend_usado,
+                "model": modelo_usado,
+                "confidence": confianca_usada,
+                "latency_ms": round(dur * 1000.0, 1),
+                "incognito": incognito,
+                "cell": "local",
+                "tokens": tk_info,
+            }
 
         def _queue(texto: str) -> str:
             adicionar_tarefa_na_fila(texto, origem="painel-web")

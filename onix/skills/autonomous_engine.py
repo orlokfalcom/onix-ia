@@ -145,9 +145,18 @@ def detectar_backend(
     ollama_ok = _ollama_disponivel(ollama_base)
     if not ollama_ok and auto_iniciar_ollama and preferencia in {"auto", "ollama"}:
         ollama_ok = garantir_ollama_ativo(ollama_base)
+    ollama_models = _listar_modelos_ollama(ollama_base) if ollama_ok else []
     api_base = os.environ.get("ONIX_API_BASE", "").rstrip("/")
     api_key = os.environ.get("ONIX_API_KEY") or os.environ.get("OPENAI_API_KEY") or ""
-    openai_ok = bool(api_base or api_key)
+    llm_cfg_provider = ""
+    try:
+        from llm_config import resolver_provedor_ativo as _rpa  # type: ignore[import-not-found]
+        _ativo_llm = _rpa()
+        if _ativo_llm.get("provider") not in {"offline", "ollama"} and _ativo_llm.get("ready"):
+            llm_cfg_provider = str(_ativo_llm["provider"])
+    except Exception:
+        pass
+    openai_ok = bool(api_base or api_key or llm_cfg_provider)
 
     disponiveis = {
         "openjarvis": bool(jarvis_path),
@@ -171,12 +180,33 @@ def detectar_backend(
         "backend": escolhido,
         "jarvis_path": jarvis_path,
         "ollama_url": ollama_base,
+        "ollama_models": ollama_models,
+        "configured_api_provider": llm_cfg_provider,
         "api_base": api_base or "https://api.openai.com/v1",
         "available": disponiveis,
     }
 
 
 _OLLAMA_CACHE: dict[str, tuple[float, bool]] = {}
+_OLLAMA_MODELS_CACHE: dict[str, tuple[float, list[str]]] = {}
+
+
+def _listar_modelos_ollama(base_url: str, timeout_s: float = 1.5, cache_ttl_s: float = 30.0) -> list[str]:
+    """Lista os modelos instalados no Ollama local com cache TTL."""
+    agora = time.monotonic()
+    cached = _OLLAMA_MODELS_CACHE.get(base_url)
+    if cached and (agora - cached[0]) < cache_ttl_s:
+        return list(cached[1])
+    modelos: list[str] = []
+    try:
+        req = urllib.request.Request(f"{base_url}/api/tags", method="GET")
+        with urllib.request.urlopen(req, timeout=timeout_s) as resp:
+            dados = json.loads(resp.read().decode("utf-8", errors="replace"))
+            modelos = [str(m.get("name", "")) for m in (dados.get("models") or []) if m.get("name")]
+    except Exception:
+        modelos = []
+    _OLLAMA_MODELS_CACHE[base_url] = (agora, modelos)
+    return list(modelos)
 
 
 def _ollama_disponivel(base_url: str, timeout_s: float = 0.15, cache_ttl_s: float = 15.0) -> bool:

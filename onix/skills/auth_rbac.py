@@ -37,9 +37,15 @@ from typing import Any, Optional
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_AUTH_DB = BASE_DIR / "memory" / "users_rbac.db"
-SESSION_TTL_SECONDS = 24 * 3600
+SESSION_TTL_SECONDS = 7 * 24 * 3600
 PBKDF2_ITERS = 120_000
+MAX_LOGIN_FAILURES = 5
+LOGIN_LOCKOUT_SECONDS = 300.0
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$")
+
+
+def _hash_token(token: str) -> str:
+    return hashlib.sha256(token.encode("utf-8")).hexdigest()
 
 
 def _hash_senha(senha: str, salt_hex: Optional[str] = None) -> tuple[str, str]:
@@ -59,11 +65,18 @@ class AuthRBAC:
         self.db_path = Path(db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._sessoes: dict[str, dict[str, Any]] = {}
+        self._falhas_login: dict[str, list[float]] = {}
         self._init_db()
         self._garantir_contas_padrao()
 
     def _conn(self) -> contextlib.AbstractContextManager[sqlite3.Connection]:
-        return contextlib.closing(sqlite3.connect(str(self.db_path)))
+        conn = sqlite3.connect(str(self.db_path), timeout=15.0)
+        try:
+            conn.execute("PRAGMA busy_timeout = 15000")
+            conn.execute("PRAGMA journal_mode = WAL")
+        except sqlite3.OperationalError:
+            pass
+        return contextlib.closing(conn)
 
     def _init_db(self) -> None:
         with self._conn() as conn:
@@ -83,10 +96,23 @@ class AuthRBAC:
                 )
                 """
             )
+            conn.execute(
+                """
+                CREATE TABLE IF NOT EXISTS sessions (
+                    token_hash TEXT PRIMARY KEY,
+                    username TEXT NOT NULL,
+                    role TEXT NOT NULL,
+                    expires_at REAL NOT NULL,
+                    created_at TEXT NOT NULL
+                )
+                """
+            )
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions (username)")
             # Migração automática não-destrutiva para bancos criados antes da coluna email
             cols = {r[1] for r in conn.execute("PRAGMA table_info(users)").fetchall()}
             if "email" not in cols:
                 conn.execute("ALTER TABLE users ADD COLUMN email TEXT")
+            conn.execute("DELETE FROM sessions WHERE expires_at < ?", (time.time(),))
             conn.commit()
 
     def _garantir_contas_padrao(self) -> None:
@@ -192,9 +218,28 @@ class AuthRBAC:
             raise RuntimeError("Falha ao iniciar sessão após o cadastro.")
         return sessao
 
+    def _persistir_sessao(self, token: str, username: str, role: str) -> None:
+        exp = time.time() + SESSION_TTL_SECONDS
+        self._sessoes[token] = {"username": username, "role": role, "expires_at": exp}
+        agora = dt.datetime.now().isoformat(timespec="seconds")
+        with self._conn() as conn:
+            conn.execute(
+                "INSERT OR REPLACE INTO sessions (token_hash, username, role, expires_at, created_at) VALUES (?, ?, ?, ?, ?)",
+                (_hash_token(token), username, role, exp, agora),
+            )
+            conn.commit()
+
+    def _esta_bloqueado_bruteforce(self, ident: str) -> bool:
+        agora = time.time()
+        tentativas = [t for t in self._falhas_login.get(ident, []) if (agora - t) < LOGIN_LOCKOUT_SECONDS]
+        self._falhas_login[ident] = tentativas
+        return len(tentativas) >= MAX_LOGIN_FAILURES
+
     def autenticar(self, username: str, password: str) -> Optional[dict[str, Any]]:
-        """Autentica usuário por username ou e-mail e retorna token de sessão + perfil."""
+        """Autentica usuário por username ou e-mail e retorna token de sessão persistente + perfil."""
         ident = username.strip().lower()
+        if not ident or self._esta_bloqueado_bruteforce(ident):
+            return None
         with self._conn() as conn:
             row = conn.execute(
                 "SELECT username, email, role, salt, pwd_hash, daily_token_limit, tokens_used_today, usage_date, active "
@@ -202,18 +247,17 @@ class AuthRBAC:
                 (ident, ident),
             ).fetchone()
         if not row or not int(row[8]):
+            self._falhas_login.setdefault(ident, []).append(time.time())
             return None
         _, calc_hash = _hash_senha(password, salt_hex=row[3])
         if not hmac.compare_digest(calc_hash, row[4]):
+            self._falhas_login.setdefault(ident, []).append(time.time())
             return None
 
+        self._falhas_login.pop(ident, None)
         token = secrets.token_urlsafe(32)
         usados = int(row[6]) if row[7] == _hoje() else 0
-        self._sessoes[token] = {
-            "username": row[0],
-            "role": row[2],
-            "expires_at": time.time() + SESSION_TTL_SECONDS,
-        }
+        self._persistir_sessao(token, row[0], row[2])
         return {
             "token": token,
             "username": row[0],
@@ -224,7 +268,7 @@ class AuthRBAC:
         }
 
     def criar_sessao_biometrica(self, username: str) -> Optional[dict[str, Any]]:
-        """Cria sessão autenticada para usuário verificado por biometria vocal (sem expor senha)."""
+        """Cria sessão autenticada persistente para usuário verificado por biometria vocal."""
         ident = username.strip().lower()
         with self._conn() as conn:
             row = conn.execute(
@@ -236,11 +280,7 @@ class AuthRBAC:
             return None
         token = secrets.token_urlsafe(32)
         usados = int(row[4]) if row[5] == _hoje() else 0
-        self._sessoes[token] = {
-            "username": row[0],
-            "role": row[2],
-            "expires_at": time.time() + SESSION_TTL_SECONDS,
-        }
+        self._persistir_sessao(token, row[0], row[2])
         return {
             "token": token,
             "username": row[0],
@@ -251,13 +291,58 @@ class AuthRBAC:
             "auth_method": "voice_biometrics",
         }
 
+    def revogar_token(self, token: str) -> bool:
+        """Encerra sessão no servidor (logout real) removendo o token da memória e do SQLite."""
+        if not token:
+            return False
+        self._sessoes.pop(token, None)
+        with self._conn() as conn:
+            cur = conn.execute("DELETE FROM sessions WHERE token_hash = ?", (_hash_token(token),))
+            conn.commit()
+            return (cur.rowcount or 0) > 0
+
+    def alterar_senha(self, username: str, senha_atual: str, nova_senha: str) -> bool:
+        """Permite ao próprio usuário alterar sua senha validando a senha atual."""
+        uname = username.strip().lower()
+        if len(nova_senha) < 6:
+            raise ValueError("A nova senha deve ter pelo menos 6 caracteres.")
+        with self._conn() as conn:
+            row = conn.execute(
+                "SELECT salt, pwd_hash FROM users WHERE username = ? AND active = 1",
+                (uname,),
+            ).fetchone()
+            if not row:
+                raise ValueError("Usuário não encontrado ou inativo.")
+            _, calc_hash = _hash_senha(senha_atual, salt_hex=row[0])
+            if not hmac.compare_digest(calc_hash, row[1]):
+                raise ValueError("Senha atual incorreta.")
+            novo_salt, novo_hash = _hash_senha(nova_senha)
+            conn.execute(
+                "UPDATE users SET salt = ?, pwd_hash = ? WHERE username = ?",
+                (novo_salt, novo_hash, uname),
+            )
+            conn.commit()
+        return True
+
     def validar_token(self, token: str) -> Optional[dict[str, Any]]:
-        """Valida token Bearer e retorna dados atualizados do usuário."""
+        """Valida token Bearer (memória ou SQLite persistente) e retorna dados atualizados do usuário."""
+        if not token:
+            return None
         sess = self._sessoes.get(token)
         if not sess:
-            return None
+            th = _hash_token(token)
+            with self._conn() as conn:
+                srow = conn.execute(
+                    "SELECT username, role, expires_at FROM sessions WHERE token_hash = ?",
+                    (th,),
+                ).fetchone()
+            if not srow:
+                return None
+            sess = {"username": srow[0], "role": srow[1], "expires_at": float(srow[2])}
+            self._sessoes[token] = sess
+
         if time.time() > float(sess["expires_at"]):
-            self._sessoes.pop(token, None)
+            self.revogar_token(token)
             return None
 
         with self._conn() as conn:
@@ -267,7 +352,7 @@ class AuthRBAC:
                 (sess["username"],),
             ).fetchone()
         if not row or not int(row[6]):
-            self._sessoes.pop(token, None)
+            self.revogar_token(token)
             return None
         usados = int(row[4]) if row[5] == _hoje() else 0
         return {
@@ -374,6 +459,17 @@ def self_test() -> bool:
 
         auth.atualizar_usuario("usuario", active=False)
         assert auth.autenticar("usuario", "user123") is None
+
+        # Persistência de sessão após reinício (nova instância AuthRBAC) e logout real
+        auth2 = AuthRBAC(Path(tmp) / "auth.db")
+        val = auth2.validar_token(adm["token"])
+        assert val is not None and val["username"] == "orlokfalcom"
+        assert auth2.revogar_token(adm["token"]) is True
+        assert auth2.validar_token(adm["token"]) is None
+
+        # Alteração de senha
+        assert auth2.alterar_senha("orlokfalcom", "R0n@ld0199575@@", "NovaSenha#2026") is True
+        assert auth2.autenticar("orlokfalcom", "NovaSenha#2026") is not None
     return True
 
 
