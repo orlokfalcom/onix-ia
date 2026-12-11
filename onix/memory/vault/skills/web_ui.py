@@ -1882,10 +1882,10 @@ def criar_servidor(
                 }
                 try:
                     try:
-                        from skills.healthcheck import diagnosticar_ambiente
+                        from skills.healthcheck import executar_healthcheck
                     except ImportError:
-                        from healthcheck import diagnosticar_ambiente  # type: ignore[import-not-found]
-                    diag["health"] = diagnosticar_ambiente()
+                        from healthcheck import executar_healthcheck  # type: ignore[import-not-found]
+                    diag["health"] = executar_healthcheck()
                 except Exception as exc:
                     diag["health_error"] = str(exc)
                 try:
