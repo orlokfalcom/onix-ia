@@ -87,12 +87,24 @@ class ChatHistoryStore:
             conn.commit()
             return cur.lastrowid or 0
 
-    def listar_sessoes(self, owner: str, limit: int = 20) -> list[dict[str, Any]]:
+    def listar_sessoes(self, owner: str, limit: int = 30) -> list[dict[str, Any]]:
         u = owner.strip().lower()
         with self._conn() as conn:
             rows = conn.execute(
                 """
-                SELECT session_id, COUNT(*) as total, MIN(created_at), MAX(created_at)
+                SELECT
+                    session_id,
+                    COUNT(*) as total,
+                    MIN(created_at),
+                    MAX(created_at),
+                    (
+                        SELECT content FROM chat_messages c2
+                        WHERE c2.owner = chat_messages.owner
+                          AND c2.session_id = chat_messages.session_id
+                          AND c2.role = 'user'
+                        ORDER BY c2.id ASC
+                        LIMIT 1
+                    ) as first_user_msg
                 FROM chat_messages
                 WHERE owner = ?
                 GROUP BY session_id
@@ -101,10 +113,34 @@ class ChatHistoryStore:
                 """,
                 (u, max(1, limit)),
             ).fetchall()
-        return [
-            {"session_id": r[0], "messages_count": int(r[1]), "started_at": r[2], "updated_at": r[3]}
-            for r in rows
-        ]
+        out: list[dict[str, Any]] = []
+        for r in rows:
+            raw_title = " ".join(str(r[4] or "").split())
+            titulo = (raw_title[:56] + "…") if len(raw_title) > 56 else (raw_title or str(r[0]))
+            out.append(
+                {
+                    "session_id": r[0],
+                    "title": titulo,
+                    "messages_count": int(r[1]),
+                    "started_at": r[2],
+                    "updated_at": r[3],
+                }
+            )
+        return out
+
+    def excluir_sessao(self, owner: str, session_id: str) -> int:
+        """Exclui todas as mensagens de uma sessão específica do usuário."""
+        u = owner.strip().lower()
+        sid = session_id.strip()
+        if not u or not sid:
+            return 0
+        with self._conn() as conn:
+            cur = conn.execute(
+                "DELETE FROM chat_messages WHERE owner = ? AND session_id = ?",
+                (u, sid),
+            )
+            conn.commit()
+            return cur.rowcount or 0
 
     def obter_mensagens(self, owner: str, session_id: str, limit: int = 100) -> list[dict[str, Any]]:
         u = owner.strip().lower()
@@ -137,7 +173,7 @@ class ChatHistoryStore:
             ).fetchall()
         return [{"session_id": r[0], "role": r[1], "content": r[2], "created_at": r[3]} for r in rows]
 
-    def exportar_markdown(self, owner: str, session_id: str, destino: Path) -> Path:
+    def exportar_markdown_texto(self, owner: str, session_id: str) -> str:
         msgs = self.obter_mensagens(owner, session_id, limit=500)
         linhas = [f"# Histórico ONIX — {owner} ({session_id})", ""]
         for m in msgs:
@@ -145,8 +181,11 @@ class ChatHistoryStore:
             linhas.append(f"### {rotulo} ({m['created_at']})")
             linhas.append(m["content"])
             linhas.append("")
+        return "\n".join(linhas)
+
+    def exportar_markdown(self, owner: str, session_id: str, destino: Path) -> Path:
         destino.parent.mkdir(parents=True, exist_ok=True)
-        destino.write_text("\n".join(linhas), encoding="utf-8")
+        destino.write_text(self.exportar_markdown_texto(owner, session_id), encoding="utf-8")
         return destino
 
 

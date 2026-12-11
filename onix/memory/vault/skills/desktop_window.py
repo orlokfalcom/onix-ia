@@ -80,7 +80,7 @@ def abrir_janela_onix(
         from web_ui import limpar_resposta_sem_html  # type: ignore[import-not-found]
 
     root = tk.Tk()
-    root.title("ONIX v2.5 — Assistente Autônoma Local")
+    root.title("ONIX v5.0 — Assistente Autônoma Local")
     root.geometry("1120x720")
     root.minsize(880, 560)
     root.configure(bg="#0a0d14")
@@ -97,7 +97,7 @@ def abrir_janela_onix(
 
     tk.Label(
         header,
-        text="ONIX v2.5",
+        text="ONIX v5.0",
         fg="#60a5fa",
         bg="#121722",
         font=("Segoe UI", 15, "bold"),

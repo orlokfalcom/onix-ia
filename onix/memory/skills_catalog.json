@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-03T10:41:38",
-  "count": 93,
+  "generated_at": "2026-12-11T10:57:53",
+  "count": 96,
   "mtime_signature": {
     "ai_cross_evolution.py": 1795988188591220900,
     "ai_mastery_engine.py": 1795988188593222200,
     "ai_radar.py": 1795988188594221900,
     "ai_reliability_guard.py": 1795988188596221000,
-    "auth_rbac.py": 1795988188597221400,
+    "auth_rbac.py": 1796997653359873300,
     "auto_data_connector.py": 1796301902583194000,
     "auto_heal_evolve_engine.py": 1796305211707275100,
     "auto_treino_2026_revisar.py": 1795988272993782100,
-    "autonomous_engine.py": 1795988188600220300,
+    "autonomous_engine.py": 1796997832648560900,
     "bncc_math_analyzer.py": 1795988188601220000,
-    "chat_history.py": 1795988188602220900,
+    "chat_history.py": 1796999621051514800,
     "cloud_cell_bridge.py": 1795988188604220500,
     "code_quality_audit.py": 1795988273007518400,
     "cognitive_growth_pillars.py": 1795988188607221400,
@@ -42,10 +42,10 @@
     "deep_researcher.py": 1795988188628218000,
     "deep_training_orchestrator.py": 1796045988916294300,
     "desktop_system_bridge.py": 1795988188631218500,
-    "desktop_window.py": 1795988188633218200,
+    "desktop_window.py": 1796999813188145800,
     "dev_engineering_skills.py": 1795988188635219200,
     "devsecops_auditor.py": 1795988188636218200,
-    "disk_trainer.py": 1795988188638218500,
+    "disk_trainer.py": 1796997832160597900,
     "doc_synthesizer.py": 1795988273099198600,
     "fast_learning_accelerator.py": 1796302711812730400,
     "formal_logic_engine.py": 1795988188641218100,
@@ -54,10 +54,12 @@
     "hardware_profile.py": 1795988188645218700,
     "healthcheck.py": 1795988273109672100,
     "human_interaction_skills.py": 1795988188648219300,
+    "human_precision_calibrator.py": 1796999575217617900,
     "hyper_6d_synthesizer.py": 1796212285117285300,
     "interlaced_neural_core.py": 1796303295655046200,
     "jarvis_core.py": 1795988188654219400,
     "knowledge_graph.py": 1795988188655217900,
+    "llm_config.py": 1796997652942692000,
     "log_analyzer.py": 1795988188657217000,
     "mesh_cluster.py": 1795988188659218100,
     "model_forge.py": 1795988188661217700,
@@ -69,9 +71,9 @@
     "multi_encyclopedia_trainer.py": 1796045450237024300,
     "neural_map_visualizer.py": 1796212176737360800,
     "neural_param_bank.py": 1796302121497558000,
-    "neural_pipeline.py": 1796302737660550100,
+    "neural_pipeline.py": 1796999140401992000,
     "neuroplasticity_hub.py": 1796215697395323700,
-    "offline_brain.py": 1795988188677218100,
+    "offline_brain.py": 1796997901873903900,
     "onix_hub.py": 1795988188679215800,
     "online_ai_bridge.py": 1795988188681216400,
     "platform_compat.py": 1795988188682216300,
@@ -84,6 +86,7 @@
     "semantic_memory.py": 1795988188692216300,
     "skill_registry.py": 1795988188694215400,
     "skill_sync_mesh.py": 1795988188696213800,
+    "spec_pdf_generator.py": 1796390627425850200,
     "standalone_voice.py": 1795988188698213900,
     "tesseract_4d_simulator.py": 1796212246024135500,
     "tesseract_scenario_simulator.py": 1795988188701214800,
@@ -91,7 +94,7 @@
     "token_manager.py": 1795988188705217300,
     "voice_biometrics.py": 1795988188706216400,
     "web_deep_researcher.py": 1795988188708212900,
-    "web_ui.py": 1795988188711214300,
+    "web_ui.py": 1796999812665227800,
     "wikipedia_learner.py": 1795988188714213700,
     "windows_ai_bridge.py": 1795988188715213500,
     "world_model_cognition.py": 1795988188717213200
@@ -317,7 +320,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-11T11:00:53"
     },
     {
       "name": "auto_data_connector",
@@ -547,7 +550,7 @@
           "description": "Valida inferência de nome, detecção de backend e execução standalone."
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-11T11:03:52"
     },
     {
       "name": "bncc_math_analyzer",
@@ -660,7 +663,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-11T11:33:41"
     },
     {
       "name": "cloud_cell_bridge",
@@ -1794,7 +1797,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-11T11:36:53"
     },
     {
       "name": "dev_engineering_skills",
@@ -1975,7 +1978,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-11T11:03:52"
     },
     {
       "name": "doc_synthesizer",
@@ -2400,6 +2403,42 @@
       "updated_at": "2026-11-29T18:36:28"
     },
     {
+      "name": "human_precision_calibrator",
+      "path": "skills/human_precision_calibrator.py",
+      "summary": "ONIX Skill — Calibrador de Interação Humana & Precisão Factual (human_precision_calibrator.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "construir_diretiva_humana_e_precisao",
+          "params": [
+            "prompt"
+          ],
+          "description": "Analisa intenção, emoção e necessidade de precisão do usuário para guiar"
+        },
+        {
+          "name": "calibrar_resposta_humana_e_precisa",
+          "params": [
+            "pergunta",
+            "resposta",
+            "evidencias",
+            "confianca_atual"
+          ],
+          "description": "Refina a resposta final:"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida diretiva humana, remoção de clichê robótico, empatia e score factual."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-11T11:32:55"
+    },
+    {
       "name": "hyper_6d_synthesizer",
       "path": "skills/hyper_6d_synthesizer.py",
       "summary": "ONIX Skill — Sintetizador 6D Multidimensional Profundo (hyper_6d_synthesizer.py)",
@@ -2625,6 +2664,85 @@
         }
       ],
       "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "llm_config",
+      "path": "skills/llm_config.py",
+      "summary": "ONIX Skill — Configuração Dinâmica de Provedores LLM & Motor de IA (llm_config.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "mascarar_chave",
+          "params": [
+            "chave"
+          ],
+          "description": "Retorna representação mascarada de uma chave de API para exibição segura."
+        },
+        {
+          "name": "carregar_config_llm",
+          "params": [
+            "path"
+          ],
+          "description": "Carrega a configuração atual do motor LLM (mesclando com padrões)."
+        },
+        {
+          "name": "salvar_config_llm",
+          "params": [
+            "novos",
+            "path"
+          ],
+          "description": "Salva configurações do motor LLM preservando a chave anterior se o campo vier vazio ou mascarado."
+        },
+        {
+          "name": "obter_chave_efetiva",
+          "params": [
+            "provider",
+            "cfg"
+          ],
+          "description": "Resolve a chave de API do provedor (config salva ou variável de ambiente)."
+        },
+        {
+          "name": "resolver_provedor_ativo",
+          "params": [
+            "cfg"
+          ],
+          "description": "Resolve qual provedor externo/local está configurado (além do Ollama)."
+        },
+        {
+          "name": "obter_config_publica",
+          "params": [
+            "path"
+          ],
+          "description": "Retorna configuração sanitizada para exibição no painel web (sem chave em texto claro)."
+        },
+        {
+          "name": "chamar_provedor_chat",
+          "params": [
+            "mensagens",
+            "cfg",
+            "timeout_s"
+          ],
+          "description": "Executa chamada de chat para o provedor configurado (OpenAI-compat, Gemini ou Anthropic)."
+        },
+        {
+          "name": "testar_conexao_llm",
+          "params": [
+            "path"
+          ],
+          "description": "Testa conectividade do provedor LLM configurado (Ollama ou API externa)."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida leitura, salvamento seguro, mascaramento de chave e resolução de provedor."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-11T11:00:52"
     },
     {
       "name": "log_analyzer",
@@ -3081,7 +3199,8 @@
             "texto",
             "historico",
             "preferencia_backend",
-            "on_consolidar"
+            "on_consolidar",
+            "incognito"
           ],
           "description": "Processa uma entrada através das 3 camadas neurais paralelas para máxima"
         },
@@ -3104,7 +3223,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-03T09:58:57"
+      "updated_at": "2026-12-11T11:25:40"
     },
     {
       "name": "neuroplasticity_hub",
@@ -3189,7 +3308,8 @@
         {
           "name": "responder_offline",
           "params": [
-            "consulta"
+            "consulta",
+            "permitir_web"
           ],
           "description": "Responde consultas diretamente sem API usando:"
         },
@@ -3212,7 +3332,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-11T11:05:01"
     },
     {
       "name": "onix_hub",
@@ -3841,6 +3961,32 @@
       "updated_at": "2026-11-29T18:36:28"
     },
     {
+      "name": "spec_pdf_generator",
+      "path": "skills/spec_pdf_generator.py",
+      "summary": "ONIX Skill — Gerador de Especificações Técnicas & Mapa Neural em PDF (spec_pdf_generator.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "gerar_pdf_especificacoes_onix",
+          "params": [
+            "output_path"
+          ],
+          "description": "Gera o PDF técnico completo da ONIX v5.0 incluindo o Mapa Neural 512L/16D."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida geração multipágina do PDF técnico com mapa neural vetorial."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-04T10:23:47"
+    },
+    {
       "name": "standalone_voice",
       "path": "skills/standalone_voice.py",
       "summary": "ONIX Skill — Motor de Voz 100% Autônomo (standalone_voice.py)",
@@ -4144,7 +4290,7 @@
     {
       "name": "web_ui",
       "path": "skills/web_ui.py",
-      "summary": "ONIX Skill — Interface Humana Aprimorada + Painel Administrativo & Usuários (web_ui.py)",
+      "summary": "ONIX Skill — Interface Web de Produção + Painel Administrativo & LLM (web_ui.py)",
       "has_self_test": true,
       "functions": [
         {
@@ -4152,7 +4298,7 @@
           "params": [
             "texto"
           ],
-          "description": "Remove toda estrutura/tags HTML e entidades, retornando texto limpo e natural."
+          "description": "Remove toda estrutura/tags HTML e entidades, preservando blocos de código Markdown."
         },
         {
           "name": "criar_servidor",
@@ -4174,15 +4320,15 @@
             "vpn_guard",
             "history_mgr"
           ],
-          "description": "Cria servidor HTTP com interface humana, painel administrativo, RBAC e bloqueio VPN/Tor."
+          "description": "Cria servidor HTTP de produção com interface moderna, RBAC persistente, LLM dinâmico e escudo WAF/VPN."
         },
         {
           "name": "self_test",
           "params": [],
-          "description": "Valida criação do servidor, RBAC e bloqueio real HTTP contra VPN/Tor."
+          "description": "Valida criação do servidor, /api/health, RBAC e bloqueio real HTTP contra VPN/Tor."
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-11T11:36:52"
     },
     {
       "name": "wikipedia_learner",

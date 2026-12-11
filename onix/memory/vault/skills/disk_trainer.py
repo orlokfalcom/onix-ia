@@ -454,9 +454,15 @@ def buscar_conhecimento(
     if not toks_q:
         return []
 
+    termos_unicos = list(dict.fromkeys(toks_q))[:6]
+    condicoes = " OR ".join("tokens_json LIKE ?" for _ in termos_unicos)
+    parametros: list[Any] = [f'%"{t}"%' for t in termos_unicos]
+    parametros.append(250)
+
     with _conectar(db_path) as conn:
         linhas = conn.execute(
-            "SELECT file_path, chunk_index, ext, content, tokens_json FROM knowledge_chunks"
+            f"SELECT file_path, chunk_index, ext, content, tokens_json FROM knowledge_chunks WHERE {condicoes} LIMIT ?",
+            parametros,
         ).fetchall()
 
     if not linhas:

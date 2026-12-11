@@ -322,36 +322,335 @@ def _coletar_evidencias_locais(consulta: str) -> tuple[list[str], list[str]]:
     return evidencias, list(dict.fromkeys(fontes))
 
 
-def responder_offline(consulta: str) -> dict[str, Any]:
+_IDENTITY_TRIGGERS = (
+    "quem é você", "quem e voce", "quem você é", "quem voce e", "o que você é", "o que voce e",
+    "o que você faz", "o que voce faz", "o que você pode fazer", "o que voce pode fazer",
+    "quais suas funções", "quais suas funcoes", "suas capacidades", "como você funciona",
+    "como voce funciona", "como usar a onix", "como te usar", "me apresente", "se apresente",
+)
+_HELP_TRIGGERS = ("ajuda", "help", "comandos", "o que posso pedir", "menu de comandos")
+_SMALLTALK_GREET_RE = re.compile(
+    r"^(?:oi+|ol[áa]+|e\s*a[íi]+|bom\s+dia|boa\s+tarde|boa\s+noite|hello|hi|fala|salve)\b",
+    re.IGNORECASE,
+)
+_WELLBEING_RE = re.compile(
+    r"\b(tudo\s+bem|como\s+vai|como\s+voc[êe]\s+est[áa]|como\s+est[áa]|beleza\??)\b",
+    re.IGNORECASE,
+)
+_THANKS_RE = re.compile(
+    r"^(?:muito\s+)?(?:obrigad[oa]|valeu|vlw|agradecid[oa]|thanks|thank\s+you|show|perfeito|excelente|mandou\s+bem|parab[ée]ns)[\s!.,]*$",
+    re.IGNORECASE,
+)
+_BYE_RE = re.compile(
+    r"^(?:tchau|at[ée]\s+(?:mais|logo|breve|amanh[ãa])|adeus|flw|falou|fui|boa\s+noite\s+e\s+at[ée])[\s!.,]*$",
+    re.IGNORECASE,
+)
+_EMOTIONAL_RE = re.compile(
+    r"\b(estressad[oa]|estresse|ansios[oa]|ansiedade|sobrecarregad[oa]|esgotad[oa]|burnout|"
+    r"desanimad[oa]|triste|angustiad[oa]|cansad[oa]\s+(?:demais|de\s+tudo|hoje)|sem\s+foco|desmotivad[oa])\b",
+    re.IGNORECASE,
+)
+_PRODUCTIVITY_RE = re.compile(
+    r"\b(organizar\s+(?:meu|o)\s+dia|rotina|produtividade|gerenciar\s+(?:meu\s+)?tempo|"
+    r"como\s+estudar|t[ée]cnica\s+pomodoro|parar\s+de\s+procrastinar|procrastina[çc][ãa]o|lista\s+de\s+tarefas)\b",
+    re.IGNORECASE,
+)
+_CODING_REQUEST_RE = re.compile(
+    r"\b(crie|criar|fa[çc]a|fazer|escreva|escrever|gere|gerar|implemente|implementar|mostre|exemplo\s+de)\s+"
+    r"(?:um[a]?\s+)?(?:fun[çc][ãa]o|c[óo]digo|script|programa|algoritmo|classe|api|consulta\s+sql|query|regex)\b"
+    r"|\b(em\s+python|em\s+javascript|em\s+sql|validar\s+cpf|validar\s+e-?mail|ordenar\s+lista|busca\s+bin[áa]ria)\b",
+    re.IGNORECASE,
+)
+
+_QUICK_FACTS: dict[str, str] = {
+    "capital do brasil": "A capital do Brasil é **Brasília** (Distrito Federal), inaugurada em 21 de abril de 1960.",
+    "capital de portugal": "A capital de Portugal é **Lisboa**.",
+    "capital dos estados unidos": "A capital dos Estados Unidos é **Washington, D.C.**",
+    "capital da franca": "A capital da França é **Paris**.",
+    "capital do japao": "A capital do Japão é **Tóquio**.",
+    "capital da argentina": "A capital da Argentina é **Buenos Aires**.",
+    "inteligencia artificial": (
+        "**Inteligência Artificial (IA)** é o campo da ciência da computação dedicado a criar sistemas capazes de "
+        "executar tarefas que normalmente exigem inteligência humana — como compreender linguagem, reconhecer padrões, "
+        "raciocinar, tomar decisões e aprender com dados.\n\n"
+        "Principais ramos:\n"
+        "- **Machine Learning (Aprendizado de Máquina):** modelos aprendem padrões a partir de dados em vez de regras fixas.\n"
+        "- **Deep Learning:** redes neurais profundas usadas em visão computacional, voz e modelos de linguagem (LLMs).\n"
+        "- **IA Simbólica e Lógica:** sistemas baseados em regras, grafos de conhecimento e raciocínio formal."
+    ),
+}
+
+
+def _normalizar_sem_acento(texto: str) -> str:
+    import unicodedata
+    nk = unicodedata.normalize("NFD", (texto or "").lower())
+    return "".join(ch for ch in nk if unicodedata.category(ch) != "Mn")
+
+
+def _responder_conversacional(consulta: str) -> Optional[dict[str, Any]]:
+    """Trata conversas naturais, identidade, ajuda, bem-estar e produtividade em português claro."""
+    raw = (consulta or "").strip()
+    low = raw.lower()
+    sem_voc = re.sub(r"^(?:(?:oi|ol[áa]|ei)\s+)?(?:[oô]nix|jarvis)[\s,:!-]+", "", low).strip()
+    norm = _normalizar_sem_acento(sem_voc)
+
+    if any(t in sem_voc for t in _IDENTITY_TRIGGERS) or sem_voc in _HELP_TRIGGERS:
+        return {
+            "intent": "identity_help",
+            "answer": (
+                "Eu sou a **ONIX v5.0**, sua assistente inteligente local-first com privacidade e autonomia.\n\n"
+                "### O que posso fazer por você agora:\n"
+                "- **Conversar e tirar dúvidas:** ciência, tecnologia, história, matemática e conhecimento geral.\n"
+                "- **Programação:** escrever, explicar e revisar funções em Python, JavaScript, SQL e HTML.\n"
+                "- **Produtividade pessoal:** criar lembretes (`Anote que...`), consultar hora certa (`Que horas são?`), "
+                "organizar rotina e resumir textos ou arquivos anexados.\n"
+                "- **Análise e Segurança:** checar golpes/phishing (`Analisar mensagem: ...`), cálculos exatos e lógica formal.\n"
+                "- **Voz e Memória:** conversa por voz, histórico de sessões, modo incógnito e conexão opcional com Ollama ou APIs externas (OpenAI, Gemini, Groq, Claude, DeepSeek) no Painel Admin.\n\n"
+                "Pode me mandar qualquer pergunta ou tarefa!"
+            ),
+            "sources": [],
+        }
+
+    if _THANKS_RE.match(sem_voc):
+        return {
+            "intent": "social",
+            "answer": "Por nada! Se precisar de mais alguma coisa — código, pesquisa, organização ou outra dúvida — é só chamar.",
+            "sources": [],
+        }
+
+    if _BYE_RE.match(sem_voc):
+        return {
+            "intent": "social",
+            "answer": "Até logo! Estarei por aqui sempre que precisar.",
+            "sources": [],
+        }
+
+    if _EMOTIONAL_RE.search(sem_voc):
+        return {
+            "intent": "support",
+            "answer": (
+                "Sinto muito que o dia esteja pesado — faz sentido se sentir assim quando muita coisa se acumula ao mesmo tempo.\n\n"
+                "Alguns passos práticos e curtos que ajudam agora:\n"
+                "1. **Desacelere o corpo por 2 minutos:** inspire por 4 segundos, segure 4 e solte devagar por 6 segundos (repita 4 vezes).\n"
+                "2. **Esvazie a cabeça:** escreva em 3 linhas o que realmente precisa ser resolvido *hoje* — o restante pode esperar.\n"
+                "3. **Escolha só 1 micro-passo:** algo que leve 5 a 10 minutos para quebrar a sensação de travamento.\n"
+                "4. **Faça uma pausa real sem telas** (água, alongamento ou caminhar 5 minutos).\n\n"
+                "Se quiser, pode me contar o que está pesando mais hoje que eu te ajudo a dividir em passos simples."
+            ),
+            "sources": [],
+        }
+
+    if _PRODUCTIVITY_RE.search(sem_voc):
+        return {
+            "intent": "productivity",
+            "answer": (
+                "Vamos estruturar seu dia de forma simples e realista:\n\n"
+                "### Método 1-3-5 + Blocos de Foco\n"
+                "1. **Defina suas prioridades (máx. 5 minutos):**\n"
+                "   - **1 tarefa grande** (a mais importante do dia — faça primeiro).\n"
+                "   - **3 tarefas médias** (importantes, mas rápidas).\n"
+                "   - **5 micro-tarefas** (e-mails, mensagens, ajustes curtos).\n"
+                "2. **Trabalhe em blocos focados:** 45 min de foco total (notificações silenciadas) + 10 min de pausa.\n"
+                "3. **Agrupe interrupções:** responda mensagens em 2 janelas fixas (ex.: 11h30 e 16h30).\n"
+                "4. **Feche o dia em 3 minutos:** anote o que ficou pendente para amanhã.\n\n"
+                "Se quiser, me diga suas tarefas de hoje ou use `Anote que ...` para eu guardar seus lembretes!"
+            ),
+            "sources": [],
+        }
+
+    if (_SMALLTALK_GREET_RE.match(raw) and len(raw) <= 65) or (_WELLBEING_RE.search(sem_voc) and len(raw) <= 55):
+        return {
+            "intent": "greeting",
+            "answer": (
+                "Olá! Tudo ótimo por aqui — sou a **ONIX** e estou pronta para ajudar.\n"
+                "Me diga o que você precisa hoje: tirar uma dúvida, escrever um código, organizar seu dia ou analisar um texto/arquivo."
+            ),
+            "sources": [],
+        }
+
+    # Fatos rápidos essenciais em português
+    for chave, resp in _QUICK_FACTS.items():
+        if chave in norm:
+            return {"intent": "quick_fact", "answer": resp, "sources": ["onix_knowledge"]}
+
+    return None
+
+
+def _responder_codigo_offline(consulta: str) -> Optional[dict[str, Any]]:
+    """Entrega código limpo, executável e comentado em Markdown para pedidos comuns de programação."""
+    low = (consulta or "").lower()
+    norm = _normalizar_sem_acento(consulta)
+    if not _CODING_REQUEST_RE.search(low):
+        return None
+
+    if "cpf" in norm:
+        return {
+            "intent": "code_assistant",
+            "answer": (
+                "Aqui está uma função em **Python** completa e segura para validar CPF (verifica tamanho, sequências repetidas e os dois dígitos verificadores):\n\n"
+                "```python\n"
+                "import re\n\n\n"
+                "def validar_cpf(cpf: str) -> bool:\n"
+                '    """Valida um CPF brasileiro (aceita com ou sem pontuação)."""\n'
+                '    digitos = re.sub(r"\\D", "", cpf or "")\n'
+                "    if len(digitos) != 11 or digitos == digitos[0] * 11:\n"
+                "        return False\n\n"
+                "    for pos in (9, 10):\n"
+                "        soma = sum(int(digitos[i]) * (pos + 1 - i) for i in range(pos))\n"
+                "        dv = (soma * 10) % 11\n"
+                "        dv = 0 if dv == 10 else dv\n"
+                "        if dv != int(digitos[pos]):\n"
+                "            return False\n"
+                "    return True\n\n\n"
+                'if __name__ == "__main__":\n'
+                '    print(validar_cpf("529.982.247-25"))  # True\n'
+                '    print(validar_cpf("111.111.111-11"))  # False\n'
+                "```\n\n"
+                "**Casos de borda cobertos:** pontuação opcional, CPFs com todos os dígitos iguais (ex.: `111.111.111-11`) e entrada vazia."
+            ),
+            "sources": ["onix_code_assistant"],
+        }
+
+    if "email" in norm or "e-mail" in low:
+        return {
+            "intent": "code_assistant",
+            "answer": (
+                "Aqui está uma função em **Python** para validar formato de e-mail:\n\n"
+                "```python\n"
+                "import re\n\n"
+                'EMAIL_RE = re.compile(r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$")\n\n\n'
+                "def validar_email(email: str) -> bool:\n"
+                '    return bool(EMAIL_RE.match((email or "").strip()))\n'
+                "```"
+            ),
+            "sources": ["onix_code_assistant"],
+        }
+
+    if "api" in norm and ("rest" in norm or "http" in norm or "servidor" in norm or "python" in norm):
+        return {
+            "intent": "code_assistant",
+            "answer": (
+                "Exemplo enxuto de **API REST em Python** usando apenas biblioteca padrão (`http.server`):\n\n"
+                "```python\n"
+                "import json\n"
+                "from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\n\n\n"
+                "class APIHandler(BaseHTTPRequestHandler):\n"
+                "    def do_GET(self):\n"
+                '        if self.path == "/health":\n'
+                '            body = json.dumps({"status": "ok"}).encode("utf-8")\n'
+                "            self.send_response(200)\n"
+                '            self.send_header("Content-Type", "application/json")\n'
+                "            self.end_headers()\n"
+                "            self.wfile.write(body)\n"
+                "            return\n"
+                "        self.send_error(404)\n\n\n"
+                'if __name__ == "__main__":\n'
+                '    ThreadingHTTPServer(("127.0.0.1", 8000), APIHandler).serve_forever()\n'
+                "```"
+            ),
+            "sources": ["onix_code_assistant"],
+        }
+
+    if "busca binaria" in norm or "binary search" in norm:
+        return {
+            "intent": "code_assistant",
+            "answer": (
+                "Implementação iterativa de **Busca Binária** em Python — complexidade `O(log n)` em tempo e `O(1)` em memória:\n\n"
+                "```python\n"
+                "def busca_binaria(lista: list[int], alvo: int) -> int:\n"
+                "    esq, dir_ = 0, len(lista) - 1\n"
+                "    while esq <= dir_:\n"
+                "        meio = (esq + dir_) // 2\n"
+                "        if lista[meio] == alvo:\n"
+                "            return meio\n"
+                "        if lista[meio] < alvo:\n"
+                "            esq = meio + 1\n"
+                "        else:\n"
+                "            dir_ = meio - 1\n"
+                "    return -1\n"
+                "```"
+            ),
+            "sources": ["onix_code_assistant"],
+        }
+
+    if "csv" in norm or "json" in norm:
+        return {
+            "intent": "code_assistant",
+            "answer": (
+                "Exemplo em **Python** para ler um arquivo CSV e converter para JSON com segurança UTF-8:\n\n"
+                "```python\n"
+                "import csv\n"
+                "import json\n"
+                "from pathlib import Path\n\n\n"
+                "def csv_para_json(origem: Path, destino: Path) -> int:\n"
+                '    with origem.open("r", encoding="utf-8", newline="") as f:\n'
+                "        registros = list(csv.DictReader(f))\n"
+                '    destino.write_text(json.dumps(registros, ensure_ascii=False, indent=2), encoding="utf-8")\n'
+                "    return len(registros)\n"
+                "```"
+            ),
+            "sources": ["onix_code_assistant"],
+        }
+
+    return None
+
+
+def _resultado_web_relevante(consulta: str, titulo: str, texto: str) -> bool:
+    """Garante que um resultado online realmente responde ao tema perguntado (evita respostas absurdas)."""
+    termos = _termos_significativos(consulta)
+    if not termos:
+        return False
+    alvo = _normalizar_sem_acento(f"{titulo} {texto}")
+    termos_norm = [_normalizar_sem_acento(t) for t in set(termos)]
+    acertos = sum(1 for t in termos_norm if t in alvo)
+    minimo = 1 if len(termos_norm) <= 2 else max(2, int(len(termos_norm) * 0.5))
+    return acertos >= minimo
+
+
+def responder_offline(consulta: str, permitir_web: bool = True) -> dict[str, Any]:
     """
     Responde consultas diretamente sem API usando:
     - Motor matemático AST (se for cálculo);
     - Resumo extrativo (se for pedido de resumo);
+    - Inteligência conversacional natural (identidade, ajuda, empatia, produtividade, fatos rápidos);
+    - Assistente de código offline com snippets completos em Markdown;
     - Busca híbrida relevante em `knowledge_base.db` + `semantic_memory.db` + GraphRAG;
-    - Fallback inteligente para pesquisa aberta na internet quando não há evidência local relevante.
+    - Enciclopédia Wikipedia local aprendida (< 15 ms, 100% offline);
+    - Fallback limpo na Wikipedia/DuckDuckGo com filtro estrito de relevância tópica.
     """
     intencao = classificar_intencao(consulta)
 
     if intencao == "math":
         try:
             valor = avaliar_expressao_matematica(consulta)
-            return {"intent": "math", "answer": f"Resultado: {valor:g}", "sources": []}
+            return {"intent": "math", "answer": f"Resultado: **{valor:g}**", "sources": []}
         except Exception:
             pass
 
     if intencao == "summarization" and len(consulta) > 120:
         return {"intent": "summarization", "answer": resumir_texto_extrativo(consulta, max_sentencas=3), "sources": []}
 
+    # 1. Conversação natural, identidade, empatia, produtividade e fatos essenciais
+    conv = _responder_conversacional(consulta)
+    if conv is not None:
+        return conv
+
+    # 2. Assistente de código offline com snippets executáveis em Markdown
+    cod_off = _responder_codigo_offline(consulta)
+    if cod_off is not None:
+        return cod_off
+
     if intencao == "planning":
         plano = planejar_objetivo(consulta)
         return {"intent": "planning", "answer": "\n".join(plano["steps"]), "sources": [], "plan": plano}
 
+    # 3. Evidências locais quando a pergunta envolve o disco/projeto/ONIX
     evidencias, fontes = _coletar_evidencias_locais(consulta)
     if evidencias:
         sintese = resumir_texto_extrativo("\n".join(evidencias), max_sentencas=4, consulta=consulta)
         return {"intent": "qa_knowledge", "answer": sintese, "sources": fontes}
 
-    # Consulta primeiro a enciclopédia Wikipedia local aprendida (< 15 ms, 100% offline)
+    # 4. Enciclopédia Wikipedia local aprendida (< 15 ms, 100% offline)
     tema = _extrair_tema_consulta(consulta)
     try:
         try:
@@ -359,26 +658,27 @@ def responder_offline(consulta: str) -> dict[str, Any]:
         except ImportError:
             from wikipedia_learner import consultar_enciclopedia  # type: ignore[import-not-found]
         wiki_hits = consultar_enciclopedia(tema, top_k=1)
-        if wiki_hits and float(wiki_hits[0].get("score", 0.0)) >= 40.0:
+        if wiki_hits and float(wiki_hits[0].get("score", 0.0)) >= 45.0:
             w0 = wiki_hits[0]
-            return {
-                "intent": "qa_encyclopedia",
-                "answer": f"{w0['title']}:\n{w0['summary']}\nFonte: {w0['url']}",
-                "sources": [w0["url"]],
-            }
+            if _resultado_web_relevante(tema, str(w0.get("title", "")), str(w0.get("summary", ""))):
+                return {
+                    "intent": "qa_encyclopedia",
+                    "answer": f"### {w0['title']}\n\n{w0['summary']}\n\nFonte: {w0['url']}",
+                    "sources": [w0["url"]],
+                }
     except Exception:
         pass
 
-    # Sem evidência local relevante: consulta conhecimento aberto online (Wikipedia + DuckDuckGo) e aprende automaticamente
-    try:
+    # 5. Pesquisa limpa Wikipedia + DuckDuckGo com filtro estrito de relevância (sem poluição de fontes aleatórias)
+    if permitir_web and len(_termos_significativos(tema)) >= 1:
         try:
-            from skills.online_ai_bridge import pesquisar_na_internet
-        except ImportError:
-            from online_ai_bridge import pesquisar_na_internet  # type: ignore[import-not-found]
-        res_web = pesquisar_na_internet(tema, max_results=3, timeout_s=6.0)
-        if res_web.get("ok") and res_web.get("summary"):
-            wiki_obj = res_web.get("wikipedia")
-            if isinstance(wiki_obj, dict) and wiki_obj.get("title") and wiki_obj.get("extract"):
+            try:
+                from skills.online_ai_bridge import _buscar_resumo_wikipedia_detalhado, buscar_web_duckduckgo
+            except ImportError:
+                from online_ai_bridge import _buscar_resumo_wikipedia_detalhado, buscar_web_duckduckgo  # type: ignore[import-not-found]
+
+            wiki_obj = _buscar_resumo_wikipedia_detalhado(tema, lang="pt", timeout_s=4.0)
+            if wiki_obj and _resultado_web_relevante(tema, wiki_obj.get("title", ""), wiki_obj.get("extract", "")):
                 try:
                     try:
                         from skills.wikipedia_learner import salvar_artigo_wiki
@@ -396,20 +696,33 @@ def responder_offline(consulta: str) -> dict[str, Any]:
                     )
                 except Exception:
                     pass
-            return {
-                "intent": "qa_internet",
-                "answer": str(res_web["summary"]),
-                "sources": ["internet"],
-            }
-    except Exception:
-        pass
+                return {
+                    "intent": "qa_internet",
+                    "answer": f"### {wiki_obj['title']}\n\n{wiki_obj['extract']}\n\nFonte: {wiki_obj['url']}",
+                    "sources": [wiki_obj["url"]],
+                }
+
+            ddg = buscar_web_duckduckgo(tema, max_results=3, timeout_s=4.5)
+            relevantes = [r for r in ddg if _resultado_web_relevante(tema, r.get("title", ""), r.get("snippet", ""))]
+            if relevantes:
+                linhas = [f"Encontrei estas referências sobre **{tema}**:\n"]
+                for idx, item in enumerate(relevantes[:3], start=1):
+                    linhas.append(f"{idx}. **{item['title']}** — {item['snippet']} ({item['url']})")
+                return {
+                    "intent": "qa_internet",
+                    "answer": "\n".join(linhas),
+                    "sources": [r["url"] for r in relevantes[:3]],
+                }
+        except Exception:
+            pass
 
     return {
         "intent": intencao,
         "answer": (
-            f"Não encontrei informações confiáveis sobre '{tema}' na minha base local "
-            "e não consegui consultar a internet agora. Tente reformular a pergunta ou "
-            "verificar sua conexão."
+            f"Ainda não tenho uma resposta completa sobre **{tema}** no modo 100% offline.\n\n"
+            "Você pode:\n"
+            "- Reformular com mais detalhes ou pedir `pesquisa na internet sobre " + tema + "`;\n"
+            "- Ativar um modelo de linguagem (Ollama local ou chave OpenAI/Gemini/Groq/Claude) em **Painel Admin → Motor de IA** para respostas generativas ilimitadas."
         ),
         "sources": [],
     }
