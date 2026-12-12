@@ -1,2 +1,0 @@
-# Configuração do analisador estático Pyrefly para o projeto ONIX
-search-path = [".", "./skills"]

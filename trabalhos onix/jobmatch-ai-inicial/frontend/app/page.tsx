@@ -1,1 +1,0 @@
-export default function Home(){return <main style={{fontFamily:'sans-serif',maxWidth:900,margin:'5rem auto'}}><h1>JobMatch AI</h1><p>Plataforma de compatibilidade entre currículos e vagas.</p><p>Estrutura inicial pronta para expansão modular.</p></main>}

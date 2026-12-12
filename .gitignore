@@ -1,8 +1,0 @@
-# Arquivos sensíveis e binários grandes locais (nunca enviar para repositório público)
-senha.md
-onix/models/
-onix/memory/*.db
-onix/logs/
-onix/build/
-onix_android/.gradle/
-__pycache__/
