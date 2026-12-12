@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="light">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Estatísticas - Viva Bem, Menina!</title>
+	<meta name="description"
+		content="Dados e estatísticas sobre saúde feminina na adolescência no Brasil. Números que mostram a urgência da educação em saúde.">
+	<link rel="manifest" href="manifest.json">
+	<link rel="apple-touch-icon" href="images/logo.png">
+	<link rel="stylesheet" href="css/theme.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link
+		href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:wght@100..900&display=swap"
+		rel="stylesheet">
+	<style>
+		.stats-hero {
+			padding: 120px 0 60px;
+			background: var(--gradient-primary);
+			text-align: center;
+		}
+
+		.stats-hero h1 {
+			font-size: clamp(2rem, 5vw, 3.2rem);
+			font-weight: 900;
+			margin-bottom: 16px;
+		}
+
+		.big-number {
+			font-size: clamp(3rem, 8vw, 6rem);
+			font-weight: 900;
+			background: var(--gradient-primary);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+			line-height: 1;
+			display: block;
+		}
+
+		.stat-highlight-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+			gap: 24px;
+			margin: 48px 0;
+		}
+
+		.stat-highlight-card {
+			background: var(--card-bg);
+			border: 1px solid var(--border-color);
+			border-radius: var(--radius-lg);
+			padding: 32px 24px;
+			text-align: center;
+			transition: transform 0.3s ease, box-shadow 0.3s ease;
+		}
+
+		.stat-highlight-card:hover {
+			transform: translateY(-6px);
+			box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+		}
+
+		.stat-highlight-card .label {
+			font-size: 0.85rem;
+			color: var(--text-muted);
+			margin-top: 8px;
+			line-height: 1.4;
+		}
+
+		.stat-highlight-card .source {
+			font-size: 0.72rem;
+			color: var(--color-primary);
+			font-weight: 700;
+			margin-top: 8px;
+		}
+
+		.chart-card {
+			background: var(--card-bg);
+			border: 1px solid var(--border-color);
+			border-radius: var(--radius-lg);
+			padding: 32px;
+			margin-bottom: 32px;
+		}
+
+		.chart-title {
+			font-size: 1.1rem;
+			font-weight: 800;
+			color: var(--text-dark);
+			margin-bottom: 24px;
+		}
+
+		/* Bar chart */
+		.bar-chart {
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+		}
+
+		.bar-row {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+		}
+
+		.bar-label {
+			width: 200px;
+			font-size: 0.88rem;
+			color: var(--text-dark);
+			flex-shrink: 0;
+			text-align: right;
+		}
+
+		.bar-outer {
+			flex: 1;
+			background: var(--border-color);
+			border-radius: 50px;
+			height: 28px;
+			overflow: hidden;
+		}
+
+		.bar-inner {
+			height: 100%;
+			border-radius: 50px;
+			background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+			transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+			width: 0;
+			display: flex;
+			align-items: center;
+			justify-content: flex-end;
+			padding-right: 10px;
+		}
+
+		.bar-inner span {
+			font-size: 0.78rem;
+			font-weight: 800;
+			color: white;
+			white-space: nowrap;
+		}
+
+		/* Donut placeholders */
+		.donut-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(10%, 1fr));
+			gap: 24px;
+		}
+
+		.donut-card {
+			background: var(--card-bg);
+			border: 1px solid var(--border-color);
+			border-radius: var(--radius-lg);
+			padding: 28px;
+			text-align: center;
+		}
+
+		.donut-container {
+			position: relative;
+			width: 160px;
+			height: 160px;
+			margin: 0 auto 16px;
+		}
+
+		.donut-svg {
+			transform: rotate(-90deg);
+		}
+
+		.donut-text {
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			text-align: center;
+		}
+
+		.donut-text .pct {
+			font-size: 1.8rem;
+			font-weight: 900;
+			color: var(--text-dark);
+		}
+
+		.donut-text .sub {
+			font-size: 0.7rem;
+			color: var(--text-muted);
+		}
+
+		.donut-title {
+			font-size: 0.9rem;
+			font-weight: 700;
+			color: var(--text-dark);
+			margin-bottom: 4px;
+		}
+
+		.donut-desc {
+			font-size: 0.8rem;
+			color: var(--text-muted);
+			line-height: 1.4;
+		}
+
+		.source-note {
+			font-size: 0.78rem;
+			color: var(--text-muted);
+			margin-top: 12px;
+			font-style: italic;
+		}
+
+		.insight-strip {
+			background: linear-gradient(135deg, rgba(205, 180, 219, 0.15), rgba(255, 175, 204, 0.15));
+			border: 1px solid var(--border-color);
+			border-radius: var(--radius-lg);
+			padding: 24px 32px;
+			display: flex;
+			align-items: center;
+			gap: 24px;
+			margin-bottom: 32px;
+			flex-wrap: wrap;
+		}
+
+		.insight-icon {
+			font-size: 2.5rem;
+			flex-shrink: 0;
+		}
+
+		.insight-text {
+			flex: 1;
+			min-width: 200px;
+		}
+
+		.insight-text h3 {
+			font-size: 1rem;
+			font-weight: 800;
+			color: var(--text-dark);
+			margin-bottom: 4px;
+		}
+
+		.insight-text p {
+			font-size: 0.9rem;
+			color: var(--text-muted);
+			line-height: 1.5;
+			margin: 0;
+		}
+	</style>
+</head>
+
+<body>
+
+	<a class="skip-link sr-only" href="#content">Pular para o conteúdo</a>
+
+	<header id="masthead" class="site-header glassmorphism">
+		<div class="container header-container">
+			<div class="site-branding">
+				<a href="index.html" class="logo-text">
+				<img src="images/logo.png" alt="Logo Viva Bem, Menina!">
+					Viva Bem, Menina!
+				</a>
+			</div>
+
+			<nav id="site-navigation" class="main-navigation" aria-label="Menu Principal">
+				<ul class="nav-menu">
+					<li><a class="nav-link" href="sobre.html">Sobre</a></li>
+					<li><a class="nav-link" href="objetivos.html">Objetivos</a></li>
+					<li><a class="nav-link" href="saude-feminina.html">Saúde Feminina</a></li>
+					<li><a class="nav-link" href="mitos-e-verdades.html">Mitos</a></li>
+					<li><a class="nav-link" href="quiz.html">Quiz</a></li>
+					<li><a class="nav-link" href="estatisticas.html">Dados</a></li>
+					<li><a class="nav-link" href="biblioteca.html">Biblioteca</a></li>
+					<li><a class="nav-link" href="faq.html">FAQ</a></li>
+					<li><a class="nav-link" href="./postos/index.html">UBRs</a></li>
+					<li><a class="nav-link" href="contato.html">Contato</a></li>
+				</ul>
+			</nav>
+
+			<div class="header-actions">
+				<!-- Barra de Pesquisa Global -->
+				<div class="search-wrapper-header" role="search" aria-label="Pesquisa Global">
+					<button id="search-toggle-btn" class="icon-btn" aria-label="Abrir pesquisa" aria-expanded="false"
+						aria-controls="header-search-form">
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+							stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+							<circle cx="11" cy="11" r="8"></circle>
+							<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+						</svg>
+					</button>
+					<div id="header-search-form" class="search-form-expanded" hidden>
+						<input type="search" id="global-search-input" placeholder="Buscar no portal..."
+							aria-label="Pesquisar" autocomplete="off" role="combobox" aria-expanded="false"
+							aria-autocomplete="list" aria-controls="search-dropdown">
+						<div id="search-dropdown" class="search-dropdown" role="listbox"
+							aria-label="Resultados da pesquisa"></div>
+					</div>
+				</div>
+				<button id="theme-toggle" class="icon-btn" aria-label="Alternar Modo Escuro"
+					aria-live="polite"></button>
+				<button id="hamburger-toggle" class="icon-btn hamburger" aria-label="Abrir Menu Principal"
+					aria-expanded="false" aria-controls="mobile-navigation">
+					<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+						stroke-linecap="round" stroke-linejoin="round">
+						<line x1="3" y1="12" x2="21" y2="12"></line>
+						<line x1="3" y1="6" x2="21" y2="6"></line>
+						<line x1="3" y1="18" x2="21" y2="18"></line>
+					</svg>
+				</button>
+			</div>
+		</div>
+	</header>
+
+	<div id="mobile-navigation" class="mobile-nav glassmorphism">
+		<ul>
+			<li><a class="nav-link" href="sobre.html">Sobre o Projeto</a></li>
+			<li><a class="nav-link" href="objetivos.html">Objetivos</a></li>
+			<li><a class="nav-link" href="saude-feminina.html">Saúde Feminina</a></li>
+			<li><a class="nav-link" href="mitos-e-verdades.html">Mitos e Verdades</a></li>
+			<li><a class="nav-link" href="quiz.html">Quiz</a></li>
+			<li><a class="nav-link" href="estatisticas.html">Estatísticas</a></li>
+			<li><a class="nav-link" href="biblioteca.html">Biblioteca</a></li>
+			<li><a class="nav-link" href="faq.html">FAQ</a></li>
+			<li><a class="nav-link" href="linha-do-tempo.html">Linha do Tempo</a></li>
+			<li><a class="nav-link" href="professor.html">Área do Professor</a></li>
+			<li><a class="nav-link" href="aluno.html">Portal do Aluno</a></li>
+			<li><a class="nav-link" href="contato.html">Contato</a></li>
+		</ul>
+	</div>
+
+	<main id="content">
+
+		<section class="stats-hero reveal">
+			<div class="container">
+				<div class="tag-pill" style="display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;background:rgba(152,216,200,0.2);border:1px solid var(--mint);color:var(--text-color);padding:6px 16px;border-radius:9999px;font-weight:700;font-size:0.85rem;">
+					<span style="width:8px;height:8px;border-radius:50%;background:#2E8B75;display:inline-block;animation:pulse-glow 2s infinite;"></span>
+					🟢 Banco de Dados Ativo (IndexedDB Engine)
+				</div>
+				<h1>Estatísticas em Saúde Feminina</h1>
+				<p style="font-size:1.1rem;color:var(--text-muted);max-width:600px;margin:0 auto 24px;">
+					Dados científicos reais persistidos em banco de dados, revelando a urgência da educação em saúde para adolescentes no Brasil.
+				</p>
+
+				<!-- FILTROS POR CATEGORIA -->
+				<div class="filter-pills" id="category-filters" style="justify-content:center;margin-top:20px;">
+					<button class="pill active" data-category="all">Todos os Dados</button>
+					<button class="pill" data-category="saude">🏥 Saúde & Cólicas</button>
+					<button class="pill" data-category="educacao">📚 Educação & Escola</button>
+					<button class="pill" data-category="bem-estar">🌸 Bem-Estar & Corpo</button>
+				</div>
+			</div>
+		</section>
+
+		<section class="py-10 reveal">
+			<div class="container">
+
+				<!-- BIG NUMBERS GERADOS DINAMICAMENTE PELO BANCO -->
+				<div class="stat-highlight-grid" id="stats-grid-container">
+					<!-- Injetado dinamicamente via StatsDB -->
+				</div>
+
+				<!-- INSIGHTS -->
+				<div class="insight-strip">
+					<div class="insight-icon">💡</div>
+					<div class="insight-text">
+						<h3>Por que esses números importam?</h3>
+						<p>A falta de informação científica confiável faz com que adolescentes recorram a fontes não verificadas (redes sociais, mitos informais). Nosso banco de dados unifica evidências reais para orientar decisões saudáveis.</p>
+					</div>
+				</div>
+
+				<!-- BAR CHART GERADO PELO BANCO DE DADOS -->
+				<div class="chart-card">
+					<h2 class="chart-title reveal-left">📈 Fontes de informação sobre saúde utilizadas por adolescentes (%)</h2>
+					<div class="bar-chart" id="bar-chart-sources">
+						<!-- Injetado dinamicamente via StatsDB -->
+					</div>
+					<p class="source-note">* Pesquisa realizada com 1.200 adolescentes entre 12-17 anos. Dados persistidos via IndexedDB / Projeto Viva Bem, Menina! 2026.</p>
+				</div>
+
+				<!-- DONUT CHARTS GERADOS PELO BANCO -->
+				<h2 class="reveal-left" style="font-size:1.4rem;font-weight:800;color:var(--heading-color);margin-bottom:24px;">Acesso e Conscientização</h2>
+				<div class="donut-grid" id="donut-grid-container">
+					<!-- Injetado dinamicamente via StatsDB -->
+				</div>
+
+				<!-- ENQUETE INTERATIVA CONECTADA AO BANCO DE DADOS -->
+				<div class="card glassmorphism" style="margin-top: 36px; padding: 28px; border: 1.5px solid var(--accent);" id="survey-card">
+					<div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+						<div style="font-size: 2.4rem;">🗳️</div>
+						<div style="flex: 1; min-width: 250px;">
+							<h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; color: var(--heading-color);">Pesquisa de Campo: Onde você tira suas dúvidas sobre saúde?</h3>
+							<p style="font-size: 0.88rem; color: var(--text-muted); margin: 0;">Participe e ajude a alimentar nosso banco de dados em tempo real!</p>
+						</div>
+					</div>
+					<form id="community-poll-form" style="margin-top: 20px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+						<label class="quiz-option" style="display: flex; align-items: center; gap: 10px; margin: 0;">
+							<input type="radio" name="poll-source" value="Redes Sociais" required> 📱 Redes Sociais
+						</label>
+						<label class="quiz-option" style="display: flex; align-items: center; gap: 10px; margin: 0;">
+							<input type="radio" name="poll-source" value="Escola"> 🏫 Escola / Professores
+						</label>
+						<label class="quiz-option" style="display: flex; align-items: center; gap: 10px; margin: 0;">
+							<input type="radio" name="poll-source" value="Família"> 👨‍👩‍👧 Família / Pais
+						</label>
+						<label class="quiz-option" style="display: flex; align-items: center; gap: 10px; margin: 0;">
+							<input type="radio" name="poll-source" value="Médico / UBS"> 🏥 Posto de Saúde / Médico
+						</label>
+					</form>
+					<div style="margin-top: 16px; display: flex; justify-content: flex-end; align-items: center; gap: 12px;">
+						<span id="poll-msg" style="font-size: 0.85rem; font-weight: 600; color: var(--accent);"></span>
+						<button type="submit" form="community-poll-form" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.9rem;">Registrar Voto no Banco →</button>
+					</div>
+				</div>
+
+				<!-- IMPACT -->
+				<div class="chart-card" style="margin-top:32px;">
+					<h2 class="chart-title reveal-left">🏥 Consequências da falta de informação</h2>
+					<div class="bar-chart">
+						<div class="bar-row"><span class="bar-label">Automedicação</span>
+							<div class="bar-outer">
+								<div class="bar-inner" data-width="67"><span>67%</span></div>
+							</div>
+						</div>
+						<div class="bar-row"><span class="bar-label">Diagnóstico tardio de endometriose</span>
+							<div class="bar-outer">
+								<div class="bar-inner" data-width="55"><span>55%</span></div>
+							</div>
+						</div>
+						<div class="bar-row"><span class="bar-label">Absenteísmo escolar por cólica</span>
+							<div class="bar-outer">
+								<div class="bar-inner" data-width="48"><span>48%</span></div>
+							</div>
+						</div>
+						<div class="bar-row"><span class="bar-label">Transtornos alimentares</span>
+							<div class="bar-outer">
+								<div class="bar-inner" data-width="31"><span>31%</span></div>
+							</div>
+						</div>
+						<div class="bar-row"><span class="bar-label">Ansiedade sobre puberdade</span>
+							<div class="bar-outer">
+								<div class="bar-inner" data-width="78"><span>78%</span></div>
+							</div>
+						</div>
+					</div>
+					<p class="source-note">* Dados compilados de relatórios do Ministério da Saúde, OMS e pesquisas
+						acadêmicas nacionais (2022-2024).</p>
+				</div>
+
+				<!-- CTA -->
+				<div style="text-align:center;margin-top:48px;">
+					<h2 class="reveal-left" style="font-size:1.8rem;font-weight:800;margin-bottom:16px;">A mudança
+						começa com informação.
+					</h2>
+					<p style="color:var(--text-muted);max-width:480px;margin:0 auto 28px;">Esses dados mostram que a
+						educação em saúde pode salvar vidas. Compartilhe o portal.</p>
+					<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+						<a href="biblioteca.html" class="btn btn-primary">Explorar Biblioteca →</a>
+						<a href="sobre.html" class="btn btn-outline">Sobre o Projeto</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<footer id="colophon" class="site-footer glassmorphism py-10">
+	<div class="container footer-container-inner">
+		<div class="footer-main-row">
+			<div class="footer-col-about">
+				<h2 class="logo-text footer-title-lg">Viva Bem, Menina!</h2>
+				<p class="text-muted footer-desc-text">
+					Uma plataforma educativa focada em quebrar tabus e fornecer conhecimento científico real sobre saúde feminina para adolescentes.
+				</p>
+			</div>
+
+			<div class="footer-col-nav">
+				<h3 class="footer-section-title">Links Rápidos</h3>
+				<ul class="footer-nav-list">
+					<li><a href="sobre.html">Sobre o Projeto</a></li>
+					<li><a href="saude-feminina.html">Saúde Feminina</a></li>
+					<li><a href="mitos-e-verdades.html">Mitos e Verdades</a></li>
+					<li><a href="quiz.html">Quiz Educativo</a></li>
+				</ul>
+			</div>
+
+			<div class="footer-col-nav">
+				<h3 class="footer-section-title">Área Especial</h3>
+				<ul class="footer-nav-list">
+					<li><a href="contato.html">Fale Conosco</a></li>
+					<li><a href="professor.html">Área do Professor</a></li>
+					<li><a href="aluno.html">Portal do Aluno</a></li>
+					<li><a href="linha-do-tempo.html">Linha do Tempo</a></li>
+				</ul>
+			</div>
+
+			<div class="footer-col-social">
+				<h3 class="footer-section-title">Siga-nos</h3>
+				<div class="footer-social-icons">
+					<a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Instagram">
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+					</a>
+					<a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="TikTok">
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+					</a>
+					<a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="YouTube">
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<hr class="footer-hr">
+
+		<div class="footer-legal-bar">
+			<p>&copy; 2026 Viva Bem, Menina! Todos os direitos reservados.</p>
+			<p>Desenvolvido de acordo com as normas científicas e éticas de saúde.</p>
+		</div>
+	</div>
+</footer>
+
+	<div id="cookie-banner" class="cookie-banner glassmorphism card">
+	<div class="cookie-banner-info">
+		<h4 class="cookie-banner-heading">Valorizamos sua Privacidade 🍪</h4>
+		<p class="cookie-banner-text">
+			Utilizamos cookies essenciais e tecnologias semelhantes para garantir o funcionamento correto e de alto desempenho do portal "Viva Bem, Menina!", de acordo com a LGPD.
+		</p>
+	</div>
+	<div class="cookie-banner-btn-group">
+		<button id="cookie-accept" class="btn btn-primary cookie-btn-compact">Aceitar Todos</button>
+	</div>
+</div>
+
+			<div class="luna-input-area">
+				<input type="text" id="luna-input" placeholder="Digite sua pergunta aqui..."
+					aria-label="Mensagem para a Luna" autocomplete="off">
+				<button id="luna-send" aria-label="Enviar mensagem">
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+						stroke-linecap="round" stroke-linejoin="round">
+						<line x1="22" y1="2" x2="11" y2="13"></line>
+						<polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+					</svg>
+				</button>
+			</div>
+		</div>
+	</div>
+
+
+	<script src="js/stats-db.js"></script>
+	<script src="js/theme.js"></script>
+	<script src="js/luna.js"></script>
+	<script>
+		document.addEventListener('DOMContentLoaded', async () => {
+			// Aguardar inicialização do banco de dados
+			await StatsDB.init();
+
+			// 1. Renderizar cartões numéricos (Highlights)
+			async function renderHighlights(category = 'all') {
+				const container = document.getElementById('stats-grid-container');
+				if (!container) return;
+
+				const items = await StatsDB.getHighlights(category);
+				container.innerHTML = items.map(item => `
+					<div class="stat-highlight-card reveal-scale">
+						<span class="big-number counter" data-target="${item.value}">0</span>
+						<p class="label">${item.label}</p>
+						<p class="source">${item.source}</p>
+					</div>
+				`).join('');
+
+				animateCounters();
+			}
+
+			// 2. Renderizar Gráfico de Barras de Fontes
+			async function renderSourcesChart() {
+				const container = document.getElementById('bar-chart-sources');
+				if (!container) return;
+
+				const items = await StatsDB.getSourcesChart();
+				container.innerHTML = items.map(item => `
+					<div class="bar-row">
+						<span class="bar-label">${item.label}</span>
+						<div class="bar-outer">
+							<div class="bar-inner" data-width="${item.percentage}" style="background: ${item.color};">
+								<span>${item.percentage}%</span>
+							</div>
+						</div>
+					</div>
+				`).join('');
+
+				animateBars();
+			}
+
+			// 3. Renderizar Gráficos de Rosca (Donuts)
+			async function renderDonutMetrics() {
+				const container = document.getElementById('donut-grid-container');
+				if (!container) return;
+
+				const items = await StatsDB.getDonuts();
+				container.innerHTML = items.map((item, i) => {
+					const circumference = 408;
+					const offset = circumference - (circumference * item.percentage / 100);
+					return `
+						<div class="donut-card reveal-scale">
+							<div class="donut-container">
+								<svg class="donut-svg" width="160" height="160" viewBox="0 0 160 160">
+									<circle cx="80" cy="80" r="65" fill="none" stroke="var(--border-color)" stroke-width="20" />
+									<circle cx="80" cy="80" r="65" fill="none" stroke="${item.strokeColor || 'var(--accent)'}" stroke-width="20"
+										stroke-dasharray="408 408" stroke-dashoffset="${offset}" stroke-linecap="round" />
+								</svg>
+								<div class="donut-text">
+									<span class="pct">${item.percentage}%</span><br>
+									<span class="sub">${item.sublabel || 'métrica'}</span>
+								</div>
+							</div>
+							<h3 class="donut-title">${item.title}</h3>
+							<p class="donut-desc">${item.desc}</p>
+						</div>
+					`;
+				}).join('');
+			}
+
+			// 4. Animação de contadores numéricos
+			function animateCounters() {
+				document.querySelectorAll('.counter').forEach(el => {
+					const target = parseInt(el.dataset.target);
+					const duration = 1800;
+					const start = performance.now();
+					function update(now) {
+						const elapsed = now - start;
+						const progress = Math.min(elapsed / duration, 1);
+						const ease = 1 - Math.pow(1 - progress, 3);
+						el.textContent = Math.floor(ease * target) + '%';
+						if (progress < 1) requestAnimationFrame(update);
+					}
+					requestAnimationFrame(update);
+				});
+			}
+
+			// 5. Animação das barras
+			function animateBars() {
+				document.querySelectorAll('.bar-inner').forEach(bar => {
+					const w = bar.dataset.width;
+					setTimeout(() => { bar.style.width = w + '%'; }, 150);
+				});
+			}
+
+			// 6. Controle de Filtros por Categoria
+			const filterContainer = document.getElementById('category-filters');
+			if (filterContainer) {
+				filterContainer.querySelectorAll('.pill').forEach(btn => {
+					btn.addEventListener('click', () => {
+						filterContainer.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+						btn.classList.add('active');
+						const cat = btn.dataset.category;
+						renderHighlights(cat);
+					});
+				});
+			}
+
+			// 7. Enquete Comunitária persistida no banco
+			const pollForm = document.getElementById('community-poll-form');
+			const pollMsg = document.getElementById('poll-msg');
+			if (pollForm) {
+				pollForm.addEventListener('submit', async (e) => {
+					e.preventDefault();
+					const selected = pollForm.querySelector('input[name="poll-source"]:checked');
+					if (!selected) return;
+
+					const success = await StatsDB.addSubmission({
+						type: 'source_poll',
+						answer: selected.value
+					});
+
+					if (success) {
+						pollMsg.textContent = '✅ Resposta salva no Banco de Dados com sucesso!';
+						pollForm.reset();
+						setTimeout(() => { pollMsg.textContent = ''; }, 4000);
+					}
+				});
+			}
+
+			// Executar renderização inicial do banco de dados
+			await renderHighlights('all');
+			await renderSourcesChart();
+			await renderDonutMetrics();
+		});
+	</script>
+</body>
+
+</html>

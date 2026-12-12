@@ -1,0 +1,10 @@
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE TABLE users (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), email TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL, created_at TIMESTAMPTZ DEFAULT now());
+CREATE TABLE candidate_profiles (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), user_id UUID NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE, display_name TEXT, profile_json JSONB NOT NULL DEFAULT '{}', embedding vector(384));
+CREATE TABLE jobs (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), source TEXT NOT NULL, external_id TEXT NOT NULL, title TEXT NOT NULL, description TEXT NOT NULL, job_json JSONB NOT NULL DEFAULT '{}', embedding vector(384), UNIQUE(source,external_id));
+CREATE TABLE match_results (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE, job_id UUID NOT NULL REFERENCES jobs(id) ON DELETE CASCADE, score NUMERIC(5,2) NOT NULL, breakdown JSONB NOT NULL, created_at TIMESTAMPTZ DEFAULT now());
+CREATE TABLE generated_documents (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE, job_id UUID NOT NULL REFERENCES jobs(id), markdown TEXT NOT NULL, approved_at TIMESTAMPTZ);
+CREATE TABLE applications (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE, job_id UUID NOT NULL REFERENCES jobs(id), document_id UUID REFERENCES generated_documents(id), status TEXT NOT NULL DEFAULT 'pending_review', created_at TIMESTAMPTZ DEFAULT now());
+CREATE TABLE application_attempts (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), application_id UUID NOT NULL REFERENCES applications(id) ON DELETE CASCADE, method TEXT NOT NULL, status TEXT NOT NULL, error_message TEXT, attempted_at TIMESTAMPTZ DEFAULT now());
+CREATE TABLE consents (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE, purpose TEXT NOT NULL, granted_at TIMESTAMPTZ NOT NULL DEFAULT now(), revoked_at TIMESTAMPTZ);

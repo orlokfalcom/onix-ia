@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="light">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Contato - Viva Bem, Menina!</title>
+	<meta name="description" content="Entre em contato com a equipe do portal Viva Bem, Menina!. Envie dúvidas, sugestões, parcerias ou contribuições científicas.">
+	<link rel="manifest" href="manifest.json">
+	<link rel="apple-touch-icon" href="images/logo.png">
+	<link rel="stylesheet" href="css/theme.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+	<style>
+		.contact-hero { padding:120px 0 60px; background:var(--gradient-primary); text-align:center; }
+		.contact-hero h1 { font-size:clamp(2rem,5vw,3.2rem); font-weight:900; margin-bottom:16px; }
+
+		.contact-layout { display:grid; grid-template-columns:1fr 1.5fr; gap:48px; align-items:start; }
+		@media(max-width:768px) { .contact-layout { grid-template-columns:1fr; } }
+
+		.contact-info { display:flex; flex-direction:column; gap:24px; }
+		.contact-card { background:var(--card-bg); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:28px; display:flex; align-items:flex-start; gap:20px; transition:transform 0.3s; }
+		.contact-card:hover { transform:translateX(6px); }
+		.contact-card-icon { width:48px; height:48px; border-radius:var(--radius-md); background:var(--gradient-primary); display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; }
+		.contact-card h3 { font-size:0.88rem; font-weight:800; text-transform:uppercase; letter-spacing:0.07em; color:var(--text-muted); margin-bottom:4px; }
+		.contact-card p, .contact-card a { font-size:0.95rem; color:var(--text-dark); font-weight:600; text-decoration:none; }
+		.contact-card a:hover { color:var(--color-primary); }
+
+		.contact-form-card { background:var(--card-bg); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:40px; }
+		.form-title { font-size:1.3rem; font-weight:800; color:var(--text-dark); margin-bottom:8px; }
+		.form-subtitle { font-size:0.9rem; color:var(--text-muted); margin-bottom:28px; }
+
+		.form-group { margin-bottom:20px; }
+		.form-group label { display:block; font-size:0.88rem; font-weight:700; color:var(--text-dark); margin-bottom:8px; }
+		.form-group input, .form-group select, .form-group textarea {
+			width:100%; padding:13px 16px; border-radius:var(--radius-md); border:2px solid var(--border-color);
+			background:var(--bg-primary); color:var(--text-dark); font-size:0.95rem; font-family:var(--font-body);
+			outline:none; transition:border-color 0.2s; box-sizing:border-box;
+		}
+		.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--color-primary); }
+		.form-group textarea { resize:vertical; min-height:120px; }
+		.form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+		@media(max-width:480px) { .form-row { grid-template-columns:1fr; } }
+
+		.form-check { display:flex; align-items:flex-start; gap:12px; margin-bottom:20px; }
+		.form-check input[type="checkbox"] { width:18px; height:18px; margin-top:2px; flex-shrink:0; accent-color:var(--color-primary); cursor:pointer; }
+		.form-check label { font-size:0.85rem; color:var(--text-muted); line-height:1.4; cursor:pointer; }
+		.form-check a { color:var(--color-primary); font-weight:700; }
+
+		.submit-btn { width:100%; padding:15px; background:linear-gradient(135deg, var(--color-primary), var(--color-accent)); border:none; border-radius:var(--radius-md); color:white; font-size:1rem; font-weight:800; font-family:var(--font-body); cursor:pointer; transition:opacity 0.2s, transform 0.2s; }
+		.submit-btn:hover { opacity:0.9; transform:translateY(-2px); }
+		.submit-btn:active { transform:translateY(0); }
+
+		.form-success { display:none; text-align:center; padding:40px 20px; }
+		.form-success .success-icon { font-size:4rem; margin-bottom:16px; }
+		.form-success h3 { font-size:1.4rem; font-weight:800; color:var(--text-dark); margin-bottom:8px; }
+		.form-success p  { color:var(--text-muted); }
+
+		.faq-redirect { background:linear-gradient(135deg,rgba(205,180,219,0.1),rgba(255,175,204,0.08)); border:1px solid var(--border-color); border-radius:var(--radius-lg); padding:28px; text-align:center; margin-top:40px; }
+
+		.char-count { font-size:0.78rem; color:var(--text-muted); text-align:right; margin-top:4px; }
+	</style>
+</head>
+<body>
+
+<a class="skip-link sr-only" href="#content">Pular para o conteúdo</a>
+
+<header id="masthead" class="site-header glassmorphism">
+	<div class="container header-container">
+		<div class="site-branding">
+			<a href="index.html" class="logo-text">
+				<img src="images/logo.png" alt="Logo Viva Bem, Menina!">
+				Viva Bem, Menina!
+			</a>
+		</div>
+
+		<nav id="site-navigation" class="main-navigation" aria-label="Menu Principal">
+			<ul class="nav-menu">
+				<li><a class="nav-link" href="sobre.html">Sobre</a></li>
+				<li><a class="nav-link" href="objetivos.html">Objetivos</a></li>
+				<li><a class="nav-link" href="saude-feminina.html">Saúde Feminina</a></li>
+				<li><a class="nav-link" href="mitos-e-verdades.html">Mitos</a></li>
+				<li><a class="nav-link" href="quiz.html">Quiz</a></li>
+				<li><a class="nav-link" href="estatisticas.html">Dados</a></li>
+				<li><a class="nav-link" href="biblioteca.html">Biblioteca</a></li>
+				<li><a class="nav-link" href="faq.html">FAQ</a></li>
+					<li><a class="nav-link" href="./postos/index.html">UBRs</a></li>
+				<li><a class="nav-link" href="contato.html">Contato</a></li>
+			</ul>
+		</nav>
+
+		<div class="header-actions">
+			<!-- Barra de Pesquisa Global -->
+			<div class="search-wrapper-header" role="search" aria-label="Pesquisa Global">
+				<button id="search-toggle-btn" class="icon-btn" aria-label="Abrir pesquisa" aria-expanded="false" aria-controls="header-search-form">
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+				</button>
+				<div id="header-search-form" class="search-form-expanded" hidden>
+					<input type="search" id="global-search-input" placeholder="Buscar no portal..." aria-label="Pesquisar" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="search-dropdown">
+					<div id="search-dropdown" class="search-dropdown" role="listbox" aria-label="Resultados da pesquisa"></div>
+				</div>
+			</div>
+			<button id="theme-toggle" class="icon-btn" aria-label="Alternar Modo Escuro" aria-live="polite"></button>
+			<button id="hamburger-toggle" class="icon-btn hamburger" aria-label="Abrir Menu Principal" aria-expanded="false" aria-controls="mobile-navigation">
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<line x1="3" y1="12" x2="21" y2="12"></line>
+					<line x1="3" y1="6" x2="21" y2="6"></line>
+					<line x1="3" y1="18" x2="21" y2="18"></line>
+				</svg>
+			</button>
+		</div>
+	</div>
+</header>
+
+<div id="mobile-navigation" class="mobile-nav glassmorphism">
+	<ul>
+		<li><a class="nav-link" href="sobre.html">Sobre o Projeto</a></li>
+		<li><a class="nav-link" href="objetivos.html">Objetivos</a></li>
+		<li><a class="nav-link" href="saude-feminina.html">Saúde Feminina</a></li>
+		<li><a class="nav-link" href="mitos-e-verdades.html">Mitos e Verdades</a></li>
+		<li><a class="nav-link" href="quiz.html">Quiz</a></li>
+		<li><a class="nav-link" href="estatisticas.html">Estatísticas</a></li>
+		<li><a class="nav-link" href="biblioteca.html">Biblioteca</a></li>
+		<li><a class="nav-link" href="faq.html">FAQ</a></li>
+		<li><a class="nav-link" href="linha-do-tempo.html">Linha do Tempo</a></li>
+		<li><a class="nav-link" href="professor.html">Área do Professor</a></li>
+		<li><a class="nav-link" href="aluno.html">Portal do Aluno</a></li>
+		<li><a class="nav-link" href="contato.html">Contato</a></li>
+	</ul>
+</div>
+
+<main id="content">
+
+	<section class="contact-hero reveal">
+		<div class="container">
+			<div class="tag-pill" style="display:inline-block;margin-bottom:16px;">📬 Fale Conosco</div>
+			<h1>Contato</h1>
+			<p style="font-size:1.1rem;opacity:0.85;max-width:520px;margin:0 auto;">Dúvidas, sugestões, parcerias científicas ou contribuições ao acervo — estamos aqui para ouvir.</p>
+		</div>
+	</section>
+
+	<section class="py-10 reveal">
+		<div class="container">
+			<div class="contact-layout">
+
+				<!-- INFORMAÇÕES -->
+				<div class="contact-info">
+					<div class="contact-card">
+						<div class="contact-card-icon">📧</div>
+						<div>
+							<h3>E-mail</h3>
+							<a href="mailto:contato@silenciosdasaude.com.br">contato@silenciosdasaude.com.br</a>
+						</div>
+					</div>
+					<div class="contact-card">
+						<div class="contact-card-icon">🏫</div>
+						<div>
+							<h3>Parcerias Educacionais</h3>
+							<a href="mailto:parcerias@silenciosdasaude.com.br">parcerias@silenciosdasaude.com.br</a>
+						</div>
+					</div>
+					<div class="contact-card">
+						<div class="contact-card-icon">🔬</div>
+						<div>
+							<h3>Colaborações Científicas</h3>
+							<a href="mailto:ciencia@silenciosdasaude.com.br">ciencia@silenciosdasaude.com.br</a>
+						</div>
+					</div>
+					<div class="contact-card">
+						<div class="contact-card-icon">⏱️</div>
+						<div>
+							<h3>Tempo de Resposta</h3>
+							<p>Respondemos em até 48h úteis</p>
+						</div>
+					</div>
+
+					<div class="faq-redirect">
+						<p style="font-size:0.95rem;margin-bottom:12px;color:var(--text-dark);font-weight:700;">Talvez sua dúvida já esteja respondida!</p>
+						<p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">Consulte o FAQ antes de enviar uma mensagem.</p>
+						<a href="faq.html" class="btn btn-outline" style="font-size:0.9rem;padding:8px 20px;">Ver FAQ →</a>
+					</div>
+				</div>
+
+				<!-- FORMULÁRIO -->
+				<div class="contact-form-card">
+					<h2 class="form-title reveal-left">Envie sua mensagem</h2>
+					<p class="form-subtitle">Preencha o formulário e nossa equipe responderá em breve.</p>
+
+					<form id="contact-form" novalidate>
+						<div class="form-row">
+							<div class="form-group">
+								<label for="contact-name">Nome completo *</label>
+								<input type="text" id="contact-name" name="name" placeholder="Seu nome" required autocomplete="name">
+							</div>
+							<div class="form-group">
+								<label for="contact-email">E-mail *</label>
+								<input type="email" id="contact-email" name="email" placeholder="seu@email.com" required autocomplete="email">
+							</div>
+						</div>
+
+						<div class="form-group">
+							<label for="contact-subject">Assunto *</label>
+							<select id="contact-subject" name="subject" required>
+								<option value="">Selecione o assunto...</option>
+								<option value="duvida">Dúvida sobre saúde</option>
+								<option value="sugestao">Sugestão de conteúdo</option>
+								<option value="parceria-escola">Parceria com escola</option>
+								<option value="parceria-saude">Parceria com instituição de saúde</option>
+								<option value="contribuicao-cientifica">Contribuição científica</option>
+								<option value="imprensa">Imprensa</option>
+								<option value="bug">Reportar problema técnico</option>
+								<option value="outro">Outro</option>
+							</select>
+						</div>
+
+						<div class="form-group">
+							<label for="contact-perfil">Quem é você?</label>
+							<select id="contact-perfil" name="perfil">
+								<option value="">Selecione seu perfil...</option>
+								<option value="adolescente">Adolescente (10-17 anos)</option>
+								<option value="jovem">Jovem (18-24 anos)</option>
+								<option value="professor">Professor(a)</option>
+								<option value="profissional-saude">Profissional de saúde</option>
+								<option value="pesquisador">Pesquisador(a)</option>
+								<option value="responsavel">Responsável / Pai ou Mãe</option>
+								<option value="outro">Outro</option>
+							</select>
+						</div>
+
+						<div class="form-group">
+							<label for="contact-message">Mensagem *</label>
+							<textarea id="contact-message" name="message" placeholder="Escreva sua mensagem aqui..." required maxlength="1000"></textarea>
+							<p class="char-count"><span id="char-count">0</span>/1000 caracteres</p>
+						</div>
+
+						<div class="form-check">
+							<input type="checkbox" id="contact-lgpd" name="lgpd" required>
+							<label for="contact-lgpd">Concordo com o tratamento dos meus dados pessoais conforme a <a href="#">Política de Privacidade</a> e a Lei Geral de Proteção de Dados (LGPD) para fins de resposta a esta mensagem.</label>
+						</div>
+
+						<button type="submit" class="submit-btn" id="contact-submit">
+							Enviar Mensagem →
+						</button>
+					</form>
+
+					<div class="form-success" id="form-success">
+						<div class="success-icon">💌</div>
+						<h3>Mensagem enviada!</h3>
+						<p>Obrigada por entrar em contato. Nossa equipe responderá em até 48h úteis.</p>
+						<button class="btn btn-outline" onclick="resetForm()" style="margin-top:16px;">Enviar outra mensagem</button>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</section>
+
+</main>
+
+<footer id="colophon" class="site-footer glassmorphism py-10">
+	<div class="container footer-container-inner">
+		<div class="footer-main-row">
+			<div class="footer-col-about">
+				<h2 class="logo-text footer-title-lg">Viva Bem, Menina!</h2>
+				<p class="text-muted footer-desc-text">
+					Uma plataforma educativa focada em quebrar tabus e fornecer conhecimento científico real sobre saúde feminina para adolescentes.
+				</p>
+			</div>
+
+			<div class="footer-col-nav">
+				<h3 class="footer-section-title">Links Rápidos</h3>
+				<ul class="footer-nav-list">
+					<li><a href="sobre.html">Sobre o Projeto</a></li>
+					<li><a href="saude-feminina.html">Saúde Feminina</a></li>
+					<li><a href="mitos-e-verdades.html">Mitos e Verdades</a></li>
+					<li><a href="quiz.html">Quiz Educativo</a></li>
+				</ul>
+			</div>
+
+			<div class="footer-col-nav">
+				<h3 class="footer-section-title">Área Especial</h3>
+				<ul class="footer-nav-list">
+					<li><a href="contato.html">Fale Conosco</a></li>
+					<li><a href="professor.html">Área do Professor</a></li>
+					<li><a href="aluno.html">Portal do Aluno</a></li>
+					<li><a href="linha-do-tempo.html">Linha do Tempo</a></li>
+				</ul>
+			</div>
+
+			<div class="footer-col-social">
+				<h3 class="footer-section-title">Siga-nos</h3>
+				<div class="footer-social-icons">
+					<a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Instagram">
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+					</a>
+					<a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="TikTok">
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+					</a>
+					<a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="YouTube">
+						<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<hr class="footer-hr">
+
+		<div class="footer-legal-bar">
+			<p>&copy; 2026 Viva Bem, Menina! Todos os direitos reservados.</p>
+			<p>Desenvolvido de acordo com as normas científicas e éticas de saúde.</p>
+		</div>
+	</div>
+</footer>
+
+<div id="cookie-banner" class="cookie-banner glassmorphism card">
+	<div class="cookie-banner-info">
+		<h4 class="cookie-banner-heading">Valorizamos sua Privacidade 🍪</h4>
+		<p class="cookie-banner-text">
+			Utilizamos cookies essenciais e tecnologias semelhantes para garantir o funcionamento correto e de alto desempenho do portal "Viva Bem, Menina!", de acordo com a LGPD.
+		</p>
+	</div>
+	<div class="cookie-banner-btn-group">
+		<button id="cookie-accept" class="btn btn-primary cookie-btn-compact">Aceitar Todos</button>
+	</div>
+</div>
+
+		<div class="luna-input-area">
+			<input type="text" id="luna-input" placeholder="Digite sua pergunta aqui..." aria-label="Mensagem para a Luna" autocomplete="off">
+			<button id="luna-send" aria-label="Enviar mensagem">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<line x1="22" y1="2" x2="11" y2="13"></line>
+					<polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+				</svg>
+			</button>
+		</div>
+	</div>
+</div>
+
+
+<script src="js/theme.js"></script>
+<script src="js/luna.js"></script>
+<script>
+// Char counter
+const msgArea = document.getElementById('contact-message');
+const charCount = document.getElementById('char-count');
+if (msgArea) {
+	msgArea.addEventListener('input', () => {
+		charCount.textContent = msgArea.value.length;
+	});
+}
+
+// Form submit simulation (GitHub Pages has no backend)
+const form = document.getElementById('contact-form');
+if (form) {
+	form.addEventListener('submit', function(e) {
+		e.preventDefault();
+		if (!form.checkValidity()) {
+			form.reportValidity();
+			return;
+		}
+		const btn = document.getElementById('contact-submit');
+		btn.textContent = 'Enviando...';
+		btn.disabled = true;
+		// Simulate network delay
+		setTimeout(() => {
+			form.style.display = 'none';
+			document.getElementById('form-success').style.display = 'block';
+		}, 1200);
+	});
+}
+
+function resetForm() {
+	form.reset();
+	charCount.textContent = '0';
+	form.style.display = 'block';
+	document.getElementById('form-success').style.display = 'none';
+	document.getElementById('contact-submit').textContent = 'Enviar Mensagem →';
+	document.getElementById('contact-submit').disabled = false;
+}
+</script>
+</body>
+</html>

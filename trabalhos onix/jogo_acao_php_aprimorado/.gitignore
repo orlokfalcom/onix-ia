@@ -1,0 +1,7 @@
+# Gerado automaticamente pela ONIX
+.DS_Store
+Thumbs.db
+*.log
+.env
+vendor/
+composer.lock
