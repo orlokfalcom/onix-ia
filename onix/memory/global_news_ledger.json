@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "timestamp": "2026-11-30T13:36:35.285881+00:00",
+  "sources_configured": 13,
+  "sources_active": 12,
+  "active_source_names": [
+    "BBC World",
+    "BBC Technology",
+    "BBC Science",
+    "Google News BR",
+    "Google News World",
+    "Agência Brasil",
+    "Al Jazeera",
+    "Deutsche Welle",
+    "NPR News",
+    "Hacker News",
+    "Wikipedia Featured",
+    "arXiv + OpenAlex"
+  ],
+  "fetched_now": 67,
+  "inserted_new": 57,
+  "total_stored": 158,
+  "latency_ms": 11162.2
+}

@@ -1,0 +1,44 @@
+{
+  "updated_at": "2026-12-03T13:36:55.366580+00:00",
+  "sources": [
+    {
+      "id": "crossref_ai",
+      "name": "CrossRef Open Science",
+      "domain": "ciencia",
+      "url": "https://api.crossref.org/works?query=artificial+intelligence+neuroscience&rows=4",
+      "kind": "crossref",
+      "enabled": true,
+      "last_ok_at": "2026-12-03T13:36:54.042952+00:00",
+      "last_status": "connected"
+    },
+    {
+      "id": "worldbank_gdp",
+      "name": "World Bank Global Indicators",
+      "domain": "economia",
+      "url": "https://api.worldbank.org/v2/country/WLD/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=4",
+      "kind": "worldbank",
+      "enabled": true,
+      "last_ok_at": "2026-12-03T13:36:54.312406+00:00",
+      "last_status": "connected"
+    },
+    {
+      "id": "hn_algolia_tech",
+      "name": "HackerNews Algolia Engineering",
+      "domain": "computacao",
+      "url": "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=5",
+      "kind": "hn_algolia",
+      "enabled": true,
+      "last_ok_at": "2026-12-03T13:36:55.262044+00:00",
+      "last_status": "connected"
+    },
+    {
+      "id": "pubmed_neuro",
+      "name": "PubMed NCBI Neuroscience",
+      "domain": "medicina_saude",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=neuroplasticity&retmax=5&retmode=json",
+      "kind": "pubmed",
+      "enabled": true,
+      "last_status": "offline_or_err:URLError"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "updated_at": "2026-12-03T13:41:52.164906+00:00",
+  "online_sources": [
+    "HuggingFace"
+  ],
+  "discoveries_count": 8,
+  "absorbed_traits": [
+    "Percepção Multimodal Integrada (Texto + Voz + Visão/OCR)",
+    "Raciocínio Passo-a-Passo Verificável & Test-Time Compute",
+    "Eficiência Computacional (MoE, Quantização e Inferência Rápida)"
+  ],
+  "boosted_blocks": [
+    "B01",
+    "B04",
+    "B06",
+    "B08",
+    "B10",
+    "B11",
+    "B12"
+  ],
+  "trait_counts": {
+    "multimodal_voice": 1,
+    "reasoning_cot": 1,
+    "moe_efficiency": 2
+  },
+  "sample_discoveries": [
+    {
+      "source": "HuggingFace",
+      "name": "Amazon-FMR/Ergo",
+      "summary": "pipeline=text-generation | tags=transformers, safetensors, ergo, text-generation, conversational",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo"
+    },
+    {
+      "source": "HuggingFace",
+      "name": "baidu/Unlimited-SVG",
+      "summary": "pipeline=image-text-to-text | tags=transformers, safetensors, deepseek_vl_v2, feature-extraction, baidu",
+      "url": "https://huggingface.co/baidu/Unlimited-SVG"
+    },
+    {
+      "source": "HuggingFace",
+      "name": "thinkingmachines/Inkling-2-Mini",
+      "summary": "pipeline=image-text-to-text | tags=transformers, safetensors, inkling2_loop, image-text-to-text, conversational",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+    },
+    {
+      "source": "HuggingFace",
+      "name": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+      "summary": "pipeline=text-generation | tags=llama.cpp, gguf, ternary, 2-bit, llama-cpp",
+      "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
+    },
+    {
+      "source": "HuggingFace",
+      "name": "kandinskylab/Kandinsky-ImageSR-2.0",
+      "summary": "pipeline=image-to-image | tags=diffusers, safetensors, super-resolution, image-super-resolution, kandinsky",
+      "url": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0"
+    },
+    {
+      "source": "HuggingFace",
+      "name": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "summary": "pipeline=text-generation | tags=gguf, gsq, rco, quantization, mixed-precision",
+      "url": "https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF"
+    },
+    {
+      "source": "HuggingFace",
+      "name": "Lightricks/LTX-2.5",
+      "summary": "pipeline=image-to-video | tags=diffusion-single-file, image-to-video, text-to-video, video-to-video, image-text-to-video",
+      "url": "https://huggingface.co/Lightricks/LTX-2.5"
+    },
+    {
+      "source": "HuggingFace",
+      "name": "SulphurAI/Sulphur-3",
+      "summary": "pipeline=general | tags=minimax-h3, base_model:MiniMaxAI/MiniMax-H3, base_model:finetune:MiniMaxAI/MiniMax-H3, license:other, region:us",
+      "url": "https://huggingface.co/SulphurAI/Sulphur-3"
+    }
+  ],
+  "neural_coherence_after": 0.9391
+}

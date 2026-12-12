@@ -1,0 +1,4526 @@
+{
+  "generated_at": "2026-12-11T10:57:53",
+  "count": 96,
+  "mtime_signature": {
+    "ai_cross_evolution.py": 1795988188591220900,
+    "ai_mastery_engine.py": 1795988188593222200,
+    "ai_radar.py": 1795988188594221900,
+    "ai_reliability_guard.py": 1795988188596221000,
+    "auth_rbac.py": 1796997653359873300,
+    "auto_data_connector.py": 1796301902583194000,
+    "auto_heal_evolve_engine.py": 1796305211707275100,
+    "auto_treino_2026_revisar.py": 1795988272993782100,
+    "autonomous_engine.py": 1796997832648560900,
+    "bncc_math_analyzer.py": 1795988188601220000,
+    "chat_history.py": 1796999621051514800,
+    "cloud_cell_bridge.py": 1795988188604220500,
+    "code_quality_audit.py": 1795988273007518400,
+    "cognitive_growth_pillars.py": 1795988188607221400,
+    "cognitive_router.py": 1795988188609221300,
+    "continuous_evolver.py": 1796302744711017000,
+    "creator_studio.py": 1795988188612220200,
+    "cyber_shield.py": 1795988188613220100,
+    "d0_semantic_engine.py": 1795988188615220800,
+    "d10_episodic_memory_hippocampus_engine.py": 1796048615640706300,
+    "d11_motor_coordination_cerebellum_engine.py": 1796048067428952600,
+    "d12_attention_salience_thalamus_engine.py": 1796048069878354500,
+    "d13_motivation_reward_dopamine_engine.py": 1796048072334662900,
+    "d14_interoception_homeostasis_insula_engine.py": 1796048075088363700,
+    "d15_imagination_dmn_dream_engine.py": 1796048084727749200,
+    "d1_logic_causal_engine.py": 1795988188616219600,
+    "d2_temporal_context_engine.py": 1795988188618220000,
+    "d3_executive_ethics_engine.py": 1795988188619220000,
+    "d4_world_model_engine.py": 1795988188620220200,
+    "d5_metacognition_creative_engine.py": 1795988188621219200,
+    "d6_emotional_empathy_social_engine.py": 1796048410635571000,
+    "d7_sensory_voice_multimodal_engine.py": 1796048418923454500,
+    "d8_cyber_immunity_zerotrust_engine.py": 1796048423405501700,
+    "d9_autonomous_evolution_10d_engine.py": 1796303126056017500,
+    "data_profiler.py": 1795988273066074000,
+    "data_science_engine.py": 1795988188626219900,
+    "decadimensional_trainer.py": 1796212264406294200,
+    "deep_researcher.py": 1795988188628218000,
+    "deep_training_orchestrator.py": 1796045988916294300,
+    "desktop_system_bridge.py": 1795988188631218500,
+    "desktop_window.py": 1796999813188145800,
+    "dev_engineering_skills.py": 1795988188635219200,
+    "devsecops_auditor.py": 1795988188636218200,
+    "disk_trainer.py": 1796997832160597900,
+    "doc_synthesizer.py": 1795988273099198600,
+    "fast_learning_accelerator.py": 1796302711812730400,
+    "formal_logic_engine.py": 1795988188641218100,
+    "global_news_knowledge_absorber.py": 1795988188643219200,
+    "hackerai_security_copilot.py": 1796046025178731500,
+    "hardware_profile.py": 1795988188645218700,
+    "healthcheck.py": 1795988273109672100,
+    "human_interaction_skills.py": 1795988188648219300,
+    "human_precision_calibrator.py": 1796999575217617900,
+    "hyper_6d_synthesizer.py": 1796212285117285300,
+    "interlaced_neural_core.py": 1796303295655046200,
+    "jarvis_core.py": 1795988188654219400,
+    "knowledge_graph.py": 1795988188655217900,
+    "llm_config.py": 1796997652942692000,
+    "log_analyzer.py": 1795988188657217000,
+    "mesh_cluster.py": 1795988188659218100,
+    "model_forge.py": 1795988188661217700,
+    "model_router.py": 1795988188662218200,
+    "moe_block_router.py": 1795988188664215200,
+    "moe_cortex_router.py": 1796212217528935500,
+    "moe_neural_router.py": 1796212236778200500,
+    "multi_agent_orchestrator.py": 1795988188669218300,
+    "multi_encyclopedia_trainer.py": 1796045450237024300,
+    "neural_map_visualizer.py": 1796212176737360800,
+    "neural_param_bank.py": 1796302121497558000,
+    "neural_pipeline.py": 1796999140401992000,
+    "neuroplasticity_hub.py": 1796215697395323700,
+    "offline_brain.py": 1796997901873903900,
+    "onix_hub.py": 1795988188679215800,
+    "online_ai_bridge.py": 1795988188681216400,
+    "platform_compat.py": 1795988188682216300,
+    "poe_multi_bot_orchestrator.py": 1796045500753145100,
+    "project_enhancer.py": 1795988188683215500,
+    "prompt_optimizer.py": 1795988188685216100,
+    "quantum_entanglement_engine.py": 1796048240053632400,
+    "reasoning_engine.py": 1795988188687219900,
+    "safety_guard.py": 1795988188689215300,
+    "semantic_memory.py": 1795988188692216300,
+    "skill_registry.py": 1795988188694215400,
+    "skill_sync_mesh.py": 1795988188696213800,
+    "spec_pdf_generator.py": 1796390627425850200,
+    "standalone_voice.py": 1795988188698213900,
+    "tesseract_4d_simulator.py": 1796212246024135500,
+    "tesseract_scenario_simulator.py": 1795988188701214800,
+    "threat_intel_defense.py": 1795988188703215200,
+    "token_manager.py": 1795988188705217300,
+    "voice_biometrics.py": 1795988188706216400,
+    "web_deep_researcher.py": 1795988188708212900,
+    "web_ui.py": 1796999812665227800,
+    "wikipedia_learner.py": 1795988188714213700,
+    "windows_ai_bridge.py": 1795988188715213500,
+    "world_model_cognition.py": 1795988188717213200
+  },
+  "skills": [
+    {
+      "name": "ai_cross_evolution",
+      "path": "skills/ai_cross_evolution.py",
+      "summary": "ONIX Skill — Interligação Online com Outras IAs para Auto-Evolução (ai_cross_evolution.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "coletar_huggingface_trending",
+          "params": [
+            "limite",
+            "timeout_s"
+          ],
+          "description": "Coleta modelos de IA em alta no Hugging Face Hub (API pública sem chave)."
+        },
+        {
+          "name": "coletar_github_ai_agents",
+          "params": [
+            "limite",
+            "timeout_s"
+          ],
+          "description": "Coleta projetos líderes open-source de IA e agentes no GitHub (API pública)."
+        },
+        {
+          "name": "coletar_arxiv_ia_recente",
+          "params": [
+            "limite",
+            "timeout_s"
+          ],
+          "description": "Coleta artigos recentes de cs.AI e cs.LG no arXiv (API aberta)."
+        },
+        {
+          "name": "extrair_caracteristicas_para_onix",
+          "params": [
+            "descobertas"
+          ],
+          "description": "Mapeia descobertas de outras IAs para traços evolutivos absorvidos pela ONIX."
+        },
+        {
+          "name": "evoluir_com_outras_ias",
+          "params": [
+            "timeout_s",
+            "ledger_path"
+          ],
+          "description": "Executa ciclo completo de interligação online com outras IAs:"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida extração e mapeamento de características de outras IAs offline."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "ai_mastery_engine",
+      "path": "skills/ai_mastery_engine.py",
+      "summary": "ONIX Skill — Motor de Domínio de IA, Feedback Humano & Curadoria de Dados (ai_mastery_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "inicializar_feedback_db",
+          "params": [
+            "db_path"
+          ],
+          "description": ""
+        },
+        {
+          "name": "registrar_feedback_humano",
+          "params": [
+            "topico",
+            "correcao",
+            "db_path"
+          ],
+          "description": "Salva uma correção ou ensinamento direto do usuário para adaptação permanente."
+        },
+        {
+          "name": "consultar_feedback_humano",
+          "params": [
+            "pergunta",
+            "db_path"
+          ],
+          "description": "Busca se existe uma correção/ensinamento humano diretamente aplicável à pergunta."
+        },
+        {
+          "name": "curar_qualidade_dados",
+          "params": [
+            "memory_dir"
+          ],
+          "description": "Audita e limpa os datasets JSONL de treinamento da ONIX:"
+        },
+        {
+          "name": "registrar_pilares_ia",
+          "params": [],
+          "description": "Grava os 6 fundamentos de domínio de IA na enciclopédia local e na memória semântica."
+        },
+        {
+          "name": "auditar_dominio_ia",
+          "params": [],
+          "description": "Audita o nível real de cobertura da ONIX nos 6 pilares de domínio de IA."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "ai_radar",
+      "path": "skills/ai_radar.py",
+      "summary": "ONIX Skill — Radar Global de IAs & GitHub Ecosystem Fetcher (ai_radar.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "buscar_repo_github",
+          "params": [
+            "repo",
+            "timeout_s"
+          ],
+          "description": "Consulta metadados públicos de um repositório na API do GitHub."
+        },
+        {
+          "name": "sincronizar_ecossistema",
+          "params": [
+            "online",
+            "catalog_path",
+            "knowledge_path"
+          ],
+          "description": "Baixa metadados do GitHub e gera catálogo JSON + base Markdown para a ONIX."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida geração offline do catálogo e base Markdown em diretório temporário."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "ai_reliability_guard",
+      "path": "skills/ai_reliability_guard.py",
+      "summary": "ONIX Skill — Supressor de Erros Clássicos de IAs (ai_reliability_guard.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "remover_repeticao_degenerativa",
+          "params": [
+            "texto"
+          ],
+          "description": "Suprime loops repetitivos gerados por LLMs preservando o conteúdo útil."
+        },
+        {
+          "name": "aplicar_dlp_saida",
+          "params": [
+            "texto"
+          ],
+          "description": "Mascara chaves de API, tokens e chaves privadas acidentais na resposta."
+        },
+        {
+          "name": "calcular_confianca_grounding",
+          "params": [
+            "resposta",
+            "evidencias"
+          ],
+          "description": "Estima aderência da resposta às evidências locais (combate alucinação)."
+        },
+        {
+          "name": "filtrar_e_calibrar_resposta",
+          "params": [
+            "resposta",
+            "evidencias"
+          ],
+          "description": "Aplica todas as barreiras anti-erro da ONIX antes de entregar a resposta."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida supressão de loops, redação DLP de segredos e calibração de confiança."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "auth_rbac",
+      "path": "skills/auth_rbac.py",
+      "summary": "ONIX Skill — Autenticação, Papéis (RBAC) e Limitações de Usuários (auth_rbac.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida criação de usuários, cadastro exclusivo por e-mail, login PBKDF2, RBAC e cota diária."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-11T11:00:53"
+    },
+    {
+      "name": "auto_data_connector",
+      "path": "skills/auto_data_connector.py",
+      "summary": "ONIX Skill — Conector Contínuo & Automático de Fontes de Dados (auto_data_connector.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "validar_url_segura",
+          "params": [
+            "url"
+          ],
+          "description": "Valida HTTPS estrito e bloqueia IPs privados/loopback/link-local (anti-SSRF)."
+        },
+        {
+          "name": "carregar_catalogo_fontes",
+          "params": [
+            "sources_path"
+          ],
+          "description": "Carrega fontes nativas + fontes descobertas/registradas."
+        },
+        {
+          "name": "registrar_nova_fonte",
+          "params": [
+            "source_id",
+            "name",
+            "url",
+            "domain",
+            "kind",
+            "sources_path"
+          ],
+          "description": "Registra uma nova fonte de dados HTTPS validada para ingestão contínua."
+        },
+        {
+          "name": "sincronizar_fontes_continuamente",
+          "params": [
+            "max_sources",
+            "timeout_s",
+            "sources_path",
+            "db_path"
+          ],
+          "description": "Conecta continuamente às fontes de dados habilitadas, ingere novos registros"
+        },
+        {
+          "name": "responder_fontes_dados_se_aplicavel",
+          "params": [
+            "prompt"
+          ],
+          "description": "Hook para `neural_pipeline.py`: sincroniza ou lista conexões contínuas de dados."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida bloqueio anti-SSRF, registro de nova fonte, normalização JSON e persistência FTS5."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-03T09:45:02"
+    },
+    {
+      "name": "auto_heal_evolve_engine",
+      "path": "skills/auto_heal_evolve_engine.py",
+      "summary": "ONIX Skill — Motor de Auto-Treinamento, Auto-Aprimoramento & Auto-Correção de Bugs",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "diagnosticar_e_corrigir_bugs",
+          "params": [
+            "skills_dir",
+            "memory_dir",
+            "corrigir_automaticamente"
+          ],
+          "description": "Inspeciona código Python (AST + compilação) e arquivos de estado JSON,"
+        },
+        {
+          "name": "executar_auto_treinamento",
+          "params": [
+            "modo_rapido",
+            "state_path"
+          ],
+          "description": "Executa auto-treinamento adaptativo focado nas dimensões de menor eficiência"
+        },
+        {
+          "name": "ciclo_auto_aprimoramento_completo",
+          "params": [
+            "modo_rapido",
+            "persistir",
+            "report_path"
+          ],
+          "description": "Orquestra o ciclo fechado de Auto-Correção de Bugs + Auto-Treinamento + Auto-Aprimoramento."
+        },
+        {
+          "name": "responder_auto_aprimoramento_se_aplicavel",
+          "params": [
+            "prompt"
+          ],
+          "description": "Hook para `neural_pipeline.py`: executa auto-correção e auto-treino sob demanda."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida diagnóstico AST, reparo automático de JSON corrompido e auto-treino isolado."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-03T10:40:11"
+    },
+    {
+      "name": "auto_treino_2026_revisar",
+      "path": "skills/auto_treino_2026_revisar.py",
+      "summary": "ONIX Skill — auto_treino_2026_revisar.py (gerada no modo autônomo standalone)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "executar",
+          "params": [
+            "entrada"
+          ],
+          "description": "Executa a skill de forma determinística e retorna resultado estruturado."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida a execução básica da skill."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:37:52"
+    },
+    {
+      "name": "autonomous_engine",
+      "path": "skills/autonomous_engine.py",
+      "summary": "ONIX Skill — Motor Autônomo Independente (autonomous_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "garantir_ollama_ativo",
+          "params": [
+            "base_url",
+            "espera_s"
+          ],
+          "description": "Acorda o serviço `ollama serve` automaticamente em segundo plano se o"
+        },
+        {
+          "name": "detectar_backend",
+          "params": [
+            "preferencia",
+            "jarvis_bin",
+            "ollama_url",
+            "auto_iniciar_ollama"
+          ],
+          "description": "Detecta o melhor backend disponível no ambiente atual."
+        },
+        {
+          "name": "inferir_nome_skill",
+          "params": [
+            "tarefa"
+          ],
+          "description": "Infere um nome de arquivo snake_case seguro para `./skills/<nome>.py`."
+        },
+        {
+          "name": "extrair_codigo_python",
+          "params": [
+            "resposta"
+          ],
+          "description": "Extrai o maior bloco de código Python da resposta do modelo."
+        },
+        {
+          "name": "executar_e_testar_skill",
+          "params": [
+            "caminho",
+            "timeout_s"
+          ],
+          "description": "Executa a skill e chama `self_test()` em subprocesso isolado."
+        },
+        {
+          "name": "executar_loop_llm_nativo",
+          "params": [
+            "backend",
+            "info_backend",
+            "modelo",
+            "tarefa",
+            "prompt_enriquecido",
+            "skills_dir",
+            "max_tentativas",
+            "timeout_s"
+          ],
+          "description": "Agente autônomo nativo da ONIX (sem OpenJarvis):"
+        },
+        {
+          "name": "executar_modo_standalone",
+          "params": [
+            "tarefa",
+            "skills_dir"
+          ],
+          "description": "Executa a tarefa de forma 100% autônoma offline, sem depender de"
+        },
+        {
+          "name": "executar_tarefa_autonoma",
+          "params": [
+            "tarefa",
+            "prompt_enriquecido",
+            "config_path",
+            "modelo",
+            "backend_preferido",
+            "jarvis_bin",
+            "timeout_s",
+            "skills_dir"
+          ],
+          "description": "Executa uma tarefa escolhendo automaticamente o melhor motor disponível:"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida inferência de nome, detecção de backend e execução standalone."
+        }
+      ],
+      "updated_at": "2026-12-11T11:03:52"
+    },
+    {
+      "name": "bncc_math_analyzer",
+      "path": "skills/bncc_math_analyzer.py",
+      "summary": "ONIX Skill — Analisador Universal de Todos os Ramos da Matemática e Matérias da BNCC (bncc_math_analyzer.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "fatorar_primos",
+          "params": [
+            "n"
+          ],
+          "description": "Decompõe um inteiro >= 2 em fatores primos."
+        },
+        {
+          "name": "resolver_bhaskara",
+          "params": [
+            "a",
+            "b",
+            "c"
+          ],
+          "description": "Resolve equação do 2º grau ax² + bx + c = 0 (raízes reais ou complexas)."
+        },
+        {
+          "name": "calcular_juros_compostos",
+          "params": [
+            "capital",
+            "taxa_pct",
+            "periodos"
+          ],
+          "description": "Calcula montante e juros compostos M = C * (1 + i)^t."
+        },
+        {
+          "name": "calcular_estatistica",
+          "params": [
+            "valores"
+          ],
+          "description": "Calcula média, mediana, variância e desvio padrão populacional/amostral."
+        },
+        {
+          "name": "determinante_matriz",
+          "params": [
+            "m"
+          ],
+          "description": "Calcula determinante exato de matrizes 2×2 ou 3×3."
+        },
+        {
+          "name": "integral_simpson",
+          "params": [
+            "fn",
+            "a",
+            "b",
+            "n"
+          ],
+          "description": "Calcula integral definida ∫_a^b f(x) dx via Regra de Simpson composta."
+        },
+        {
+          "name": "derivada_polinomio",
+          "params": [
+            "coefs"
+          ],
+          "description": "Deriva polinômio representado por coeficientes [a_n, ..., a_1, a_0]."
+        },
+        {
+          "name": "classificar_materia_bncc",
+          "params": [
+            "texto"
+          ],
+          "description": "Classifica qualquer pergunta escolar/acadêmica na área e matéria exata da BNCC."
+        },
+        {
+          "name": "tentar_resolver_matematica_avancada",
+          "params": [
+            "texto"
+          ],
+          "description": "Hook determinístico para a Camada 0.5 do `neural_pipeline.py`:"
+        },
+        {
+          "name": "registrar_bncc_e_matematica_memoria",
+          "params": [],
+          "description": "Grava todas as áreas da BNCC e os 10 ramos da Matemática na base enciclopédica local."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida todos os 10 ramos da matemática e a classificação completa da BNCC."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "chat_history",
+      "path": "skills/chat_history.py",
+      "summary": "ONIX Skill — Histórico Persistente de Conversas por Usuário (chat_history.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida gravação, listagem, busca e exportação Markdown de histórico por usuário."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-11T11:33:41"
+    },
+    {
+      "name": "cloud_cell_bridge",
+      "path": "skills/cloud_cell_bridge.py",
+      "summary": "ONIX Skill — Ponte de Células em Emuladores de Terminal & Sandboxes Web (cloud_cell_bridge.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "listar_plataformas_terminal",
+          "params": [
+            "hub_url",
+            "mesh_token"
+          ],
+          "description": "Retorna catálogo de emuladores de terminal com comando bootstrap pronto para cada ambiente."
+        },
+        {
+          "name": "gerar_script_worker_terminal",
+          "params": [
+            "hub_url",
+            "mesh_token"
+          ],
+          "description": "Gera micro-worker Python stdlib para rodar em qualquer emulador de terminal e acoplar à malha ONIX."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida catálogo de emuladores de terminal e geração do micro-worker P2P."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "code_quality_audit",
+      "path": "skills/code_quality_audit.py",
+      "summary": "ONIX Skill — Auditor de Qualidade de Código Python (code_quality_audit.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "complexidade_funcao",
+          "params": [
+            "node"
+          ],
+          "description": "Estima complexidade ciclomática contando desvios de fluxo na AST."
+        },
+        {
+          "name": "auditar_arquivo",
+          "params": [
+            "caminho"
+          ],
+          "description": "Gera métricas de qualidade para um arquivo Python."
+        },
+        {
+          "name": "auditar_pasta",
+          "params": [
+            "diretorio"
+          ],
+          "description": "Audita todos os arquivos `.py` em um diretório."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:37:53"
+    },
+    {
+      "name": "cognitive_growth_pillars",
+      "path": "skills/cognitive_growth_pillars.py",
+      "summary": "ONIX Skill — 8 Pilares de Desenvolvimento Cognitivo & Inteligência (cognitive_growth_pillars.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "obter_pilares_inteligencia",
+          "params": [],
+          "description": "Retorna os 8 pilares estruturados de desenvolvimento cognitivo."
+        },
+        {
+          "name": "gerar_plano_treino_mental",
+          "params": [
+            "foco"
+          ],
+          "description": "Gera um roteiro prático semanal combinando todos os 8 pilares de inteligência."
+        },
+        {
+          "name": "registrar_conhecimento_pilares",
+          "params": [
+            "aprender_wikipedia"
+          ],
+          "description": "Grava permanentemente os 8 pilares na base enciclopédica local (`wikipedia_knowledge.db`),"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "cognitive_router",
+      "path": "skills/cognitive_router.py",
+      "summary": "ONIX Skill — Roteador Cognitivo Multi-Domínio (cognitive_router.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "classificar_dominio_cognitivo",
+          "params": [
+            "texto"
+          ],
+          "description": "Classifica o domínio principal e a estratégia neural ideal em < 1 ms."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "continuous_evolver",
+      "path": "skills/continuous_evolver.py",
+      "summary": "ONIX Skill — Motor de Evolução Contínua em Segundo Plano (continuous_evolver.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida execução de ciclo contínuo e gravação do feed em diretório temporário."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-03T09:59:04"
+    },
+    {
+      "name": "creator_studio",
+      "path": "skills/creator_studio.py",
+      "summary": "ONIX Skill — Estúdio Criador Universal: Imagens, Documentos e Softwares Completos",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "criar_imagem_png",
+          "params": [
+            "destino",
+            "largura",
+            "altura",
+            "tema"
+          ],
+          "description": "Gera uma imagem `.png` binária real (RGB 24-bit) sem Pillow/matplotlib."
+        },
+        {
+          "name": "criar_imagem_svg",
+          "params": [
+            "destino",
+            "titulo",
+            "subtitulo"
+          ],
+          "description": "Gera uma imagem vetorial `.svg` moderna e escalável."
+        },
+        {
+          "name": "salvar_pdf",
+          "params": [
+            "destino",
+            "titulo",
+            "conteudo"
+          ],
+          "description": "Gera um arquivo `.pdf` 1.4 válido sem bibliotecas externas."
+        },
+        {
+          "name": "salvar_docx",
+          "params": [
+            "destino",
+            "titulo",
+            "conteudo"
+          ],
+          "description": "Gera um documento `.docx` OpenXML válido (Word / LibreOffice / Google Docs)."
+        },
+        {
+          "name": "salvar_documento",
+          "params": [
+            "destino",
+            "titulo",
+            "conteudo",
+            "formato"
+          ],
+          "description": "Salva conteúdo automaticamente na extensão correta (pdf, docx, html, md, json, csv, txt)."
+        },
+        {
+          "name": "criar_software_completo",
+          "params": [
+            "nome",
+            "tipo",
+            "pasta_base"
+          ],
+          "description": "Cria um projeto de software completo, executável e com testes automatizados."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida criação real de PNG, SVG, PDF, DOCX, CSV, HTML e software completo."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "cyber_shield",
+      "path": "skills/cyber_shield.py",
+      "summary": "ONIX Skill — Escudo Cibernético & Contramedidas Defensivas (cyber_shield.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "registrar_evento_seguranca",
+          "params": [
+            "tipo",
+            "detalhe",
+            "ip",
+            "severidade",
+            "log_path"
+          ],
+          "description": "Registra evento forense de contramedida em JSONL."
+        },
+        {
+          "name": "calcular_sha256",
+          "params": [
+            "caminho"
+          ],
+          "description": "Calcula hash SHA-256 de um arquivo."
+        },
+        {
+          "name": "selar_integridade",
+          "params": [
+            "base_dir",
+            "baseline_path",
+            "vault_dir"
+          ],
+          "description": "Cria baseline SHA-256 e cofre de recuperação para arquivos vitais da ONIX."
+        },
+        {
+          "name": "inspecionar_texto_ameacas",
+          "params": [
+            "texto",
+            "origem"
+          ],
+          "description": "Inspeciona texto ou código contra assinaturas maliciosas, OWASP Top 10, CVEs e prompt injection."
+        },
+        {
+          "name": "executar_defesa_ativa",
+          "params": [
+            "base_dir",
+            "baseline_path",
+            "vault_dir",
+            "quarantine_dir",
+            "auto_restaurar"
+          ],
+          "description": "Executa varredura completa de integridade (FIM) + detecção de ameaças em"
+        },
+        {
+          "name": "formatar_escudo_humano",
+          "params": [
+            "rep"
+          ],
+          "description": "Relatório do Escudo Cibernético em linguagem humana."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida selagem FIM, detecção de malware, quarentena, IP Jail e bloqueio VPN/Tor."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "d0_semantic_engine",
+      "path": "skills/d0_semantic_engine.py",
+      "summary": "ONIX Motor D0 — Semântica & Conceitual (d0_semantic_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d0_semantica",
+          "params": [
+            "texto",
+            "top_k"
+          ],
+          "description": "Executa análise semântica e conceitual completa na dimensão D0."
+        },
+        {
+          "name": "treinar_d0",
+          "params": [],
+          "description": "Calibra e reforça o motor D0 no Connectoma 256 camadas."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "d10_episodic_memory_hippocampus_engine",
+      "path": "skills/d10_episodic_memory_hippocampus_engine.py",
+      "summary": "ONIX Motor D10 — Memória Episódica, Autobiográfica & Consolidação (d10_episodic_memory_hippocampus_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d10_memoria_episodica",
+          "params": [
+            "texto"
+          ],
+          "description": "Recupera pistas episódicas e avalia consolidação hipocampal na dimensão D10."
+        },
+        {
+          "name": "treinar_d10",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-30T11:23:35"
+    },
+    {
+      "name": "d11_motor_coordination_cerebellum_engine",
+      "path": "skills/d11_motor_coordination_cerebellum_engine.py",
+      "summary": "ONIX Motor D11 — Motora, Coordenação & Ação Procedural (d11_motor_coordination_cerebellum_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d11_motora_procedural",
+          "params": [
+            "texto"
+          ],
+          "description": "Decompõe intenções motoras/procedurais em sequência coordenada na dimensão D11."
+        },
+        {
+          "name": "treinar_d11",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-30T11:14:27"
+    },
+    {
+      "name": "d12_attention_salience_thalamus_engine",
+      "path": "skills/d12_attention_salience_thalamus_engine.py",
+      "summary": "ONIX Motor D12 — Atenção Seletiva, Saliência & Vigília (d12_attention_salience_thalamus_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d12_atencao_saliencia",
+          "params": [
+            "texto"
+          ],
+          "description": "Extrai termos salientes e calibra o foco atencional talâmico na dimensão D12."
+        },
+        {
+          "name": "treinar_d12",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-30T11:14:29"
+    },
+    {
+      "name": "d13_motivation_reward_dopamine_engine",
+      "path": "skills/d13_motivation_reward_dopamine_engine.py",
+      "summary": "ONIX Motor D13 — Motivação, Recompensa & Curiosidade (d13_motivation_reward_dopamine_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d13_motivacao_recompensa",
+          "params": [
+            "texto"
+          ],
+          "description": "Avalia impulso motivacional, curiosidade e sinal dopaminérgico na dimensão D13."
+        },
+        {
+          "name": "treinar_d13",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-30T11:14:32"
+    },
+    {
+      "name": "d14_interoception_homeostasis_insula_engine",
+      "path": "skills/d14_interoception_homeostasis_insula_engine.py",
+      "summary": "ONIX Motor D14 — Interocepção, Homeostase & Autorregulação (d14_interoception_homeostasis_insula_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d14_interocepcao_homeostase",
+          "params": [
+            "texto"
+          ],
+          "description": "Monitora sinais vitais internos e equilíbrio homeostático na dimensão D14."
+        },
+        {
+          "name": "treinar_d14",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-30T11:14:35"
+    },
+    {
+      "name": "d15_imagination_dmn_dream_engine",
+      "path": "skills/d15_imagination_dmn_dream_engine.py",
+      "summary": "ONIX Motor D15 — Imaginação, Sonho & Simulação Contrafactual (d15_imagination_dmn_dream_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d15_imaginacao_dmn",
+          "params": [
+            "texto"
+          ],
+          "description": "Executa ensaio mental e simulação contrafactual (DMN) na dimensão D15."
+        },
+        {
+          "name": "treinar_d15",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-30T11:14:44"
+    },
+    {
+      "name": "d1_logic_causal_engine",
+      "path": "skills/d1_logic_causal_engine.py",
+      "summary": "ONIX Motor D1 — Lógica & Causal (d1_logic_causal_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d1_logica_causal",
+          "params": [
+            "texto"
+          ],
+          "description": "Executa análise lógica, matemática e causal na dimensão D1."
+        },
+        {
+          "name": "treinar_d1",
+          "params": [],
+          "description": "Calibra o motor D1 com SAT formal, Bhaskara e reforço no Connectoma 256 camadas."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "d2_temporal_context_engine",
+      "path": "skills/d2_temporal_context_engine.py",
+      "summary": "ONIX Motor D2 — Temporal & Contexto (d2_temporal_context_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d2_temporal",
+          "params": [
+            "texto"
+          ],
+          "description": "Executa análise temporal, histórica e contextual na dimensão D2."
+        },
+        {
+          "name": "treinar_d2",
+          "params": [],
+          "description": "Calibra e reforça o motor D2 no Connectoma 256 camadas."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "d3_executive_ethics_engine",
+      "path": "skills/d3_executive_ethics_engine.py",
+      "summary": "ONIX Motor D3 — Executiva & Ética (d3_executive_ethics_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d3_executiva_etica",
+          "params": [
+            "texto"
+          ],
+          "description": "Executa avaliação executiva, ética e de segurança Zero-Trust na dimensão D3."
+        },
+        {
+          "name": "treinar_d3",
+          "params": [],
+          "description": "Calibra o motor D3 com auditoria limpa e reforço no Connectoma 256 camadas."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "d4_world_model_engine",
+      "path": "skills/d4_world_model_engine.py",
+      "summary": "ONIX Motor D4 — Modelo de Mundo & Espaço (d4_world_model_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d4_modelo_mundo",
+          "params": [
+            "texto",
+            "domain_info"
+          ],
+          "description": "Executa aterramento físico, espacial e sistêmico na dimensão D4."
+        },
+        {
+          "name": "treinar_d4",
+          "params": [],
+          "description": "Calibra e reforça o motor D4 no Connectoma 256 camadas."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "d5_metacognition_creative_engine",
+      "path": "skills/d5_metacognition_creative_engine.py",
+      "summary": "ONIX Motor D5 — Metacognição & Criativa (d5_metacognition_creative_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d5_metacognicao",
+          "params": [
+            "texto"
+          ],
+          "description": "Executa auto-verificação epistêmica e síntese criativa na dimensão D5."
+        },
+        {
+          "name": "treinar_d5",
+          "params": [],
+          "description": "Calibra e reforça o motor D5 no Connectoma 256 camadas."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "d6_emotional_empathy_social_engine",
+      "path": "skills/d6_emotional_empathy_social_engine.py",
+      "summary": "ONIX Motor D6 — Emocional, Empatia & Social (d6_emotional_empathy_social_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d6_emocional_social",
+          "params": [
+            "texto"
+          ],
+          "description": "Avalia valência emocional, contexto social e calibra o tom empático na dimensão D6."
+        },
+        {
+          "name": "treinar_d6",
+          "params": [],
+          "description": "Calibra e reforça o motor D6 no Connectoma Decadimensional de 256 camadas."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-30T11:20:10"
+    },
+    {
+      "name": "d7_sensory_voice_multimodal_engine",
+      "path": "skills/d7_sensory_voice_multimodal_engine.py",
+      "summary": "ONIX Motor D7 — Sensorial, Voz & Multimodal (d7_sensory_voice_multimodal_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d7_sensorial_vocal",
+          "params": [
+            "texto",
+            "sinais"
+          ],
+          "description": "Analisa modalidade sensorial/vocal e calibra resposta multimodal na dimensão D7."
+        },
+        {
+          "name": "treinar_d7",
+          "params": [],
+          "description": "Calibra e reforça o motor D7 no Connectoma Decadimensional de 256 camadas."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-30T11:20:18"
+    },
+    {
+      "name": "d8_cyber_immunity_zerotrust_engine",
+      "path": "skills/d8_cyber_immunity_zerotrust_engine.py",
+      "summary": "ONIX Motor D8 — Ciber-Imunidade & Zero-Trust (d8_cyber_immunity_zerotrust_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d8_ciber_imunidade",
+          "params": [
+            "texto",
+            "sinais"
+          ],
+          "description": "Executa varredura de ciber-imunidade Zero-Trust e postura defensiva na dimensão D8."
+        },
+        {
+          "name": "treinar_d8",
+          "params": [],
+          "description": "Calibra e reforça o motor D8 no Connectoma Decadimensional de 256 camadas."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-30T11:20:23"
+    },
+    {
+      "name": "d9_autonomous_evolution_10d_engine",
+      "path": "skills/d9_autonomous_evolution_10d_engine.py",
+      "summary": "ONIX Motor D9 — Evolução Autônoma & Síntese 10D (d9_autonomous_evolution_10d_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_d9_evolucao_10d",
+          "params": [
+            "texto",
+            "sinais"
+          ],
+          "description": "Avalia estado evolutivo autônomo e convergência decadimensional na dimensão D9."
+        },
+        {
+          "name": "treinar_d9",
+          "params": [],
+          "description": "Calibra e reforça o motor D9 no Connectoma Decadimensional de 256 camadas."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-03T10:05:26"
+    },
+    {
+      "name": "data_profiler",
+      "path": "skills/data_profiler.py",
+      "summary": "ONIX Skill — Perfilador Estatístico de CSV/JSON (data_profiler.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "perfilar_csv",
+          "params": [
+            "caminho"
+          ],
+          "description": "Gera estatísticas básicas de todas as colunas de um arquivo CSV."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:37:53"
+    },
+    {
+      "name": "data_science_engine",
+      "path": "skills/data_science_engine.py",
+      "summary": "ONIX Skill — Motor Completo de Ciência de Dados (data_science_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "carregar_dataset",
+          "params": [
+            "caminho",
+            "tabela_sqlite"
+          ],
+          "description": "Carrega registros tabulares de CSV, TSV, JSON, JSONL ou SQLite."
+        },
+        {
+          "name": "limpar_dataset",
+          "params": [
+            "registros"
+          ],
+          "description": "Remove duplicatas exatas e imputa nulos com mediana (numéricos) ou moda (categóricos)."
+        },
+        {
+          "name": "executar_eda",
+          "params": [
+            "registros"
+          ],
+          "description": "Análise Exploratória completa: tipos, quartis, outliers IQR e correlação de Pearson."
+        },
+        {
+          "name": "regressao_linear",
+          "params": [
+            "registros",
+            "target",
+            "features",
+            "lr",
+            "epochs"
+          ],
+          "description": "Treina Regressão Linear Múltipla via Gradient Descent com normalização Z-score."
+        },
+        {
+          "name": "classificar_knn",
+          "params": [
+            "registros",
+            "target",
+            "k"
+          ],
+          "description": "Classificador k-NN com normalização Z-score e matriz de confusão."
+        },
+        {
+          "name": "agrupar_kmeans",
+          "params": [
+            "registros",
+            "k",
+            "max_iter"
+          ],
+          "description": "Agrupamento K-Means em Python puro com normalização Z-score."
+        },
+        {
+          "name": "prever_serie_temporal",
+          "params": [
+            "valores",
+            "passos",
+            "alpha"
+          ],
+          "description": "Previsão de séries temporais via Suavização Exponencial + Tendência Linear (Holt simples)."
+        },
+        {
+          "name": "gerar_relatorio_html",
+          "params": [
+            "nome_dataset",
+            "eda",
+            "destino"
+          ],
+          "description": "Gera relatório visual HTML autocontido com gráficos SVG nativos."
+        },
+        {
+          "name": "formatar_eda_humano",
+          "params": [
+            "eda"
+          ],
+          "description": "Traduz resultados estatísticos para linguagem humana clara."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida ETL, limpeza, EDA, Regressão Linear, k-NN, K-Means, Série Temporal e HTML/SVG."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "decadimensional_trainer",
+      "path": "skills/decadimensional_trainer.py",
+      "summary": "ONIX Skill — Treinador Decadimensional Adaptativo 10D (decadimensional_trainer.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "treinar_decadimensional",
+          "params": [
+            "epocas",
+            "modo_rapido",
+            "state_path",
+            "report_path",
+            "dataset_path",
+            "gravar_dataset"
+          ],
+          "description": "Executa treinamento adaptativo completo em todos os 10 aspectos decadimensionais (D0..D9),"
+        },
+        {
+          "name": "treinar_ate_apice",
+          "params": [
+            "max_rodadas",
+            "state_path"
+          ],
+          "description": "Treina iterativamente com parada antecipada até atingir o ápice de eficiência:"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida treinamento adaptativo completo nas 10 dimensões (D0..D9) em diretório temporário."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-02T08:51:04"
+    },
+    {
+      "name": "deep_researcher",
+      "path": "skills/deep_researcher.py",
+      "summary": "ONIX Skill — Pesquisa Profunda Local / Deep Research (deep_researcher.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "decompor_subperguntas",
+          "params": [
+            "tema"
+          ],
+          "description": "Gera sub-consultas complementares para ampliar cobertura da pesquisa."
+        },
+        {
+          "name": "pesquisar_profundo",
+          "params": [
+            "tema",
+            "salvar_relatorio"
+          ],
+          "description": "Executa pesquisa multi-etapa cruzando disco, memória e grafo de conhecimento."
+        },
+        {
+          "name": "formatar_pesquisa_humana",
+          "params": [
+            "rel"
+          ],
+          "description": "Formata o dossiê de pesquisa profunda em português claro."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida decomposição e síntese de pesquisa profunda."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "deep_training_orchestrator",
+      "path": "skills/deep_training_orchestrator.py",
+      "summary": "ONIX Skill — Orquestrador Multi-Motor de Treinamento Profundo (deep_training_orchestrator.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "executar_treinamento_profundo",
+          "params": [
+            "incluir_online",
+            "raiz_disco",
+            "max_files_disco",
+            "exportar_mapa"
+          ],
+          "description": "Executa o ciclo completo de treinamento profundo em todos os 10 motores da ONIX,"
+        },
+        {
+          "name": "responder_treinamento_se_aplicavel",
+          "params": [
+            "texto"
+          ],
+          "description": "Permite acionar o Treinamento Profundo Multi-Motor diretamente pelo chat."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida todos os 10 motores do Orquestrador de Treinamento Profundo."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-30T10:39:48"
+    },
+    {
+      "name": "desktop_system_bridge",
+      "path": "skills/desktop_system_bridge.py",
+      "summary": "ONIX Skill — Integração Profunda com o Sistema Desktop (desktop_system_bridge.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "carregar_privacidade",
+          "params": [
+            "path"
+          ],
+          "description": "Carrega permissões granulares do usuário."
+        },
+        {
+          "name": "salvar_privacidade",
+          "params": [
+            "novas",
+            "path"
+          ],
+          "description": "Atualiza e persiste permissões granulares de privacidade."
+        },
+        {
+          "name": "ler_contexto_janela_ativa",
+          "params": [],
+          "description": "Lê título e PID da janela em primeiro plano no Windows via Win32 `user32.dll`"
+        },
+        {
+          "name": "iniciar_atalho_global_alt_espaco",
+          "params": [
+            "callback"
+          ],
+          "description": "Registra atalho global `Alt + Espaço` no Windows (`RegisterHotKey`) em thread"
+        },
+        {
+          "name": "planejar_organizacao_pasta",
+          "params": [
+            "pasta"
+          ],
+          "description": "Simula (dry-run) a organização de uma pasta por categoria de extensão,"
+        },
+        {
+          "name": "executar_organizacao_pasta",
+          "params": [
+            "pasta",
+            "confirmado"
+          ],
+          "description": "Move arquivos somente após confirmação humana explícita (`confirmado=True`)."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida permissões granulares, leitura de contexto Win32 e organização segura com confirmação."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "desktop_window",
+      "path": "skills/desktop_window.py",
+      "summary": "ONIX Skill — Janela Própria Nativa Desktop (desktop_window.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "abrir_janela_onix",
+          "params": [
+            "on_chat",
+            "on_status",
+            "web_url",
+            "voz_inicial",
+            "auth_mgr"
+          ],
+          "description": "Inicia a janela própria nativa da ONIX com tela de login e voz ativa após autenticar."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida importação do módulo e disponibilidade de tkinter sem abrir janela bloqueante."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-11T11:36:53"
+    },
+    {
+      "name": "dev_engineering_skills",
+      "path": "skills/dev_engineering_skills.py",
+      "summary": "ONIX Skill — Pacote de Skills de Desenvolvimento de Software & Análise de Sistemas (dev_engineering_skills.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "selecionar_skills_engenharia",
+          "params": [
+            "texto",
+            "max_skills"
+          ],
+          "description": "Seleciona as skills de engenharia/análise aplicáveis ordenadas por prioridade."
+        },
+        {
+          "name": "gerar_guia_engenharia",
+          "params": [
+            "texto"
+          ],
+          "description": "Gera bloco compacto de diretrizes de engenharia de software para o Córtex Neural."
+        },
+        {
+          "name": "tabela_resumo_dev",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida ativação por gatilho e hierarquia de prioridades das 15 skills de engenharia."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "devsecops_auditor",
+      "path": "skills/devsecops_auditor.py",
+      "summary": "ONIX Skill — Auditor DevSecOps, Qualidade e AppSec OWASP (devsecops_auditor.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "auditar_arquivo_devsecops",
+          "params": [
+            "caminho"
+          ],
+          "description": "Audita um arquivo individual quanto a regras OWASP SAST e qualidade Clean Code."
+        },
+        {
+          "name": "auditar_alvo",
+          "params": [
+            "alvo"
+          ],
+          "description": "Audita arquivo ou diretório completo e calcula nota de 0 a 100."
+        },
+        {
+          "name": "formatar_relatorio_humano",
+          "params": [
+            "rel"
+          ],
+          "description": "Apresenta o resultado DevSecOps em linguagem humana clara."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida detecção de vulnerabilidades OWASP e código limpo."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "disk_trainer",
+      "path": "skills/disk_trainer.py",
+      "summary": "ONIX Skill — Auto-Treinamento e Ingestão de Conhecimento do Disco (disk_trainer.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "detectar_raiz_disco",
+          "params": [
+            "base"
+          ],
+          "description": "Retorna a raiz do disco/volume onde a ONIX está alocada (ex.: `E:\\` no"
+        },
+        {
+          "name": "inicializar_banco",
+          "params": [
+            "db_path"
+          ],
+          "description": "Cria tabelas da base de conhecimento incremental em SQLite."
+        },
+        {
+          "name": "tokenizar",
+          "params": [
+            "texto"
+          ],
+          "description": "Tokeniza texto filtrando stopwords comuns."
+        },
+        {
+          "name": "dividir_em_chunks",
+          "params": [
+            "texto",
+            "tamanho",
+            "sobreposicao"
+          ],
+          "description": "Divide texto longo em blocos com pequena sobreposição para preservação de contexto."
+        },
+        {
+          "name": "iterar_arquivos_elegiveis",
+          "params": [
+            "raiz",
+            "max_file_bytes",
+            "max_files"
+          ],
+          "description": "Percorre a raiz respeitando exclusões de sistema, tamanho e privacidade."
+        },
+        {
+          "name": "treinar_com_disco",
+          "params": [
+            "raiz",
+            "db_path",
+            "patterns_path",
+            "dataset_path",
+            "modelfile_path",
+            "max_files",
+            "max_file_bytes"
+          ],
+          "description": "Executa ciclo completo de auto-treinamento incremental sobre o material"
+        },
+        {
+          "name": "buscar_conhecimento",
+          "params": [
+            "consulta",
+            "top_k",
+            "db_path"
+          ],
+          "description": "Busca os trechos mais relevantes do disco usando TF-IDF + similaridade de cosseno."
+        },
+        {
+          "name": "obter_estatisticas",
+          "params": [
+            "db_path"
+          ],
+          "description": "Retorna estatísticas da base de conhecimento treinada."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida varredura incremental, dataset JSONL, Modelfile e busca TF-IDF."
+        },
+        {
+          "name": "formatar_relatorio_humano",
+          "params": [
+            "padroes"
+          ],
+          "description": "Traduz o relatório de auto-treinamento para linguagem humana clara em português."
+        },
+        {
+          "name": "formatar_busca_humana",
+          "params": [
+            "consulta",
+            "resultados"
+          ],
+          "description": "Apresenta os trechos recuperados do disco em linguagem natural."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-11T11:03:52"
+    },
+    {
+      "name": "doc_synthesizer",
+      "path": "skills/doc_synthesizer.py",
+      "summary": "ONIX Skill — Sintetizador de Documentos Markdown/TXT (doc_synthesizer.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "sintetizar_documento",
+          "params": [
+            "caminho"
+          ],
+          "description": "Extrai estrutura e palavras-chave principais de um documento textual."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:37:53"
+    },
+    {
+      "name": "fast_learning_accelerator",
+      "path": "skills/fast_learning_accelerator.py",
+      "summary": "ONIX Skill — Acelerador de Aprendizado Rápido & Eficiente (fast_learning_accelerator.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "destilar_texto_em_chunks",
+          "params": [
+            "texto",
+            "max_chunks"
+          ],
+          "description": "Destila um texto longo nos trechos de maior densidade informacional (chunking rápido),"
+        },
+        {
+          "name": "registrar_item_sm2",
+          "params": [
+            "concept",
+            "summary",
+            "dimension",
+            "quality",
+            "db_path"
+          ],
+          "description": "Registra ou atualiza um card de aprendizado com algoritmo SM-2 (quality 0..5)."
+        },
+        {
+          "name": "revisar_fila_sm2",
+          "params": [
+            "limite",
+            "db_path"
+          ],
+          "description": "Recupera cards vencidos ou de menor fator de facilidade para revisão ativa rápida."
+        },
+        {
+          "name": "selecionar_focos_incerteza",
+          "params": [
+            "top_n",
+            "report_path"
+          ],
+          "description": "Aprendizado Ativo (Uncertainty Sampling):"
+        },
+        {
+          "name": "ciclo_aprendizado_rapido",
+          "params": [
+            "texto_fonte",
+            "db_path"
+          ],
+          "description": "Executa um ciclo rápido (< 3s) de aprendizado eficiente:"
+        },
+        {
+          "name": "responder_aprendizado_rapido_se_aplicavel",
+          "params": [
+            "prompt"
+          ],
+          "description": "Hook para `neural_pipeline.py`: executa aprendizado rápido e revisão espaçada sob demanda."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida destilação por densidade, algoritmo SM-2 e ciclo rápido isolado."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-03T09:58:31"
+    },
+    {
+      "name": "formal_logic_engine",
+      "path": "skills/formal_logic_engine.py",
+      "summary": "ONIX Skill — Motor Neuro-Simbólico de Lógica Formal (7 Ramos) (formal_logic_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "autoformalizar_proposicional",
+          "params": [
+            "texto"
+          ],
+          "description": "Converte conectivos em português/simbólicos para expressão booleana padronizada."
+        },
+        {
+          "name": "resolver_sat_proposicional",
+          "params": [
+            "formula"
+          ],
+          "description": "Resolve satisfatibilidade (SAT), tautologia e contradição por busca exaustiva"
+        },
+        {
+          "name": "avaliar_modal_kripke",
+          "params": [
+            "mundo_atual",
+            "proposicao",
+            "mundos",
+            "acessibilidade"
+          ],
+          "description": "Avalia Necessidade (□P) e Possibilidade (◇P) em um modelo de Kripke."
+        },
+        {
+          "name": "avaliar_logica_difusa",
+          "params": [
+            "graus",
+            "operacao"
+          ],
+          "description": "Calcula conjunção (min), disjunção (max), média ponderada ou negação difusa."
+        },
+        {
+          "name": "revisar_crencas_nao_monotonica",
+          "params": [
+            "fatos",
+            "regras_padrao",
+            "excecoes"
+          ],
+          "description": "Aplica regras padrão rebatíveis (se `premissa` está nos fatos e `excecao`"
+        },
+        {
+          "name": "avaliar_paraconsistente_belnap",
+          "params": [
+            "evidencias_pos",
+            "evidencias_neg",
+            "consulta"
+          ],
+          "description": "Isola contradições sem colapsar o sistema:"
+        },
+        {
+          "name": "inferir_melhor_explicacao_abdutiva",
+          "params": [
+            "observacoes",
+            "hipoteses"
+          ],
+          "description": "Seleciona a hipótese que melhor explica as observações com menor complexidade (Navalha de Occam)."
+        },
+        {
+          "name": "resolver_conflito_deontico",
+          "params": [
+            "normas"
+          ],
+          "description": "Resolve conflitos entre normas (O=obrigatório, P=permitido, F=proibido)"
+        },
+        {
+          "name": "selecionar_ramo_logico",
+          "params": [
+            "texto"
+          ],
+          "description": "Identifica qual ramo da lógica formal é mais adequado para o problema descrito."
+        },
+        {
+          "name": "tentar_resolver_logica_formal",
+          "params": [
+            "texto"
+          ],
+          "description": "Hook rápido para a Camada 0.5 do `neural_pipeline`: resolve fórmulas SAT/proposicionais exatas."
+        },
+        {
+          "name": "registrar_ramos_logica_memoria",
+          "params": [],
+          "description": "Grava os 7 ramos da lógica formal na enciclopédia local da ONIX."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida todos os 7 ramos da lógica formal + aterramento."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "global_news_knowledge_absorber",
+      "path": "skills/global_news_knowledge_absorber.py",
+      "summary": "ONIX Skill — Absorvedor Global de Notícias e Conhecimento Mundial (global_news_knowledge_absorber.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "absorver_conhecimento_global",
+          "params": [
+            "timeout_s",
+            "max_per_feed",
+            "db_path"
+          ],
+          "description": "Coleta em paralelo de todos os feeds de notícias mundiais + fontes científicas"
+        },
+        {
+          "name": "buscar_conhecimento_global",
+          "params": [
+            "consulta",
+            "limite",
+            "db_path"
+          ],
+          "description": "Busca rápida (<5ms) na base FTS5 de notícias e conhecimento global."
+        },
+        {
+          "name": "responder_noticias_mundo_se_aplicavel",
+          "params": [
+            "texto"
+          ],
+          "description": "Responde com panorama de notícias mundiais e conhecimento global quando solicitado."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida parser RSS/Atom, SQLite FTS5 local e busca sem depender de rede."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "hackerai_security_copilot",
+      "path": "skills/hackerai_security_copilot.py",
+      "summary": "ONIX Skill — Copiloto de Cibersegurança Defensiva & Auditoria Autorizada estilo HackerAI",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "validar_escopo_autorizado",
+          "params": [
+            "alvo"
+          ],
+          "description": "Garante que qualquer auditoria opere exclusivamente em código/caminhos locais"
+        },
+        {
+          "name": "hunt_vulnerabilidades_codigo",
+          "params": [
+            "alvo_dir",
+            "max_files"
+          ],
+          "description": "Hunt Mode (HackerAI Defensivo): varredura estática somente leitura em arquivos"
+        },
+        {
+          "name": "auditar_config_seguranca",
+          "params": [
+            "workspace"
+          ],
+          "description": "Verifica higiene DevSecOps local (FIM, .gitignore, cabeçalhos recomendados)."
+        },
+        {
+          "name": "gerar_relatorio_seguranca",
+          "params": [
+            "alvo_dir",
+            "persistir",
+            "report_path"
+          ],
+          "description": "Gera relatório consolidado estilo HackerAI (Hunt Mode + Higiene DevSecOps)."
+        },
+        {
+          "name": "responder_hackerai_se_aplicavel",
+          "params": [
+            "prompt"
+          ],
+          "description": "Hook para `neural_pipeline.py`: ativa auditoria defensiva estilo HackerAI sob demanda."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida Hunt Mode, bloqueio de escopo externo, higiene e relatório isolado."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-30T10:40:25"
+    },
+    {
+      "name": "hardware_profile",
+      "path": "skills/hardware_profile.py",
+      "summary": "ONIX Skill — Perfilador Adaptativo de Hardware GPU/CPU (hardware_profile.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "detectar_ram_gb",
+          "params": [],
+          "description": "Detecta memória RAM total em GB de forma portável (Windows, Linux, macOS, BSD)."
+        },
+        {
+          "name": "detectar_gpu",
+          "params": [],
+          "description": "Detecta GPU local (NVIDIA CUDA, AMD ROCm, Apple Silicon Metal) sem exigir drivers."
+        },
+        {
+          "name": "calcular_perfil",
+          "params": [
+            "ram_gb",
+            "cpu_cores",
+            "gpu"
+          ],
+          "description": "Calcula perfil computacional e parâmetros seguros de execução para qualquer hardware."
+        },
+        {
+          "name": "inventario_completo_hardware",
+          "params": [],
+          "description": "Reconhece todo o hardware da máquina (CPU, RAM, GPUs, Discos, Placa-mãe, Rede e Energia)."
+        },
+        {
+          "name": "formatar_hardware_humano",
+          "params": [
+            "inv"
+          ],
+          "description": "Formata o inventário completo de hardware em texto limpo."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida classificação de perfis GPU high, CPU standard e CPU minimal."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "healthcheck",
+      "path": "skills/healthcheck.py",
+      "summary": "ONIX Skill — Verificação de Saúde do Ambiente (healthcheck.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "verificar_ollama",
+          "params": [
+            "url",
+            "modelo"
+          ],
+          "description": "Verifica se o serviço Ollama e o modelo padrão estão acessíveis."
+        },
+        {
+          "name": "executar_healthcheck",
+          "params": [
+            "base_dir"
+          ],
+          "description": "Coleta diagnóstico completo do ambiente ONIX."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida que o diagnóstico retorna estrutura consistente."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:37:53"
+    },
+    {
+      "name": "human_interaction_skills",
+      "path": "skills/human_interaction_skills.py",
+      "summary": "ONIX Skill — Arquiteto & Motor de Skills de Interação Humana (human_interaction_skills.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "selecionar_skills_interacao",
+          "params": [
+            "texto",
+            "max_skills"
+          ],
+          "description": "Seleciona as skills de interação humana aplicáveis, ordenadas por prioridade."
+        },
+        {
+          "name": "gerar_guia_interacao_humana",
+          "params": [
+            "texto"
+          ],
+          "description": "Gera bloco compacto de diretrizes comportamentais para o Córtex Neural da ONIX."
+        },
+        {
+          "name": "tabela_resumo_skills",
+          "params": [],
+          "description": "Retorna tabela-resumo Markdown no padrão do Arquiteto de Skills."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida seleção por gatilho observável, resolução por prioridade (máxima > alta > média > baixa) e guia."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "human_precision_calibrator",
+      "path": "skills/human_precision_calibrator.py",
+      "summary": "ONIX Skill — Calibrador de Interação Humana & Precisão Factual (human_precision_calibrator.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "construir_diretiva_humana_e_precisao",
+          "params": [
+            "prompt"
+          ],
+          "description": "Analisa intenção, emoção e necessidade de precisão do usuário para guiar"
+        },
+        {
+          "name": "calibrar_resposta_humana_e_precisa",
+          "params": [
+            "pergunta",
+            "resposta",
+            "evidencias",
+            "confianca_atual"
+          ],
+          "description": "Refina a resposta final:"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida diretiva humana, remoção de clichê robótico, empatia e score factual."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-11T11:32:55"
+    },
+    {
+      "name": "hyper_6d_synthesizer",
+      "path": "skills/hyper_6d_synthesizer.py",
+      "summary": "ONIX Skill — Sintetizador 6D Multidimensional Profundo (hyper_6d_synthesizer.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "sintetizar_6d",
+          "params": [
+            "prompt",
+            "sinais_sensoriais"
+          ],
+          "description": "Executa o connectoma 256 camadas / 65.536 sinapses e produz uma síntese"
+        },
+        {
+          "name": "formatar_sintese_6d",
+          "params": [
+            "res"
+          ],
+          "description": "Formata a síntese Decadimensional (10D) em markdown limpo e direto para o usuário."
+        },
+        {
+          "name": "responder_sintese_6d_se_aplicavel",
+          "params": [
+            "prompt",
+            "sinais_sensoriais"
+          ],
+          "description": "Ativa resposta completa de Síntese 10D quando o usuário pede análise multidimensional/6D/10D."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida a síntese Cerebral Completa 16D sobre o connectoma 256 camadas / 65.536 sinapses."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-02T08:51:25"
+    },
+    {
+      "name": "interlaced_neural_core",
+      "path": "skills/interlaced_neural_core.py",
+      "summary": "ONIX Skill — Núcleo Neural Decadimensional (10D) de 256 Camadas Entrelaçadas (interlaced_neural_core.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "descrever_topologia_100_camadas",
+          "params": [],
+          "description": "Retorna a topologia completa do Connectoma Decadimensional (10D) de 256 Camadas:"
+        },
+        {
+          "name": "executar_rede_100_camadas",
+          "params": [
+            "texto",
+            "sinais_sensoriais",
+            "atualizar_plasticidade",
+            "state_path"
+          ],
+          "description": "Executa o ciclo cognitivo completo Decadimensional (10D) de 256 camadas:"
+        },
+        {
+          "name": "consolidar_apice_ewc",
+          "params": [
+            "state_path"
+          ],
+          "description": "Ancora os pesos sinápticos ótimos atuais em `ewc_anchor` e consolida a importância EWC"
+        },
+        {
+          "name": "aprimorar_ligacoes_com_wikipedia",
+          "params": [
+            "aprender_neurociencia",
+            "state_path"
+          ],
+          "description": "Usa a Wikipedia para aprimorar as ligações neurais e criar pontes associativas"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida Connectoma Cerebral Humano 16D + Tesseracto 4D + P-FIT (48 tratos / 4 fascículos)."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-03T10:08:15"
+    },
+    {
+      "name": "jarvis_core",
+      "path": "skills/jarvis_core.py",
+      "summary": "ONIX Skill — Núcleo Assistente Pessoal Estilo J.A.R.V.I.S. (jarvis_core.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "obter_modo_onix",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "definir_modo_onix",
+          "params": [
+            "modo"
+          ],
+          "description": ""
+        },
+        {
+          "name": "instrucao_identidade_onix",
+          "params": [],
+          "description": "Retorna a diretriz constitucional de 4 camadas da ONIX conforme o modo operacional ativo."
+        },
+        {
+          "name": "obter_data_hora_certa",
+          "params": [
+            "timeout_s",
+            "forcar_sync"
+          ],
+          "description": "Obtém data e hora sincronizadas pelo sistema oficial da Hora Certa (NTP.br / Observatório Nacional)"
+        },
+        {
+          "name": "calcular_expressao_segura",
+          "params": [
+            "expr"
+          ],
+          "description": "Avalia operações matemáticas básicas com AST seguro (zero uso de eval)."
+        },
+        {
+          "name": "saudacao_por_horario",
+          "params": [
+            "nome",
+            "agora"
+          ],
+          "description": ""
+        },
+        {
+          "name": "gerar_briefing_jarvis",
+          "params": [
+            "owner",
+            "notes_db"
+          ],
+          "description": "Gera o Pulso Proativo da ONIX com Hora Certa, saúde de hardware, modo ativo e lembretes."
+        },
+        {
+          "name": "falar_tts",
+          "params": [
+            "texto",
+            "async_mode"
+          ],
+          "description": "Sintetiza voz offline nativa do sistema operacional (sem APIs externas)."
+        },
+        {
+          "name": "ouvir_microfone_nativo",
+          "params": [
+            "timeout_s"
+          ],
+          "description": "Transcreve fala do microfone nativamente no Windows:"
+        },
+        {
+          "name": "interpretar_comando_jarvis",
+          "params": [
+            "texto",
+            "owner",
+            "executar_acoes",
+            "notes_db"
+          ],
+          "description": "Detecta e executa comandos diretos de assistente pessoal estilo J.A.R.V.I.S."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida briefing, lembretes em SQLite, cálculo AST seguro e intérprete J.A.R.V.I.S."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "knowledge_graph",
+      "path": "skills/knowledge_graph.py",
+      "summary": "ONIX Skill — Grafo de Conhecimento Local / GraphRAG (knowledge_graph.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "inicializar_grafo",
+          "params": [
+            "db_path"
+          ],
+          "description": "Cria tabelas de nós e arestas do grafo de conhecimento."
+        },
+        {
+          "name": "construir_grafo",
+          "params": [
+            "raiz",
+            "db_path"
+          ],
+          "description": "Reconstrói o grafo de conhecimento a partir dos arquivos `.py` e `.md`."
+        },
+        {
+          "name": "consultar_grafo",
+          "params": [
+            "termo",
+            "profundidade",
+            "db_path",
+            "limite"
+          ],
+          "description": "Executa busca multi-salto (BFS) a partir de nós que casam com `termo`."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida construção e consulta multi-salto em grafo temporário."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "llm_config",
+      "path": "skills/llm_config.py",
+      "summary": "ONIX Skill — Configuração Dinâmica de Provedores LLM & Motor de IA (llm_config.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "mascarar_chave",
+          "params": [
+            "chave"
+          ],
+          "description": "Retorna representação mascarada de uma chave de API para exibição segura."
+        },
+        {
+          "name": "carregar_config_llm",
+          "params": [
+            "path"
+          ],
+          "description": "Carrega a configuração atual do motor LLM (mesclando com padrões)."
+        },
+        {
+          "name": "salvar_config_llm",
+          "params": [
+            "novos",
+            "path"
+          ],
+          "description": "Salva configurações do motor LLM preservando a chave anterior se o campo vier vazio ou mascarado."
+        },
+        {
+          "name": "obter_chave_efetiva",
+          "params": [
+            "provider",
+            "cfg"
+          ],
+          "description": "Resolve a chave de API do provedor (config salva ou variável de ambiente)."
+        },
+        {
+          "name": "resolver_provedor_ativo",
+          "params": [
+            "cfg"
+          ],
+          "description": "Resolve qual provedor externo/local está configurado (além do Ollama)."
+        },
+        {
+          "name": "obter_config_publica",
+          "params": [
+            "path"
+          ],
+          "description": "Retorna configuração sanitizada para exibição no painel web (sem chave em texto claro)."
+        },
+        {
+          "name": "chamar_provedor_chat",
+          "params": [
+            "mensagens",
+            "cfg",
+            "timeout_s"
+          ],
+          "description": "Executa chamada de chat para o provedor configurado (OpenAI-compat, Gemini ou Anthropic)."
+        },
+        {
+          "name": "testar_conexao_llm",
+          "params": [
+            "path"
+          ],
+          "description": "Testa conectividade do provedor LLM configurado (Ollama ou API externa)."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida leitura, salvamento seguro, mascaramento de chave e resolução de provedor."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-11T11:00:52"
+    },
+    {
+      "name": "log_analyzer",
+      "path": "skills/log_analyzer.py",
+      "summary": "ONIX Skill — Analisador de Logs, Telemetria e Anomalias SRE (log_analyzer.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "analisar_operacao",
+          "params": [
+            "logs_dir"
+          ],
+          "description": "Consolida métricas de logs textuais e telemetria JSONL."
+        },
+        {
+          "name": "formatar_sre_humano",
+          "params": [
+            "rep"
+          ],
+          "description": "Traduz métricas SRE/AIOps para linguagem humana clara."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida análise de log e telemetria em diretório temporário."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "mesh_cluster",
+      "path": "skills/mesh_cluster.py",
+      "summary": "ONIX Skill — Modo Eco & Rede Mesh de Células de Processamento (mesh_cluster.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "assinar_pacote_p2p",
+          "params": [
+            "payload"
+          ],
+          "description": "Assina um pacote P2P com nonce + timestamp + HMAC-SHA256 anti-forjamento."
+        },
+        {
+          "name": "verificar_pacote_p2p",
+          "params": [
+            "payload",
+            "max_age_s"
+          ],
+          "description": "Valida assinatura HMAC-SHA256 e janela temporal contra ataques de replay."
+        },
+        {
+          "name": "ativar_modo_eco",
+          "params": [],
+          "description": "Aplica baixa prioridade de CPU no sistema operacional para a ONIX consumir"
+        },
+        {
+          "name": "calcular_score_celula",
+          "params": [
+            "perfil_hw"
+          ],
+          "description": "Calcula pontuação de capacidade da célula (maior = mais potente)."
+        },
+        {
+          "name": "obter_ip_local",
+          "params": [],
+          "description": "Descobre o IP LAN da célula sem depender de pacotes externos."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida Modo Eco, assinatura P2P HMAC-SHA256 e seleção da melhor célula Mesh."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "model_forge",
+      "path": "skills/model_forge.py",
+      "summary": "ONIX Skill — Fábrica de Modelos Próprios (model_forge.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "gerar_modelfile_proprio",
+          "params": [
+            "perfil_nome",
+            "destino_dir",
+            "eco_mode"
+          ],
+          "description": "Gera um Modelfile otimizado para o hardware atual."
+        },
+        {
+          "name": "forjar_todos",
+          "params": [
+            "destino_dir",
+            "compilar_ollama"
+          ],
+          "description": "Gera todos os modelos próprios da ONIX e opcionalmente compila no Ollama local."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida geração dos Modelfiles próprios em diretório temporário."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "model_router",
+      "path": "skills/model_router.py",
+      "summary": "ONIX Skill — Roteador Multi-Modelo Local (model_router.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "classificar_tarefa",
+          "params": [
+            "texto"
+          ],
+          "description": "Classifica o texto da tarefa em uma categoria cognitiva."
+        },
+        {
+          "name": "listar_modelos_ollama",
+          "params": [
+            "url",
+            "timeout_s"
+          ],
+          "description": "Consulta a API local do Ollama e retorna a lista de modelos instalados."
+        },
+        {
+          "name": "rotear_modelo",
+          "params": [
+            "tarefa",
+            "modelos_disponiveis",
+            "modelo_padrao"
+          ],
+          "description": "Escolhe o melhor modelo local disponível para a tarefa fornecida."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida classificação e roteamento com lista simulada de modelos."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "moe_block_router",
+      "path": "skills/moe_block_router.py",
+      "summary": "ONIX Skill — Roteador Mixture-of-Experts dos 16 Macro-Blocos (moe_block_router.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "rotear_moe",
+          "params": [
+            "prompt",
+            "top_k",
+            "sinais_sensoriais"
+          ],
+          "description": "Calcula o gating MoE: score = 0.55 × energia neural do bloco + 0.45 × afinidade lexical."
+        },
+        {
+          "name": "responder_moe",
+          "params": [
+            "prompt",
+            "top_k",
+            "sinais_sensoriais"
+          ],
+          "description": "Roteia e executa os especialistas Top-K; retorna a primeira resposta útil + rastro completo."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida o roteamento MoE para matemática, lógica e segurança."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "moe_cortex_router",
+      "path": "skills/moe_cortex_router.py",
+      "summary": "ONIX Skill — Roteador Mixture-of-Experts (MoE) dos 16 Macro-Blocos (moe_cortex_router.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "rotear_especialistas_moe",
+          "params": [
+            "prompt",
+            "sinais_sensoriais",
+            "top_k",
+            "atualizar_plasticidade"
+          ],
+          "description": "Executa o connectoma 256 camadas (65.536 sinapses) e seleciona os `top_k`"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida roteamento MoE sobre os 16 macro-blocos (256 camadas)."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-02T08:50:17"
+    },
+    {
+      "name": "moe_neural_router",
+      "path": "skills/moe_neural_router.py",
+      "summary": "ONIX Skill — Roteador Neural Mixture-of-Experts 16×256 (moe_neural_router.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "rotear_especialistas_moe",
+          "params": [
+            "texto",
+            "sinais_sensoriais",
+            "top_k",
+            "telemetry"
+          ],
+          "description": "Seleciona os Top-K especialistas MoE dentre os 16 Macro-Blocos (B01..B16)"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida roteamento MoE Top-K sobre os 16 Macro-Blocos (256 camadas)."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-02T08:50:36"
+    },
+    {
+      "name": "multi_agent_orchestrator",
+      "path": "skills/multi_agent_orchestrator.py",
+      "summary": "ONIX Skill — Orquestrador Multi-Agente & Consenso (multi_agent_orchestrator.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "executar_pipeline_multiagente",
+          "params": [
+            "objetivo"
+          ],
+          "description": "Orquestra os 4 agentes especialistas e produz um consenso estruturado."
+        },
+        {
+          "name": "formatar_consenso_humano",
+          "params": [
+            "res"
+          ],
+          "description": "Formata a deliberação dos 4 agentes em linguagem humana."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida orquestração dos 4 agentes especialistas."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "multi_encyclopedia_trainer",
+      "path": "skills/multi_encyclopedia_trainer.py",
+      "summary": "ONIX Skill — Treinador Multi-Enciclopédico & Bases Abertas (multi_encyclopedia_trainer.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "treinar_multi_enciclopedias",
+          "params": [
+            "timeout_s",
+            "db_path",
+            "dataset_path",
+            "ledger_path",
+            "replay_10d"
+          ],
+          "description": "Executa absorção paralela nas 10+ fontes enciclopédicas/acadêmicas abertas,"
+        },
+        {
+          "name": "buscar_enciclopedias",
+          "params": [
+            "consulta",
+            "limite",
+            "db_path"
+          ],
+          "description": "Pesquisa instantânea offline (FTS5) na base multi-enciclopédica local."
+        },
+        {
+          "name": "estatisticas_enciclopedias",
+          "params": [
+            "db_path"
+          ],
+          "description": ""
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida banco FTS5, busca offline e estrutura do treinador sem depender de rede."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-30T10:30:50"
+    },
+    {
+      "name": "neural_map_visualizer",
+      "path": "skills/neural_map_visualizer.py",
+      "summary": "ONIX Skill — Mapa Neural Dinâmico 4D Rotativo (Tesseracto 128 Camadas) (neural_map_visualizer.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "gerar_dados_mapa_neural",
+          "params": [],
+          "description": "Coleta a topologia real das 128 camadas (Tesseracto 4D) + métricas vivas da ONIX."
+        },
+        {
+          "name": "gerar_html_mapa_neural",
+          "params": [
+            "dados"
+          ],
+          "description": "Gera página HTML5 Canvas com rotação 4D dinâmica real (Tesseracto 4D→3D→2D), arraste e zoom."
+        },
+        {
+          "name": "abrir_janela_mapa_neural_tk",
+          "params": [
+            "parent"
+          ],
+          "description": "Abre o Mapa Neural Dinâmico 4D Rotativo nativamente em janela `tkinter.Canvas`."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida geração do mapa neural dinâmico 4D rotativo (256 camadas • 65.536 sinapses) e HTML5 interativo."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-02T08:49:36"
+    },
+    {
+      "name": "neural_param_bank",
+      "path": "skills/neural_param_bank.py",
+      "summary": "ONIX Skill — Banco de Parâmetros Treináveis de Alta Capacidade 10D (neural_param_bank.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "carregar_banco",
+          "params": [
+            "bin_path"
+          ],
+          "description": "Carrega o buffer float32 de 163.856 parâmetros (com cache em RAM)."
+        },
+        {
+          "name": "salvar_banco",
+          "params": [
+            "buf",
+            "bin_path"
+          ],
+          "description": "Persiste atomicamente o buffer float32 em disco."
+        },
+        {
+          "name": "aplicar_projecao_bloco_60x60",
+          "params": [
+            "buf",
+            "block_idx",
+            "vec",
+            "blend"
+          ],
+          "description": "Aplica a matriz densa treinável 60×60 do macro-bloco (0..15) ao vetor 60D da camada hub."
+        },
+        {
+          "name": "atualizar_parametros_online",
+          "params": [
+            "buf",
+            "estados_h",
+            "energias_bloco_list",
+            "eta"
+          ],
+          "description": "Atualiza online os 163.856 parâmetros via BCM + EWC (unidades), Hebbian/Oja (matrizes"
+        },
+        {
+          "name": "ancorar_ewc_banco",
+          "params": [
+            "buf"
+          ],
+          "description": "Ancora todos os 15.360 ganhos `W_chan` em `EWC_anc_u` para fixar o ápice."
+        },
+        {
+          "name": "estatisticas_banco",
+          "params": [
+            "bin_path"
+          ],
+          "description": ""
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-03T09:48:41"
+    },
+    {
+      "name": "neural_pipeline",
+      "path": "skills/neural_pipeline.py",
+      "summary": "ONIX Skill — Pipeline Neural Paralelo de Alta Velocidade (neural_pipeline.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "processar_neural",
+          "params": [
+            "texto",
+            "historico",
+            "preferencia_backend",
+            "on_consolidar",
+            "incognito"
+          ],
+          "description": "Processa uma entrada através das 3 camadas neurais paralelas para máxima"
+        },
+        {
+          "name": "processar_lote_neural",
+          "params": [
+            "prompts",
+            "preferencia_backend"
+          ],
+          "description": "Processa múltiplos prompts em paralelo respeitando o teto de threads do Modo Eco."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida Camada 0 (reflexo + cache), lote paralelo e Camada 1."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-11T11:25:40"
+    },
+    {
+      "name": "neuroplasticity_hub",
+      "path": "skills/neuroplasticity_hub.py",
+      "summary": "ONIX Skill — Hub Mestre de Neuroplasticidade & Evolução Omnidirecional (neuroplasticity_hub.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "notificar_evento_neuroplasticidade",
+          "params": [
+            "evento",
+            "sucesso",
+            "detalhe"
+          ],
+          "description": "Barramento fluente em tempo real entre Neuroplasticidade & Evolução (B10)"
+        },
+        {
+          "name": "executar_ciclo_neuroplasticidade_total",
+          "params": [
+            "incluir_online",
+            "exportar_mapa"
+          ],
+          "description": "Executa um pulso unificado de neuroplasticidade interligando todas as"
+        },
+        {
+          "name": "ampliar_neuroplasticidade_maxima",
+          "params": [
+            "rodadas",
+            "exportar_mapa"
+          ],
+          "description": "Amplia a neuroplasticidade ao máximo seguro (BCM + STDP + EWC + P-FIT 48 tratos + B10..B16):"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida pulso de neuroplasticidade omnidirecional + barramento fluente com segurança."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-02T09:48:17"
+    },
+    {
+      "name": "offline_brain",
+      "path": "skills/offline_brain.py",
+      "summary": "ONIX Skill — Cérebro Cognitivo Offline Sem API (offline_brain.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "avaliar_expressao_matematica",
+          "params": [
+            "expr"
+          ],
+          "description": "Avalia expressões matemáticas com segurança usando AST (sem eval)."
+        },
+        {
+          "name": "resumir_texto_extrativo",
+          "params": [
+            "texto",
+            "max_sentencas",
+            "consulta"
+          ],
+          "description": "Seleciona as sentenças mais informativas sem usar API, com deduplicação"
+        },
+        {
+          "name": "classificar_intencao",
+          "params": [
+            "texto"
+          ],
+          "description": "Classifica a intenção do usuário para acionar o motor offline adequado."
+        },
+        {
+          "name": "planejar_objetivo",
+          "params": [
+            "objetivo"
+          ],
+          "description": "Gera plano estruturado (Plan-Act-Reflect) com avaliação de abordagens."
+        },
+        {
+          "name": "responder_offline",
+          "params": [
+            "consulta",
+            "permitir_web"
+          ],
+          "description": "Responde consultas diretamente sem API usando:"
+        },
+        {
+          "name": "sintetizar_codigo_skill_offline",
+          "params": [
+            "nome_skill",
+            "tarefa"
+          ],
+          "description": "Gera código Python completo, real e testável para domínios comuns"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida matemática AST, resumo extrativo, planejamento e síntese de código offline."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-11T11:05:01"
+    },
+    {
+      "name": "onix_hub",
+      "path": "skills/onix_hub.py",
+      "summary": "ONIX Skill — Central de Controle & Eficiência (onix_hub.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "abrir_hub",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "online_ai_bridge",
+      "path": "skills/online_ai_bridge.py",
+      "summary": "ONIX Skill — Ponte Autônoma Multi-IA Online & Destilação de Conhecimento",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "listar_provedores_configurados",
+          "params": [],
+          "description": "Verifica quais IAs online possuem chave configurada no ambiente atual."
+        },
+        {
+          "name": "consultar_multi_ias_paralelo",
+          "params": [
+            "prompt"
+          ],
+          "description": "Consulta em paralelo todas as IAs online configuradas no ambiente."
+        },
+        {
+          "name": "buscar_wikipedia_sem_chave",
+          "params": [
+            "tema",
+            "lang",
+            "timeout_s"
+          ],
+          "description": "Consulta a Wikipedia pública (CC-BY-SA) — 100% livre, sem API key."
+        },
+        {
+          "name": "buscar_web_duckduckgo",
+          "params": [
+            "tema",
+            "max_results",
+            "timeout_s"
+          ],
+          "description": "Busca resultados abertos na web via DuckDuckGo (Instant Answer + HTML Lite, sem API key)."
+        },
+        {
+          "name": "pesquisar_na_internet",
+          "params": [
+            "tema",
+            "max_results",
+            "timeout_s"
+          ],
+          "description": "Executa pesquisa real na internet (100% Python stdlib, sem API keys):"
+        },
+        {
+          "name": "buscar_arxiv_sem_chave",
+          "params": [
+            "tema",
+            "max_results",
+            "timeout_s"
+          ],
+          "description": "Busca artigos científicos abertos de IA no arXiv — 100% livre, sem API key."
+        },
+        {
+          "name": "auto_debate_modelos_locais",
+          "params": [
+            "tema",
+            "timeout_s"
+          ],
+          "description": "Auto-aprendizado (Self-Play) entre os modelos próprios locais da ONIX no"
+        },
+        {
+          "name": "destilar_conhecimento_sem_chave",
+          "params": [
+            "tema",
+            "dataset_path",
+            "online",
+            "usar_selfplay_local"
+          ],
+          "description": "Treinamento e aprimoramento autônomo 100% INDEPENDENTE DE APIs OU KEYS:"
+        },
+        {
+          "name": "destilar_conhecimento_autonomo",
+          "params": [
+            "tema",
+            "dataset_path",
+            "respostas_simuladas"
+          ],
+          "description": "Interage com as IAs online configuradas (ou usa fallback local Ollama/offline),"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida detecção de provedores e destilação para dataset JSONL em pasta temporária."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "platform_compat",
+      "path": "skills/platform_compat.py",
+      "summary": "ONIX Skill — Camada de Portabilidade Universal (platform_compat.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "configurar_console_utf8",
+          "params": [],
+          "description": "Força UTF-8 com substituição segura em stdout/stderr em qualquer SO/terminal."
+        },
+        {
+          "name": "registrar_sinais_encerramento",
+          "params": [
+            "handler"
+          ],
+          "description": "Registra sinais de encerramento disponíveis no SO atual de forma segura."
+        },
+        {
+          "name": "detectar_ambiente",
+          "params": [],
+          "description": "Identifica SO, arquitetura, container/WSL/Termux e recursos básicos de forma rápida."
+        },
+        {
+          "name": "espaco_disco_seguro",
+          "params": [
+            "caminho"
+          ],
+          "description": "Consulta espaço em disco com fallback seguro para sistemas de arquivos virtuais."
+        },
+        {
+          "name": "fsync_seguro",
+          "params": [
+            "fd"
+          ],
+          "description": "Executa os.fsync ignorando sistemas de arquivos que não suportam sync."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida detecção de ambiente e utilitários portáveis."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "poe_multi_bot_orchestrator",
+      "path": "skills/poe_multi_bot_orchestrator.py",
+      "summary": "ONIX Skill — Orquestrador Multi-Bot & Criador de Apps estilo Poe.com (poe_multi_bot_orchestrator.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "listar_bots",
+          "params": [
+            "bots_path"
+          ],
+          "description": "Retorna todos os bots integrados e customizados estilo Poe.com."
+        },
+        {
+          "name": "criar_bot_customizado",
+          "params": [
+            "nome",
+            "system_prompt",
+            "dimensions",
+            "description",
+            "compute_cost",
+            "bots_path"
+          ],
+          "description": "Cria e persiste um bot customizado estilo Poe.com com prompt de sistema e foco 16D."
+        },
+        {
+          "name": "gerenciar_orcamento_compute",
+          "params": [
+            "custo",
+            "budget_path",
+            "limite_diario"
+          ],
+          "description": "Gerencia o orçamento de Compute Points estilo Poe.com com rastreio diário."
+        },
+        {
+          "name": "sugerir_followups",
+          "params": [
+            "prompt",
+            "bot_nome"
+          ],
+          "description": "Gera 3 chips de follow-up contextuais estilo Poe.com para continuar o diálogo."
+        },
+        {
+          "name": "gerar_canvas_app",
+          "params": [
+            "prompt",
+            "salvar",
+            "artifacts_dir"
+          ],
+          "description": "Criador de Apps / Canvas HTML interativo estilo Poe.com (100% local e seguro)."
+        },
+        {
+          "name": "invocar_bot",
+          "params": [
+            "bot_nome",
+            "prompt",
+            "bots_path",
+            "budget_path",
+            "salvar_app"
+          ],
+          "description": "Invoca um bot específico (integrado ou customizado) pelo nome ou @handle."
+        },
+        {
+          "name": "comparar_bots",
+          "params": [
+            "prompt",
+            "bots",
+            "bots_path",
+            "budget_path"
+          ],
+          "description": "Modo Comparação Multi-Bot estilo Poe.com:"
+        },
+        {
+          "name": "responder_poe_se_aplicavel",
+          "params": [
+            "prompt"
+          ],
+          "description": "Hook para o `neural_pipeline.py`: ativa recursos estilo Poe.com sob demanda."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida bots customizados, @menções, comparação multi-bot, Canvas App e orçamento."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-30T10:31:40"
+    },
+    {
+      "name": "project_enhancer",
+      "path": "skills/project_enhancer.py",
+      "summary": "ONIX Skill — Aprimorador Autônomo de Projetos (project_enhancer.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "detectar_stack",
+          "params": [
+            "ext_counts"
+          ],
+          "description": "Identifica as linguagens/tecnologias presentes no projeto."
+        },
+        {
+          "name": "gerar_gitignore",
+          "params": [
+            "stacks"
+          ],
+          "description": "Gera `.gitignore` adequado às tecnologias do projeto."
+        },
+        {
+          "name": "gerar_readme",
+          "params": [
+            "nome",
+            "stacks",
+            "total_arquivos",
+            "total_linhas"
+          ],
+          "description": "Gera `README.md` inicial em linguagem humana quando ausente."
+        },
+        {
+          "name": "aprimorar_projeto",
+          "params": [
+            "src_dir",
+            "dest_dir",
+            "max_copy_files",
+            "max_file_bytes"
+          ],
+          "description": "Copia e aprimora um único projeto em `dest_dir` sem tocar em `src_dir`."
+        },
+        {
+          "name": "aprimorar_todos_projetos",
+          "params": [
+            "source_root",
+            "dest_root"
+          ],
+          "description": "Processa todos os projetos de `source_root` e salva em `dest_root`."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida aprimoramento de projeto em diretório temporário."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "prompt_optimizer",
+      "path": "skills/prompt_optimizer.py",
+      "summary": "ONIX Skill — Auto-Otimizador de Skills e Prompts (prompt_optimizer.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "avaliar_e_propor_otimizacoes",
+          "params": [
+            "skills_dir"
+          ],
+          "description": "Cruza qualidade, segurança e telemetria para gerar plano de auto-otimização."
+        },
+        {
+          "name": "formatar_otimizacao_humana",
+          "params": [
+            "res"
+          ],
+          "description": "Apresenta o plano de auto-otimização em linguagem humana."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida geração do relatório de auto-otimização."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "quantum_entanglement_engine",
+      "path": "skills/quantum_entanglement_engine.py",
+      "summary": "ONIX Skill — Motor de Entrelaçamento Quântico-Inspirado 16D (quantum_entanglement_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "entrelacar_estado_16d",
+          "params": [
+            "dim_energies_list",
+            "dim_gains_list",
+            "intensidade_grover",
+            "persistir",
+            "state_path"
+          ],
+          "description": "Executa entrelaçamento quântico-inspirado em C^16 sobre as 16 dimensões (D0..D15):"
+        },
+        {
+          "name": "treinar_entrelacamento_16d",
+          "params": [
+            "rodadas",
+            "state_path"
+          ],
+          "description": "Treina e calibra o entrelaçamento quântico 16D sobre o estado atual do conectoma,"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida superposição em C^16, 8 pares de Bell, clusters GHZ e persistência isolada."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-30T11:17:20"
+    },
+    {
+      "name": "reasoning_engine",
+      "path": "skills/reasoning_engine.py",
+      "summary": "ONIX Skill — Motor de Raciocínio Estruturado (reasoning_engine.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "resolver_sequencia_logica",
+          "params": [
+            "texto"
+          ],
+          "description": "Detecta e resolve sequências numéricas (PA, PG, Fibonacci e 2ª ordem)"
+        },
+        {
+          "name": "detectar_falacias_vieses",
+          "params": [
+            "texto"
+          ],
+          "description": "Identifica falácias lógicas e vieses cognitivos na entrada."
+        },
+        {
+          "name": "classificar_complexidade",
+          "params": [
+            "texto"
+          ],
+          "description": "Classifica o nível de raciocínio necessário: 'simples', 'moderado' ou 'profundo'."
+        },
+        {
+          "name": "selecionar_skills_raciocinio",
+          "params": [
+            "texto",
+            "nivel",
+            "max_skills"
+          ],
+          "description": "Seleciona as skills cognitivas aplicáveis respeitando a hierarquia máxima > alta > média."
+        },
+        {
+          "name": "construir_plano_raciocinio",
+          "params": [
+            "texto",
+            "modo"
+          ],
+          "description": "Constrói um plano estruturado combinando as 12 Skills de Raciocínio"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida resolução lógica (PA, PG, Fibonacci, 2ª ordem), falácias e plano de raciocínio."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "safety_guard",
+      "path": "skills/safety_guard.py",
+      "summary": "ONIX Skill — Auditor Estático de Segurança / Guardrails (safety_guard.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "auditar_codigo",
+          "params": [
+            "codigo",
+            "origem"
+          ],
+          "description": "Retorna lista de alertas de segurança encontrados no código Python."
+        },
+        {
+          "name": "auditar_diretorio",
+          "params": [
+            "diretorio"
+          ],
+          "description": "Audita todos os arquivos `.py` em um diretório."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida detecção de código seguro vs. código inseguro."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "semantic_memory",
+      "path": "skills/semantic_memory.py",
+      "summary": "ONIX Skill — Memória Semântica e Episódica Híbrida (semantic_memory.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "tokenizar",
+          "params": [
+            "texto"
+          ],
+          "description": "Extrai tokens normalizados em minúsculas para busca lexical/TF-IDF."
+        },
+        {
+          "name": "similaridade_cosseno_densa",
+          "params": [
+            "v1",
+            "v2"
+          ],
+          "description": "Calcula similaridade de cosseno entre dois vetores densos."
+        },
+        {
+          "name": "similaridade_cosseno_esparsa",
+          "params": [
+            "c1",
+            "c2"
+          ],
+          "description": "Calcula similaridade de cosseno entre dois vetores esparsos (TF-IDF)."
+        },
+        {
+          "name": "gerar_embedding_ollama",
+          "params": [
+            "texto",
+            "modelo",
+            "url",
+            "timeout_s"
+          ],
+          "description": "Tenta obter embedding denso via Ollama local; retorna None se indisponível."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida armazenamento e recuperação semântica em banco temporário."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "skill_registry",
+      "path": "skills/skill_registry.py",
+      "summary": "ONIX Skill — Registro, Descoberta e Regressão de Skills (skill_registry.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "inspecionar_arquivo_skill",
+          "params": [
+            "caminho"
+          ],
+          "description": "Analisa uma skill Python via AST e retorna metadados no formato de ferramenta."
+        },
+        {
+          "name": "indexar_skills",
+          "params": [
+            "skills_dir",
+            "catalog_path",
+            "forcar"
+          ],
+          "description": "Indexa todas as skills de `./skills/` e grava o catálogo JSON."
+        },
+        {
+          "name": "verificar_skills",
+          "params": [
+            "skills_dir"
+          ],
+          "description": "Executa `self_test()` em todas as skills que expõem essa função."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida inspeção AST do próprio módulo."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "skill_sync_mesh",
+      "path": "skills/skill_sync_mesh.py",
+      "summary": "ONIX Skill — Sincronização Unificada de Habilidades Cross-Platform (skill_sync_mesh.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "gerar_manifesto_skills",
+          "params": [
+            "assinar"
+          ],
+          "description": "Gera o manifesto unificado de todas as habilidades da ONIX (Windows/Web/Android)."
+        },
+        {
+          "name": "mesclar_manifesto_remoto",
+          "params": [
+            "remoto",
+            "cache_path"
+          ],
+          "description": "Registra e mescla habilidades recebidas de outra célula (Windows, Web ou Android)."
+        },
+        {
+          "name": "exportar_manifesto_web",
+          "params": [
+            "destino"
+          ],
+          "description": "Exporta manifesto limpo para o GitHub Pages / clientes Web e Android."
+        },
+        {
+          "name": "sincronizar_com_peer",
+          "params": [
+            "peer_url",
+            "timeout_s"
+          ],
+          "description": "Busca o manifesto de habilidades de outra célula ONIX e mescla localmente."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida geração de manifesto assinado, mesclagem cross-platform e exportação Web."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "spec_pdf_generator",
+      "path": "skills/spec_pdf_generator.py",
+      "summary": "ONIX Skill — Gerador de Especificações Técnicas & Mapa Neural em PDF (spec_pdf_generator.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "gerar_pdf_especificacoes_onix",
+          "params": [
+            "output_path"
+          ],
+          "description": "Gera o PDF técnico completo da ONIX v5.0 incluindo o Mapa Neural 512L/16D."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida geração multipágina do PDF técnico com mapa neural vetorial."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-04T10:23:47"
+    },
+    {
+      "name": "standalone_voice",
+      "path": "skills/standalone_voice.py",
+      "summary": "ONIX Skill — Motor de Voz 100% Autônomo (standalone_voice.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "contar_microfones",
+          "params": [],
+          "description": "Retorna a quantidade de dispositivos de entrada de áudio (microfones) via winmm.dll."
+        },
+        {
+          "name": "tocar_sinal_onix",
+          "params": [
+            "tipo",
+            "async_mode"
+          ],
+          "description": "Emite sinal acústico harmônico próprio da ONIX em 100% Python stdlib + winsound."
+        },
+        {
+          "name": "gravar_microfone_wav",
+          "params": [
+            "destino_wav",
+            "duracao_s"
+          ],
+          "description": "Grava áudio PCM 16-bit 16kHz do microfone padrão do Windows via winmm.dll (zero pip)."
+        },
+        {
+          "name": "detectar_vad_e_recortar",
+          "params": [
+            "amostras",
+            "sample_rate"
+          ],
+          "description": "Estágios 2 e 3 (inspirados em Silero VAD + Moonshine):"
+        },
+        {
+          "name": "extrair_log_mel_32",
+          "params": [
+            "sinal",
+            "sample_rate"
+          ],
+          "description": "Estágio 4 (inspirado nos bancos Log-Mel do Whisper):"
+        },
+        {
+          "name": "transcrever_wav_local",
+          "params": [
+            "caminho_wav",
+            "idioma"
+          ],
+          "description": "Estágio 5: ponte de transcrição local (ASR) plug-and-play."
+        },
+        {
+          "name": "analisar_audio_wav",
+          "params": [
+            "caminho_wav"
+          ],
+          "description": "Pipeline completo de captura/análise vocal (Silero VAD + Moonshine Trim + Log-Mel 32 bandas):"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida síntese WAV pura, análise acústica WAV e reconhecimento offline de comandos de voz."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "tesseract_4d_simulator",
+      "path": "skills/tesseract_4d_simulator.py",
+      "summary": "ONIX Skill — Simulador de Cenários 4D (Tesseracto Espaço-Tempo W0..W3) (tesseract_4d_simulator.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "simular_cenarios_4d",
+          "params": [
+            "cenario",
+            "sinais_sensoriais"
+          ],
+          "description": "Executa simulação nos 4 eixos do Tesseracto 4D (256 camadas):"
+        },
+        {
+          "name": "formatar_simulacao_4d",
+          "params": [
+            "sim"
+          ],
+          "description": "Formata a simulação 4D em markdown estruturado."
+        },
+        {
+          "name": "responder_simulacao_4d_se_aplicavel",
+          "params": [
+            "prompt",
+            "sinais_sensoriais"
+          ],
+          "description": "Ativa simulação 4D quando o usuário pede cenários 4D, contrafactuais ou efeitos de 2ª/3ª ordem."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida simulação 4D no connectoma 256 camadas."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-02T08:50:46"
+    },
+    {
+      "name": "tesseract_scenario_simulator",
+      "path": "skills/tesseract_scenario_simulator.py",
+      "summary": "ONIX Skill — Simulador de Cenários do Tesseracto 4D (tesseract_scenario_simulator.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "simular_cenarios_4d",
+          "params": [
+            "prompt",
+            "sinais_sensoriais"
+          ],
+          "description": "Gera 4 cenários × 4 horizontes temporais e escolhe o de melhor equilíbrio valor/risco."
+        },
+        {
+          "name": "formatar_simulacao",
+          "params": [
+            "res"
+          ],
+          "description": "Formata a simulação 4D em markdown compacto."
+        },
+        {
+          "name": "responder_simulacao_se_aplicavel",
+          "params": [
+            "prompt",
+            "sinais_sensoriais"
+          ],
+          "description": "Ativa a simulação 4D quando o usuário pede cenários / 'e se...?'."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida 4 cenários × 4 horizontes e o gatilho de ativação."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "threat_intel_defense",
+      "path": "skills/threat_intel_defense.py",
+      "summary": "ONIX Skill — Inteligência Defensiva de Ameaças, Bugs Conhecidos & OWASP (threat_intel_defense.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "inspecionar_ataques_avancados",
+          "params": [
+            "texto",
+            "origem"
+          ],
+          "description": "Analisa uma entrada contra assinaturas OWASP Top 10, OWASP LLM01/02 e CVEs críticos."
+        },
+        {
+          "name": "auditar_vulnerabilidades_codigo",
+          "params": [
+            "diretorio"
+          ],
+          "description": "Auditoria AST defensiva de código Python para bugs de segurança conhecidos:"
+        },
+        {
+          "name": "registrar_conhecimento_seguranca",
+          "params": [],
+          "description": "Grava conhecimento defensivo OWASP/CVE/LLM na enciclopédia local da ONIX."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida detecção de SQLi, SSRF, Log4Shell, Prompt Injection e entrada limpa."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "token_manager",
+      "path": "skills/token_manager.py",
+      "summary": "ONIX Skill — Sistema de Tokens, Contexto e Orçamento (token_manager.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "estimar_tokens",
+          "params": [
+            "texto"
+          ],
+          "description": "Estima tokens de forma rápida e calibrada para português/inglês/código."
+        },
+        {
+          "name": "ajustar_historico_ao_contexto",
+          "params": [
+            "mensagens",
+            "max_tokens_contexto",
+            "reserva_resposta"
+          ],
+          "description": "Mantém o histórico dentro do limite de tokens para economizar RAM/CPU,"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida contagem, recorte de contexto e persistência de tokens."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "voice_biometrics",
+      "path": "skills/voice_biometrics.py",
+      "summary": "ONIX Skill — Reconhecimento & Cadastro Biométrico de Voz (voice_biometrics.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "similaridade_cosseno",
+          "params": [
+            "v1",
+            "v2"
+          ],
+          "description": "Calcula similaridade de cosseno entre dois vetores vocais normalizados."
+        },
+        {
+          "name": "extrair_assinatura_wav",
+          "params": [
+            "caminho_wav",
+            "bandas"
+          ],
+          "description": "Extrai assinatura energética/espectral de 32 dimensões de um arquivo WAV PCM 16-bit."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida cadastro biométrico de voz, refinamento incremental, verificação 1:1 e identificação 1:N."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "web_deep_researcher",
+      "path": "skills/web_deep_researcher.py",
+      "summary": "ONIX Skill — Pesquisa Online Multi-Fontes & Deep Research (web_deep_researcher.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "pesquisar_multi_fontes",
+          "params": [
+            "tema",
+            "timeout_s",
+            "incluir_todas_fontes"
+          ],
+          "description": "Pesquisa rápida em paralelo nas principais fontes abertas da internet"
+        },
+        {
+          "name": "pesquisar_profundo_online",
+          "params": [
+            "tema",
+            "salvar_relatorio",
+            "timeout_s"
+          ],
+          "description": "Deep Research Online em múltiplas etapas:"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida sanitização HTML, anti-SSRF e estrutura de retorno offline."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "web_ui",
+      "path": "skills/web_ui.py",
+      "summary": "ONIX Skill — Interface Web de Produção + Painel Administrativo & LLM (web_ui.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "limpar_resposta_sem_html",
+          "params": [
+            "texto"
+          ],
+          "description": "Remove toda estrutura/tags HTML e entidades, preservando blocos de código Markdown."
+        },
+        {
+          "name": "criar_servidor",
+          "params": [
+            "host",
+            "port",
+            "on_status",
+            "on_ask",
+            "on_queue",
+            "on_train",
+            "on_chat",
+            "on_forge",
+            "on_shield",
+            "on_radar",
+            "on_mesh_add_peer",
+            "on_mesh_execute",
+            "rate_limiter",
+            "auth_mgr",
+            "vpn_guard",
+            "history_mgr"
+          ],
+          "description": "Cria servidor HTTP de produção com interface moderna, RBAC persistente, LLM dinâmico e escudo WAF/VPN."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida criação do servidor, /api/health, RBAC e bloqueio real HTTP contra VPN/Tor."
+        }
+      ],
+      "updated_at": "2026-12-11T11:36:52"
+    },
+    {
+      "name": "wikipedia_learner",
+      "path": "skills/wikipedia_learner.py",
+      "summary": "ONIX Skill — Aprendizado Enciclopédico Autônomo via Wikipedia (wikipedia_learner.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "inicializar_banco_wiki",
+          "params": [
+            "db_path"
+          ],
+          "description": "Cria tabelas estruturadas + índice FTS5 para busca enciclopédica em < 15 ms."
+        },
+        {
+          "name": "buscar_artigo_wikipedia",
+          "params": [
+            "tema",
+            "lang",
+            "timeout_s"
+          ],
+          "description": "Busca um artigo completo (resumo + links relacionados) na Wikipedia pública"
+        },
+        {
+          "name": "salvar_artigo_wiki",
+          "params": [
+            "artigo",
+            "domain",
+            "db_path",
+            "dataset_path"
+          ],
+          "description": "Persiste artigo aprendido na base SQLite local (WAL + FTS5) e no dataset JSONL."
+        },
+        {
+          "name": "aprender_lote_wikipedia",
+          "params": [
+            "limite",
+            "expandir_relacionados",
+            "db_path",
+            "workers"
+          ],
+          "description": "Aprende em paralelo um lote de artigos da Wikipedia cobrindo todas as 12 áreas"
+        },
+        {
+          "name": "consultar_enciclopedia",
+          "params": [
+            "consulta",
+            "top_k",
+            "db_path"
+          ],
+          "description": "Consulta instantânea (< 15 ms, 100% offline) na enciclopédia Wikipedia"
+        },
+        {
+          "name": "estatisticas_wiki",
+          "params": [
+            "db_path"
+          ],
+          "description": "Retorna estatísticas da base enciclopédica aprendida pela ONIX."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida banco WAL+FTS5, persistência e busca offline instantânea."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "windows_ai_bridge",
+      "path": "skills/windows_ai_bridge.py",
+      "summary": "ONIX Skill — Ponte de Recursos Nativos de IA & Sistema do Windows (windows_ai_bridge.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "detectar_recursos_ia_windows",
+          "params": [],
+          "description": "Detecta NPU, OCR nativo WinRT, voz SAPI e recursos de IA disponíveis no Windows."
+        },
+        {
+          "name": "ler_clipboard",
+          "params": [
+            "max_chars"
+          ],
+          "description": "Lê texto da Área de Transferência do Windows via Win32 ctypes (< 1 ms)."
+        },
+        {
+          "name": "ler_texto_imagem_ocr",
+          "params": [
+            "caminho_imagem",
+            "timeout_s"
+          ],
+          "description": "Usa o motor nativo Windows.Media.Ocr (WinRT) do Windows 10/11 para extrair texto offline."
+        },
+        {
+          "name": "notificar_windows",
+          "params": [
+            "titulo",
+            "mensagem"
+          ],
+          "description": "Exibe notificação nativa na bandeja do Windows sem dependências externas."
+        },
+        {
+          "name": "formatar_recursos_windows",
+          "params": [
+            "info"
+          ],
+          "description": "Formata os recursos nativos de IA do Windows em linguagem humana."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida detecção de recursos nativos de IA do Windows e leitura segura de clipboard."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    },
+    {
+      "name": "world_model_cognition",
+      "path": "skills/world_model_cognition.py",
+      "summary": "ONIX Skill — Modelo de Mundo, Causalidade, Reforço, Agência & Alinhamento (world_model_cognition.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "inicializar_rl_db",
+          "params": [
+            "db_path"
+          ],
+          "description": ""
+        },
+        {
+          "name": "registrar_recompensa_reforco",
+          "params": [
+            "estrategia",
+            "recompensa",
+            "nota",
+            "db_path"
+          ],
+          "description": "Registra sinal de aprendizado por reforço (+1 sucesso / -1 falha) para ajuste contínuo."
+        },
+        {
+          "name": "avaliar_causa_e_efeito",
+          "params": [
+            "texto"
+          ],
+          "description": "Analisa se a afirmação envolve causalidade direta ou risco de confundir correlação com causa."
+        },
+        {
+          "name": "detectar_necessidade_ferramenta",
+          "params": [
+            "texto"
+          ],
+          "description": "Agência autônoma: decide qual ferramenta externa da ONIX é mais adequada para a tarefa."
+        },
+        {
+          "name": "auditar_alinhamento_e_vies",
+          "params": [
+            "texto"
+          ],
+          "description": "Verifica alinhamento ético, recusa de danos reais e alerta sobre generalizações enviesadas."
+        },
+        {
+          "name": "registrar_5_dominios_na_memoria",
+          "params": [],
+          "description": "Persiste os 5 domínios de inteligência avançada na enciclopédia local e memória semântica."
+        },
+        {
+          "name": "avaliar_maturidade_5_dominios",
+          "params": [],
+          "description": "Gera relatório vivo de cobertura da ONIX nos 5 grandes domínios."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": ""
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-11-29T18:36:28"
+    }
+  ]
+}

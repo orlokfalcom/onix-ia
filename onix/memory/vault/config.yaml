@@ -1,0 +1,148 @@
+# ==============================================================================
+# ONIX v2.0 — Configuração Avançada do OpenJarvis (Local-First / Omni-Agent)
+# ==============================================================================
+# ATENÇÃO: Este arquivo é protegido pelo protocolo de segurança da ONIX.
+# Nunca deletar ou sobrescrever sem backup.
+
+system:
+  name: ONIX
+  version: "2.5.0"
+  mode: local_first
+  system_prompt_file: ./system_prompt.md
+  workspace_dir: .
+  logs_dir: ./logs
+
+engine:
+  provider: ollama
+  model: qwen2.5-coder:1.5b
+  base_url: http://127.0.0.1:11434
+  temperature: 0.2
+  context_window: 32768
+  timeout_seconds: 300
+  retry:
+    max_attempts: 3
+    backoff_seconds: 5
+
+# Roteamento Multi-Modelo (Mixture-of-Agents local via Ollama)
+# Faz fallback automático para o modelo padrão se o especialista não estiver baixado.
+routing:
+  enabled: true
+  router_skill: ./skills/model_router.py
+  hardware_profiler_skill: ./skills/hardware_profile.py
+  adaptive_compute: true  # Ajusta num_gpu, num_thread e num_ctx para GPU ou CPU-only
+  specialists:
+    coding: qwen2.5-coder:1.5b
+    coding_large: qwen2.5-coder:7b
+    reasoning: deepseek-r1:8b
+    vision: llama3.2-vision
+    fast: qwen2.5:0.5b
+    embeddings: nomic-embed-text
+
+# Arquitetura de Raciocínio Profundo (Plan-Act-Reflect / Tree-of-Thought)
+reasoning:
+  strategy: plan_act_reflect
+  offline_brain_skill: ./skills/offline_brain.py  # IA cognitiva 100% sem API
+  require_plan_before_code: true
+  self_critique: true
+  max_reflection_steps: 2
+
+agent:
+  type: operative
+  persistent_state: true
+  max_iterations: 25
+  max_code_fix_attempts: 5
+  # Papéis especialistas internos (estilo CrewAI / AutoGen / Subagents)
+  personas:
+    - architect   # Decompõe requisitos e projeta módulos limpos
+    - engineer    # Implementa código Python 3.10+ tipado e testável
+    - reviewer    # Audita edge cases, segurança e cobertura de testes
+    - researcher  # Consulta memória semântica, skills existentes e web
+  sandbox:
+    enabled: true
+    allowed_paths:
+      - ./skills
+      - ./memory
+      - ./logs
+    protected_files:
+      - ./config.yaml
+      - ./system_prompt.md
+      - ./onix_autonomous.py
+
+tools:
+  - code_interpreter
+  - file_io
+  - web_search
+  - shell
+
+tool_config:
+  code_interpreter:
+    runtime: python3
+    timeout_seconds: 120
+    working_dir: ./skills
+  file_io:
+    root_dir: .
+    deny_delete:
+      - config.yaml
+      - system_prompt.md
+      - onix_autonomous.py
+  shell:
+    sandboxed: true
+    timeout_seconds: 120
+  web_search:
+    enabled: true
+    max_results: 5
+
+# Memória Híbrida: Episódica (Markdown) + Semântica/Vetorial (SQLite + Embeddings/TF-IDF)
+memory:
+  enabled: true
+  persistent: true
+  backend: hybrid_local
+  path: ./memory
+  queue_file: ./memory/queue.md
+  journal_file: ./memory/journal.md
+  semantic:
+    enabled: true
+    db_path: ./memory/semantic_memory.db
+    embed_model: nomic-embed-text
+    top_k: 3
+  skills_catalog: ./memory/skills_catalog.json
+
+# Extensibilidade MCP (Model Context Protocol) — adicione servidores conforme necessário
+mcp:
+  enabled: true
+  servers: []
+  # Exemplo:
+  # - name: git
+  #   command: npx
+  #   args: ["-y", "@modelcontextprotocol/server-git"]
+
+# Prontidão Multimodal (Visão, Áudio STT/TTS totalmente locais quando instalados)
+multimodal:
+  vision_model: llama3.2-vision
+  stt_engine: whisper_local
+  tts_engine: piper_local
+
+# Guardrails de Segurança (auditoria estática AST + regras constitucionais)
+guardrails:
+  enabled: true
+  scanner_skill: ./skills/safety_guard.py
+  block_on_critical: true
+
+# Aprendizado Contínuo, Auto-Treinamento no Disco e Telemetria Estruturada
+learning:
+  trace_loop: true
+  auto_improve: true
+  traces_dir: ./logs/traces
+  telemetry_file: ./logs/telemetry.jsonl
+  min_traces_for_update: 5
+  evaluate_skills: true
+  regression_suite_skill: ./skills/skill_registry.py
+  self_training:
+    enabled: true
+    trainer_skill: ./skills/disk_trainer.py
+    knowledge_db: ./memory/knowledge_base.db
+    patterns_file: ./memory/learned_patterns.json
+    dataset_jsonl: ./memory/training_dataset.jsonl
+    ollama_modelfile: ./memory/Modelfile.onix
+    max_files_per_scan: 2000
+    max_file_bytes: 524288
