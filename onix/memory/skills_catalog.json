@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T13:31:51",
+  "generated_at": "2026-12-23T13:33:39",
   "count": 120,
   "mtime_signature": {
     "a2a_agent_protocol.py": 1798032639601193400,
@@ -115,7 +115,7 @@
     "tesseract_scenario_simulator.py": 1797973755980124900,
     "threat_intel_defense.py": 1797973755980124900,
     "token_manager.py": 1797973755981124200,
-    "universal_project_generator.py": 1798043448959108400,
+    "universal_project_generator.py": 1798043602518125500,
     "voice_biometrics.py": 1797973755981124200,
     "web_deep_researcher.py": 1798035869045282700,
     "web_ui.py": 1798043490932514900,
@@ -5325,7 +5325,7 @@
           "params": [
             "texto"
           ],
-          "description": "Intercepta pedidos de criação de site/sistema/API no chat e gera o projeto real em disco."
+          "description": "Intercepta pedidos de criação de site/sistema/API no chat, gera em disco e exibe o código-fonte completo."
         },
         {
           "name": "self_test",
@@ -5338,7 +5338,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T13:30:48"
+      "updated_at": "2026-12-23T13:33:22"
     },
     {
       "name": "voice_biometrics",

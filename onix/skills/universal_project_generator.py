@@ -432,6 +432,7 @@ def gerar_estrutura_projeto(
         "slug": slug,
         "project_dir": str(proj_dir),
         "files_created": created_files,
+        "files_content": files_map,
         "run_instructions": run_hint,
         "primary_file": primary_file,
         "primary_preview": primary_preview,
@@ -451,18 +452,56 @@ def listar_projetos_gerados(projects_dir: Path = DEFAULT_PROJECTS_DIR) -> list[d
     return out
 
 
+_EXT_TO_LANG: dict[str, str] = {
+    "html": "html",
+    "css": "css",
+    "js": "javascript",
+    "ts": "typescript",
+    "tsx": "tsx",
+    "py": "python",
+    "go": "go",
+    "rs": "rust",
+    "cs": "csharp",
+    "java": "java",
+    "php": "php",
+    "cpp": "cpp",
+    "c": "c",
+    "dart": "dart",
+    "sql": "sql",
+    "json": "json",
+    "yaml": "yaml",
+    "yml": "yaml",
+    "toml": "toml",
+    "xml": "xml",
+    "csproj": "xml",
+    "md": "markdown",
+    "txt": "text",
+}
+
+
 def responder_criacao_projeto_se_aplicavel(texto: str) -> Optional[dict[str, Any]]:
-    """Intercepta pedidos de criação de site/sistema/API no chat e gera o projeto real em disco."""
+    """Intercepta pedidos de criação de site/sistema/API no chat, gera em disco e exibe o código-fonte completo."""
     if not eh_pedido_criacao_estrutura(texto):
         return None
     res = gerar_estrutura_projeto(texto)
     arqs_txt = "\n".join(f"  - {f}" for f in res["files_created"])
+    blocos_codigo: list[str] = []
+    files_content: dict[str, str] = res.get("files_content") or {}
+    for fname in res["files_created"]:
+        if fname.lower() == "readme.md":
+            continue
+        ext = fname.rsplit(".", 1)[-1].lower() if "." in fname else "text"
+        lang = _EXT_TO_LANG.get(ext, "text")
+        codigo = files_content.get(fname, "").rstrip()
+        blocos_codigo.append(f"### Arquivo: `{fname}`\n```{lang}\n{codigo}\n```")
+
+    codigo_completo = "\n\n".join(blocos_codigo)
     reply = (
         f"Estrutura criada com sucesso: **{res['title']}** (stack: `{res['stack']}`)\n"
-        f"Pasta gerada em disco: {res['project_dir']}\n\n"
+        f"Pasta salva em disco: {res['project_dir']}\n\n"
         f"Arquivos criados ({len(res['files_created'])}):\n{arqs_txt}\n\n"
         f"Como executar/abrir:\n{res['run_instructions']}\n\n"
-        f"Prévia de `{res['primary_file']}`:\n```{res['primary_file'].split('.')[-1]}\n{res['primary_preview']}\n```"
+        f"Código-fonte completo gerado:\n\n{codigo_completo}"
     )
     return {"ok": True, "reply": reply, "project": res}
 

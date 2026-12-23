@@ -1,15 +1,15 @@
 # Ecossistema Global de IAs Open-Source no GitHub (Base ONIX)
 
-Sincronizado em 2026-12-23T13:24:45 (22/22 repositórios consultados ao vivo via GitHub API).
+Sincronizado em 2026-12-23T13:34:55 (22/22 repositórios consultados ao vivo via GitHub API).
 
 | Repositório | Categoria | Estrelas | Linguagem | Licença | Característica absorvida pela ONIX |
 |---|---|---:|---|---|---|
-| [ollama/ollama](https://github.com/ollama/ollama) | Inference Engine | 191.180 | Go | MIT | Execução local-first de LLMs e embeddings em CPU ou GPU sem depender de nuvem. |
+| [ollama/ollama](https://github.com/ollama/ollama) | Inference Engine | 191.181 | Go | MIT | Execução local-first de LLMs e embeddings em CPU ou GPU sem depender de nuvem. |
 | [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | Inference Engine | 140.381 | C++ | MIT | Quantização GGUF e inferência eficiente em CPU/ARM/hardware modesto. |
 | [browser-use/browser-use](https://github.com/browser-use/browser-use) | Web Automation | 124.196 | Python | MIT | Interação autônoma com páginas web e fluxos visuais via DOM. |
 | [deepseek-ai/DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3) | LLM / MoE | 105.054 | Python | MIT | Eficiência Mixture-of-Experts para alta qualidade com baixo custo computacional. |
 | [All-Hands-AI/OpenHands](https://github.com/OpenHands/OpenHands) | Coding Agent | 96.184 | TypeScript | MIT | Engenharia de software autônoma em sandbox com edição, testes e terminal. |
-| [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | Tool Protocol (MCP) | 93.127 | TypeScript | NOASSERTION | Protocolo padronizado MCP para conectar agentes a arquivos, Git, bancos e APIs. |
+| [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | Tool Protocol (MCP) | 93.128 | TypeScript | NOASSERTION | Protocolo padronizado MCP para conectar agentes a arquivos, Git, bancos e APIs. |
 | [deepseek-ai/DeepSeek-R1](https://github.com/deepseek-ai/DeepSeek-R1) | LLM / Reasoning | 92.113 | N/A | MIT | Raciocínio Chain-of-Thought nativo e auto-verificação antes de responder. |
 | [cline/cline](https://github.com/cline/cline) | Coding Agent | 72.314 | TypeScript | Apache-2.0 | Agente de desenvolvimento iterativo com leitura/escrita controlada e aprovação segura. |
 | [mem0ai/mem0](https://github.com/mem0ai/mem0) | Agent Memory | 70.881 | Python | Apache-2.0 | Recuperação multi-sinal combinando vetores semânticos, lexical e grafo de entidades. |
@@ -22,8 +22,8 @@ Sincronizado em 2026-12-23T13:24:45 (22/22 repositórios consultados ao vivo via
 | [huggingface/smolagents](https://github.com/huggingface/smolagents) | Code-as-Actions | 30.959 | Python | Apache-2.0 | Agentes minimalistas que expressam ações diretamente como código Python seguro. |
 | [QwenLM/Qwen3](https://github.com/QwenLM/Qwen3) | LLM / Coding & General | 27.836 | Python | N/A | Modelos open-weight Apache 2.0 otimizados para inferência local e código. |
 | [letta-ai/letta](https://github.com/letta-ai/letta) | Agent Memory | 25.808 | N/A | Apache-2.0 | Memória estilo sistema operacional (core memory + archival storage entre sessões). |
-| [open-jarvis/OpenJarvis](https://github.com/open-jarvis/OpenJarvis) | Autonomous Agent | 23.536 | Python | Apache-2.0 | Agente contínuo `operative`, traces locais e loop de auto-melhoria. |
-| [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) | Type-Safe Agents | 21.897 | Python | MIT | Validação estrita de entradas/saídas e contratos tipados para reduzir alucinações. |
+| [open-jarvis/OpenJarvis](https://github.com/open-jarvis/OpenJarvis) | Autonomous Agent | 23.537 | Python | Apache-2.0 | Agente contínuo `operative`, traces locais e loop de auto-melhoria. |
+| [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) | Type-Safe Agents | 21.898 | Python | MIT | Validação estrita de entradas/saídas e contratos tipados para reduzir alucinações. |
 | [QwenLM/Qwen2.5-Coder](https://github.com/QwenLM/Qwen3-Coder) | LLM / Coding | 16.896 | Python | N/A | Especialista compacto em engenharia de software local (1.5B a 32B). |
 | [meta-llama/llama-models](https://github.com/meta-llama/llama-models) | LLM / Foundation | 7.748 | Python | NOASSERTION | Janelas de contexto extensas e compatibilidade universal em runtimes locais. |
 

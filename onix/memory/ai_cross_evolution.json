@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T16:24:47.198414+00:00",
+  "updated_at": "2026-12-23T16:34:57.058187+00:00",
   "online_sources": [
     "HuggingFace"
   ],
@@ -68,5 +68,5 @@
       "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF"
     }
   ],
-  "neural_coherence_after": 0.9252
+  "neural_coherence_after": 0.9238
 }

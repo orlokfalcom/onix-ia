@@ -289,5 +289,46 @@
       }
     },
     "latency_ms": 39.59
+  },
+  {
+    "ok": true,
+    "timestamp": "2026-12-23T16:35:26.774138+00:00",
+    "cognitive_mastery_pct": 100.0,
+    "axes_passed": 6,
+    "axes_total": 6,
+    "blind_spots": [],
+    "axes": {
+      "logica_formal_sat": {
+        "ok": true,
+        "score": 100.0,
+        "checks": 3
+      },
+      "matematica_padroes": {
+        "ok": true,
+        "score": 100.0,
+        "checks": 2
+      },
+      "raciocinio_padroes_s2": {
+        "ok": true,
+        "score": 100.0,
+        "checks": 2
+      },
+      "modelo_mundo_fisica": {
+        "ok": true,
+        "score": 100.0,
+        "checks": 1
+      },
+      "metacognicao_dmn_criativa": {
+        "ok": true,
+        "score": 100.0,
+        "checks": 2
+      },
+      "empatia_imunidade": {
+        "ok": true,
+        "score": 100.0,
+        "checks": 2
+      }
+    },
+    "latency_ms": 45.66
   }
 ]
