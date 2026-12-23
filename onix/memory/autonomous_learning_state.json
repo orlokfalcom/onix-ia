@@ -1,0 +1,23 @@
+{
+  "cycles_completed": 1,
+  "prodigy_sessions": 1,
+  "total_concepts_mastered": 20,
+  "cognitive_profile": "Criança Prodígio 5 Anos • QI 215 • Aprendizagem Autônoma 16D",
+  "history": [
+    {
+      "at": "2026-12-23T10:50:00.115203+00:00",
+      "gaps_studied": [
+        "D12",
+        "D11",
+        "D10",
+        "D9"
+      ],
+      "mastery_pct": 100.0,
+      "synaptic_health": 99.54
+    }
+  ],
+  "last_prodigy_at": "2026-12-23T10:48:32.238238+00:00",
+  "last_mastery_pct": 100.0,
+  "last_synaptic_health": 99.54,
+  "last_cycle_at": "2026-12-23T10:50:00.115203+00:00"
+}

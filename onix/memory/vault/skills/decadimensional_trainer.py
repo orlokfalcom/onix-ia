@@ -215,10 +215,10 @@ CURRICULO_10D: dict[str, dict[str, Any]] = {
 
 CENARIOS_TRANSVERSAIS_10D: list[tuple[str, dict[str, Any]]] = [
     ("projete uma IA local segura OWASP com voz natural, empatia humana e lógica formal SAT", {"voice_input": True, "threats": ["drill"]}),
-    ("analise consequências futuras da física quântica com analogia criativa e síntese 10D", {"domain_info": {"domain": "fisica"}}),
-    ("defina governança ética, privacidade e auto-evolução neuroplástica P-FIT para equipes", {"wiki_hits": 3}),
-    ("combine ciência de dados, causalidade matemática e visualização multimodal por voz", {"voice_input": True, "domain_info": {"domain": "matematica"}}),
-    ("convergência decadimensional completa D0..D9 com ciber-imunidade Zero-Trust e empatia", {"wiki_hits": 2, "voice_input": True}),
+    ("analise consequências futuras da física quântica com analogia criativa, imaginação DMN e síntese 16D", {"domain_info": {"domain": "fisica"}, "dmn_signal": True}),
+    ("defina governança ética, privacidade, homeostase insular e auto-evolução neuroplástica P-FIT", {"wiki_hits": 3, "homeostasis_signal": True}),
+    ("combine memória episódica, curiosidade dopaminérgica, foco talâmico e coordenação procedural", {"episodic_signal": True, "motivation_signal": True, "salience_signal": True, "motor_signal": True}),
+    ("convergência cerebral completa D0..D15 com ciber-imunidade Zero-Trust, empatia e raciocínio 4D", {"wiki_hits": 2, "voice_input": True, "evolution_signal": True}),
 ]
 
 
@@ -455,7 +455,7 @@ def treinar_decadimensional(
             "cross_dimensional_synergy": last_tel.get("cross_dimensional_synergy", 0.0),
             "tesseract_4d_coherence": last_tel.get("tesseract_4d_coherence", 0.0),
             "metacognitive_convergence": last_tel.get("metacognitive_convergence", 0.0),
-            "tensor_10d_micro_synapses": last_tel.get("tensor_10d_micro_synapses", 3932160),
+            "tensor_10d_micro_synapses": last_tel.get("tensor_10d_micro_synapses", 25165824),
             "total_passes": last_tel.get("total_passes", 0),
         },
         "quantum_entanglement": quantum_info,

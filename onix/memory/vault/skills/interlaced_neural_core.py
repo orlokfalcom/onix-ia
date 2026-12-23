@@ -557,7 +557,7 @@ def descrever_topologia_100_camadas() -> dict[str, Any]:
         "total_tensor_synapses_10d": total_tensor_synapses_10d,
         "total_tensor_synapses_6d": total_tensor_synapses_10d,  # retrocompatibilidade
         "synapse_breakdown": contagem_tipos,
-        "connectome_model": "Núcleo Decadimensional 10D + Tesseracto 4D (256 Camadas • 65.536 Sinapses • 3.932.160 Micro-Sinapses 10D • P-FIT 48 Tratos)",
+        "connectome_model": "Cérebro Humano 16D + Hiper-Tesseracto 4D (512 Camadas • 4×4×4×8 • 262.144 Sinapses • 25.165.824 Micro-Sinapses 16D • P-FIT 48 Tratos)",
     }
 
 
@@ -570,7 +570,6 @@ def _estado_padrao() -> dict[str, Any]:
         "ewc_anchor": [0.0] * TOTAL_LAYERS,
         "pfit_myelination": {},
         "block_couplings": {},
-        "neuromodulators": {"dopamine": 0.5, "acetylcholine": 0.5, "norepinephrine": 0.5},
         "neuromodulators": {"dopamine": 0.85, "acetylcholine": 0.80, "norepinephrine": 0.75},
         "plasticity_gain": 3.5,
         "last_active_blocks": [],
@@ -917,12 +916,12 @@ def executar_rede_100_camadas(
         "axis_x_structural": round(sum(energias_camada[i] for i in range(TOTAL_LAYERS) if _coordenadas_4d(i + 1)[0] >= 2) / half_layers, 4),
         "axis_y_causal_logic": round(sum(energias_camada[i] for i in range(TOTAL_LAYERS) if _coordenadas_4d(i + 1)[1] >= 2) / half_layers, 4),
         "axis_z_temporal_projection": round(sum(energias_camada[i] for i in range(TOTAL_LAYERS) if _coordenadas_4d(i + 1)[2] >= 2) / half_layers, 4),
-        "axis_w_metacognitive_hyperplane": round(sum(energias_camada[128:]) / half_layers, 4),
+        "axis_w_metacognitive_hyperplane": round(sum(energias_camada[TOTAL_LAYERS // 2 :]) / half_layers, 4),
     }
 
-    # Métricas do Fluxo Decadimensional (10D: D0..D9) sobre o bloco B16 (últimas 26 camadas)
+    # Métricas do Fluxo Cerebral Completo (16D: D0..D15) sobre o bloco B16 (32 camadas L481..L512)
     h_final = estados_h[TOTAL_LAYERS]
-    janela_b16 = estados_h[TOTAL_LAYERS - 25 : TOTAL_LAYERS + 1]
+    janela_b16 = estados_h[TOTAL_LAYERS - 31 : TOTAL_LAYERS + 1]
     dim_energies: dict[str, float] = {}
     dim_vecs: list[list[float]] = []
     for k, dcfg in enumerate(FLOW_DIMENSIONS):
@@ -986,12 +985,20 @@ def executar_rede_100_camadas(
     blocos_ord = sorted(energias_bloco.items(), key=lambda kv: kv[1], reverse=True)
     top_blocos = [b for b, _ in blocos_ord[:3]]
 
-    # --- FASE 4: Neuroplasticidade Avançada Multiplicada (BCM + STDP + Homeostase + EWC + Mielinização P-FIT + ACh) ---
+    # --- FASE 4: Neuroplasticidade Avançada Multiplicada (BCM + STDP + Homeostase + EWC + Mielinização P-FIT + DA/ACh/NE Dinâmicos) ---
     if atualizar_plasticidade:
-        da = float(neuro_mod.get("dopamine", 0.85))
+        da_prev = float(neuro_mod.get("dopamine", 0.85))
         ach_prev = float(neuro_mod.get("acetylcholine", 0.80))
-        ach = round(max(0.15, min(0.95, ach_prev * 0.85 + 0.15 * min(1.0, erro_preditivo_medio * 1.4 + 0.25))), 4)
-        ne = float(neuro_mod.get("norepinephrine", 0.75))
+        ne_prev = float(neuro_mod.get("norepinephrine", 0.75))
+        # Neuromodulação dinâmica real:
+        # - Dopamina (DA): reforçada por integração P-FIT + sinergia 16D + novidade (curiosidade)
+        # - Acetilcolina (ACh): modulada pelo erro preditivo (atenção/aprendizado fino)
+        # - Noradrenalina (NE): modulada por saliência/urgência e divergência interdimensional
+        dim_vals_list = list(dim_energies.values())
+        dim_spread = (max(dim_vals_list) - min(dim_vals_list)) if dim_vals_list else 0.25
+        da = round(max(0.25, min(0.98, da_prev * 0.88 + 0.12 * min(1.0, 0.55 * pfit_integration_score + 0.45 * sinergia_nd + 0.12))), 4)
+        ach = round(max(0.18, min(0.96, ach_prev * 0.82 + 0.18 * min(1.0, erro_preditivo_medio * 1.45 + 0.28))), 4)
+        ne = round(max(0.25, min(0.96, ne_prev * 0.86 + 0.14 * min(1.0, 0.55 + dim_spread * 0.85 + (0.20 if sinais.get("threats") else 0.0)))), 4)
         p_gain = max(0.5, min(6.0, float(estado.get("plasticity_gain", 3.5))))
         eta_eff = 0.018 * p_gain * (0.7 + 0.6 * da) * (0.8 + 0.4 * ach) * (0.85 + 0.30 * ne)
         myel_cap = 3.0 if p_gain >= 2.0 else 2.2
@@ -1046,7 +1053,14 @@ def executar_rede_100_camadas(
 
         if param_buf is not None and _bank_mod is not None:
             energias_bloco_list = [energias_bloco.get(b["id"], 0.4) for b in MACRO_BLOCKS]
-            _bank_mod.atualizar_parametros_online(param_buf, estados_h, energias_bloco_list, eta=eta_eff * 0.35)
+            _bank_mod.atualizar_parametros_online(
+                param_buf,
+                estados_h,
+                energias_bloco_list,
+                eta=eta_eff * 0.35,
+                pfit_tracts=PFIT_TRACTS,
+                deep_bridges=DEEP_MULTIDIM_BRIDGES,
+            )
             _bank_mod.salvar_banco(param_buf, param_bin_path)
 
     pfit_mean_myel = round(
@@ -1058,7 +1072,7 @@ def executar_rede_100_camadas(
     trainable_params_total = bank_params_n + scalar_params_n
 
     return {
-        "connectome_model": "Connectoma Cerebral Humano 16D + Tesseracto 4D (256 Camadas • 65.536 Sinapses • 6.291.456 Micro-Sinapses 16D • P-FIT 48 Tratos • 342.771 Parâmetros Treináveis)",
+        "connectome_model": f"Connectoma Cerebral Humano 16D + Hiper-Tesseracto 4D ({TOTAL_LAYERS} Camadas • 4×4×4×8 • {total_sinapses_vivas:,} Sinapses • {total_micro_sinapses_10d:,} Micro-Sinapses 16D • P-FIT 48 Tratos • {trainable_params_total:,} Parâmetros Treináveis)".replace(",", "."),
         "layers_traversed": TOTAL_LAYERS,
         "dimensions_count": num_dims,
         "trainable_parameters_count": trainable_params_total,
@@ -1074,7 +1088,7 @@ def executar_rede_100_camadas(
         "pfit_mean_myelination": pfit_mean_myel,
         "predictive_error_mean": erro_preditivo_medio,
         "tesseract_4d_edges": 192,
-        "tesseract_4d_geometry": "4(X) × 4(Y) × 4(Z) × 4(W) = 256 camadas",
+        "tesseract_4d_geometry": f"4(X) × 4(Y) × 4(Z) × 8(W) = {TOTAL_LAYERS} camadas",
         "tetradimensional_axes": eixos_4d,
         "tesseract_4d_coherence": coerencia_tesseracto_4d,
         "tensor_shape": f"{TOTAL_LAYERS}x{num_dims}x{DIM_SLICE} ({TOTAL_LAYERS * VEC_DIM} unidades)",

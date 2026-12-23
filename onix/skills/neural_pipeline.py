@@ -469,6 +469,24 @@ def processar_neural(
         except Exception:
             pass
 
+    if any(k in _low06 for k in ("aprendizagem autônoma", "aprendizagem autonoma", "aprendizado autônomo", "aprendizado autonomo", "aprender sozinh", "treino prodígio", "treino prodigio", "qi 215", "criança de 5 anos", "crianca de 5 anos")):
+        try:
+            from autonomous_learning_engine import responder_aprendizagem_autonoma_se_aplicavel  # type: ignore[import-not-found]
+            _txt_al = responder_aprendizagem_autonoma_se_aplicavel(texto)
+            if _txt_al:
+                res_al = {
+                    "reply": _txt_al,
+                    "backend": "autonomous_learning_engine",
+                    "model": "onix-autonomous-prodigy-16d",
+                    "layer": "L0.6_autonomous_learning",
+                    "confidence": "ALTA",
+                    "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+                }
+                _disparar_consolidacao(on_consolidar, res_al)
+                return res_al
+        except Exception:
+            pass
+
     if any(k in _low06 for k in ("sequência", "sequencia", "próximo número", "proximo numero", "padrão numérico", "padrao numerico")) or re.search(r"\d+\s*,\s*\d+\s*,\s*\d+", texto):
         try:
             from reasoning_engine import resolver_sequencia_logica  # type: ignore[import-not-found]

@@ -57,6 +57,9 @@ _EVENTO_PARA_BLOCOS: dict[str, list[str]] = {
     "motivation_dopamine_rewarded": ["B09", "B10", "B16"],
     "interoception_homeostasis_regulated": ["B02", "B10", "B14"],
     "imagination_dream_simulated": ["B06", "B10", "B15", "B16"],
+    "autonomous_learning_cycle": ["B01", "B04", "B05", "B09", "B10", "B12", "B13", "B16"],
+    "prodigy_qi215_training": ["B01", "B03", "B04", "B05", "B09", "B10", "B11", "B12", "B13", "B14", "B16"],
+    "synaptic_rem_consolidation": ["B05", "B06", "B09", "B10", "B12", "B16"],
     "omnidirectional_16d_plasticity": ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B09", "B10", "B11", "B12", "B13", "B14", "B15", "B16"],
 }
 

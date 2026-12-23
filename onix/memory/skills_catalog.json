@@ -1,103 +1,107 @@
 {
-  "generated_at": "2026-12-11T10:57:53",
-  "count": 96,
+  "generated_at": "2026-12-23T07:50:04",
+  "count": 100,
   "mtime_signature": {
-    "ai_cross_evolution.py": 1795988188591220900,
-    "ai_mastery_engine.py": 1795988188593222200,
-    "ai_radar.py": 1795988188594221900,
-    "ai_reliability_guard.py": 1795988188596221000,
-    "auth_rbac.py": 1796997653359873300,
-    "auto_data_connector.py": 1796301902583194000,
-    "auto_heal_evolve_engine.py": 1796305211707275100,
-    "auto_treino_2026_revisar.py": 1795988272993782100,
-    "autonomous_engine.py": 1796997832648560900,
-    "bncc_math_analyzer.py": 1795988188601220000,
-    "chat_history.py": 1796999621051514800,
-    "cloud_cell_bridge.py": 1795988188604220500,
-    "code_quality_audit.py": 1795988273007518400,
-    "cognitive_growth_pillars.py": 1795988188607221400,
-    "cognitive_router.py": 1795988188609221300,
-    "continuous_evolver.py": 1796302744711017000,
-    "creator_studio.py": 1795988188612220200,
-    "cyber_shield.py": 1795988188613220100,
-    "d0_semantic_engine.py": 1795988188615220800,
-    "d10_episodic_memory_hippocampus_engine.py": 1796048615640706300,
-    "d11_motor_coordination_cerebellum_engine.py": 1796048067428952600,
-    "d12_attention_salience_thalamus_engine.py": 1796048069878354500,
-    "d13_motivation_reward_dopamine_engine.py": 1796048072334662900,
-    "d14_interoception_homeostasis_insula_engine.py": 1796048075088363700,
-    "d15_imagination_dmn_dream_engine.py": 1796048084727749200,
-    "d1_logic_causal_engine.py": 1795988188616219600,
-    "d2_temporal_context_engine.py": 1795988188618220000,
-    "d3_executive_ethics_engine.py": 1795988188619220000,
-    "d4_world_model_engine.py": 1795988188620220200,
-    "d5_metacognition_creative_engine.py": 1795988188621219200,
-    "d6_emotional_empathy_social_engine.py": 1796048410635571000,
-    "d7_sensory_voice_multimodal_engine.py": 1796048418923454500,
-    "d8_cyber_immunity_zerotrust_engine.py": 1796048423405501700,
-    "d9_autonomous_evolution_10d_engine.py": 1796303126056017500,
-    "data_profiler.py": 1795988273066074000,
-    "data_science_engine.py": 1795988188626219900,
-    "decadimensional_trainer.py": 1796212264406294200,
-    "deep_researcher.py": 1795988188628218000,
-    "deep_training_orchestrator.py": 1796045988916294300,
-    "desktop_system_bridge.py": 1795988188631218500,
-    "desktop_window.py": 1796999813188145800,
-    "dev_engineering_skills.py": 1795988188635219200,
-    "devsecops_auditor.py": 1795988188636218200,
-    "disk_trainer.py": 1796997832160597900,
-    "doc_synthesizer.py": 1795988273099198600,
-    "fast_learning_accelerator.py": 1796302711812730400,
-    "formal_logic_engine.py": 1795988188641218100,
-    "global_news_knowledge_absorber.py": 1795988188643219200,
-    "hackerai_security_copilot.py": 1796046025178731500,
-    "hardware_profile.py": 1795988188645218700,
-    "healthcheck.py": 1795988273109672100,
-    "human_interaction_skills.py": 1795988188648219300,
-    "human_precision_calibrator.py": 1796999575217617900,
-    "hyper_6d_synthesizer.py": 1796212285117285300,
-    "interlaced_neural_core.py": 1796303295655046200,
-    "jarvis_core.py": 1795988188654219400,
-    "knowledge_graph.py": 1795988188655217900,
-    "llm_config.py": 1796997652942692000,
-    "log_analyzer.py": 1795988188657217000,
-    "mesh_cluster.py": 1795988188659218100,
-    "model_forge.py": 1795988188661217700,
-    "model_router.py": 1795988188662218200,
-    "moe_block_router.py": 1795988188664215200,
-    "moe_cortex_router.py": 1796212217528935500,
-    "moe_neural_router.py": 1796212236778200500,
-    "multi_agent_orchestrator.py": 1795988188669218300,
-    "multi_encyclopedia_trainer.py": 1796045450237024300,
-    "neural_map_visualizer.py": 1796212176737360800,
-    "neural_param_bank.py": 1796302121497558000,
-    "neural_pipeline.py": 1796999140401992000,
-    "neuroplasticity_hub.py": 1796215697395323700,
-    "offline_brain.py": 1796997901873903900,
-    "onix_hub.py": 1795988188679215800,
-    "online_ai_bridge.py": 1795988188681216400,
-    "platform_compat.py": 1795988188682216300,
-    "poe_multi_bot_orchestrator.py": 1796045500753145100,
-    "project_enhancer.py": 1795988188683215500,
-    "prompt_optimizer.py": 1795988188685216100,
-    "quantum_entanglement_engine.py": 1796048240053632400,
-    "reasoning_engine.py": 1795988188687219900,
-    "safety_guard.py": 1795988188689215300,
-    "semantic_memory.py": 1795988188692216300,
-    "skill_registry.py": 1795988188694215400,
-    "skill_sync_mesh.py": 1795988188696213800,
-    "spec_pdf_generator.py": 1796390627425850200,
-    "standalone_voice.py": 1795988188698213900,
-    "tesseract_4d_simulator.py": 1796212246024135500,
-    "tesseract_scenario_simulator.py": 1795988188701214800,
-    "threat_intel_defense.py": 1795988188703215200,
-    "token_manager.py": 1795988188705217300,
-    "voice_biometrics.py": 1795988188706216400,
-    "web_deep_researcher.py": 1795988188708212900,
-    "web_ui.py": 1796999812665227800,
-    "wikipedia_learner.py": 1795988188714213700,
-    "windows_ai_bridge.py": 1795988188715213500,
-    "world_model_cognition.py": 1795988188717213200
+    "ai_cross_evolution.py": 1797973755913529800,
+    "ai_mastery_engine.py": 1797973755914529300,
+    "ai_radar.py": 1797973755914529300,
+    "ai_reliability_guard.py": 1797973755915528800,
+    "auth_rbac.py": 1797973755915528800,
+    "auto_data_connector.py": 1797973755761085200,
+    "auto_heal_evolve_engine.py": 1797973755762084400,
+    "auto_treino_2026_revisar.py": 1797973755917526900,
+    "autonomous_engine.py": 1797973755918614900,
+    "autonomous_learning_engine.py": 1798022822748975200,
+    "bncc_math_analyzer.py": 1797973755919572500,
+    "chat_history.py": 1797973755919572500,
+    "cloud_cell_bridge.py": 1797973755920571800,
+    "code_quality_audit.py": 1797973755920571800,
+    "cognitive_growth_pillars.py": 1797973755921570700,
+    "cognitive_router.py": 1797973755925575100,
+    "continuous_evolver.py": 1798022839120740900,
+    "creator_studio.py": 1797973755926567400,
+    "curiosity_gap_explorer.py": 1798022821634820500,
+    "cyber_shield.py": 1797973755927568100,
+    "d0_semantic_engine.py": 1797973755927568100,
+    "d10_episodic_memory_hippocampus_engine.py": 1797973755772079200,
+    "d11_motor_coordination_cerebellum_engine.py": 1797973755772079200,
+    "d12_attention_salience_thalamus_engine.py": 1797973755773078300,
+    "d13_motivation_reward_dopamine_engine.py": 1797973755775087000,
+    "d14_interoception_homeostasis_insula_engine.py": 1797973755776076400,
+    "d15_imagination_dmn_dream_engine.py": 1797973755776076400,
+    "d1_logic_causal_engine.py": 1797973755930565300,
+    "d2_temporal_context_engine.py": 1797973755930565300,
+    "d3_executive_ethics_engine.py": 1797973755931565800,
+    "d4_world_model_engine.py": 1797973755931565800,
+    "d5_metacognition_creative_engine.py": 1797973755931565800,
+    "d6_emotional_empathy_social_engine.py": 1797973755779075700,
+    "d7_sensory_voice_multimodal_engine.py": 1797973755780075100,
+    "d8_cyber_immunity_zerotrust_engine.py": 1797973755780075100,
+    "d9_autonomous_evolution_10d_engine.py": 1797973755780075100,
+    "data_profiler.py": 1797973755933564700,
+    "data_science_engine.py": 1797973755935575200,
+    "decadimensional_trainer.py": 1798022661536223800,
+    "deep_researcher.py": 1797973755936561800,
+    "deep_training_orchestrator.py": 1798022660885850900,
+    "desktop_system_bridge.py": 1797973755937561100,
+    "desktop_window.py": 1797973755938562000,
+    "dev_engineering_skills.py": 1797973755939560700,
+    "devsecops_auditor.py": 1797973755942559000,
+    "disk_trainer.py": 1797973755943558200,
+    "doc_synthesizer.py": 1797973755943558200,
+    "fast_learning_accelerator.py": 1797973755792789600,
+    "formal_logic_engine.py": 1797973755945557000,
+    "global_news_knowledge_absorber.py": 1797973755945557000,
+    "hackerai_security_copilot.py": 1797973755794780200,
+    "hardware_profile.py": 1797973755946556300,
+    "healthcheck.py": 1797973755947555700,
+    "human_interaction_skills.py": 1797973755947555700,
+    "human_precision_calibrator.py": 1797973755796778900,
+    "hyper_6d_synthesizer.py": 1797973755949554800,
+    "interlaced_neural_core.py": 1798022660119451500,
+    "jarvis_core.py": 1797973755950555200,
+    "knowledge_graph.py": 1797973755951560000,
+    "llm_config.py": 1797973755800777700,
+    "log_analyzer.py": 1797973755953552400,
+    "mesh_cluster.py": 1797973755954552600,
+    "metacognitive_self_evaluator.py": 1798022971638941400,
+    "model_forge.py": 1797973755954552600,
+    "model_router.py": 1797973755955551100,
+    "moe_block_router.py": 1797973755959556900,
+    "moe_cortex_router.py": 1797973755959556900,
+    "moe_neural_router.py": 1797973755960548300,
+    "multi_agent_orchestrator.py": 1797973755961548400,
+    "multi_encyclopedia_trainer.py": 1797973755806773400,
+    "neural_map_visualizer.py": 1797974541883246600,
+    "neural_param_bank.py": 1798022659476514900,
+    "neural_pipeline.py": 1798022838888867900,
+    "neuroplasticity_hub.py": 1798022839414529100,
+    "offline_brain.py": 1797973755965133500,
+    "onix_hub.py": 1797973755966132600,
+    "online_ai_bridge.py": 1797973755966132600,
+    "platform_compat.py": 1797973755967131400,
+    "poe_multi_bot_orchestrator.py": 1797973755814768400,
+    "project_enhancer.py": 1797973755970131200,
+    "prompt_optimizer.py": 1797973755970131200,
+    "quantum_entanglement_engine.py": 1797973755816768200,
+    "reasoning_engine.py": 1797973755971129900,
+    "safety_guard.py": 1797973755976127400,
+    "semantic_memory.py": 1797973755976127400,
+    "skill_registry.py": 1797973755977126400,
+    "skill_sync_mesh.py": 1797973755977126400,
+    "spec_pdf_generator.py": 1797973755820646000,
+    "standalone_voice.py": 1797973755979125200,
+    "synaptic_plasticity_engine.py": 1798022822121198400,
+    "tesseract_4d_simulator.py": 1797973755979125200,
+    "tesseract_scenario_simulator.py": 1797973755980124900,
+    "threat_intel_defense.py": 1797973755980124900,
+    "token_manager.py": 1797973755981124200,
+    "voice_biometrics.py": 1797973755981124200,
+    "web_deep_researcher.py": 1797973755982124500,
+    "web_ui.py": 1797973755829640500,
+    "wikipedia_learner.py": 1797973755984123600,
+    "windows_ai_bridge.py": 1797973755984123600,
+    "world_model_cognition.py": 1797973755985128800
   },
   "skills": [
     {
@@ -156,7 +160,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "ai_mastery_engine",
@@ -216,7 +220,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "ai_radar",
@@ -252,7 +256,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "ai_reliability_guard",
@@ -265,7 +269,7 @@
           "params": [
             "texto"
           ],
-          "description": "Suprime loops repetitivos gerados por LLMs preservando o conteúdo útil."
+          "description": "Suprime loops repetitivos preservando parágrafos, listas Markdown e blocos de código."
         },
         {
           "name": "aplicar_dlp_saida",
@@ -301,7 +305,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "auth_rbac",
@@ -320,7 +324,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-11T11:00:53"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "auto_data_connector",
@@ -382,7 +386,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-03T09:45:02"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "auto_heal_evolve_engine",
@@ -434,7 +438,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-03T10:40:11"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "auto_treino_2026_revisar",
@@ -460,7 +464,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:37:52"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "autonomous_engine",
@@ -550,7 +554,60 @@
           "description": "Valida inferência de nome, detecção de backend e execução standalone."
         }
       ],
-      "updated_at": "2026-12-11T11:03:52"
+      "updated_at": "2026-12-22T18:09:15"
+    },
+    {
+      "name": "autonomous_learning_engine",
+      "path": "skills/autonomous_learning_engine.py",
+      "summary": "ONIX Skill — Motor de Aprendizagem Autônoma Contínua & Currículo Prodígio (5 anos, QI 215)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "executar_ciclo_aprendizagem_autonoma",
+          "params": [
+            "top_lacunas",
+            "incluir_sono_rem",
+            "exportar_mapa",
+            "state_path",
+            "param_bin_path",
+            "sm2_db",
+            "auto_state_path",
+            "journal_path"
+          ],
+          "description": "Executa 1 ciclo completo de Aprendizagem Autônoma em malha fechada:"
+        },
+        {
+          "name": "treinar_perfil_prodigio_5_anos_qi215",
+          "params": [
+            "rodadas",
+            "exportar_mapa",
+            "state_path",
+            "param_bin_path",
+            "sm2_db",
+            "auto_state_path",
+            "journal_path"
+          ],
+          "description": "Executa o Treinamento Completo do Perfil Prodígio \"Criança de 5 Anos com QI 215\":"
+        },
+        {
+          "name": "responder_aprendizagem_autonoma_se_aplicavel",
+          "params": [
+            "texto"
+          ],
+          "description": "Permite acionar aprendizagem autônoma ou treino prodígio diretamente pelo chat da ONIX."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida ciclo completo de aprendizagem autônoma em diretório temporário isolado."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-23T07:47:02"
     },
     {
       "name": "bncc_math_analyzer",
@@ -644,7 +701,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "chat_history",
@@ -663,7 +720,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-11T11:33:41"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "cloud_cell_bridge",
@@ -698,7 +755,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "code_quality_audit",
@@ -738,7 +795,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:37:53"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "cognitive_growth_pillars",
@@ -776,7 +833,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "cognitive_router",
@@ -802,7 +859,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "continuous_evolver",
@@ -821,7 +878,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-03T09:59:04"
+      "updated_at": "2026-12-23T07:47:19"
     },
     {
       "name": "creator_studio",
@@ -896,7 +953,45 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
+    },
+    {
+      "name": "curiosity_gap_explorer",
+      "path": "skills/curiosity_gap_explorer.py",
+      "summary": "ONIX Skill — Explorador de Curiosidade Intrínseca & Lacunas Epistêmicas (curiosity_gap_explorer.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "mapear_lacunas_curiosidade",
+          "params": [
+            "top_k",
+            "state_path",
+            "sm2_db",
+            "persistir",
+            "frontier_path"
+          ],
+          "description": "Analisa o estado neural 16D atual e calcula o índice de curiosidade epistêmica"
+        },
+        {
+          "name": "gerar_cadeia_porque_recursiva",
+          "params": [
+            "tema",
+            "profundidade"
+          ],
+          "description": "Constrói uma cadeia de investigação recursiva (\"Por quê?\" de 1ª a Nª ordem +"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida descoberta de lacunas 16D e geração de cadeias de curiosidade recursiva."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-23T07:47:01"
     },
     {
       "name": "cyber_shield",
@@ -968,7 +1063,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "d0_semantic_engine",
@@ -1000,7 +1095,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "d10_episodic_memory_hippocampus_engine",
@@ -1031,7 +1126,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T11:23:35"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "d11_motor_coordination_cerebellum_engine",
@@ -1062,7 +1157,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T11:14:27"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "d12_attention_salience_thalamus_engine",
@@ -1093,7 +1188,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T11:14:29"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "d13_motivation_reward_dopamine_engine",
@@ -1124,7 +1219,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T11:14:32"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "d14_interoception_homeostasis_insula_engine",
@@ -1155,7 +1250,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T11:14:35"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "d15_imagination_dmn_dream_engine",
@@ -1186,7 +1281,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T11:14:44"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "d1_logic_causal_engine",
@@ -1217,7 +1312,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "d2_temporal_context_engine",
@@ -1248,7 +1343,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "d3_executive_ethics_engine",
@@ -1279,7 +1374,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "d4_world_model_engine",
@@ -1311,7 +1406,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "d5_metacognition_creative_engine",
@@ -1342,7 +1437,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "d6_emotional_empathy_social_engine",
@@ -1373,7 +1468,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T11:20:10"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "d7_sensory_voice_multimodal_engine",
@@ -1405,7 +1500,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T11:20:18"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "d8_cyber_immunity_zerotrust_engine",
@@ -1437,7 +1532,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T11:20:23"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "d9_autonomous_evolution_10d_engine",
@@ -1469,7 +1564,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-03T10:05:26"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "data_profiler",
@@ -1495,7 +1590,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:37:53"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "data_science_engine",
@@ -1590,7 +1685,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "decadimensional_trainer",
@@ -1629,7 +1724,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-02T08:51:04"
+      "updated_at": "2026-12-23T07:44:21"
     },
     {
       "name": "deep_researcher",
@@ -1670,7 +1765,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "deep_training_orchestrator",
@@ -1706,7 +1801,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T10:39:48"
+      "updated_at": "2026-12-23T07:44:20"
     },
     {
       "name": "desktop_system_bridge",
@@ -1767,7 +1862,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "desktop_window",
@@ -1797,7 +1892,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-11T11:36:53"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "dev_engineering_skills",
@@ -1836,7 +1931,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "devsecops_auditor",
@@ -1876,7 +1971,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "disk_trainer",
@@ -1978,7 +2073,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-11T11:03:52"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "doc_synthesizer",
@@ -2004,7 +2099,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:37:53"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "fast_learning_accelerator",
@@ -2073,7 +2168,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-03T09:58:31"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "formal_logic_engine",
@@ -2176,7 +2271,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "global_news_knowledge_absorber",
@@ -2220,7 +2315,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "hackerai_security_copilot",
@@ -2277,7 +2372,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T10:40:25"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "hardware_profile",
@@ -2327,7 +2422,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "healthcheck",
@@ -2361,7 +2456,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:37:53"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "human_interaction_skills",
@@ -2400,7 +2495,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "human_precision_calibrator",
@@ -2436,7 +2531,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-11T11:32:55"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "hyper_6d_synthesizer",
@@ -2478,7 +2573,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-02T08:51:25"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "interlaced_neural_core",
@@ -2527,7 +2622,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-03T10:08:15"
+      "updated_at": "2026-12-23T07:44:20"
     },
     {
       "name": "jarvis_core",
@@ -2619,7 +2714,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "knowledge_graph",
@@ -2663,7 +2758,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "llm_config",
@@ -2742,7 +2837,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-11T11:00:52"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "log_analyzer",
@@ -2775,7 +2870,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "mesh_cluster",
@@ -2826,7 +2921,35 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
+    },
+    {
+      "name": "metacognitive_self_evaluator",
+      "path": "skills/metacognitive_self_evaluator.py",
+      "summary": "ONIX Skill — Auto-Avaliador Metacognitivo & Calibrador de Raciocínio (metacognitive_self_evaluator.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "executar_auto_avaliacao_cognitiva",
+          "params": [
+            "persistir",
+            "history_path",
+            "aplicar_self_rlhf"
+          ],
+          "description": "Executa bateria verificável de auto-avaliação nos 6 eixos cognitivos de alta ordem,"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida bateria metacognitiva nos 6 eixos em diretório temporário."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-23T07:49:31"
     },
     {
       "name": "model_forge",
@@ -2862,7 +2985,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "model_router",
@@ -2905,7 +3028,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "moe_block_router",
@@ -2942,7 +3065,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "moe_cortex_router",
@@ -2971,7 +3094,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-02T08:50:17"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "moe_neural_router",
@@ -3000,7 +3123,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-02T08:50:36"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "multi_agent_orchestrator",
@@ -3033,7 +3156,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "multi_encyclopedia_trainer",
@@ -3079,37 +3202,37 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T10:30:50"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "neural_map_visualizer",
       "path": "skills/neural_map_visualizer.py",
-      "summary": "ONIX Skill — Mapa Neural Dinâmico 4D Rotativo (Tesseracto 128 Camadas) (neural_map_visualizer.py)",
+      "summary": "ONIX Skill — Mapa Neural Dinâmico 4D/16D Rotativo (512 Camadas • 262.144 Sinapses) (neural_map_visualizer.py)",
       "has_self_test": true,
       "functions": [
         {
           "name": "gerar_dados_mapa_neural",
           "params": [],
-          "description": "Coleta a topologia real das 128 camadas (Tesseracto 4D) + métricas vivas da ONIX."
+          "description": "Coleta a topologia real das 512 camadas (Hiper-Tesseracto 4D 4×4×4×8) + métricas vivas da ONIX."
         },
         {
           "name": "gerar_html_mapa_neural",
           "params": [
             "dados"
           ],
-          "description": "Gera página HTML5 Canvas com rotação 4D dinâmica real (Tesseracto 4D→3D→2D), arraste e zoom."
+          "description": "Gera página HTML5 Canvas HiDPI com rotação 4D/3D/16D dinâmica, simulador de estímulos e telemetria viva."
         },
         {
           "name": "abrir_janela_mapa_neural_tk",
           "params": [
             "parent"
           ],
-          "description": "Abre o Mapa Neural Dinâmico 4D Rotativo nativamente em janela `tkinter.Canvas`."
+          "description": "Abre o Mapa Neural Dinâmico 4D/16D Rotativo nativamente em janela `tkinter.Canvas`."
         },
         {
           "name": "self_test",
           "params": [],
-          "description": "Valida geração do mapa neural dinâmico 4D rotativo (256 camadas • 65.536 sinapses) e HTML5 interativo."
+          "description": "Valida geração do mapa neural dinâmico 4D/16D rotativo (512 camadas • 262.144 sinapses) e HTML5 interativo."
         },
         {
           "name": "main",
@@ -3117,7 +3240,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-02T08:49:36"
+      "updated_at": "2026-12-22T18:22:21"
     },
     {
       "name": "neural_param_bank",
@@ -3156,9 +3279,11 @@
             "buf",
             "estados_h",
             "energias_bloco_list",
-            "eta"
+            "eta",
+            "pfit_tracts",
+            "deep_bridges"
           ],
-          "description": "Atualiza online os 163.856 parâmetros via BCM + EWC (unidades), Hebbian/Oja (matrizes"
+          "description": "Atualiza online TODOS os 530.112 parâmetros via BCM + EWC (unidades), Hebbian/Oja (matrizes"
         },
         {
           "name": "ancorar_ewc_banco",
@@ -3185,7 +3310,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-03T09:48:41"
+      "updated_at": "2026-12-23T07:44:19"
     },
     {
       "name": "neural_pipeline",
@@ -3223,7 +3348,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-11T11:25:40"
+      "updated_at": "2026-12-23T07:47:18"
     },
     {
       "name": "neuroplasticity_hub",
@@ -3267,7 +3392,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-02T09:48:17"
+      "updated_at": "2026-12-23T07:47:19"
     },
     {
       "name": "offline_brain",
@@ -3332,7 +3457,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-11T11:05:01"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "onix_hub",
@@ -3356,7 +3481,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "online_ai_bridge",
@@ -3450,7 +3575,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "platform_compat",
@@ -3500,7 +3625,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "poe_multi_bot_orchestrator",
@@ -3592,7 +3717,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T10:31:40"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "project_enhancer",
@@ -3653,7 +3778,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "prompt_optimizer",
@@ -3686,7 +3811,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "quantum_entanglement_engine",
@@ -3724,7 +3849,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-30T11:17:20"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "reasoning_engine",
@@ -3781,7 +3906,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "safety_guard",
@@ -3815,7 +3940,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "semantic_memory",
@@ -3867,7 +3992,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "skill_registry",
@@ -3909,7 +4034,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "skill_sync_mesh",
@@ -3958,7 +4083,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "spec_pdf_generator",
@@ -3984,7 +4109,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-04T10:23:47"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "standalone_voice",
@@ -4055,7 +4180,60 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
+    },
+    {
+      "name": "synaptic_plasticity_engine",
+      "path": "skills/synaptic_plasticity_engine.py",
+      "summary": "ONIX Skill — Motor Avançado de Sinapses, Neuroplasticidade, Poda & Consolidação",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "diagnosticar_saude_sinaptica",
+          "params": [
+            "state_path",
+            "param_bin_path"
+          ],
+          "description": "Avalia a saúde estrutural e dinâmica das 512 camadas e dos 530.112 parâmetros treináveis."
+        },
+        {
+          "name": "executar_poda_homeostatica",
+          "params": [
+            "state_path",
+            "param_bin_path"
+          ],
+          "description": "Executa Synaptic Downscaling + Poda Homeostática inspirada no sono lento (NREM):"
+        },
+        {
+          "name": "potenciar_sinapses_ltp_stdp",
+          "params": [
+            "state_path",
+            "param_bin_path",
+            "ganho_plastico_alvo"
+          ],
+          "description": "Aplica Potenciação de Longo Prazo (LTP) + STDP inter-blocos, forja pontes associativas"
+        },
+        {
+          "name": "executar_consolidacao_sono_rem",
+          "params": [
+            "state_path",
+            "param_bin_path",
+            "persistir_relatorio"
+          ],
+          "description": "Executa um ciclo completo de otimização sináptica & consolidação NREM + REM:"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida diagnóstico, poda homeostática, LTP/STDP e consolidação REM em diretório temporário."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-23T07:47:02"
     },
     {
       "name": "tesseract_4d_simulator",
@@ -4097,7 +4275,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-02T08:50:46"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "tesseract_scenario_simulator",
@@ -4139,7 +4317,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "threat_intel_defense",
@@ -4178,7 +4356,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "token_manager",
@@ -4213,7 +4391,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "voice_biometrics",
@@ -4248,7 +4426,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "web_deep_researcher",
@@ -4285,7 +4463,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "web_ui",
@@ -4328,7 +4506,7 @@
           "description": "Valida criação do servidor, /api/health, RBAC e bloqueio real HTTP contra VPN/Tor."
         }
       ],
-      "updated_at": "2026-12-11T11:36:52"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "wikipedia_learner",
@@ -4399,7 +4577,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "windows_ai_bridge",
@@ -4453,7 +4631,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     },
     {
       "name": "world_model_cognition",
@@ -4520,7 +4698,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-11-29T18:36:28"
+      "updated_at": "2026-12-22T18:09:15"
     }
   ]
 }

@@ -223,6 +223,16 @@ class ContinuousEvolver:
         except Exception:
             pass
 
+        # 12. Aprendizagem Autônoma Contínua (Curiosidade 16D + Auto-Avaliação + Consolidação Sináptica REM)
+        try:
+            from autonomous_learning_engine import executar_ciclo_aprendizagem_autonoma  # type: ignore[import-not-found]
+            al_res = executar_ciclo_aprendizagem_autonoma(top_lacunas=2, incluir_sono_rem=True, exportar_mapa=False)
+            resumo_partes.append(
+                f"AutoLearn=M{al_res['metacognitive_mastery_pct']}%/Sinapse{al_res['synaptic_consolidation']['after_health']}"
+            )
+        except Exception:
+            pass
+
         self.last_run_at = dt.datetime.now().strftime("%H:%M:%S")
         self.last_summary = " | ".join(resumo_partes) or "Ciclo concluído em Modo Eco."
         self._registrar_evento(self.last_summary)
