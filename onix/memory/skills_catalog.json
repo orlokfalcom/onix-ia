@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T11:12:20",
-  "count": 117,
+  "generated_at": "2026-12-23T11:16:29",
+  "count": 118,
   "mtime_signature": {
     "a2a_agent_protocol.py": 1798032639601193400,
     "ai_cross_evolution.py": 1797973755913529800,
@@ -92,6 +92,7 @@
     "onix_hub.py": 1797973755966132600,
     "onix_logger.py": 1798023952674601400,
     "online_ai_bridge.py": 1797973755966132600,
+    "online_autonomous_research_engine.py": 1798035360509635200,
     "persistent_checkpoint_store.py": 1798032248358501000,
     "platform_compat.py": 1797973755967131400,
     "poe_multi_bot_orchestrator.py": 1797973755814768400,
@@ -115,7 +116,7 @@
     "token_manager.py": 1797973755981124200,
     "voice_biometrics.py": 1797973755981124200,
     "web_deep_researcher.py": 1797973755982124500,
-    "web_ui.py": 1798035081734878800,
+    "web_ui.py": 1798035386057870700,
     "wikipedia_learner.py": 1797973755984123600,
     "windows_ai_bridge.py": 1797973755984123600,
     "world_model_cognition.py": 1797973755985128800
@@ -4166,6 +4167,63 @@
       "updated_at": "2026-12-22T18:09:15"
     },
     {
+      "name": "online_autonomous_research_engine",
+      "path": "skills/online_autonomous_research_engine.py",
+      "summary": "ONIX v6.0 — Motor de Pesquisa Online Autônoma, Estruturação de Desenvolvimento e Aprendizagem Permanente",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "sanitizar_texto_externo",
+          "params": [
+            "texto"
+          ],
+          "description": "Remove tentativas de Prompt Injection ou scripts em textos coletados da internet."
+        },
+        {
+          "name": "classificar_dominio",
+          "params": [
+            "assunto",
+            "texto_fontes"
+          ],
+          "description": "Classifica o domínio técnico/científico e a dimensão cognitiva correspondente."
+        },
+        {
+          "name": "construir_estrutura_desenvolvimento",
+          "params": [
+            "assunto",
+            "itens",
+            "resumo_consolidado"
+          ],
+          "description": "Gera a própria estrutura de desenvolvimento modular da ONIX para o assunto aprendido,"
+        },
+        {
+          "name": "pesquisar_aprender_e_estruturar",
+          "params": [
+            "consulta"
+          ],
+          "description": "Fluxo completo Cache-First:"
+        },
+        {
+          "name": "responder_pesquisa_online_se_aplicavel",
+          "params": [
+            "texto"
+          ],
+          "description": "Detecta pedidos de pesquisa/aprendizado/estruturação no chat e executa o fluxo Cache-First."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida Cache-First (1ª busca online -> 2ª chamada 100% local com 0 chamadas), anti-injection e blueprints."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-23T11:16:00"
+    },
+    {
       "name": "persistent_checkpoint_store",
       "path": "skills/persistent_checkpoint_store.py",
       "summary": "ONIX Skill — Aprendizagem Neural Real (Backprop + EWC) & Persistência Versionada em SQLite",
@@ -5274,7 +5332,7 @@
           "description": "Valida criação do servidor, /api/health, RBAC e bloqueio real HTTP contra VPN/Tor."
         }
       ],
-      "updated_at": "2026-12-23T11:11:21"
+      "updated_at": "2026-12-23T11:16:26"
     },
     {
       "name": "wikipedia_learner",

@@ -72,6 +72,8 @@ if "--production" in sys.argv:
 if "--auto-train" in sys.argv:
     sys.argv.remove("--auto-train")
     sys.exit(runpy.run_path(str(rt / "skills" / "auto_training_orchestrator_v6.py"), run_name="__main__") or 0)
+if "--research" in sys.argv or "--topics" in sys.argv:
+    sys.exit(runpy.run_path(str(rt / "skills" / "online_autonomous_research_engine.py"), run_name="__main__") or 0)
 sys.exit(runpy.run_path(str(rt / "onix_autonomous.py"), run_name="__main__") or 0)
 '''
 

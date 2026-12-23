@@ -103,6 +103,13 @@ def main() -> int:
 
     def _on_ask(texto: str) -> dict[str, Any]:
         try:
+            from online_autonomous_research_engine import responder_pesquisa_online_se_aplicavel  # type: ignore[import-not-found]
+            res_online = responder_pesquisa_online_se_aplicavel(texto)
+            if res_online is not None:
+                return res_online
+        except Exception:
+            pass
+        try:
             from reasoning_engine import executar_raciocinio_estruturado_10_etapas  # type: ignore[import-not-found]
             r = executar_raciocinio_estruturado_10_etapas(texto)
             return {"ok": True, "reply": "; ".join(r["verifications"]) or f"Processado em modo produção (confiança {r['confidence']}).", "reasoning": r}

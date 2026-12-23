@@ -219,11 +219,13 @@ namespace OnixLauncher
 
                 bool isProdFlag = false;
                 bool isAutoTrainFlag = false;
+                bool isResearchFlag = false;
                 var forwardArgs = new List<string>();
                 foreach (string a in args)
                 {
                     if (a == "--production") { isProdFlag = true; continue; }
                     if (a == "--auto-train") { isAutoTrainFlag = true; continue; }
+                    if (a == "--research" || a == "--topics") { isResearchFlag = true; forwardArgs.Add(a); continue; }
                     if (a == "--version")
                     {
                         Console.WriteLine("ONIX v6.0 (6.0.0)");
@@ -233,7 +235,11 @@ namespace OnixLauncher
                 }
 
                 string target;
-                if (isAutoTrainFlag)
+                if (isResearchFlag)
+                {
+                    target = Path.Combine(onixDir, "skills", "online_autonomous_research_engine.py");
+                }
+                else if (isAutoTrainFlag)
                 {
                     target = Path.Combine(onixDir, "skills", "auto_training_orchestrator_v6.py");
                     if (forwardArgs.Count == 0) forwardArgs.Add("--run");
@@ -345,16 +351,20 @@ namespace OnixProduction
                 }
 
                 bool isAutoTrain = false;
+                bool isResearch = false;
                 var forwardArgs = new List<string>();
                 foreach (string a in args)
                 {
                     if (a == "--auto-train") { isAutoTrain = true; continue; }
+                    if (a == "--research" || a == "--topics") { isResearch = true; forwardArgs.Add(a); continue; }
                     forwardArgs.Add(a);
                 }
 
-                string target = isAutoTrain
-                    ? Path.Combine(onixDir, "skills", "auto_training_orchestrator_v6.py")
-                    : Path.Combine(onixDir, "run_production.py");
+                string target = isResearch
+                    ? Path.Combine(onixDir, "skills", "online_autonomous_research_engine.py")
+                    : (isAutoTrain
+                        ? Path.Combine(onixDir, "skills", "auto_training_orchestrator_v6.py")
+                        : Path.Combine(onixDir, "run_production.py"));
 
                 if (!File.Exists(target))
                 {
