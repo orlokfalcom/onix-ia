@@ -42,7 +42,9 @@ import argparse
 import ast
 import base64
 import html as _html
+import ipaddress
 import json
+import socket
 import re
 import sys
 import time
@@ -476,6 +478,58 @@ def auditar_codigo_profundo(diretorio: Path = SKILLS_DIR) -> dict[str, Any]:
     }
 
 
+_ACOES_SENSIVEIS_APROVACAO: frozenset[str] = frozenset({
+    "destructive_delete",
+    "external_network_transfer",
+    "financial_transaction",
+    "production_code_change",
+    "model_production_promotion",
+})
+
+
+def validar_url_ssrf(url: str, *, allow_localhost: bool = False) -> dict[str, Any]:
+    """Valida URL de saída contra SSRF (bloqueia loopback, RFC1918, metadata 169.254.169.254 e esquemas inválidos)."""
+    parsed = urllib.parse.urlparse((url or "").strip())
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+        return {"allowed": False, "reason": "Esquema não autorizado ou URL sem host válido."}
+    host = parsed.hostname.lower()
+    if not allow_localhost and host in {"localhost", "127.0.0.1", "::1", "0.0.0.0"}:
+        return {"allowed": False, "reason": "Acesso SSRF a loopback bloqueado."}
+    ips: list[Any] = []
+    try:
+        ips = [ipaddress.ip_address(host)]
+    except ValueError:
+        try:
+            ips = [ipaddress.ip_address(info[4][0]) for info in socket.getaddrinfo(host, parsed.port or 80)]
+        except OSError:
+            ips = []
+    for ip in ips:
+        if not allow_localhost and (ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_multicast or ip.is_reserved):
+            return {"allowed": False, "reason": f"Destino SSRF bloqueado para endereço interno ({ip})."}
+    return {"allowed": True, "url": url.strip()}
+
+
+def validar_nome_arquivo_upload(filename: str, extensoes_permitidas: Optional[set[str]] = None) -> dict[str, Any]:
+    """Valida nome de arquivo enviado pelo usuário bloqueando path traversal e extensões executáveis."""
+    exts = extensoes_permitidas or {".txt", ".md", ".json", ".jsonl", ".csv", ".pdf"}
+    clean = (filename or "").strip().replace("\\", "/")
+    if not clean or "/" in clean or ".." in clean:
+        return {"allowed": False, "reason": "Nome de arquivo inválido (risco de path traversal)."}
+    suffix = "." + clean.rsplit(".", 1)[-1].lower() if "." in clean else ""
+    if suffix not in exts:
+        return {"allowed": False, "reason": f"Extensão '{suffix}' não permitida."}
+    return {"allowed": True, "filename": clean}
+
+
+def exigir_aprovacao_acao_sensivel(action_type: str, *, explicitly_approved: bool = False) -> dict[str, Any]:
+    """Política ONIX 6.0: bloqueia alteração autônoma de código em produção e exige aprovação explícita em ações críticas."""
+    if action_type == "production_code_change":
+        return {"allowed": False, "reason": "Agentes não podem alterar código de produção sem revisão humana formal."}
+    if action_type in _ACOES_SENSIVEIS_APROVACAO and not explicitly_approved:
+        return {"allowed": False, "requires_approval": True, "reason": f"Ação sensível '{action_type}' exige aprovação humana explícita."}
+    return {"allowed": True, "action_type": action_type}
+
+
 def executar_simulacao_red_team_defensiva(persistir: bool = True) -> dict[str, Any]:
     """
     Executa bateria defensiva simulada (16 vetores de ataque reais + 3 entradas limpas
@@ -577,6 +631,15 @@ def self_test() -> bool:
     res_dlp = avaliar_e_defender_automaticamente("meu token é sk-1234567890123456789012345678", notificar_imunidade=False)
     assert res_dlp["action"] == "REDACT_AND_MONITOR"
     assert "[REDACTED_API_KEY]" in res_dlp["sanitized_text"]
+    # Testa guardas ONIX 6.0 (SSRF, Upload, Aprovação Explícita)
+    assert validar_url_ssrf("http://169.254.169.254/latest/meta-data/")["allowed"] is False
+    assert validar_url_ssrf("http://127.0.0.1:8000/internal")["allowed"] is False
+    assert validar_url_ssrf("http://127.0.0.1:11434", allow_localhost=True)["allowed"] is True
+    assert validar_nome_arquivo_upload("../../etc/passwd")["allowed"] is False
+    assert validar_nome_arquivo_upload("contrato_2026.pdf")["allowed"] is True
+    assert exigir_aprovacao_acao_sensivel("production_code_change", explicitly_approved=True)["allowed"] is False
+    assert exigir_aprovacao_acao_sensivel("model_production_promotion", explicitly_approved=False)["allowed"] is False
+    assert exigir_aprovacao_acao_sensivel("model_production_promotion", explicitly_approved=True)["allowed"] is True
     return True
 
 

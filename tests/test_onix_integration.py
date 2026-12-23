@@ -103,9 +103,35 @@ class TestOnixCoreIntegration(unittest.TestCase):
                 self.assertEqual(resp.status, 200)
                 self.assertEqual(resp.headers.get("X-Content-Type-Options"), "nosniff")
                 self.assertEqual(resp.headers.get("X-Frame-Options"), "DENY")
+                self.assertTrue(bool(resp.headers.get("X-Request-ID")))
                 self.assertIn("default-src 'self'", resp.headers.get("Content-Security-Policy", ""))
                 data = json.loads(resp.read().decode("utf-8"))
                 self.assertEqual(data["status"], "ok")
+
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/v1/system/status", timeout=5) as resp:
+                self.assertEqual(resp.status, 200)
+                v1s = json.loads(resp.read().decode("utf-8"))
+                self.assertTrue(v1s["ok"])
+                self.assertTrue(v1s["engines"]["neural"]["gradcheck_supported"])
+                self.assertEqual(v1s["engines"]["reasoning"]["pipeline_stages"], 10)
+
+            req_verify = urllib.request.Request(
+                f"http://127.0.0.1:{port}/api/v1/reasoning/verify",
+                data=json.dumps({
+                    "text": "Calcule 20 * 5 + 10",
+                    "evidence": [
+                        "A politica corporativa permite envio de contratos para nuvem.",
+                        "A politica corporativa nao permite envio de contratos para nuvem.",
+                    ],
+                }).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req_verify, timeout=5) as resp:
+                self.assertEqual(resp.status, 200)
+                vr = json.loads(resp.read().decode("utf-8"))
+                self.assertEqual(len(vr["plan_steps"]), 10)
+                self.assertGreaterEqual(len(vr["contradictions_detected"]), 1)
 
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/observability", timeout=5) as resp:
                 self.assertEqual(resp.status, 200)

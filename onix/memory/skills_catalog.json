@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T09:30:47",
+  "generated_at": "2026-12-23T10:27:38",
   "count": 115,
   "mtime_signature": {
     "a2a_agent_protocol.py": 1798025328490089800,
@@ -7,12 +7,12 @@
     "ai_mastery_engine.py": 1797973755914529300,
     "ai_radar.py": 1797973755914529300,
     "ai_reliability_guard.py": 1798024657204906200,
-    "atomic_temporal_memory.py": 1798024985499509000,
+    "atomic_temporal_memory.py": 1798032318883598900,
     "auth_rbac.py": 1798024541998699500,
     "auto_data_connector.py": 1797973755761085200,
     "auto_heal_evolve_engine.py": 1797973755762084400,
     "auto_treino_2026_revisar.py": 1797973755917526900,
-    "autonomous_cyber_defense.py": 1798024656447070800,
+    "autonomous_cyber_defense.py": 1798032345155091000,
     "autonomous_engine.py": 1797973755918614900,
     "autonomous_learning_engine.py": 1798026741576790000,
     "bncc_math_analyzer.py": 1797973755919572500,
@@ -66,7 +66,7 @@
     "hyper_6d_synthesizer.py": 1797973755949554800,
     "interlaced_neural_core.py": 1798024031015099400,
     "investor_dataroom_builder.py": 1798028942147888700,
-    "investor_proof_benchmark.py": 1798028719576236800,
+    "investor_proof_benchmark.py": 1798032424409053700,
     "ip_license_auditor.py": 1798028824126100400,
     "jarvis_core.py": 1797973755950555200,
     "knowledge_graph.py": 1797973755951560000,
@@ -91,13 +91,13 @@
     "onix_hub.py": 1797973755966132600,
     "onix_logger.py": 1798023952674601400,
     "online_ai_bridge.py": 1797973755966132600,
-    "persistent_checkpoint_store.py": 1798026294896639400,
+    "persistent_checkpoint_store.py": 1798032248358501000,
     "platform_compat.py": 1797973755967131400,
     "poe_multi_bot_orchestrator.py": 1797973755814768400,
     "project_enhancer.py": 1797973755970131200,
     "prompt_optimizer.py": 1797973755970131200,
     "quantum_entanglement_engine.py": 1797973755816768200,
-    "reasoning_engine.py": 1797973755971129900,
+    "reasoning_engine.py": 1798032319371955100,
     "safety_guard.py": 1797973755976127400,
     "semantic_intent_router.py": 1798024173406915700,
     "semantic_memory.py": 1797973755976127400,
@@ -113,7 +113,7 @@
     "token_manager.py": 1797973755981124200,
     "voice_biometrics.py": 1797973755981124200,
     "web_deep_researcher.py": 1797973755982124500,
-    "web_ui.py": 1798029033813833000,
+    "web_ui.py": 1798032424041204900,
     "wikipedia_learner.py": 1797973755984123600,
     "windows_ai_bridge.py": 1797973755984123600,
     "world_model_cognition.py": 1797973755985128800
@@ -379,7 +379,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T08:23:05"
+      "updated_at": "2026-12-23T10:25:18"
     },
     {
       "name": "auth_rbac",
@@ -606,6 +606,28 @@
           "description": "Auditoria estática profunda cobrindo:"
         },
         {
+          "name": "validar_url_ssrf",
+          "params": [
+            "url"
+          ],
+          "description": "Valida URL de saída contra SSRF (bloqueia loopback, RFC1918, metadata 169.254.169.254 e esquemas inválidos)."
+        },
+        {
+          "name": "validar_nome_arquivo_upload",
+          "params": [
+            "filename",
+            "extensoes_permitidas"
+          ],
+          "description": "Valida nome de arquivo enviado pelo usuário bloqueando path traversal e extensões executáveis."
+        },
+        {
+          "name": "exigir_aprovacao_acao_sensivel",
+          "params": [
+            "action_type"
+          ],
+          "description": "Política ONIX 6.0: bloqueia alteração autônoma de código em produção e exige aprovação explícita em ações críticas."
+        },
+        {
           "name": "executar_simulacao_red_team_defensiva",
           "params": [
             "persistir"
@@ -623,7 +645,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T08:17:36"
+      "updated_at": "2026-12-23T10:25:45"
     },
     {
       "name": "autonomous_engine",
@@ -2954,7 +2976,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T09:25:19"
+      "updated_at": "2026-12-23T10:27:04"
     },
     {
       "name": "ip_license_auditor",
@@ -4118,9 +4140,14 @@
           "description": "Comprova ponta-a-ponta: treino real -> persistência SQLite -> descarte total da memória RAM ->"
         },
         {
+          "name": "avaliar_esquecimento_ewc_replay",
+          "params": [],
+          "description": "Avalia aprendizagem incremental (Experience Replay + EWC) e mede forgetting_delta no Teste Independente."
+        },
+        {
           "name": "self_test",
           "params": [],
-          "description": "Valida aprendizagem neural real, queda de loss, generalização holdout e retenção pós-reinício."
+          "description": "Valida gradcheck (<1e-5), retomada exata Adam, 3 splits, EWC+Replay, retenção SQLite e promoção controlada."
         },
         {
           "name": "main",
@@ -4128,7 +4155,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T08:44:54"
+      "updated_at": "2026-12-23T10:24:08"
     },
     {
       "name": "platform_compat",
@@ -4449,6 +4476,27 @@
           "description": "Constrói um plano estruturado combinando as 12 Skills de Raciocínio"
         },
         {
+          "name": "avaliar_aritmetica_segura_ast",
+          "params": [
+            "texto"
+          ],
+          "description": "Avalia expressões aritméticas via AST seguro (zero eval())."
+        },
+        {
+          "name": "detectar_contradicoes_memorias",
+          "params": [
+            "memorias"
+          ],
+          "description": "Detecta contradições entre evidências/memórias recuperadas com polaridades opostas sobre o mesmo tema."
+        },
+        {
+          "name": "executar_raciocinio_estruturado_10_etapas",
+          "params": [
+            "texto"
+          ],
+          "description": "Pipeline estruturado ONIX 6.0 em 10 etapas verificáveis (interpretação, restrições,"
+        },
+        {
           "name": "self_test",
           "params": [],
           "description": "Valida resolução lógica (PA, PG, Fibonacci, 2ª ordem), falácias e plano de raciocínio."
@@ -4459,7 +4507,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-22T18:09:15"
+      "updated_at": "2026-12-23T10:25:19"
     },
     {
       "name": "safety_guard",
@@ -5133,7 +5181,7 @@
           "description": "Valida criação do servidor, /api/health, RBAC e bloqueio real HTTP contra VPN/Tor."
         }
       ],
-      "updated_at": "2026-12-23T09:30:33"
+      "updated_at": "2026-12-23T10:27:04"
     },
     {
       "name": "wikipedia_learner",

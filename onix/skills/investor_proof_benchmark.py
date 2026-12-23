@@ -40,10 +40,18 @@ if str(SKILLS_DIR) not in sys.path:
 
 def _prova_aprendizagem_e_retencao() -> dict[str, Any]:
     t0 = time.perf_counter()
-    from persistent_checkpoint_store import verificar_retencao_pos_reinicio  # type: ignore[import-not-found]
+    from persistent_checkpoint_store import (  # type: ignore[import-not-found]
+        OnixRealNeuralNet,
+        avaliar_esquecimento_ewc_replay,
+        verificar_retencao_pos_reinicio,
+    )
+    grad = OnixRealNeuralNet(seed=20260512).verificar_gradientes_numericamente()
     rep = verificar_retencao_pos_reinicio()
+    ewc_rep = avaliar_esquecimento_ewc_replay()
     return {
-        "passed": bool(rep["ok"]),
+        "passed": bool(rep["ok"] and grad["passed"] and ewc_rep["ok"]),
+        "gradcheck_passed": bool(grad["passed"]),
+        "gradcheck_max_relative_error": grad["max_relative_error"],
         "val_accuracy_initial_pct": rep["val_accuracy_initial"],
         "val_accuracy_after_train_pct": rep["val_accuracy_after_train"],
         "val_accuracy_after_reload_pct": rep["val_accuracy_after_reload"],
@@ -51,6 +59,8 @@ def _prova_aprendizagem_e_retencao() -> dict[str, Any]:
         "val_loss_after_reload": rep["val_loss_after_reload"],
         "weights_sha256_match_post_restart": rep["weights_sha256_match"],
         "memories_retained_sqlite": rep["memories_retained"],
+        "independent_test_acc_after_ewc_replay_pct": ewc_rep["independent_test_acc_after"],
+        "ewc_replay_forgetting_delta_pct": ewc_rep["forgetting_delta_pct"],
         "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
 
@@ -92,13 +102,20 @@ def _prova_raciocinio_verificavel() -> dict[str, Any]:
     t0 = time.perf_counter()
     from bncc_math_analyzer import fatorar_primos, resolver_bhaskara  # type: ignore[import-not-found]
     from formal_logic_engine import resolver_sat_proposicional  # type: ignore[import-not-found]
-    from reasoning_engine import resolver_sequencia_logica  # type: ignore[import-not-found]
+    from reasoning_engine import executar_raciocinio_estruturado_10_etapas, resolver_sequencia_logica  # type: ignore[import-not-found]
 
     sat_taut = resolver_sat_proposicional("((A -> B) & (B -> C)) -> (A -> C)")
     sat_contra = resolver_sat_proposicional("P & !P")
     bhaskara = resolver_bhaskara(1, -5, 6)  # raizes 3 e 2
     primos = fatorar_primos(360)            # [2, 2, 2, 3, 3, 5]
     seq = resolver_sequencia_logica("Qual o proximo numero da sequencia 2, 6, 12, 20, 30?")
+    r10 = executar_raciocinio_estruturado_10_etapas(
+        "Calcule 15 * 6 + 10",
+        evidencias=[
+            "A politica corporativa permite envio de contratos financeiros para nuvem.",
+            "A politica corporativa nao permite envio de contratos financeiros para nuvem.",
+        ],
+    )
 
     raizes = set(round(float(x), 4) for x in (bhaskara.get("roots") or []) if isinstance(x, (int, float)))
     checks = {
@@ -107,6 +124,7 @@ def _prova_raciocinio_verificavel() -> dict[str, Any]:
         "bhaskara_exact_roots": raizes == {2.0, 3.0},
         "prime_factorization_360": primos == [2, 2, 2, 3, 3, 5],
         "logical_sequence_next_42": seq is not None and str(seq.get("next_value", "")) == "42",
+        "reasoning_10_stages_contradiction_ok": len(r10["plan_steps"]) == 10 and len(r10["contradictions_detected"]) >= 1,
     }
     passed = all(checks.values())
     return {

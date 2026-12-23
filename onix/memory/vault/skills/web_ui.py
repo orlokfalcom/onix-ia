@@ -1547,6 +1547,8 @@ def criar_servidor(
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("X-Frame-Options", "DENY")
             self.send_header("Referrer-Policy", "no-referrer")
+            req_id = (self.headers.get("X-Request-ID", "") or "").strip()[:64] or f"onix-{int(time.time()*1000)}"
+            self.send_header("X-Request-ID", req_id)
             self.send_header("X-XSS-Protection", "1; mode=block")
             self.send_header("Permissions-Policy", "geolocation=(), microphone=(self), camera=()")
             self.send_header(
@@ -1843,6 +1845,31 @@ def criar_servidor(
                     self._safe_write(body)
                 except Exception as exc:
                     self._send_json({"error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/v1/system/status":
+                persist_info: dict[str, Any] = {}
+                try:
+                    try:
+                        from skills.persistent_checkpoint_store import PersistentNeuralStore
+                    except ImportError:
+                        from persistent_checkpoint_store import PersistentNeuralStore  # type: ignore[import-not-found]
+                    persist_info = PersistentNeuralStore().resumo_persistencia()
+                except Exception:
+                    pass
+                self._send_json({
+                    "ok": True,
+                    "service": "ONIX",
+                    "version": "5.0+6.0-upgrades",
+                    "uptime_s": round(time.monotonic() - _SERVER_STARTED_AT, 1),
+                    "engines": {
+                        "neural": {"status": "operational", "gradcheck_supported": True, "adam_checkpoint_resume": True},
+                        "learning": {"status": "operational", "splits": 3, "ewc_experience_replay": True, "silent_promotion": False},
+                        "memory": {"status": "operational", "types": 5, "multi_tenant_scope_isolation": True},
+                        "reasoning": {"status": "operational", "pipeline_stages": 10, "contradiction_detector": True},
+                    },
+                    "sqlite_persistence": persist_info,
+                })
                 return
 
             if rota == "/api/observability":
@@ -2223,6 +2250,25 @@ def criar_servidor(
                     self._send_json(sess)
                 except Exception as exc:
                     self._send_json({"error": str(exc)}, code=400)
+                return
+
+            if rota == "/api/v1/reasoning/verify":
+                usr = self._exigir_auth()
+                if not usr:
+                    return
+                texto_r = str(dados.get("text", "")).strip()
+                evs_r = dados.get("evidence") if isinstance(dados.get("evidence"), list) else []
+                if not texto_r:
+                    self._send_json({"error": "Campo 'text' obrigatório."}, code=400)
+                    return
+                try:
+                    try:
+                        from skills.reasoning_engine import executar_raciocinio_estruturado_10_etapas
+                    except ImportError:
+                        from reasoning_engine import executar_raciocinio_estruturado_10_etapas  # type: ignore[import-not-found]
+                    self._send_json(executar_raciocinio_estruturado_10_etapas(texto_r, evidencias=[str(x) for x in evs_r]))
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
                 return
 
             if rota == "/api/product/audit-document":

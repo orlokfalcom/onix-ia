@@ -25,9 +25,12 @@ Uso CLI:
 from __future__ import annotations
 
 import argparse
+import ast
 import json
+import operator
 import re
 import sys
+import unicodedata
 from typing import Any, Optional
 
 COMPLEX_KEYWORDS: tuple[str, ...] = (
@@ -346,6 +349,131 @@ def construir_plano_raciocinio(texto: str, modo: str = "FOCO") -> dict[str, Any]
     }
 
 
+_SAFE_BIN_OPS: dict[type[ast.operator], Any] = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.Pow: operator.pow,
+    ast.Mod: operator.mod,
+}
+_SAFE_UNARY_OPS: dict[type[ast.unaryop], Any] = {ast.UAdd: operator.pos, ast.USub: operator.neg}
+_ARITH_RE = re.compile(r"(?<![A-Za-z0-9_])(\d+(?:\.\d+)?(?:\s*[+\-*/()]\s*\d+(?:\.\d+)?)+)")
+_NEG_WORDS = {"nao", "proibido", "proibe", "vedado", "bloqueado", "nunca", "inativo", "falso"}
+_AFF_WORDS = {"permite", "permitido", "autorizado", "ativo", "obrigatorio", "verdadeiro", "sempre"}
+
+
+def _eval_math_ast(node: ast.AST) -> float:
+    if isinstance(node, ast.Expression):
+        return _eval_math_ast(node.body)
+    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+        return float(node.value)
+    if isinstance(node, ast.BinOp) and type(node.op) in _SAFE_BIN_OPS:
+        lv = _eval_math_ast(node.left)
+        rv = _eval_math_ast(node.right)
+        if isinstance(node.op, ast.Pow) and abs(rv) > 20:
+            raise ValueError("Expoente fora do limite seguro.")
+        return float(_SAFE_BIN_OPS[type(node.op)](lv, rv))
+    if isinstance(node, ast.UnaryOp) and type(node.op) in _SAFE_UNARY_OPS:
+        return float(_SAFE_UNARY_OPS[type(node.op)](_eval_math_ast(node.operand)))
+    raise ValueError("Expressão matemática não suportada.")
+
+
+def avaliar_aritmetica_segura_ast(texto: str) -> Optional[dict[str, Any]]:
+    """Avalia expressões aritméticas via AST seguro (zero eval())."""
+    m = _ARITH_RE.search(texto or "")
+    if not m:
+        return None
+    expr = m.group(1).strip()
+    try:
+        val = _eval_math_ast(ast.parse(expr, mode="eval"))
+        fmt = str(int(val)) if abs(val - round(val)) < 1e-9 else f"{val:.6f}".rstrip("0").rstrip(".")
+        return {"expression": expr, "value": val, "formatted": fmt, "summary": f"Cálculo exato: {expr} = {fmt}"}
+    except Exception:
+        return None
+
+
+def _norm_tokens(txt: str) -> set[str]:
+    nfkd = unicodedata.normalize("NFD", (txt or "").lower())
+    clean = "".join(ch for ch in nfkd if unicodedata.category(ch) != "Mn")
+    clean = "".join(ch if (ch.isalnum() or ch.isspace()) else " " for ch in clean)
+    return set(clean.split())
+
+
+def detectar_contradicoes_memorias(memorias: list[str]) -> list[str]:
+    """Detecta contradições entre evidências/memórias recuperadas com polaridades opostas sobre o mesmo tema."""
+    all_toks = [_norm_tokens(m) for m in memorias]
+    topics = [{t for t in ts if len(t) >= 4} for ts in all_toks]
+    achados: list[str] = []
+    for i in range(len(memorias)):
+        for j in range(i + 1, len(memorias)):
+            shared = (topics[i] & topics[j]) - _NEG_WORDS - _AFF_WORDS
+            if len(shared) < 2:
+                continue
+            ni, ai = bool(all_toks[i] & _NEG_WORDS), bool(all_toks[i] & _AFF_WORDS)
+            nj, aj = bool(all_toks[j] & _NEG_WORDS), bool(all_toks[j] & _AFF_WORDS)
+            if (ni and aj and not nj) or (nj and ai and not ni):
+                achados.append(f"Contradição detectada sobre [{', '.join(sorted(shared)[:3])}] entre evidência #{i+1} e #{j+1}.")
+    return achados
+
+
+def executar_raciocinio_estruturado_10_etapas(
+    texto: str,
+    *,
+    evidencias: Optional[list[str]] = None,
+    modo: str = "FOCO",
+) -> dict[str, Any]:
+    """
+    Pipeline estruturado ONIX 6.0 em 10 etapas verificáveis (interpretação, restrições,
+    contexto, evidências, seleção de skills/solvers, planejamento, execução, verificação,
+    detecção de contradições e resposta fundamentada com limitações explícitas).
+    """
+    evs = [str(e).strip() for e in (evidencias or []) if str(e).strip()]
+    plano = construir_plano_raciocinio(texto, modo=modo)
+    arith = avaliar_aritmetica_segura_ast(texto)
+    seq = resolver_sequencia_logica(texto)
+    contradicoes = detectar_contradicoes_memorias(evs)
+
+    verificacoes: list[str] = []
+    if arith:
+        verificacoes.append(arith["summary"])
+    if seq:
+        verificacoes.append(f"Sequência ({seq['rule']}): próximo termo = {seq['next_value']}")
+
+    limitacoes: list[str] = []
+    if not evs and not verificacoes:
+        limitacoes.append("Sem evidências documentais ou prova formal aplicável; conclusão restrita ao contexto imediato.")
+    if contradicoes:
+        limitacoes.append("Contradições identificadas nas evidências fornecidas; recomenda-se validação humana.")
+
+    conf = 0.96 if verificacoes else (0.78 if evs else 0.48)
+    if contradicoes:
+        conf = max(0.25, conf - 0.25)
+
+    etapas = [
+        {"step": 1, "stage": "interpret", "summary": f"Complexidade={plano['complexity']}"},
+        {"step": 2, "stage": "constraints", "summary": f"Modo={modo}, falácias={len(plano['fallacies'])}"},
+        {"step": 3, "stage": "context", "summary": f"{len(evs)} evidência(s) fornecida(s)"},
+        {"step": 4, "stage": "memory_check", "summary": "Evidências indexadas para checagem"},
+        {"step": 5, "stage": "route_skills", "summary": f"Skills={plano['active_skills']}"},
+        {"step": 6, "stage": "plan", "summary": "Solvers determinísticos + checagem de contradições"},
+        {"step": 7, "stage": "execute", "summary": f"{len(verificacoes)} verificação(ões) executada(s)"},
+        {"step": 8, "stage": "verify", "summary": "; ".join(verificacoes) or "Sem cálculo formal"},
+        {"step": 9, "stage": "consistency", "summary": f"{len(contradicoes)} contradição(ões)"},
+        {"step": 10, "stage": "respond", "summary": f"Confiança calibrada={conf:.2f}"},
+    ]
+    return {
+        "ok": True,
+        "complexity": plano["complexity"],
+        "verifications": verificacoes,
+        "contradictions_detected": contradicoes,
+        "limitations": limitacoes,
+        "fallacies": plano["fallacies"],
+        "confidence": round(conf, 4),
+        "plan_steps": etapas,
+    }
+
+
 def self_test() -> bool:
     """Valida resolução lógica (PA, PG, Fibonacci, 2ª ordem), falácias e plano de raciocínio."""
     r_pa = resolver_sequencia_logica("Qual o próximo número da sequência: 3, 7, 11, 15, 19?")
@@ -365,6 +493,18 @@ def self_test() -> bool:
 
     plano = construir_plano_raciocinio("Compare arquitetura de monólito modular vs microsserviços analisando segurança e trade-offs", modo="QI_LOGICA")
     assert plano["complexity"] == "profundo" and plano["prefer_specialist_model"] is True
+
+    # Valida pipeline 10 etapas, aritmética AST segura e detector de contradições
+    r10 = executar_raciocinio_estruturado_10_etapas(
+        "Calcule 15 * 6 + 10 e verifique consistência da política de nuvem",
+        evidencias=[
+            "A política corporativa permite envio de contratos financeiros para nuvem externa.",
+            "A política corporativa nao permite envio de contratos financeiros para nuvem externa.",
+        ],
+    )
+    assert len(r10["plan_steps"]) == 10
+    assert any("100" in v for v in r10["verifications"])
+    assert len(r10["contradictions_detected"]) >= 1
     return True
 
 

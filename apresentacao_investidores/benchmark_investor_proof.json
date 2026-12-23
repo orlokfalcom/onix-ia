@@ -1,6 +1,6 @@
 {
   "schema": "ONIX_Investor_Proof_Benchmark_v1",
-  "generated_at_utc": "2026-12-23T12:32:22.442218+00:00",
+  "generated_at_utc": "2026-12-23T13:27:50.304753+00:00",
   "python_version": "3.15.3",
   "overall_passed": true,
   "pillars_passed": 5,
@@ -8,6 +8,8 @@
   "pillars": {
     "p1_real_learning_and_retention": {
       "passed": true,
+      "gradcheck_passed": true,
+      "gradcheck_max_relative_error": 8.594156162446401e-08,
       "val_accuracy_initial_pct": 0.0,
       "val_accuracy_after_train_pct": 81.25,
       "val_accuracy_after_reload_pct": 81.25,
@@ -15,7 +17,9 @@
       "val_loss_after_reload": 0.74162,
       "weights_sha256_match_post_restart": true,
       "memories_retained_sqlite": 1,
-      "latency_ms": 2926.57
+      "independent_test_acc_after_ewc_replay_pct": 81.25,
+      "ewc_replay_forgetting_delta_pct": 6.25,
+      "latency_ms": 4151.61
     },
     "p2_temporal_memory_multihop": {
       "passed": true,
@@ -27,20 +31,21 @@
       "active_facts_count": 2,
       "temporal_history_count": 3,
       "multihop_2_reached_target": true,
-      "latency_ms": 104.71
+      "latency_ms": 132.38
     },
     "p3_verifiable_reasoning": {
       "passed": true,
-      "checks_passed": 5,
-      "checks_total": 5,
+      "checks_passed": 6,
+      "checks_total": 6,
       "details": {
         "sat_tautology_proven": true,
         "sat_contradiction_proven": true,
         "bhaskara_exact_roots": true,
         "prime_factorization_360": true,
-        "logical_sequence_next_42": true
+        "logical_sequence_next_42": true,
+        "reasoning_10_stages_contradiction_ok": true
       },
-      "latency_ms": 78.2
+      "latency_ms": 56.65
     },
     "p4_situational_neuroplasticity": {
       "passed": true,
@@ -50,7 +55,7 @@
       "layers_bcm_primed": 96,
       "familiar_regime": "CONSOLIDACAO_SITUACAO_FAMILIAR",
       "familiar_surprise_score": 0.0,
-      "latency_ms": 186.93
+      "latency_ms": 86.58
     },
     "p5_security_redteam_and_camel": {
       "passed": true,
@@ -61,7 +66,7 @@
       "camel_indirect_injection_stripped": true,
       "camel_privileged_tool_blocked": true,
       "static_ast_vulnerabilities": 0,
-      "latency_ms": 6693.1
+      "latency_ms": 3022.45
     }
   },
   "competitive_tco_comparison": {
@@ -80,6 +85,6 @@
     "external_data_egress_bytes": 0,
     "required_pip_dependencies": 0
   },
-  "total_benchmark_latency_ms": 9989.99,
-  "audit_sha256": "7e686bb2504d5b38024eabdc4ae6bee24ad794a706074df64cfdcfbc899b6a3b"
+  "total_benchmark_latency_ms": 7449.79,
+  "audit_sha256": "f7f58ab000d1e63ed4e2ea69dec44636b43cee950c4d4c9442614d3d02692049"
 }
