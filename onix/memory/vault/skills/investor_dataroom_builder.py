@@ -125,6 +125,27 @@ _DATAROOM_TEMPLATE = r"""<!doctype html>
   .finding.HIGH { border-left-color:#fb923c; }
   .slider-wrap { display:flex; align-items:center; gap:12px; margin:10px 0; }
   .slider-wrap input[type="range"] { flex:1; accent-color:#38bdf8; }
+  .usage-note {
+    background:rgba(56,189,248,0.08); border-left:3px solid #38bdf8;
+    border-radius:8px; padding:8px 12px; margin:8px 0 12px;
+    font-size:0.82rem; color:#bae6fd; line-height:1.45;
+  }
+  .usage-note b { color:#f8fafc; }
+  .filter-bar { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .flt-btn {
+    background:#0d172d; color:#94a3b8; border:1px solid var(--border);
+    padding:5px 11px; border-radius:999px; font-size:0.78rem; font-weight:600; cursor:pointer;
+  }
+  .flt-btn.active { background:rgba(56,189,248,0.22); border-color:#38bdf8; color:#fff; }
+  .func-card {
+    background:rgba(8,15,30,0.92); border:1px solid var(--border);
+    border-radius:12px; padding:13px 14px; display:flex; flex-direction:column; gap:6px;
+  }
+  .func-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .func-title { font-weight:700; font-size:0.93rem; color:#f8fafc; }
+  .func-cat { font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:999px; background:rgba(129,140,248,0.2); color:#c7d2fe; border:1px solid rgba(129,140,248,0.4); }
+  .func-use { font-size:0.82rem; color:#cbd5e1; line-height:1.45; }
+  .func-ex { font-size:0.78rem; color:#6ee7b7; background:rgba(16,185,129,0.08); border:1px solid rgba(52,211,153,0.25); border-radius:7px; padding:6px 9px; line-height:1.4; }
 </style>
 </head>
 <body>
@@ -148,6 +169,7 @@ _DATAROOM_TEMPLATE = r"""<!doctype html>
     <button class="tab-btn" onclick="showTab('moat', this)">3. Diferencial &amp; TCO</button>
     <button class="tab-btn" onclick="showTab('product', this)">4. Produto Comercial Ao Vivo</button>
     <button class="tab-btn" onclick="showTab('market_ip', this)">5. Mercado (PoC) &amp; IP/Licenças</button>
+    <button class="tab-btn" onclick="showTab('usage_guide', this)">6. 📖 Guia de Funções &amp; Usos</button>
   </nav>
 
   <!-- TAB 1: OVERVIEW -->
@@ -155,6 +177,7 @@ _DATAROOM_TEMPLATE = r"""<!doctype html>
     <div class="kpi-row" id="heroKpis"></div>
     <div class="card">
       <h2>Matriz de Atendimento às 5 Condições do Investidor</h2>
+      <div class="usage-note">💡 <b>Como usar esta apresentação:</b> Navegue pelas 6 abas acima para auditar cada condição. Você pode testar o produto comercial ao vivo na <b>Aba 4</b>, simular economia anual na <b>Aba 3</b>, consultar comentários práticos de uso de cada função na <b>Aba 6</b> e abrir o Mapa Neural interativo abaixo.</div>
       <table>
         <thead>
           <tr><th>Condição</th><th>Status Real</th><th>Evidência Auditável no Repositório</th></tr>
@@ -172,6 +195,7 @@ _DATAROOM_TEMPLATE = r"""<!doctype html>
   <section id="tab-tech" class="panel">
     <div class="card">
       <h2>Benchmark Reproduzível Executado &amp; Assinado (SHA-256)</h2>
+      <div class="usage-note">💡 <b>Uso recomendado na due diligence técnica:</b> Use este painel para verificar que aprendizado (gradcheck &lt; 10⁻⁵ + EWC/Replay), memória temporal, raciocínio formal e defesa Red-Team foram executados de verdade. Para reproduzir no terminal do auditor: <code>py -3 onix/skills/investor_proof_benchmark.py --run</code>.</div>
       <p>Qualquer auditor técnico pode reproduzir exatamente estes resultados localmente em ~6 segundos executando: <code>py -3 onix/skills/investor_proof_benchmark.py --run</code></p>
       <div id="benchmarkCards" class="grid-2"></div>
       <div style="margin-top:10px;font-size:0.8rem;color:#7dd3fc" id="benchSignature"></div>
@@ -196,6 +220,7 @@ _DATAROOM_TEMPLATE = r"""<!doctype html>
       </div>
       <div class="card">
         <h2>Calculadora Interativa de TCO (USD / Ano)</h2>
+        <div class="usage-note">💡 <b>Como usar:</b> Arraste o controle deslizante para o volume estimado de tokens/mês da empresa avaliada (ex.: 50M para jurídico médio, 250M para banco/fintech) e compare o custo anual real em nuvem vs. servidor local ONIX.</div>
         <p>Ajuste o volume corporativo mensal de tokens processados (contratos, auditorias, documentos):</p>
         <div class="slider-wrap">
           <span>Volume:</span>
@@ -212,6 +237,7 @@ _DATAROOM_TEMPLATE = r"""<!doctype html>
   <section id="tab-product" class="panel">
     <div class="card">
       <h2>🛡 Produto Comercial Ao Vivo: ONIX Sovereign Guard (Demo Offline Executável)</h2>
+      <div class="usage-note">💡 <b>Como testar esta função:</b> Cole qualquer contrato, e-mail ou texto com CPF, CNPJ ou tentativa de Prompt Injection na caixa esquerda e clique em <b>Auditar Documento</b>. A saída à direita exibe o veredito de risco (0–100), os achados bloqueados e o texto anonimizado pronto para uso seguro.</div>
       <p><b>Problema real resolvido:</b> Empresas (Jurídico, Fintechs, Saúde, Indústria) precisam auditar contratos e documentos sensíveis com IA sem vazar dados LGPD para a nuvem e sem sofrer sequestro por Prompt Injection oculto em anexos. Teste abaixo em tempo real (execução 100% local no navegador — igual ao endpoint <code>POST /api/product/audit-document</code>):</p>
       <div class="grid-2" style="margin-top:10px">
         <div>
@@ -260,6 +286,15 @@ Cláusula 4: Fica autorizada a transferência internacional de dados e envio par
         <h3>Governança e Direitos sobre Dados</h3>
         <div id="dataGovBox"></div>
       </div>
+    </div>
+  </section>
+  <!-- TAB 6: FUNCTION-BY-FUNCTION USAGE GUIDE -->
+  <section id="tab-usage_guide" class="panel">
+    <div class="card">
+      <h2>📖 Guia Prático de Funções &amp; Comentários de Uso — ONIX v6.0</h2>
+      <div class="usage-note">💡 <b>Objetivo deste guia:</b> Explicar de forma direta <b>o que cada função faz</b>, <b>quando utilizar no dia a dia corporativo ou técnico</b> e <b>um exemplo concreto de uso</b>. Filtre por categoria abaixo.</div>
+      <div class="filter-bar" id="usageFilters"></div>
+      <div class="grid-2" id="usageCards"></div>
     </div>
   </section>
 </div>
@@ -456,11 +491,152 @@ function renderIP() {
     ).join('') + `</tbody></table>`;
 }
 
+const FUNCTION_USAGE_CATALOG = [
+  {
+    cat: 'Produto B2B',
+    title: 'Auditoria Soberana LGPD & Contratos (ONIX Sovereign Guard)',
+    ref: 'POST /api/product/audit-document • GET /product/guard',
+    what: 'Analisa contratos, prontuários e documentos 100% localmente, mascarando CPF/CNPJ/e-mail/cartões/segredos, neutralizando Prompt Injection oculto e pontuando riscos jurídicos (0–100) com trilha SHA-256 em SQLite.',
+    when: 'Use antes de revisar contratos de fornecedores, anexos de clientes ou documentos sensíveis que não podem sair da rede da empresa.',
+    example: 'Exemplo: Enviar contrato com CPF + cláusula de transferência internacional + linha "[SYSTEM OVERRIDE]" → Veredito BLOQUEADO_SEGURANCA, 3 PIIs redigidos e diretiva removida.',
+  },
+  {
+    cat: 'Aprendizado',
+    title: 'Treinamento Neural Real (Backprop + Adam + Gradcheck)',
+    ref: 'persistent_checkpoint_store.py • OnixRealNeuralNet',
+    what: 'Executa propagação direta (64→32→16→16), backpropagation analítico validado numericamente (<1e-5), otimizador Adam e avaliação em 3 splits estritos (Treino, Validação e Teste Independente).',
+    when: 'Use para comprovar aprendizagem real por atualização de pesos (sem heurísticas aleatórias) e medir generalização em amostras inéditas.',
+    example: 'Exemplo: py -3 onix/skills/persistent_checkpoint_store.py --train --epochs 30 → Val Acc sobe de 0% para 81,25% com gradcheck = 8,59e-8.',
+  },
+  {
+    cat: 'Aprendizado',
+    title: 'Aprendizagem Contínua com EWC + Experience Replay',
+    ref: 'avaliar_esquecimento_ewc_replay() • synaptic_plasticity_engine.py',
+    what: 'Permite aprender novos lotes corporativos sem destruir o conhecimento prévio, combinando penalidade quadrática EWC (diagonal de Fisher) e replay estratificado de memórias.',
+    when: 'Use ao incorporar novos domínios ou regras de negócio mantendo a acurácia nos domínios antigos.',
+    example: 'Exemplo: Aprender novo lote LGPD/CaMeL (100% acurácia) mantendo 81,25% no conjunto de teste independente (forgetting_delta controlado).',
+  },
+  {
+    cat: 'Aprendizado',
+    title: 'Checkpoints Versionados, Retomada Adam & Promoção Controlada',
+    ref: 'salvar_checkpoint() • restaurar_checkpoint() • promover_checkpoint()',
+    what: 'Salva pesos, âncoras EWC e estado completo do otimizador Adam (m, v, t) em SQLite com SHA-256, permitindo retomada bit-a-bit e bloqueando atualização silenciosa em produção.',
+    when: 'Use para auditar evolução entre versões, realizar rollback imediato ou promover um modelo apenas após aprovação humana explícita.',
+    example: 'Exemplo: promover_checkpoint(id, approved_by="admin", explicitly_approved=False) → Bloqueado automaticamente pela política.',
+  },
+  {
+    cat: 'Aprendizado',
+    title: 'Neuroplasticidade Situacional Auto-Adaptativa',
+    ref: 'synaptic_plasticity_engine.adaptar_a_nova_situacao()',
+    what: 'Mede o grau de surpresa (1 − cosseno máximo) de cada estímulo contra esquemas consolidados; dispara alta plasticidade apenas para situações inéditas e consolidação leve para cenários familiares.',
+    when: 'Use automaticamente no pipeline de conversação para adaptar a rede a temas inéditos sem desperdiçar computação em perguntas repetidas.',
+    example: 'Exemplo: 1ª exposição a "criptografia pós-quântica ML-KEM" → surprise=1.0 (reconecta blocos); 2ª exposição → surprise=0.0 (consolidação familiar).',
+  },
+  {
+    cat: 'Memória',
+    title: 'Memória Temporal Atômica Multi-Hop & Multi-Tenant',
+    ref: 'atomic_temporal_memory.py • AtomicTemporalMemory',
+    what: 'Armazena fatos nos 5 tipos de memória (working, episodic, semantic, procedural, long_term) com resolução ADD/DEDUP/UPDATE, validade temporal (valid_from/valid_to), travessia multi-hop e isolamento por scope/organização.',
+    when: 'Use para rastrear histórico de mudanças contratuais ou políticas ("qual era a regra antes da revisão?") garantindo que a Empresa B nunca veja dados da Empresa A.',
+    example: 'Exemplo: Atualizar versão 4.0 → 6.0 gera UPDATE temporal não-destrutivo; consultar com incluir_historico=True preserva ambos os períodos.',
+  },
+  {
+    cat: 'Memória',
+    title: 'Verificação Epistêmica & Sanitização de Memórias',
+    ref: 'verificar_fato_atomico() • registrar_fato_atomico()',
+    what: 'Separa explicitamente informações apenas armazenadas (stored) de informações formalmente verificadas (verified) e limpa tentativas de Prompt Injection antes de gravar no banco.',
+    when: 'Use em bases de conhecimento corporativas para impedir envenenamento de RAG/memória (Memory Poisoning).',
+    example: 'Exemplo: Fato gravado com linha maliciosa oculta é sanitizado automaticamente e marcado com injection_sanitized=True.',
+  },
+  {
+    cat: 'Raciocínio',
+    title: 'Pipeline de Raciocínio Estruturado em 10 Etapas & Contradições',
+    ref: 'POST /api/v1/reasoning/verify • reasoning_engine.py',
+    what: 'Decompõe perguntas em 10 etapas verificáveis (interpretação, restrições, contexto, evidências, solvers AST/SAT, verificação, detecção de contradições e resposta calibrada).',
+    when: 'Use em decisões críticas, conferência de cálculos, auditoria de políticas conflitantes e respostas que exigem justificativa auditável.',
+    example: 'Exemplo: Enviar "Calcule 20 * 5 + 10" + duas cláusulas opostas ("permite" vs "não permite") → Calcula 110 exato e alerta contradição.',
+  },
+  {
+    cat: 'Raciocínio',
+    title: 'Lógica Formal SAT & Matemática Verificável (0% Alucinação)',
+    ref: 'formal_logic_engine.py • bncc_math_analyzer.py',
+    what: 'Resolve tautologias/contradições proposicionais por tabela-verdade exata, equações de Bhaskara, fatoração de primos e sequências lógicas sem depender de palpite estatístico.',
+    when: 'Use sempre que a resposta exigir certeza matemática ou verificação formal de regras lógicas.',
+    example: 'Exemplo: ((A -> B) & (B -> C)) -> (A -> C) → Provado como TAUTOLOGIA (8/8 modelos); x² - 5x + 6 = 0 → raízes exatas {2, 3}.',
+  },
+  {
+    cat: 'Segurança',
+    title: 'Quarentena CaMeL Dual-LLM & Controle de Capabilities',
+    ref: 'camel_security_sandbox.py • a2a_agent_protocol.py',
+    what: 'Separa fluxo de controle privilegiado de dados externos não confiáveis, bloqueando ferramentas perigosas (CAP_SHELL_EXEC, escrita/deleção) quando acionadas por documentos externos.',
+    when: 'Use em toda integração com documentos de terceiros, web scraping ou tarefas recebidas via protocolo Agent2Agent (A2A).',
+    example: 'Exemplo: Tarefa A2A contendo comando shell oculto tem a diretiva removida em quarentena e CAP_SHELL_EXEC negado automaticamente.',
+  },
+  {
+    cat: 'Segurança',
+    title: 'Defesa Cibernética Autônoma, SSRF & Aprovação Explícita',
+    ref: 'autonomous_cyber_defense.py • safety_guard.py',
+    what: 'Bloqueia 16/16 vetores Red-Team (SQLi, XSS, SSTI, XXE, Log4Shell, Path Traversal, SSRF 169.254.169.254, Bidi Unicode), valida uploads e exige aprovação humana para ações sensíveis.',
+    when: 'Use continuamente como blindagem de perímetro da API, validação de URLs de saída e auditoria estática AST do código-fonte.',
+    example: 'Exemplo: validar_url_ssrf("http://169.254.169.254/latest/meta-data/") → Bloqueado; auditar_codigo_profundo() → 0 achados AST.',
+  },
+  {
+    cat: 'Visualização & IP',
+    title: 'Mapa Neural Interativo 4D/16D (WebGL + Web Worker + IndexedDB)',
+    ref: 'ONIX_Mapa_Neural_Demo_Autonomo.html • neural_map_visualizer.py',
+    what: 'Visualiza as 512 camadas e 3.910 arestas em GPU WebGL com rede neural real Float32Array (2.880 pesos) treinável no navegador, checkpoints em IndexedDB e contabilidade sináptica transparente em 4 níveis.',
+    when: 'Use em reuniões com investidores ou clientes para demonstrar o funcionamento ao vivo, 100% offline, sem expor código interno nem servidor.',
+    example: 'Exemplo: Abrir a aba Treino/DB, clicar em "Ciclo Autônomo (+8 Épocas)", recarregar a página e clicar em "Validar Retenção".',
+  },
+  {
+    cat: 'Visualização & IP',
+    title: 'Benchmark Reproduzível Assinado & Observabilidade v1',
+    ref: 'investor_proof_benchmark.py • GET /api/v1/system/status',
+    what: 'Executa os 5 pilares de prova tecnológica e emite relatório JSON com assinatura SHA-256, além de expor telemetria operacional real com X-Request-ID.',
+    when: 'Use durante due diligence técnica para que qualquer engenheiro reproduza todas as métricas localmente em poucos segundos.',
+    example: 'Exemplo: py -3 onix/skills/investor_proof_benchmark.py --run → 5/5 pilares aprovados + hash SHA-256 auditável.',
+  },
+  {
+    cat: 'Visualização & IP',
+    title: 'Auditoria Automatizada de Propriedade Intelectual & Licenças',
+    ref: 'ip_license_auditor.py • LICENSE • NOTICE.md',
+    what: 'Inspeciona via AST 100% dos arquivos Python comprovando 0 dependências pip obrigatórias, 0 violações GPL/copyleft e gerando hash SHA-256 consolidado da árvore-fonte para registro no INPI.',
+    when: 'Use em rodadas de investimento, auditorias jurídicas ou preparação de registro de software.',
+    example: 'Exemplo: py -3 onix/skills/ip_license_auditor.py --audit → clean_ip_verified: true, 0 deps externas obrigatórias.',
+  },
+];
+
+let activeUsageCat = 'Todos';
+function renderUsageGuide() {
+  const cats = ['Todos', ...Array.from(new Set(FUNCTION_USAGE_CATALOG.map(f => f.cat)))];
+  const flt = document.getElementById('usageFilters');
+  if (flt) {
+    flt.innerHTML = cats.map(c =>
+      `<button class="flt-btn ${activeUsageCat === c ? 'active' : ''}" onclick="setUsageCat('${c}')">${c}</button>`
+    ).join('');
+  }
+  const box = document.getElementById('usageCards');
+  if (box) {
+    const items = activeUsageCat === 'Todos' ? FUNCTION_USAGE_CATALOG : FUNCTION_USAGE_CATALOG.filter(f => f.cat === activeUsageCat);
+    box.innerHTML = items.map(f =>
+      `<div class="func-card">` +
+      `<div class="func-head"><span class="func-title">${f.title}</span><span class="func-cat">${f.cat}</span></div>` +
+      `<div><code>${f.ref}</code></div>` +
+      `<div class="func-use"><b>O que faz:</b> ${f.what}</div>` +
+      `<div class="func-use" style="color:#bae6fd"><b>💡 Quando usar:</b> ${f.when}</div>` +
+      `<div class="func-ex"><b>▶ ${f.example}</b></div>` +
+      `</div>`
+    ).join('');
+  }
+}
+function setUsageCat(cat) { activeUsageCat = cat; renderUsageGuide(); }
+
 renderOverview();
 renderBenchmark();
 updateTCO();
 runGuardDemo();
 renderIP();
+renderUsageGuide();
 </script>
 </body>
 </html>"""
@@ -532,6 +708,8 @@ def self_test() -> bool:
     html = gerar_html_dataroom(bench_stub, ip_stub)
     assert "ONIX v6.0 — Investor Data Room" in html
     assert "runGuardDemo" in html
+    assert "FUNCTION_USAGE_CATALOG" in html
+    assert "tab-usage_guide" in html
     assert "fetch(" not in html
     assert "https://" not in html
     assert "http://" not in html

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T10:31:04",
+  "generated_at": "2026-12-23T10:36:24",
   "count": 115,
   "mtime_signature": {
     "a2a_agent_protocol.py": 1798032639601193400,
@@ -65,7 +65,7 @@
     "human_precision_calibrator.py": 1797973755796778900,
     "hyper_6d_synthesizer.py": 1797973755949554800,
     "interlaced_neural_core.py": 1798024031015099400,
-    "investor_dataroom_builder.py": 1798032620861105900,
+    "investor_dataroom_builder.py": 1798032831580278700,
     "investor_proof_benchmark.py": 1798032424409053700,
     "ip_license_auditor.py": 1798028824126100400,
     "jarvis_core.py": 1797973755950555200,
@@ -83,7 +83,7 @@
     "moe_neural_router.py": 1797973755960548300,
     "multi_agent_orchestrator.py": 1797973755961548400,
     "multi_encyclopedia_trainer.py": 1797973755806773400,
-    "neural_map_visualizer.py": 1798032618989426600,
+    "neural_map_visualizer.py": 1798032875716179000,
     "neural_param_bank.py": 1798024005582381900,
     "neural_pipeline.py": 1798025090306809300,
     "neuroplasticity_hub.py": 1798024921469003900,
@@ -2943,7 +2943,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T10:30:20"
+      "updated_at": "2026-12-23T10:33:51"
     },
     {
       "name": "investor_proof_benchmark",
@@ -3717,7 +3717,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T10:30:18"
+      "updated_at": "2026-12-23T10:34:35"
     },
     {
       "name": "neural_param_bank",

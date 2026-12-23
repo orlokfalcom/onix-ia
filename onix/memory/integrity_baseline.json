@@ -1,5 +1,5 @@
 {
-  "sealed_at": "2026-12-23T10:31:05",
+  "sealed_at": "2026-12-23T10:36:25",
   "files_protected": 119,
   "hashes": {
     "onix_autonomous.py": "2fbe5952465cd20b7efff75bf87d49c2e628bdb73284ef920181af230a6c3617",
@@ -69,7 +69,7 @@
     "skills/human_precision_calibrator.py": "827e4ad0da8557c425e0b485f1f4e184b820b3dc620a9af64d33db388d823dbd",
     "skills/hyper_6d_synthesizer.py": "4aee091081adb512f7a7e7ffb1341a8fc6245d8e0e03c9ba88f60cda33dbe539",
     "skills/interlaced_neural_core.py": "de2042af8c728e2482caa1d14becf1e6f2e6ea256f61295b90bbea318b18353c",
-    "skills/investor_dataroom_builder.py": "3e986e7ee4e5213faf3a6c12b9a34fdff9460eff0ff725938e45c09db18b7fb7",
+    "skills/investor_dataroom_builder.py": "aca69787e8edd41d6f958a3561586ede9e26fd2a3313ee4ff6e6be554dcc7242",
     "skills/investor_proof_benchmark.py": "d8fdf20d7c97c01e9eb8433fb19152722519f9d0dccf1af6c0679d3bb26870d5",
     "skills/ip_license_auditor.py": "31c465296bfadaeacf1cd1b8dcef18ea22cbcc6c2326eed7fe6d6f7740450c91",
     "skills/jarvis_core.py": "0d7f6d766641d8f4ebde1afffec428ed646c1fc8e64d7ce9da736133d120df45",
@@ -87,7 +87,7 @@
     "skills/moe_neural_router.py": "396a36de0e44684d78da7a20ac3aa5e2ccdd5b8ae6e38ab518822202211d2f8c",
     "skills/multi_agent_orchestrator.py": "199355bf0ff9e29b089f562fb6ff5180c19c26b0d3a5952eb9bceaf1fac4e8d4",
     "skills/multi_encyclopedia_trainer.py": "e56936af9f2be8f056b0c5753c2ec7463cf69ea9b8a153902848f67530078fab",
-    "skills/neural_map_visualizer.py": "d6daf2684c8d431334ec1441eb08dff01c9e50e68e94936ff78c3be17e726994",
+    "skills/neural_map_visualizer.py": "9a5d4de7b18f0ce2fd661ceb84ecf1029523dde26c50d8f3e26259c918fe6000",
     "skills/neural_param_bank.py": "e843e9a037b58987951639dcc026b2c5eea501b6f40ce1315e1710edfefb2eda",
     "skills/neural_pipeline.py": "07bd917eadbad4bfdd75e188d377ad8d0ab48442aaea7490ef6d5bba96552ce7",
     "skills/neuroplasticity_hub.py": "c37389d05e3aa9039e9aaa34839843ae34a615888c8b383d1da4d003d5d79d07",

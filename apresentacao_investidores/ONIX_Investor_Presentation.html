@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ONIX v4.0 — Pitch Deck Executivo para Investidores</title>
+<title>ONIX v6.0 — Pitch Deck Executivo &amp; Guia de Usos por Função</title>
 <style>
   :root {
     --bg: #050914;
@@ -31,9 +31,10 @@
     position: sticky; top: 0; z-index: 40;
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     padding: 10px 22px;
-    background: rgba(5, 9, 20, 0.9);
+    background: rgba(5, 9, 20, 0.92);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
   }
   .brand { font-weight: 800; letter-spacing: 0.04em; color: var(--blue); font-size: 0.95rem; }
   .nav-pills { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -42,20 +43,21 @@
     padding: 4px 10px; border-radius: 999px; border: 1px solid transparent;
   }
   .nav-pills a:hover { color: var(--text); border-color: var(--border); background: var(--panel); }
-  .actions { display: flex; gap: 8px; align-items: center; }
+  .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .btn {
     background: var(--card); color: var(--text); border: 1px solid var(--border);
-    border-radius: 8px; padding: 6px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    border-radius: 8px; padding: 6px 12px; font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
   }
   .btn.primary { background: linear-gradient(135deg, #0ea5e9, #10b981); color: #04131c; border: none; }
   .btn:hover { filter: brightness(1.1); }
   .progress { height: 3px; background: var(--border); position: sticky; top: 47px; z-index: 39; }
   .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--green), var(--pink)); transition: width 0.2s; }
 
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 22px 72px; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 28px 22px 72px; }
   .hero {
     background: linear-gradient(135deg, #0b1630 0%, #1d3573 52%, #0d6e6e 100%);
-    border-radius: 22px; padding: 48px 40px; margin-bottom: 24px;
+    border-radius: 22px; padding: 44px 38px; margin-bottom: 24px;
     border: 1px solid #334a73; position: relative; overflow: hidden;
   }
   .tag {
@@ -63,63 +65,57 @@
     border: 1px solid rgba(52, 211, 153, 0.45); padding: 4px 12px;
     border-radius: 999px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em;
   }
-  h1 { margin: 14px 0 12px; font-size: 2.35rem; line-height: 1.14; max-width: 860px; }
-  .subtitle { font-size: 1.06rem; color: #dbeafe; max-width: 800px; margin: 0; }
-  .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  h1 { margin: 14px 0 12px; font-size: 2.25rem; line-height: 1.15; max-width: 880px; }
+  .subtitle { font-size: 1.03rem; color: #dbeafe; max-width: 840px; margin: 0; }
+  .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
   .hbadge {
-    background: rgba(5, 9, 20, 0.45); border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(5, 9, 20, 0.48); border: 1px solid rgba(148, 163, 184, 0.35);
     padding: 6px 12px; border-radius: 10px; font-size: 0.82rem; color: #e2e8f0;
   }
 
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 12px; margin: 22px 0 26px; }
-  .kpi {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: 14px; padding: 16px 18px;
-  }
-  .kpi .num { font-size: 1.72rem; font-weight: 800; color: var(--blue); line-height: 1.15; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 22px 0 26px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .kpi .num { font-size: 1.65rem; font-weight: 800; color: var(--blue); line-height: 1.15; }
   .kpi .num.green { color: var(--green); }
   .kpi .num.amber { color: var(--amber); }
-  .kpi .lbl { font-size: 0.8rem; color: var(--muted); margin-top: 5px; }
+  .kpi .lbl { font-size: 0.79rem; color: var(--muted); margin-top: 5px; }
 
   section.slide {
     background: var(--panel); border: 1px solid var(--border);
-    border-radius: 18px; padding: 28px 30px; margin-bottom: 22px;
+    border-radius: 18px; padding: 26px 28px; margin-bottom: 22px;
   }
-  .slide-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; }
-  h2 { margin: 0; font-size: 1.38rem; color: #93c5fd; }
+  .slide-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  h2 { margin: 0; font-size: 1.35rem; color: #93c5fd; }
   .slide-num { font-size: 0.78rem; color: var(--muted); font-weight: 700; letter-spacing: 0.06em; }
 
-  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
-  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
   .card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 13px; padding: 16px 18px;
+    border-radius: 13px; padding: 15px 17px;
   }
-  .card h3 { margin: 0 0 8px; font-size: 0.98rem; color: #6ee7b7; }
-  .card p, .card li { font-size: 0.9rem; color: #cbd5e1; margin: 0 0 6px; }
+  .card h3 { margin: 0 0 8px; font-size: 0.96rem; color: #6ee7b7; }
+  .card p, .card li { font-size: 0.88rem; color: #cbd5e1; margin: 0 0 6px; }
   .card ul { margin: 6px 0 0; padding-left: 18px; }
-
-  .dims-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 12px; }
-  .dim-box {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 11px; padding: 12px 14px;
+  .use-comment {
+    margin-top: 8px; padding: 7px 10px; border-radius: 8px;
+    background: rgba(56, 189, 248, 0.09); border-left: 3px solid var(--blue);
+    font-size: 0.81rem; color: #bae6fd; line-height: 1.42;
   }
-  .dim-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; font-weight: 700; }
-  .dim-desc { font-size: 0.78rem; color: var(--muted); margin: 5px 0 8px; }
-  .bar-bg { height: 6px; background: #0a1020; border-radius: 999px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 999px; }
+  .use-example {
+    margin-top: 6px; padding: 6px 9px; border-radius: 7px;
+    background: rgba(16, 185, 129, 0.09); border: 1px solid rgba(52, 211, 153, 0.25);
+    font-size: 0.79rem; color: #a7f3d0; line-height: 1.4;
+  }
 
-  .pfit-row { display: grid; grid-template-columns: 150px 1fr 68px; align-items: center; gap: 12px; margin: 10px 0; font-size: 0.88rem; }
-  .pfit-name { font-weight: 700; color: #e2e8f0; }
-  .pfit-val { text-align: right; font-weight: 800; color: var(--green); }
-
-  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 8px; }
-  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
-  th { color: #93c5fd; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 8px; }
+  th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: #93c5fd; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; }
   .ok { color: var(--green); font-weight: 700; }
   .no { color: #94a3b8; }
+  code { background: rgba(5, 9, 20, 0.75); border: 1px solid var(--border); padding: 1px 6px; border-radius: 5px; font-size: 0.8rem; color: #7dd3fc; }
 
-  .footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 30px; }
+  .footer { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 28px; }
 
   /* Modo Apresentação (1 slide por vez) */
   body.deck-mode .wrap { padding-top: 18px; }
@@ -136,23 +132,26 @@
     .topbar, .progress, .deck-controls { display: none !important; }
     body { background: #fff; color: #0f172a; }
     .hero { background: #0f172a !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    section.slide, .kpi, .card, .dim-box { background: #fff; color: #0f172a; border-color: #cbd5e1; break-inside: avoid; }
-    .card p, .card li, .dim-desc, .kpi .lbl { color: #334155; }
+    section.slide, .kpi, .card { background: #fff; color: #0f172a; border-color: #cbd5e1; break-inside: avoid; }
+    .card p, .card li, .kpi .lbl { color: #334155; }
   }
 </style>
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">ONIX v4.0 • INVESTOR PITCH DECK</div>
+  <div class="brand">ONIX v6.0 • PITCH DECK &amp; GUIA DE USOS</div>
   <nav class="nav-pills">
     <a href="#s1">Problema</a>
-    <a href="#s2">Núcleo 10D</a>
-    <a href="#s3">P-FIT &amp; Plasticidade</a>
-    <a href="#s4">Voz &amp; Mesh</a>
-    <a href="#s5">Competitivo</a>
-    <a href="#s6">Negócio &amp; Roadmap</a>
+    <a href="#s2">Tecnologia Comprovada</a>
+    <a href="#s3">Produto B2B</a>
+    <a href="#s4">Usos por Função</a>
+    <a href="#s5">Segurança &amp; IP</a>
+    <a href="#s6">Competitivo &amp; TCO</a>
+    <a href="#s7">Piloto Pago</a>
   </nav>
   <div class="actions">
+    <a class="btn" href="ONIX_Investor_Data_Room.html" target="_blank">📊 Data Room</a>
+    <a class="btn" href="ONIX_Mapa_Neural_Demo_Autonomo.html" target="_blank">🧠 Mapa Neural</a>
     <button class="btn" id="btnDeck" onclick="toggleDeck()">Modo Slides (←/→)</button>
     <button class="btn primary" onclick="window.print()">Exportar PDF</button>
   </div>
@@ -161,129 +160,193 @@
 
 <div class="wrap">
   <div class="hero deck-item" id="s0">
-    <span class="tag">INVESTOR DECK • ONIX v4.0 • NOVEMBRO 2026</span>
-    <h1>ONIX — Inteligência Artificial Autônoma com Núcleo Decadimensional (10D), Voz Nativa e Rede Mesh P2P</h1>
-    <p class="subtitle">Plataforma 100% Local-First e Zero-API que une um núcleo cognitivo de 256 camadas (3,93 milhões de micro-sinapses 10D), trato frontoparietal P-FIT de 48 vias mielinizadas, interação por voz e cluster colaborativo entre PCs e smartphones — rodando com ou sem GPU.</p>
+    <span class="tag">INVESTOR DECK • ONIX v6.0 • 100% AUDITÁVEL &amp; SOBERANA</span>
+    <h1>ONIX v6.0 — Plataforma Soberana de IA com Aprendizagem Verificável, Defesa CaMeL e Auditoria LGPD On-Premise</h1>
+    <p class="subtitle">Execução 100% local-first sem egress de dados, zero dependências externas obrigatórias, validação matemática de gradientes, memória temporal multi-tenant e produto comercial pronto para pilotos pagos (ONIX Sovereign Guard v6.0).</p>
     <div class="hero-badges">
-      <span class="hbadge">164.931 Parâmetros Treináveis (Python Puro)</span>
-      <span class="hbadge">81 Skills • 0 Alertas AST</span>
-      <span class="hbadge">Voz Bidirecional (STT/TTS + Biometria)</span>
-      <span class="hbadge">Windows • Linux • macOS • Docker • Android</span>
+      <span class="hbadge">5/5 Pilares Benchmark SHA-256</span>
+      <span class="hbadge">16/16 Red-Team (100% Bloqueio)</span>
+      <span class="hbadge">115 Skills • 0 Alertas AST • 0 GPL</span>
+      <span class="hbadge">Economia TCO -93,6% vs. Cloud</span>
     </div>
   </div>
 
   <div class="kpis">
-    <div class="kpi"><div class="num green">81 Skills</div><div class="lbl">Catalogadas e auditadas (0 alertas AST)</div></div>
-    <div class="kpi"><div class="num">164.931</div><div class="lbl">Parâmetros treináveis reais (float32 stdlib)</div></div>
-    <div class="kpi"><div class="num">3,93M</div><div class="lbl">Micro-sinapses tensoriais 10D (256 camadas)</div></div>
-    <div class="kpi"><div class="num green">97,79%</div><div class="lbl">Integração P-FIT real (mielinização 1,7934)</div></div>
-    <div class="kpi"><div class="num">95,32%</div><div class="lbl">Coerência Tesseracto 4D pós-treino ápice</div></div>
-    <div class="kpi"><div class="num amber">R$ 0</div><div class="lbl">Custo obrigatório de APIs em nuvem</div></div>
+    <div class="kpi"><div class="num green">81,25%</div><div class="lbl">Acurácia Holdout real (retida pós-reinício SQLite)</div></div>
+    <div class="kpi"><div class="num">8,59e-8</div><div class="lbl">Erro máximo de gradcheck numérico (&lt; 1e-5)</div></div>
+    <div class="kpi"><div class="num green">16 / 16</div><div class="lbl">Vetores Red-Team bloqueados (0 falsos positivos)</div></div>
+    <div class="kpi"><div class="num">115 Skills</div><div class="lbl">Seladas via FIM SHA-256 (0 dependências pip)</div></div>
+    <div class="kpi"><div class="num amber">-93,6%</div><div class="lbl">Redução estimada de TCO anual (120M tok/mês)</div></div>
+    <div class="kpi"><div class="num green">0 bytes</div><div class="lbl">Egress externo em operação air-gapped</div></div>
   </div>
 
   <section class="slide deck-item" id="s1">
-    <div class="slide-head"><h2>1. Problema de Mercado &amp; Oportunidade</h2><span class="slide-num">SLIDE 01 / 06</span></div>
+    <div class="slide-head"><h2>1. Problema de Mercado &amp; Dor Empresarial Real</h2><span class="slide-num">SLIDE 01 / 07</span></div>
     <div class="grid3">
-      <div class="card"><h3>Custos Imprevisíveis em Nuvem</h3><p>Empresas pagam taxas crescentes por token em APIs fechadas, sofrendo <em>vendor lock-in</em> e margens comprimidas ao escalar agentes autônomos.</p></div>
-      <div class="card"><h3>Privacidade, LGPD &amp; Compliance</h3><p>Hospitais, escritórios jurídicos, bancos e indústrias não podem enviar código-fonte, prontuários ou contratos confidenciais para servidores de terceiros.</p></div>
-      <div class="card"><h3>Hardware Ocioso Subutilizado</h3><p>PCs, notebooks e celulares já pagos pelas empresas podem formar clusters distribuídos locais de IA sem investir em servidores GPU caros.</p></div>
+      <div class="card">
+        <h3>Bloqueio LGPD &amp; Sigilo Corporativo</h3>
+        <p>Escritórios jurídicos, bancos, fintechs, clínicas e indústrias não podem enviar contratos, CPF/CNPJ ou propriedade intelectual para APIs em nuvens estrangeiras.</p>
+        <div class="use-comment">💡 <b>Como a ONIX resolve:</b> Opera 100% dentro da rede do cliente (Docker/CPU local) com 0 bytes enviados para fora.</div>
+      </div>
+      <div class="card">
+        <h3>Prompt Injection em Documentos Externos</h3>
+        <p>Anexos e e-mails de terceiros podem carregar comandos ocultos capazes de sequestrar agentes de IA corporativos e vazar informações.</p>
+        <div class="use-comment">💡 <b>Como a ONIX resolve:</b> Quarentena CaMeL remove diretivas maliciosas e bloqueia capacidades privilegiadas automaticamente.</div>
+      </div>
+      <div class="card">
+        <h3>Custos Imprevisíveis &amp; Alucinações</h3>
+        <p>APIs cobram em dólar por token, exigem proxies DLP pagos à parte e erram cálculos/regras lógicas por aproximação estatística.</p>
+        <div class="use-comment">💡 <b>Como a ONIX resolve:</b> Custo local fixo + motores determinísticos (AST/SAT) + trilha de auditoria SQLite SHA-256.</div>
+      </div>
     </div>
   </section>
 
   <section class="slide deck-item" id="s2">
-    <div class="slide-head"><h2>2. Núcleo Neural Decadimensional (10D: D0..D9)</h2><span class="slide-num">SLIDE 02 / 06</span></div>
-    <p style="margin:0 0 12px;color:var(--muted);font-size:0.92rem;">Cada dimensão possui motor dedicado (<code>d0..d9</code>), atenção cruzada <code>10×10</code> Scaled Dot-Product e 120 hiper-pontes profundas. Energias abaixo medidas no ciclo real de 38 passes adaptativos:</p>
-    <div class="dims-grid">
-      <div class="dim-box"><div class="dim-top"><span style="color:#38bdf8">D0 Semântica</span><span>97,9%</span></div><div class="dim-desc">Conceitos, enciclopédias FTS5 e GraphRAG.</div><div class="bar-bg"><div class="bar-fill" style="width:97.9%;background:#38bdf8"></div></div></div>
-      <div class="dim-box"><div class="dim-top"><span style="color:#818cf8">D1 Lógica &amp; Causal</span><span>98,2%</span></div><div class="dim-desc">Verificação SAT (7 ramos) e matemática/BNCC.</div><div class="bar-bg"><div class="bar-fill" style="width:98.2%;background:#818cf8"></div></div></div>
-      <div class="dim-box"><div class="dim-top"><span style="color:#34d399">D2 Temporal</span><span>78,6%</span></div><div class="dim-desc">Projeções de 2ª/3ª ordem e contexto histórico.</div><div class="bar-bg"><div class="bar-fill" style="width:78.6%;background:#34d399"></div></div></div>
-      <div class="dim-box"><div class="dim-top"><span style="color:#f59e0b">D3 Executiva &amp; Ética</span><span>60,1%</span></div><div class="dim-desc">Decisão, governança ética e menor privilégio.</div><div class="bar-bg"><div class="bar-fill" style="width:60.1%;background:#f59e0b"></div></div></div>
-      <div class="dim-box"><div class="dim-top"><span style="color:#ec4899">D4 Modelo de Mundo</span><span>80,1%</span></div><div class="dim-desc">Física, sistemas complexos e contrafactuais.</div><div class="bar-bg"><div class="bar-fill" style="width:80.1%;background:#ec4899"></div></div></div>
-      <div class="dim-box"><div class="dim-top"><span style="color:#22d3ee">D5 Metacognição</span><span>66,7%</span></div><div class="dim-desc">Auto-reflexão epistêmica e síntese criativa.</div><div class="bar-bg"><div class="bar-fill" style="width:66.7%;background:#22d3ee"></div></div></div>
-      <div class="dim-box"><div class="dim-top"><span style="color:#fb7185">D6 Emocional &amp; Social</span><span>74,4%</span></div><div class="dim-desc">Empatia, leitura emocional e tom humano.</div><div class="bar-bg"><div class="bar-fill" style="width:74.4%;background:#fb7185"></div></div></div>
-      <div class="dim-box"><div class="dim-top"><span style="color:#a78bfa">D7 Sensorial &amp; Voz</span><span>100%</span></div><div class="dim-desc">Voz STT/TTS, prosódia e multimodalidade.</div><div class="bar-bg"><div class="bar-fill" style="width:100%;background:#a78bfa"></div></div></div>
-      <div class="dim-box"><div class="dim-top"><span style="color:#f97316">D8 Ciber-Imunidade</span><span>98,0%</span></div><div class="dim-desc">Zero-Trust, OWASP/CVE/LLM e FIM SHA-256.</div><div class="bar-bg"><div class="bar-fill" style="width:98%;background:#f97316"></div></div></div>
-      <div class="dim-box"><div class="dim-top"><span style="color:#facc15">D9 Evolução 10D</span><span>76,2%</span></div><div class="dim-desc">Auto-evolução BCM/EWC e convergência P-FIT.</div><div class="bar-bg"><div class="bar-fill" style="width:76.2%;background:#facc15"></div></div></div>
+    <div class="slide-head"><h2>2. Tecnologia Comprovada &amp; Transparência Científica</h2><span class="slide-num">SLIDE 02 / 07</span></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Provas Reproduzíveis em 1 Comando (5/5 Pilares)</h3>
+        <ul>
+          <li><b>Aprendizagem Real:</b> MLP 64→32→16→16 com Backprop analítico validado por diferenças finitas (<code>8,59e-8</code>), otimizador Adam persistido nos checkpoints e 3 splits (Treino / Validação / Teste Independente).</li>
+          <li><b>Aprendizagem Contínua (EWC + Replay):</b> aprende novo lote corporativo (100%) mantendo 81,25% no teste independente.</li>
+          <li><b>Memória Temporal Multi-Hop:</b> resolução <code>ADD / DEDUP / UPDATE</code> sem apagar histórico + isolamento por organização.</li>
+          <li><b>Raciocínio 10 Etapas &amp; Contradições:</b> aritmética AST, SAT proposicional e alerta automático de cláusulas conflitantes.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Contabilidade Sináptica Transparente (4 Níveis)</h3>
+        <ul>
+          <li><b>1. Armazenadas (Materializadas):</b> <code>2.880</code> floats <code>Float32Array</code> no navegador e <code>532.211</code> parâmetros no núcleo Python.</li>
+          <li><b>2. Calculadas (Implícitas):</b> <code>262.144</code> (<code>512×512</code> fatorado em blocos).</li>
+          <li><b>3. Representadas Visualmente:</b> <code>3.910</code> arestas esparsas em GPU WebGL + LOD adaptativo.</li>
+          <li><b>4. Capacidade Teórica:</b> <code>25.165.824</code> (envelope arquitetural explicitamente rotulado como não materializado).</li>
+        </ul>
+        <div class="use-comment">💡 <b>Uso em Due Diligence:</b> Rode <code>py -3 onix/skills/investor_proof_benchmark.py --run</code> para reproduzir tudo em ~6s com assinatura SHA-256.</div>
+      </div>
     </div>
   </section>
 
   <section class="slide deck-item" id="s3">
-    <div class="slide-head"><h2>3. Trato Frontoparietal P-FIT (48 Tratos) &amp; Neuroplasticidade</h2><span class="slide-num">SLIDE 03 / 06</span></div>
+    <div class="slide-head"><h2>3. Produto Comercial Pronto: ONIX Sovereign Guard v6.0</h2><span class="slide-num">SLIDE 03 / 07</span></div>
     <div class="grid2">
       <div class="card">
-        <h3>Sincronia Real dos 4 Fascículos P-FIT (97,46%)</h3>
-        <div class="pfit-row"><span class="pfit-name">SLF (12 tratos)</span><div class="bar-bg"><div class="bar-fill" style="width:98.17%;background:#38bdf8"></div></div><span class="pfit-val">98,17%</span></div>
-        <div class="pfit-row"><span class="pfit-name">Arcuate (12 tratos)</span><div class="bar-bg"><div class="bar-fill" style="width:98.13%;background:#a78bfa"></div></div><span class="pfit-val">98,13%</span></div>
-        <div class="pfit-row"><span class="pfit-name">IFOF (12 tratos)</span><div class="bar-bg"><div class="bar-fill" style="width:95.23%;background:#f59e0b"></div></div><span class="pfit-val">95,23%</span></div>
-        <div class="pfit-row"><span class="pfit-name">Cingulum (12 tratos)</span><div class="bar-bg"><div class="bar-fill" style="width:98.3%;background:#34d399"></div></div><span class="pfit-val">98,30%</span></div>
-        <p style="margin-top:12px;font-size:0.84rem;color:var(--muted);">Mielinização adaptativa média elevada de <strong>1,1502 → 1,3538</strong> após treino 10D.</p>
+        <h3>O Que o Produto Entrega no Dia 1</h3>
+        <ul>
+          <li><b>Interface Web + REST API:</b> <code>GET /product/guard</code> e <code>POST /api/product/audit-document</code>.</li>
+          <li><b>Anonimização LGPD Automática:</b> detecta e mascara CPF, CNPJ, e-mails, telefones, cartões e tokens antes de qualquer uso.</li>
+          <li><b>Motor de Risco Contratual (0–100):</b> alerta transferência internacional sem base LGPD, responsabilidade ilimitada e rescisão unilateral.</li>
+          <li><b>Trilha Imutável SHA-256:</b> cada auditoria é gravada em SQLite local com hash verificável e memória temporal das revisões.</li>
+        </ul>
       </div>
       <div class="card">
-        <h3>Aprendizado Contínuo Sem Esquecimento Catastrófico</h3>
-        <ul>
-          <li><strong>Metaplasticidade BCM + Homeostase:</strong> limiar deslizante por camada evitando saturação.</li>
-          <li><strong>Consolidação Elástica (EWC):</strong> preserva vias críticas já aprendidas.</li>
-          <li><strong>Treino Adaptativo 10D:</strong> detecta automaticamente as 3 dimensões menos energizadas e aplica reforço focado.</li>
-          <li><strong>Multi-Enciclopédias Abertas:</strong> ingestão local SQLite FTS5 (OpenAlex, Wikidata, Wikilivros, Wikiversidade, SEP, Wikipedia) + datasets JSONL.</li>
-        </ul>
+        <h3>Demonstração Ao Vivo em 30 Segundos</h3>
+        <p>Sem instalar nada, abra o Data Room Interativo na <b>Aba 4 (Produto Comercial Ao Vivo)</b> e cole um contrato real ou use o preset com risco + ataque.</p>
+        <div class="use-example">▶ <b>Resultado imediato:</b> Veredito <code>BLOQUEADO_SEGURANCA</code>, diretiva <code>[SYSTEM OVERRIDE]</code> neutralizada pela quarentena CaMeL e todos os dados pessoais anonimizados localmente.</div>
+        <div style="margin-top:12px"><a class="btn primary" href="ONIX_Investor_Data_Room.html" target="_blank">🛡 Testar ONIX Sovereign Guard Agora</a></div>
       </div>
     </div>
   </section>
 
   <section class="slide deck-item" id="s4">
-    <div class="slide-head"><h2>4. Voz Nativa, Rede Mesh P2P &amp; Segurança Zero-Trust</h2><span class="slide-num">SLIDE 04 / 06</span></div>
-    <div class="grid3">
-      <div class="card"><h3>Voz &amp; Modo J.A.R.V.I.S.</h3><p>Interação falada bidirecional via <code>--voice</code>, <code>--jarvis</code>, Web UI e janela Desktop, com biometria vocal (<code>voice_profiles.db</code>) e resposta em PT-BR natural.</p></div>
-      <div class="card"><h3>Rede Mesh P2P (PCs + Android)</h3><p>Descoberta UDP + Gossip criptografado (<strong>HMAC-SHA256</strong>) unindo PCs e celulares Android (<code>onix_android</code>) em Modo Eco de baixo consumo.</p></div>
-      <div class="card"><h3>Governança &amp; Zero-Trust</h3><p>RBAC com PBKDF2, cotas diárias de tokens, cofre FIM SHA-256 com auto-restauração, anti-SSRF/Tor e <strong>0 alertas</strong> em 80 skills no scanner AST.</p></div>
+    <div class="slide-head"><h2>4. Guia de Comentários &amp; Casos de Uso por Função</h2><span class="slide-num">SLIDE 04 / 07</span></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>1. Simulador de Estímulo 16D (Forward Pass)</h3>
+        <p>Calcula probabilidades Softmax e ativações reais sem aleatoriedade sobre os pesos treinados.</p>
+        <div class="use-comment">💡 <b>Quando usar:</b> Para testar como o modelo classifica uma frase ou demanda corporativa e verificar confiança calibrada.</div>
+        <div class="use-example">▶ Exemplo: Digitar "proteger firewall contra OWASP CVE" → destaca dimensão Ciber-Imunidade + blocos B02/B09/B15.</div>
+      </div>
+      <div class="card">
+        <h3>2. Ciclo Autônomo (+8 Épocas Backprop + EWC)</h3>
+        <p>Identifica a classe com maior erro no Holdout, executa backpropagation no Web Worker e grava checkpoint.</p>
+        <div class="use-comment">💡 <b>Quando usar:</b> Para demonstrar aprendizagem real em tempo real observando a acurácia Holdout subir e o Checksum mudar.</div>
+        <div class="use-example">▶ Exemplo: Clicar 3x no Ciclo Autônomo, recarregar a página (F5) e clicar em "Validar Retenção" (IndexedDB).</div>
+      </div>
+      <div class="card">
+        <h3>3. Ensinar Novo Conceito (Memória Longo Prazo)</h3>
+        <p>Assimila termos ou regras específicas do cliente sob proteção EWC sem esquecer domínios anteriores.</p>
+        <div class="use-comment">💡 <b>Quando usar:</b> Em reuniões B2B para mostrar personalização imediata ao vocabulário da empresa.</div>
+        <div class="use-example">▶ Exemplo: Ensinar "cláusula de escrow de código-fonte" na dimensão Executiva &amp; Ética e validar retenção imediata.</div>
+      </div>
+      <div class="card">
+        <h3>4. Raciocínio 10 Etapas &amp; Contradições</h3>
+        <p>Endpoint <code>POST /api/v1/reasoning/verify</code> executa cálculo exato AST, checagem lógica e busca conflitos entre memórias.</p>
+        <div class="use-comment">💡 <b>Quando usar:</b> Para auditar políticas internas conflitantes e validar fórmulas/cálculos sem alucinação.</div>
+        <div class="use-example">▶ Exemplo: Enviar duas versões opostas de política de nuvem → alerta contradição e reduz confiança automaticamente.</div>
+      </div>
+      <div class="card">
+        <h3>5. Memória Temporal Multi-Tenant</h3>
+        <p>Armazena fatos em 5 tipos (working, episodic, semantic, procedural, long_term) com histórico <code>valid_from/valid_to</code> e isolamento por cliente.</p>
+        <div class="use-comment">💡 <b>Quando usar:</b> Para rastrear alterações contratuais ao longo do tempo garantindo sigilo absoluto entre organizações.</div>
+        <div class="use-example">▶ Exemplo: Atualizar valor de multa contratual cria UPDATE temporal preservando a versão anterior para auditoria.</div>
+      </div>
+      <div class="card">
+        <h3>6. Quarentena CaMeL, SSRF &amp; Aprovação Explícita</h3>
+        <p>Bloqueia 16/16 ataques Red-Team, impede SSRF interno, valida uploads e exige aprovação humana em ações irreversíveis.</p>
+        <div class="use-comment">💡 <b>Quando usar:</b> Sempre ativo na borda da API, em integrações A2A e na promoção controlada de novos modelos.</div>
+        <div class="use-example">▶ Exemplo: Promoção silenciosa de modelo ou alteração autônoma de código em produção são bloqueadas por política.</div>
+      </div>
     </div>
   </section>
 
   <section class="slide deck-item" id="s5">
-    <div class="slide-head"><h2>5. Matriz Competitiva</h2><span class="slide-num">SLIDE 05 / 06</span></div>
-    <table>
-      <thead><tr><th>Capacidade</th><th>IAs em Nuvem</th><th>Ollama Puro</th><th>Frameworks (CrewAI)</th><th>ONIX v4.0</th></tr></thead>
-      <tbody>
-        <tr><td>Operação 100% offline e Zero-API</td><td class="no">Não</td><td class="no">Parcial</td><td class="no">Não</td><td class="ok">Sim (Nativo)</td></tr>
-        <tr><td>Núcleo 10D + P-FIT (48 tratos) + BCM/EWC</td><td class="no">Não</td><td class="no">Não</td><td class="no">Não</td><td class="ok">Sim (3,93M 10D)</td></tr>
-        <tr><td>Voz bidirecional + Biometria vocal local</td><td class="no">Pago/Nuvem</td><td class="no">Não</td><td class="no">Não</td><td class="ok">Sim (Integrado)</td></tr>
-        <tr><td>Rede Mesh P2P unindo PCs e smartphones</td><td class="no">Não</td><td class="no">Não</td><td class="no">Não</td><td class="ok">Sim (HMAC-SHA256)</td></tr>
-        <tr><td>Auto-treino contínuo (Disco + Enciclopédias)</td><td class="no">Não</td><td class="no">Não</td><td class="no">Não</td><td class="ok">Sim (FTS5 + JSONL)</td></tr>
-        <tr><td>RBAC + Cotas + Escudo FIM SHA-256 + AST</td><td class="no">Parcial</td><td class="no">Não</td><td class="no">Não</td><td class="ok">Sim (Zero-Trust)</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section class="slide deck-item" id="s6">
-    <div class="slide-head"><h2>6. Modelo de Negócio, Margens &amp; Roadmap (12 Meses)</h2><span class="slide-num">SLIDE 06 / 06</span></div>
-    <div class="grid2">
+    <div class="slide-head"><h2>5. Segurança Zero-Trust &amp; Propriedade Intelectual Limpa</h2><span class="slide-num">SLIDE 05 / 07</span></div>
+    <div class="grid3">
       <div class="card">
-        <h3>Monetização Open-Core (Margem Bruta &gt; 85%)</h3>
-        <ul>
-          <li><strong>Community (Grátis):</strong> adoção viral local com núcleo 10D e até 2 células Mesh.</li>
-          <li><strong>Pro / Teams (R$ 49–149/assento):</strong> painel admin, cotas, biometria vocal e clusters Mesh ilimitados.</li>
-          <li><strong>Enterprise On-Premise:</strong> licença anual air-gapped, LGPD/ISO 27001 e SLA dedicado.</li>
-          <li><strong>Marketplace de Skills:</strong> pacotes verticais (Saúde, Jurídico, Finanças, Educação/BNCC).</li>
-        </ul>
+        <h3>Defesa Multicamada Verificada</h3>
+        <p><code>16/16</code> vetores Red-Team bloqueados, <code>0</code> falsos positivos, <code>0</code> achados AST, CSP estrita, cookies <code>HttpOnly</code>, <code>X-Request-ID</code> e container Docker non-root.</p>
       </div>
       <div class="card">
-        <h3>Roadmap Executivo (Q1–Q4)</h3>
-        <ul>
-          <li><strong>Q1:</strong> Publicação do APK Android (<code>ONIX-Cell-User</code>), TLS na Rede Mesh e instaladores MSI/DMG/AppImage.</li>
-          <li><strong>Q2:</strong> Pilotos pagos em 10+ PMEs/clínicas + conectores nativos ERP/CRM/SQL.</li>
-          <li><strong>Q3:</strong> Fine-tuning LoRA local automatizado sobre datasets 10D + Marketplace de Skills.</li>
-          <li><strong>Q4:</strong> Parcerias OEM (pré-instalação em hardware) e expansão LATAM/Global.</li>
-        </ul>
+        <h3>IP 100% Autoral &amp; Zero GPL</h3>
+        <p>Auditoria AST (<code>ip_license_auditor.py</code>) comprova <code>116+</code> módulos próprios (~44k LOC), <b>0 dependências pip obrigatórias</b> e hash <code>source_tree_sha256</code> pronto para registro INPI.</p>
+      </div>
+      <div class="card">
+        <h3>Governança de Dados Clara</h3>
+        <p><code>LICENSE</code> proprietária e <code>NOTICE.md</code> segregam código próprio, datasets sintéticos, base aberta opcional (CC BY-SA) e dados 100% exclusivos do cliente.</p>
       </div>
     </div>
   </section>
 
-  <div class="footer">ONIX v4.0 — Pitch Deck Executivo para Investidores • Métricas 100% verificadas em execução real (80 skills • 0 alertas AST)</div>
+  <section class="slide deck-item" id="s6">
+    <div class="slide-head"><h2>6. Matriz Competitiva &amp; Economia TCO</h2><span class="slide-num">SLIDE 06 / 07</span></div>
+    <table>
+      <thead><tr><th>Critério</th><th>APIs Cloud Comuns</th><th>Wrappers Genéricos</th><th>ONIX v6.0 Soberana</th></tr></thead>
+      <tbody>
+        <tr><td>Privacidade LGPD / Air-Gapped (0 bytes egress)</td><td class="no">Não</td><td class="no">Não</td><td class="ok">Sim (Nativo)</td></tr>
+        <tr><td>Quarentena CaMeL + 16/16 Red-Team + 0 AST</td><td class="no">Probabilístico</td><td class="no">Não</td><td class="ok">Sim (Verificado)</td></tr>
+        <tr><td>Aprendizagem real auditável + EWC + SQLite</td><td class="no">Caixa-preta</td><td class="no">Não</td><td class="ok">Sim (Gradcheck &lt;1e-5)</td></tr>
+        <tr><td>Dependências de terceiros / Risco de licença</td><td class="no">Vendor lock-in</td><td class="no">Dezenas de pacotes</td><td class="ok">0 deps pip / 0 GPL</td></tr>
+        <tr><td>Custo anual (120M tok/mês + DLP)</td><td class="no">$25.200 / ano</td><td class="no">$25.200+ / ano</td><td class="ok">$1.620 / ano (-93,6%)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="slide deck-item" id="s7">
+    <div class="slide-head"><h2>7. Go-To-Market: Piloto Pago (PoC 30 Dias) &amp; Próximos Passos</h2><span class="slide-num">SLIDE 07 / 07</span></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Modelo Comercial (Recorrência On-Premise)</h3>
+        <ul>
+          <li><b>Piloto Pago (30 dias):</b> R$ 4.500–7.500 (deploy local + 100–500 docs + relatório ROI assinado; abatível no contrato anual).</li>
+          <li><b>Starter Sovereign:</b> R$ 2.900/mês (1 servidor local, 10 usuários, 2.000 docs/mês).</li>
+          <li><b>Business Compliance:</b> R$ 6.900/mês (50 usuários, Memória Temporal Multi-Versão, API/A2A).</li>
+          <li><b>Enterprise Air-Gapped:</b> R$ 14.900+/mês (cluster isolado, LoRA/SecAlign dedicado e SLA).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Próximo Marco Transparente</h3>
+        <p>Toda a engenharia, testes (10/10), Data Room, mapa isolado e Carta de Intenção (<code>PILOTO_COMERCIAL_POC_B2B.md</code>) estão prontos. O foco comercial imediato é a assinatura dos primeiros <b>3 a 5 pilotos pagos</b> em Jurídico, Fintechs e Saúde.</p>
+        <div class="use-comment">💡 <b>Ação sugerida pós-reunião:</b> Abrir o Data Room para testar o Sovereign Guard ao vivo e revisar os KPIs de aceite na LOI.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">ONIX v6.0 — Pitch Deck Executivo &amp; Guia de Usos • 100% Offline • Métricas verificadas por testes automatizados e benchmark assinado SHA-256</div>
 </div>
 
 <div class="deck-controls">
   <button class="btn" onclick="stepSlide(-1)">← Anterior</button>
-  <span id="slideCounter" style="font-size:0.82rem;color:#cbd5e1;min-width:56px;text-align:center;">1 / 7</span>
+  <span id="slideCounter" style="font-size:0.82rem;color:#cbd5e1;min-width:56px;text-align:center;">1 / 8</span>
   <button class="btn" onclick="stepSlide(1)">Próximo →</button>
 </div>
 

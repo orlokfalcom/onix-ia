@@ -783,6 +783,36 @@ _HTML_TEMPLATE = r"""<!doctype html>
     background: #0d172b; color: #e2e8f0; border: 1px solid var(--border);
     border-radius: 7px; padding: 5px 7px; font-size: 11px; outline: none;
   }
+  .usage-tip {
+    margin: 5px 0 7px;
+    padding: 5px 8px;
+    border-left: 2.5px solid #38bdf8;
+    background: rgba(56, 189, 248, 0.08);
+    border-radius: 6px;
+    font-size: 10px;
+    color: #bae6fd;
+    line-height: 1.38;
+  }
+  .guide-modal {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(2, 6, 15, 0.78); backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; padding: 18px;
+  }
+  .guide-modal.show { display: flex; }
+  .guide-box {
+    width: min(860px, 96vw); max-height: 86vh; overflow-y: auto;
+    background: #0b1326; border: 1px solid rgba(56, 189, 248, 0.38);
+    border-radius: 14px; padding: 18px 20px; box-shadow: 0 20px 55px rgba(0, 0, 0, 0.7);
+  }
+  .guide-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; }
+  .guide-head h2 { font-size: 14.5px; color: #38bdf8; }
+  .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 9px; }
+  .guide-item {
+    background: rgba(7, 13, 27, 0.92); border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 10px; padding: 9px 11px; font-size: 11px; line-height: 1.42; color: #cbd5e1;
+  }
+  .guide-item b { color: #f8fafc; display: block; margin-bottom: 3px; font-size: 11.5px; }
+  .guide-item span { display: block; color: #6ee7b7; font-size: 10px; margin-top: 4px; }
 
   @media (max-width: 960px) {
     aside { position: absolute; right: 0; top: 0; bottom: 0; width: min(330px, 88vw); box-shadow: -12px 0 36px rgba(0,0,0,0.65); }
@@ -814,6 +844,7 @@ _HTML_TEMPLATE = r"""<!doctype html>
     <button class="btn" onclick="resetCamera()" title="Resetar Câmera (R)">⌖ Reset</button>
     <button class="btn" onclick="exportPNG()" title="Salvar Captura PNG">📷 PNG</button>
     <button id="btnAside" class="btn active" onclick="toggleAside()" title="Mostrar/Ocultar Painel (H)">◧ Painel</button>
+    <button id="btnUsageGuide" class="btn" onclick="toggleUsageGuide()" title="Guia de Uso de Cada Função">? Guia</button>
     <button class="btn" onclick="toggleFullscreen()" title="Tela Cheia">⛶</button>
   </div>
 </header>
@@ -887,6 +918,7 @@ _HTML_TEMPLATE = r"""<!doctype html>
       <div class="tab-panel active" id="tab-inspector">
         <div class="card">
           <h3>⚡ Simulador de Estímulo 16D</h3>
+          <div class="usage-tip">💡 <b>Uso:</b> Digite uma frase ou clique num atalho para rodar o <b>Forward Pass real</b> (sem aleatoriedade) sobre os 2.880 pesos Float32 e ver as probabilidades Softmax + propagação nos blocos.</div>
           <div class="sim-row">
             <input id="simInput" class="sim-input" type="text" placeholder="Digite um estímulo ou pergunta..." onkeydown="if(event.key==='Enter')simularEstimulo()" />
             <button class="btn primary" onclick="simularEstimulo()">Pulsar</button>
@@ -922,6 +954,7 @@ _HTML_TEMPLATE = r"""<!doctype html>
       <div class="tab-panel" id="tab-learning">
         <div class="card">
           <h3>🎓 Rede Neural Real (64→32→16→16 • 2.880 Float32) <span class="tag-badge tag-real">REAL</span></h3>
+          <div class="usage-tip">💡 <b>Uso recomendado:</b> Clique em <b>Ciclo Autônomo (+8 Épocas)</b> 2 ou 3 vezes para observar a Acurácia Holdout subir e o Checksum mudar; depois recarregue a página e clique em <b>Validar Retenção</b> para comprovar persistência no IndexedDB.</div>
           <p style="font-size:10.5px;color:#94a3b8;line-height:1.38">
             Forward <code style="color:#7dd3fc">tanh+softmax</code>, Backprop analítico + <b>Adam</b> + <b>EWC</b>, validação <b>Holdout</b> (16 exemplos inéditos) e persistência em <b>IndexedDB</b>.
           </p>
@@ -938,6 +971,7 @@ _HTML_TEMPLATE = r"""<!doctype html>
 
         <div class="card">
           <h3>📚 Ensinar Novo Conceito (Memória Longo Prazo)</h3>
+          <div class="usage-tip">💡 <b>Uso:</b> Ensine um termo novo da sua empresa (ex.: uma regra interna), escolha a dimensão-alvo e clique em Ensinar. A rede atualiza pesos com proteção EWC e grava a memória no IndexedDB.</div>
           <div class="teach-row">
             <input id="teachInput" class="sim-input" type="text" placeholder="Ex: fotossíntese converte luz solar em energia química..." />
             <select id="teachDim" class="teach-select"></select>
@@ -1000,6 +1034,26 @@ _HTML_TEMPLATE = r"""<!doctype html>
     </div>
   </aside>
 </main>
+
+<div id="usageGuideModal" class="guide-modal" onclick="if(event.target===this)toggleUsageGuide()">
+  <div class="guide-box">
+    <div class="guide-head">
+      <h2>📖 Guia Prático de Funções &amp; Comentários de Uso — ONIX v6.0</h2>
+      <button class="btn" onclick="toggleUsageGuide()">✕ Fechar</button>
+    </div>
+    <div class="guide-grid">
+      <div class="guide-item"><b>1. Modos 4D / Córtex 3D / Esfera / Matriz (Teclas 1–4)</b>Alterna a geometria de inspeção das 512 camadas sem reiniciar o estado da rede.<span>▶ Uso: Use Matriz 32×16 para auditar mapas de calor Hebbian/EWC e Córtex 3D para apresentar hemisférios.</span></div>
+      <div class="guide-item"><b>2. Simulador de Estímulo 16D (Aba Inspetor)</b>Executa propagação direta real (Feature Hashing 64D → tanh → Softmax 16D) sem Math.random().<span>▶ Uso: Teste entradas novas antes e depois de treinar para comparar a confiança calibrada.</span></div>
+      <div class="guide-item"><b>3. Ciclo Autônomo (+8 Épocas) (Aba Treino/DB)</b>Detecta a dimensão com maior erro no conjunto Holdout (16 amostras inéditas) e treina via Backprop + Adam + EWC no Web Worker.<span>▶ Uso: Demonstra aprendizagem real com queda de loss e atualização verificável do Checksum.</span></div>
+      <div class="guide-item"><b>4. Ensinar Novo Conceito (Aba Treino/DB)</b>Insere conhecimento personalizado na memória de longo prazo (IndexedDB) e ajusta pesos sob proteção EWC.<span>▶ Uso: Demonstre ao cliente a assimilação de jargões próprios sem esquecer o conhecimento anterior.</span></div>
+      <div class="guide-item"><b>5. Checkpoints, Validar Retenção &amp; JSON (Aba Treino/DB)</b>Salva versões dos pesos Float32 em IndexedDB, permite restaurar versões antigas, validar integridade após F5 ou exportar JSON.<span>▶ Uso: Comprova persistência real após reinicialização do navegador.</span></div>
+      <div class="guide-item"><b>6. Indicadores REAL / PROXY / ILUSTRATIVO (Aba Métricas)</b>Exibe fórmula matemática, unidade, limites e origem de cada indicador, diferenciando métricas operacionais de efeitos visuais.<span>▶ Uso: Transparência científica total durante due diligence técnica.</span></div>
+      <div class="guide-item"><b>7. Contabilidade Sináptica 4 Níveis (Aba Conectoma)</b>Separa pesos materializados (2.880 Web / 532.211 Núcleo), implícitos (262.144), arestas visuais (3.910) e estimativa teórica (25,16M).<span>▶ Uso: Evita qualquer ambiguidade sobre o que está efetivamente alocado em memória.</span></div>
+      <div class="guide-item"><b>8. GPU WebGL, LOD Adaptativo &amp; Filtros (Barra Inferior)</b>Renderiza arestas em 1 chamada GPU via buffers Uint16Array/Float32Array com ajuste automático de LOD conforme o FPS.<span>▶ Uso: Clique em ⚡ GPU para comparar WebGL vs Canvas 2D ou filtre tratos específicos (ex.: P-FIT).</span></div>
+      <div class="guide-item"><b>9. Inspeção de Camada (Clique em L001–L512) &amp; Busca (/)</b>Clique em qualquer nó ou digite na busca para ver coordenadas 4D (X,Y,Z,W), Hebbian, EWC, BCM e navegar pelos vizinhos.<span>▶ Uso: Ideal para auditar hubs Rich-Club ou rastrear caminhos sinápticos específicos.</span></div>
+    </div>
+  </div>
+</div>
 
 <script>
 let DATA = __PAYLOAD_JSON__;
@@ -3086,6 +3140,11 @@ function toggleAside() {
   sb.classList.toggle('collapsed');
   document.getElementById('btnAside').classList.toggle('active', !sb.classList.contains('collapsed'));
   setTimeout(resize, 240);
+}
+
+function toggleUsageGuide() {
+  const m = document.getElementById('usageGuideModal');
+  if (m) m.classList.toggle('show');
 }
 
 function toggleFullscreen() {
