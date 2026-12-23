@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T14:19:53.669089+00:00",
+  "updated_at": "2026-12-23T16:25:23.032678+00:00",
   "sources": [
     {
       "id": "crossref_ai",
@@ -9,7 +9,7 @@
       "kind": "crossref",
       "enabled": true,
       "last_ok_at": "2026-12-23T14:19:52.692756+00:00",
-      "last_status": "connected"
+      "last_status": "offline_or_err:TimeoutError"
     },
     {
       "id": "worldbank_gdp",
@@ -19,7 +19,7 @@
       "kind": "worldbank",
       "enabled": true,
       "last_ok_at": "2026-12-03T13:36:54.312406+00:00",
-      "last_status": "offline_or_err:HTTPError"
+      "last_status": "offline_or_err:TimeoutError"
     },
     {
       "id": "hn_algolia_tech",
@@ -28,7 +28,7 @@
       "url": "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=5",
       "kind": "hn_algolia",
       "enabled": true,
-      "last_ok_at": "2026-12-23T14:19:53.388628+00:00",
+      "last_ok_at": "2026-12-23T16:25:22.637781+00:00",
       "last_status": "connected"
     },
     {
@@ -39,7 +39,7 @@
       "kind": "pubmed",
       "enabled": true,
       "last_status": "connected",
-      "last_ok_at": "2026-12-23T14:19:53.668873+00:00"
+      "last_ok_at": "2026-12-23T16:25:23.032448+00:00"
     }
   ]
 }
