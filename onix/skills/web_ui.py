@@ -2163,6 +2163,22 @@ def criar_servidor(
                     self._send_json({"error": str(exc)}, code=500)
                 return
 
+            if rota == "/api/v1/dev-engine/status":
+                try:
+                    from dev_engine import OnixDevOrchestrator  # type: ignore[import-not-found]
+                    self._send_json(OnixDevOrchestrator().status())
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/v1/dev-engine/projects":
+                try:
+                    from dev_engine import OnixDevOrchestrator  # type: ignore[import-not-found]
+                    self._send_json({"ok": True, "projects": OnixDevOrchestrator().memory.listar_projetos(limite=50)})
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
             if rota == "/api/neural/map":
                 try:
                     try:
@@ -2716,6 +2732,22 @@ def criar_servidor(
                     except ImportError:
                         from universal_project_generator import gerar_estrutura_projeto  # type: ignore[import-not-found]
                     self._send_json(gerar_estrutura_projeto(pr_txt))
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/v1/dev-engine/build":
+                usr = self._exigir_auth()
+                if not usr:
+                    return
+                pr_dev = str(dados.get("prompt") or dados.get("description") or "").strip()
+                if not pr_dev:
+                    self._send_json({"error": "Campo 'prompt' obrigatório."}, code=400)
+                    return
+                pname = str(dados.get("project_name") or "").strip() or None
+                try:
+                    from dev_engine import executar_dev_engine  # type: ignore[import-not-found]
+                    self._send_json(executar_dev_engine(pr_dev, project_name=pname))
                 except Exception as exc:
                     self._send_json({"error": str(exc)}, code=500)
                 return

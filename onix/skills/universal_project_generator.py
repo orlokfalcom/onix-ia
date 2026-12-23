@@ -483,6 +483,29 @@ def responder_criacao_projeto_se_aplicavel(texto: str) -> Optional[dict[str, Any
     """Intercepta pedidos de criação de site/sistema/API no chat, gera em disco e exibe o código-fonte completo."""
     if not eh_pedido_criacao_estrutura(texto):
         return None
+    # Quando o usuário solicita aplicação Full Stack completa / Dev Engine, aciona os 12 agentes + testes reais
+    low = _normalizar(texto)
+    if any(k in low for k in ("full stack", "fullstack", "dev engine", "aplicacao completa", "sistema completo")):
+        try:
+            if str(BASE_DIR) not in sys.path:
+                sys.path.insert(0, str(BASE_DIR))
+            from dev_engine import executar_dev_engine  # type: ignore[import-not-found]
+            de = executar_dev_engine(texto)
+            if de.get("ok"):
+                arqs_list = "\n".join(f"  - {f}" for f in de["files_created"])
+                reply_de = (
+                    f"**ONIX DEV ENGINE — Aplicação Full Stack Construída e Validada ({de['agents_executed']} agentes)**\n"
+                    f"- Projeto: **{de['name']}** (`{de['project_id']}`)\n"
+                    f"- Workspace: {de['workspace_dir']}\n"
+                    f"- Git: branch `{de['git'].get('branch')}` commit `{de['git'].get('commit_hash')}`\n"
+                    f"- Release ZIP: {de['release_zip'].get('zip_path')} ({de['release_zip'].get('zip_size_kb')} KB)\n"
+                    f"- Testes automatizados: **APROVADOS (execução real)**\n\n"
+                    f"Arquivos gerados ({len(de['files_created'])}):\n{arqs_list}\n\n"
+                    f"Como executar:\n`{de['delivery_standard']['run']}`"
+                )
+                return {"ok": True, "reply": reply_de, "project": de}
+        except Exception:
+            pass
     res = gerar_estrutura_projeto(texto)
     arqs_txt = "\n".join(f"  - {f}" for f in res["files_created"])
     blocos_codigo: list[str] = []

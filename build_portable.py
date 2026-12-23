@@ -96,6 +96,12 @@ def gerar_pacote_portatil() -> Path:
         )
         if (ONIX_DIR / "assets").is_dir():
             shutil.copytree(ONIX_DIR / "assets", stage / "assets")
+        if (ONIX_DIR / "dev_engine").is_dir():
+            shutil.copytree(
+                ONIX_DIR / "dev_engine",
+                stage / "dev_engine",
+                ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
+            )
         (stage / "__main__.py").write_text(PORTABLE_MAIN, encoding="utf-8")
 
         zipapp.create_archive(
