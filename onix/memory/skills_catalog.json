@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T10:49:38",
-  "count": 116,
+  "generated_at": "2026-12-23T11:00:33",
+  "count": 117,
   "mtime_signature": {
     "a2a_agent_protocol.py": 1798032639601193400,
     "ai_cross_evolution.py": 1797973755913529800,
@@ -11,10 +11,11 @@
     "auth_rbac.py": 1798024541998699500,
     "auto_data_connector.py": 1797973755761085200,
     "auto_heal_evolve_engine.py": 1797973755762084400,
+    "auto_training_orchestrator_v6.py": 1798034348038197500,
     "auto_treino_2026_revisar.py": 1797973755917526900,
     "autonomous_cyber_defense.py": 1798032345155091000,
     "autonomous_engine.py": 1797973755918614900,
-    "autonomous_learning_engine.py": 1798026741576790000,
+    "autonomous_learning_engine.py": 1798034227689012300,
     "bncc_math_analyzer.py": 1797973755919572500,
     "camel_security_sandbox.py": 1798024985169175300,
     "chat_history.py": 1797973755919572500,
@@ -114,7 +115,7 @@
     "token_manager.py": 1797973755981124200,
     "voice_biometrics.py": 1797973755981124200,
     "web_deep_researcher.py": 1797973755982124500,
-    "web_ui.py": 1798033743489076300,
+    "web_ui.py": 1798034228061812600,
     "wikipedia_learner.py": 1797973755984123600,
     "windows_ai_bridge.py": 1797973755984123600,
     "world_model_cognition.py": 1797973755985128800
@@ -516,6 +517,55 @@
       "updated_at": "2026-12-22T18:09:15"
     },
     {
+      "name": "auto_training_orchestrator_v6",
+      "path": "skills/auto_training_orchestrator_v6.py",
+      "summary": "ONIX v6.0 — Orquestrador de Auto-Treinamento Adaptativo com Promotion Gate",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "cosine_annealing_lr",
+          "params": [
+            "epoch",
+            "total_epochs",
+            "lr_max",
+            "lr_min"
+          ],
+          "description": "Agenda cossenoidal de taxa de aprendizado: alta exploração inicial -> convergência fina."
+        },
+        {
+          "name": "minerar_dimensoes_dificeis",
+          "params": [
+            "net",
+            "top_k"
+          ],
+          "description": "Active Learning / Hard-Example Mining sobre VALIDATION_DATASET (somente leitura, sem gradiente):"
+        },
+        {
+          "name": "construir_curriculo_adaptativo",
+          "params": [
+            "hard_dims"
+          ],
+          "description": "Constrói lote balanceado (Curriculum + Hard-Example Oversampling + Replay Corporativo)"
+        },
+        {
+          "name": "executar_auto_treinamento_adaptativo",
+          "params": [],
+          "description": "Executa 1 ciclo completo de Auto-Treinamento Adaptativo v6.0 com Promotion Gate"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida Hard-Example Mining, Cosine Annealing, Promotion Gate e Rollback em SQLite isolado."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-23T10:59:08"
+    },
+    {
       "name": "auto_treino_2026_revisar",
       "path": "skills/auto_treino_2026_revisar.py",
       "summary": "ONIX Skill — auto_treino_2026_revisar.py (gerada no modo autônomo standalone)",
@@ -789,7 +839,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T08:52:21"
+      "updated_at": "2026-12-23T10:57:07"
     },
     {
       "name": "bncc_math_analyzer",
@@ -5224,7 +5274,7 @@
           "description": "Valida criação do servidor, /api/health, RBAC e bloqueio real HTTP contra VPN/Tor."
         }
       ],
-      "updated_at": "2026-12-23T10:49:03"
+      "updated_at": "2026-12-23T10:57:08"
     },
     {
       "name": "wikipedia_learner",
