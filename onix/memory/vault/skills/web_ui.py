@@ -360,6 +360,7 @@ HTML_PAGE = """<!DOCTYPE html>
         <button class="chip" onclick="window.open('/neural-map','_blank')">🧠 Mapa Neural</button>
         <button class="chip" onclick="window.open('/product/guard','_blank')">🛡️ Sovereign Guard</button>
         <button class="chip" onclick="window.open('/ute/capability-center','_blank')">🧭 Capability Center</button>
+        <button class="chip" onclick="window.open('/educa','_blank')">🎓 ONIX Educa</button>
       </div>
 
       <div id="attachBar" class="attach-bar hidden"></div>
@@ -2203,6 +2204,29 @@ def criar_servidor(
                     self._send_json({"error": str(exc)}, code=500)
                 return
 
+            if rota == "/api/v1/educa/status":
+                try:
+                    from educa import OnixEducaOrchestrator  # type: ignore[import-not-found]
+                    self._send_json(OnixEducaOrchestrator().status())
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
+            if rota == "/educa":
+                try:
+                    from educa import gerar_html_educa_studio  # type: ignore[import-not-found]
+                    body = gerar_html_educa_studio().encode("utf-8")
+                    self.send_response(200)
+                    self._send_security_headers()
+                    self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
+                    self.send_header("Content-Type", "text/html; charset=utf-8")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self._safe_write(body)
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
             if rota == "/api/neural/map":
                 try:
                     try:
@@ -2810,6 +2834,29 @@ def criar_servidor(
                             source_url=str(dados.get("source_url") or ""),
                             requires_external_install=bool(dados.get("requires_external_install", True)),
                             explicitly_approved=bool(dados.get("explicitly_approved", False)),
+                        )
+                    )
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/v1/educa/produce":
+                usr = self._exigir_auth()
+                if not usr:
+                    return
+                tp = str(dados.get("topic") or "").strip()
+                if not tp:
+                    self._send_json({"error": "Campo 'topic' obrigatório."}, code=400)
+                    return
+                try:
+                    from educa import produzir_material_educacional  # type: ignore[import-not-found]
+                    self._send_json(
+                        produzir_material_educacional(
+                            topic=tp,
+                            level=str(dados.get("level") or "ensino_medio"),
+                            area=str(dados.get("area") or "tecnologia_computacao"),
+                            discipline=str(dados.get("discipline") or ""),
+                            material_type=str(dados.get("material_type") or "sequencia_didatica"),
                         )
                     )
                 except Exception as exc:
