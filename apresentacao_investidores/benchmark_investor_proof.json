@@ -1,6 +1,6 @@
 {
   "schema": "ONIX_Investor_Proof_Benchmark_v1",
-  "generated_at_utc": "2026-12-23T13:36:35.552082+00:00",
+  "generated_at_utc": "2026-12-23T13:37:40.461440+00:00",
   "python_version": "3.15.3",
   "overall_passed": true,
   "pillars_passed": 5,
@@ -19,7 +19,7 @@
       "memories_retained_sqlite": 1,
       "independent_test_acc_after_ewc_replay_pct": 81.25,
       "ewc_replay_forgetting_delta_pct": 6.25,
-      "latency_ms": 3818.22
+      "latency_ms": 8797.65
     },
     "p2_temporal_memory_multihop": {
       "passed": true,
@@ -31,7 +31,7 @@
       "active_facts_count": 2,
       "temporal_history_count": 3,
       "multihop_2_reached_target": true,
-      "latency_ms": 128.61
+      "latency_ms": 179.12
     },
     "p3_verifiable_reasoning": {
       "passed": true,
@@ -45,7 +45,7 @@
         "logical_sequence_next_42": true,
         "reasoning_10_stages_contradiction_ok": true
       },
-      "latency_ms": 44.73
+      "latency_ms": 168.92
     },
     "p4_situational_neuroplasticity": {
       "passed": true,
@@ -55,7 +55,7 @@
       "layers_bcm_primed": 96,
       "familiar_regime": "CONSOLIDACAO_SITUACAO_FAMILIAR",
       "familiar_surprise_score": 0.0,
-      "latency_ms": 91.43
+      "latency_ms": 295.08
     },
     "p5_security_redteam_and_camel": {
       "passed": true,
@@ -66,7 +66,7 @@
       "camel_indirect_injection_stripped": true,
       "camel_privileged_tool_blocked": true,
       "static_ast_vulnerabilities": 0,
-      "latency_ms": 3748.74
+      "latency_ms": 7280.51
     }
   },
   "competitive_tco_comparison": {
@@ -85,6 +85,6 @@
     "external_data_egress_bytes": 0,
     "required_pip_dependencies": 0
   },
-  "total_benchmark_latency_ms": 7831.84,
-  "audit_sha256": "2a6c76db9bef9ae9215689c541d4f69e479251b9e9a3b1949fc2e39acf3dfb55"
+  "total_benchmark_latency_ms": 16721.58,
+  "audit_sha256": "bd3180841e54d3a116de235f077fcda4ca653e7baac7c84604d82aa1b35f0fab"
 }

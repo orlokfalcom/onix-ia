@@ -1,5 +1,5 @@
 {
-  "sealed_at": "2026-12-23T10:36:25",
+  "sealed_at": "2026-12-23T10:37:23",
   "files_protected": 119,
   "hashes": {
     "onix_autonomous.py": "2fbe5952465cd20b7efff75bf87d49c2e628bdb73284ef920181af230a6c3617",
@@ -69,7 +69,7 @@
     "skills/human_precision_calibrator.py": "827e4ad0da8557c425e0b485f1f4e184b820b3dc620a9af64d33db388d823dbd",
     "skills/hyper_6d_synthesizer.py": "4aee091081adb512f7a7e7ffb1341a8fc6245d8e0e03c9ba88f60cda33dbe539",
     "skills/interlaced_neural_core.py": "de2042af8c728e2482caa1d14becf1e6f2e6ea256f61295b90bbea318b18353c",
-    "skills/investor_dataroom_builder.py": "aca69787e8edd41d6f958a3561586ede9e26fd2a3313ee4ff6e6be554dcc7242",
+    "skills/investor_dataroom_builder.py": "a9a0793a2beaba210056c7bbbca8a84e78d5122a90600a083f769da7d4a0d139",
     "skills/investor_proof_benchmark.py": "d8fdf20d7c97c01e9eb8433fb19152722519f9d0dccf1af6c0679d3bb26870d5",
     "skills/ip_license_auditor.py": "31c465296bfadaeacf1cd1b8dcef18ea22cbcc6c2326eed7fe6d6f7740450c91",
     "skills/jarvis_core.py": "0d7f6d766641d8f4ebde1afffec428ed646c1fc8e64d7ce9da736133d120df45",

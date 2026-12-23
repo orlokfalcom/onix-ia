@@ -1,11 +1,11 @@
 {
   "schema": "ONIX_IP_License_Audit_v1",
-  "generated_at_utc": "2026-12-23T13:36:36.901473+00:00",
+  "generated_at_utc": "2026-12-23T13:37:42.753350+00:00",
   "clean_ip_verified": true,
   "proprietary_files_count": 118,
   "proprietary_lines_of_code": 45839,
-  "proprietary_source_bytes": 2041106,
-  "source_tree_sha256": "fd8ac8020f5d3d45c7a97c560adf7872779220a199ee46126f23c5f8f4f6e3cf",
+  "proprietary_source_bytes": 2041117,
+  "source_tree_sha256": "d1742740168ca9293c8b4ab391c9bdddaabf1359877b012067c23f2d63fcc5a4",
   "required_third_party_dependencies": [],
   "gpl_copyleft_required_violations": 0,
   "optional_third_party_integrations": [

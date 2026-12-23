@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T10:36:24",
+  "generated_at": "2026-12-23T10:37:22",
   "count": 115,
   "mtime_signature": {
     "a2a_agent_protocol.py": 1798032639601193400,
@@ -65,7 +65,7 @@
     "human_precision_calibrator.py": 1797973755796778900,
     "hyper_6d_synthesizer.py": 1797973755949554800,
     "interlaced_neural_core.py": 1798024031015099400,
-    "investor_dataroom_builder.py": 1798032831580278700,
+    "investor_dataroom_builder.py": 1798033029415730000,
     "investor_proof_benchmark.py": 1798032424409053700,
     "ip_license_auditor.py": 1798028824126100400,
     "jarvis_core.py": 1797973755950555200,
@@ -2943,7 +2943,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T10:33:51"
+      "updated_at": "2026-12-23T10:37:09"
     },
     {
       "name": "investor_proof_benchmark",

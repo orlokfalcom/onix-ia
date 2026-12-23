@@ -578,7 +578,7 @@ const FUNCTION_USAGE_CATALOG = [
     ref: 'autonomous_cyber_defense.py • safety_guard.py',
     what: 'Bloqueia 16/16 vetores Red-Team (SQLi, XSS, SSTI, XXE, Log4Shell, Path Traversal, SSRF 169.254.169.254, Bidi Unicode), valida uploads e exige aprovação humana para ações sensíveis.',
     when: 'Use continuamente como blindagem de perímetro da API, validação de URLs de saída e auditoria estática AST do código-fonte.',
-    example: 'Exemplo: validar_url_ssrf("http://169.254.169.254/latest/meta-data/") → Bloqueado; auditar_codigo_profundo() → 0 achados AST.',
+    example: 'Exemplo: validar_url_ssrf() bloqueia endereços internos/metadata (169.254.169.254 e loopback); auditar_codigo_profundo() → 0 achados AST.',
   },
   {
     cat: 'Visualização & IP',
