@@ -64,41 +64,39 @@ def main() -> int:
 
     carregar_dotenv(args.env_file)
 
-    from onix_logger import configurar_logger, log_evento  # type: ignore[import-not-found]
+    from onix_logger import registrar_evento  # type: ignore[import-not-found]
     from production_readiness_engine import (  # type: ignore[import-not-found]
         criar_backup_producao,
         executar_preflight_producao,
         executar_smoke_test_producao,
     )
 
-    logger = configurar_logger("onix.production")
-
     if not args.skip_preflight:
         pre = executar_preflight_producao(strict_env=args.strict)
-        log_evento(logger, "production_preflight", ok=pre["ok"], latency_ms=pre["latency_ms"])
+        registrar_evento("onix.production", "production_preflight", detalhes={"ok": pre["ok"], "latency_ms": pre["latency_ms"]})
         if not pre["ok"]:
             print("PREFLIGHT DE PRODUÇÃO REPROVADO:", pre, file=sys.stderr)
             return 2
 
     if args.check_only:
         smk = executar_smoke_test_producao()
-        log_evento(logger, "production_smoke_test", ok=smk["ok"], passed=smk["checks_passed"], total=smk["checks_total"])
+        registrar_evento("onix.production", "production_smoke_test", detalhes={"ok": smk["ok"], "passed": smk["checks_passed"], "total": smk["checks_total"]})
         print("ONIX v6.0 PRODUCTION CHECK:", "OK" if smk["ok"] else "FALHA", f"({smk['checks_passed']}/{smk['checks_total']})")
         return 0 if smk["ok"] else 3
 
     if args.backup_on_start:
         bkp = criar_backup_producao()
-        log_evento(logger, "production_startup_backup", ok=bkp["ok"], archive=bkp.get("archive_path"))
+        registrar_evento("onix.production", "production_startup_backup", detalhes={"ok": bkp["ok"], "archive": bkp.get("archive_path")})
 
     host = args.host or os.environ.get("ONIX_HOST", "127.0.0.1")
     port = args.port or int(os.environ.get("ONIX_PORT", "8765"))
 
-    from auth_rbac import AuthManager  # type: ignore[import-not-found]
+    from auth_rbac import AuthRBAC  # type: ignore[import-not-found]
     from cyber_shield import RateLimiter  # type: ignore[import-not-found]
     from web_ui import criar_servidor  # type: ignore[import-not-found]
 
-    auth_mgr = AuthManager()
-    rate_limiter = RateLimiter(max_req=180, window_s=60)
+    auth_mgr = AuthRBAC()
+    rate_limiter = RateLimiter(max_requests=180, window_s=60.0)
 
     def _on_status(_sid: str = "", _usr: Any = None) -> dict[str, Any]:
         return {"status": "ok", "version": "6.0.0", "mode": "production"}
@@ -143,10 +141,10 @@ def main() -> int:
         scheme = "https"
 
     def _graceful_shutdown(signum: int, _frame: Any) -> None:
-        log_evento(logger, "production_graceful_shutdown", signal=signum)
+        registrar_evento("onix.production", "production_graceful_shutdown", detalhes={"signal": signum})
         try:
-            from neural_param_bank import flush_all_banks  # type: ignore[import-not-found]
-            flush_all_banks()
+            from neural_param_bank import flush_todos_bancos  # type: ignore[import-not-found]
+            flush_todos_bancos()
         except Exception:
             pass
         srv.shutdown()
@@ -155,13 +153,13 @@ def main() -> int:
     if hasattr(signal, "SIGTERM"):
         signal.signal(signal.SIGTERM, _graceful_shutdown)
 
-    log_evento(logger, "production_server_listening", url=f"{scheme}://{host}:{port}", version="6.0.0")
+    registrar_evento("onix.production", "production_server_listening", detalhes={"url": f"{scheme}://{host}:{port}", "version": "6.0.0"})
     print(f"[ONIX v6.0 PRODUCTION] Listening on {scheme}://{host}:{port} | Health: /api/ready | Metrics: /metrics | Guard: /product/guard")
     try:
         srv.serve_forever(poll_interval=0.5)
     finally:
         srv.server_close()
-        log_evento(logger, "production_server_stopped")
+        registrar_evento("onix.production", "production_server_stopped")
     return 0
 
 

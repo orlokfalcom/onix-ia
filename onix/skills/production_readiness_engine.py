@@ -114,8 +114,8 @@ def executar_preflight_producao(*, strict_env: bool = False) -> dict[str, Any]:
         checks["security_ast"] = {"ok": False, "error": str(exc)}
 
     try:
-        from safety_guard import escanear_diretorio  # type: ignore[import-not-found]
-        sg_rep = escanear_diretorio(SKILLS_DIR)
+        from safety_guard import auditar_diretorio  # type: ignore[import-not-found]
+        sg_rep = auditar_diretorio(SKILLS_DIR)
         checks["safety_guard"] = {"ok": not sg_rep.get("blocked", False) and sg_rep.get("alerts_count", 1) == 0, "alerts_count": sg_rep.get("alerts_count", 0)}
     except Exception as exc:
         checks["safety_guard"] = {"ok": False, "error": str(exc)}
@@ -302,7 +302,14 @@ def executar_smoke_test_producao() -> dict[str, Any]:
         vpn_guard=None,
     )
     port = srv.server_address[1]
-    th = threading.Thread(target=srv.serve_forever, daemon=True)
+    srv.timeout = 0.05
+    stop_event = threading.Event()
+
+    def _serve_loop() -> None:
+        while not stop_event.is_set():
+            srv.handle_request()
+
+    th = threading.Thread(target=_serve_loop, daemon=True)
     th.start()
     results: dict[str, bool] = {}
     try:
@@ -351,7 +358,8 @@ def executar_smoke_test_producao() -> dict[str, Any]:
             waf_blocked = he.code == 403
         results["waf_sqli_403"] = waf_blocked
     finally:
-        srv.shutdown()
+        stop_event.set()
+        th.join(timeout=2.0)
         srv.server_close()
 
     return {

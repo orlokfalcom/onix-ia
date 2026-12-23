@@ -1539,7 +1539,10 @@ def criar_servidor(
         voice_mgr = None
 
     try:
-        from skills.cyber_shield import inspecionar_texto_ameacas as _scan_threats
+        try:
+            from skills.cyber_shield import inspecionar_texto_ameacas as _scan_threats
+        except ImportError:
+            from cyber_shield import inspecionar_texto_ameacas as _scan_threats  # type: ignore[import-not-found]
     except Exception:
         _scan_threats = None
 
