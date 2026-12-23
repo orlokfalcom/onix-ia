@@ -254,6 +254,15 @@ class TestOnixCoreIntegration(unittest.TestCase):
 
         self.assertTrue(hmo_st())
 
+    def test_universal_project_generator_and_chat_integration(self) -> None:
+        from neural_pipeline import processar_neural
+        from universal_project_generator import self_test as upg_st
+
+        self.assertTrue(upg_st())
+        r = processar_neural("crie um site basico")
+        self.assertEqual(r.get("backend"), "universal_project_generator")
+        self.assertIn("index.html", r.get("reply", ""))
+
     def test_security_ast_zero_findings(self) -> None:
         from autonomous_cyber_defense import auditar_codigo_profundo, self_test as acd_st
         from auth_rbac import self_test as rbac_st

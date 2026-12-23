@@ -141,6 +141,20 @@ def _camada_reflexo(texto: str, usar_cache: bool = True) -> Optional[dict[str, A
     except Exception:
         pass
 
+    try:
+        from universal_project_generator import responder_criacao_projeto_se_aplicavel  # type: ignore[import-not-found]
+        proj_res = responder_criacao_projeto_se_aplicavel(limpo)
+        if proj_res is not None:
+            return {
+                "reply": str(proj_res["reply"]),
+                "backend": "universal_project_generator",
+                "model": "onix-scaffold-v6",
+                "layer": "L0_project_generator",
+                "project": proj_res.get("project"),
+            }
+    except Exception:
+        pass
+
     return None
 
 

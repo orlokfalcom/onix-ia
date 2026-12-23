@@ -1199,6 +1199,36 @@ if __name__ == "__main__":
             except Exception:
                 pass
 
+            # Gerador Universal de Sites, Sistemas & Estruturas em Qualquer Linguagem
+            try:
+                from skills.universal_project_generator import responder_criacao_projeto_se_aplicavel
+                proj_res = responder_criacao_projeto_se_aplicavel(texto)
+                if proj_res and proj_res.get("ok"):
+                    resp_p = str(proj_res["reply"])
+                    dur_p = time.perf_counter() - t0
+                    in_p = estimar_tokens(texto) if estimar_tokens else max(1, len(texto) // 4)
+                    out_p = estimar_tokens(resp_p) if estimar_tokens else max(1, len(resp_p) // 4)
+                    if not incognito and history_mgr is not None:
+                        try:
+                            history_mgr.registrar_mensagem(dono_atual, session_id, "user", texto, backend="user")
+                            history_mgr.registrar_mensagem(dono_atual, session_id, "assistant", resp_p, backend="universal_project_generator")
+                        except Exception:
+                            pass
+                    if auth_mgr is not None and user is not None:
+                        auth_mgr.verificar_e_consumir_cota(user["username"], in_p + out_p)
+                    return {
+                        "reply": resp_p,
+                        "backend": "universal_project_generator",
+                        "model": "onix-scaffold-v6",
+                        "cell": "local",
+                        "latency_ms": round(dur_p * 1000.0, 1),
+                        "incognito": incognito,
+                        "project": proj_res.get("project"),
+                        "tokens": {"input_tokens": in_p, "output_tokens": out_p, "tokens_per_sec": round(out_p / max(dur_p, 0.01), 2)},
+                    }
+            except Exception:
+                pass
+
             # Pesquisa Online Autônoma Cache-First + Blueprint de Desenvolvimento + Aprendizagem Permanente
             try:
                 from skills.online_autonomous_research_engine import (

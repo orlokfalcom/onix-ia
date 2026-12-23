@@ -763,6 +763,31 @@ def executar_pipeline_cognitivo_completo(
     except Exception:
         pass
 
+    # 1.5 Gerador Universal de Sites, Sistemas & Estruturas (100% operacional local)
+    try:
+        from universal_project_generator import responder_criacao_projeto_se_aplicavel  # type: ignore[import-not-found]
+        proj_res = responder_criacao_projeto_se_aplicavel(texto)
+        if proj_res and proj_res.get("ok"):
+            motores_ativados.append("universal_project_generator")
+            return {
+                "ok": True,
+                "reply": str(proj_res["reply"]),
+                "selected_model": "onix/scaffold-v6",
+                "provider": "onix_native",
+                "origin": "OWN_LOCAL",
+                "category": "coding",
+                "failover_used": False,
+                "distilled_for_own_models": False,
+                "project": proj_res.get("project"),
+                "reasoning_steps": 10,
+                "verifications": [f"Projeto gerado em disco: {proj_res['project']['project_dir']}"],
+                "contradictions_count": 0,
+                "engines_used": motores_ativados,
+                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+            }
+    except Exception:
+        pass
+
     # 2. Memória Permanente & Pesquisa Online Cache-First
     research_info: Optional[dict[str, Any]] = None
     try:

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Profissional ONIX</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">Site Profissional ONIX</div>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#contato">Contato</a>
+      <button id="themeToggle" type="button">🌓 Tema</button>
+    </nav>
+  </header>
+
+  <main id="inicio" class="hero">
+    <h1>Bem-vindo ao Site Profissional ONIX</h1>
+    <p>Estrutura web responsiva gerada automaticamente pelo ONIX v6.0, pronta para personalização e publicação.</p>
+    <a class="cta" href="#contato">Começar Agora</a>
+  </main>
+
+  <section id="recursos" class="grid">
+    <article class="card">
+      <h3>Design Responsivo</h3>
+      <p>Layout adaptável para desktop, tablet e celular com HTML5 semântico e CSS3 moderno.</p>
+    </article>
+    <article class="card">
+      <h3>Interatividade Real</h3>
+      <p>Alternância de tema Claro/Escuro e formulário de contato validado em JavaScript puro.</p>
+    </article>
+    <article class="card">
+      <h3>Pronto para Evoluir</h3>
+      <p>Arquitetura limpa separando estrutura (HTML), estilo (CSS) e comportamento (JS).</p>
+    </article>
+  </section>
+
+  <section id="contato" class="contact">
+    <h2>Fale Conosco</h2>
+    <form id="contactForm">
+      <input id="nome" type="text" placeholder="Seu nome" required />
+      <input id="email" type="email" placeholder="Seu e-mail" required />
+      <textarea id="mensagem" rows="4" placeholder="Sua mensagem..." required></textarea>
+      <button type="submit">Enviar Mensagem</button>
+    </form>
+    <p id="formFeedback" class="feedback"></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Site Profissional ONIX — Gerado por ONIX v6.0.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T13:22:00",
-  "count": 119,
+  "generated_at": "2026-12-23T13:31:51",
+  "count": 120,
   "mtime_signature": {
     "a2a_agent_protocol.py": 1798032639601193400,
     "ai_cross_evolution.py": 1797973755913529800,
@@ -64,7 +64,7 @@
     "healthcheck.py": 1797973755947555700,
     "human_interaction_skills.py": 1797973755947555700,
     "human_precision_calibrator.py": 1797973755796778900,
-    "hybrid_model_orchestrator.py": 1798042885577770200,
+    "hybrid_model_orchestrator.py": 1798043490501172100,
     "hyper_6d_synthesizer.py": 1797973755949554800,
     "interlaced_neural_core.py": 1798024031015099400,
     "investor_dataroom_builder.py": 1798033029415730000,
@@ -87,7 +87,7 @@
     "multi_encyclopedia_trainer.py": 1797973755806773400,
     "neural_map_visualizer.py": 1798032875716179000,
     "neural_param_bank.py": 1798024005582381900,
-    "neural_pipeline.py": 1798025090306809300,
+    "neural_pipeline.py": 1798043489498000100,
     "neuroplasticity_hub.py": 1798024921469003900,
     "offline_brain.py": 1797973755965133500,
     "onix_hub.py": 1797973755966132600,
@@ -115,9 +115,10 @@
     "tesseract_scenario_simulator.py": 1797973755980124900,
     "threat_intel_defense.py": 1797973755980124900,
     "token_manager.py": 1797973755981124200,
+    "universal_project_generator.py": 1798043448959108400,
     "voice_biometrics.py": 1797973755981124200,
     "web_deep_researcher.py": 1798035869045282700,
-    "web_ui.py": 1798042852210722100,
+    "web_ui.py": 1798043490932514900,
     "wikipedia_learner.py": 1797973755984123600,
     "windows_ai_bridge.py": 1797973755984123600,
     "world_model_cognition.py": 1797973755985128800
@@ -2928,7 +2929,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T13:21:25"
+      "updated_at": "2026-12-23T13:31:30"
     },
     {
       "name": "hyper_6d_synthesizer",
@@ -3941,7 +3942,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T08:24:50"
+      "updated_at": "2026-12-23T13:31:29"
     },
     {
       "name": "neuroplasticity_hub",
@@ -5278,6 +5279,68 @@
       "updated_at": "2026-12-22T18:09:15"
     },
     {
+      "name": "universal_project_generator",
+      "path": "skills/universal_project_generator.py",
+      "summary": "ONIX v6.0 — Gerador Universal de Sites, Sistemas & Estruturas em Qualquer Linguagem",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "eh_pedido_criacao_estrutura",
+          "params": [
+            "texto"
+          ],
+          "description": "Identifica se o usuário está pedindo para criar um site, sistema, API ou estrutura de projeto."
+        },
+        {
+          "name": "detectar_stack",
+          "params": [
+            "texto"
+          ],
+          "description": "Detecta a linguagem/framework solicitado pelo usuário."
+        },
+        {
+          "name": "extrair_titulo_projeto",
+          "params": [
+            "texto",
+            "stack"
+          ],
+          "description": "Extrai um título humano limpo para o projeto a partir do pedido."
+        },
+        {
+          "name": "gerar_estrutura_projeto",
+          "params": [
+            "prompt"
+          ],
+          "description": "Gera arquivos reais de projeto/site/sistema em disco de forma segura e determinística."
+        },
+        {
+          "name": "listar_projetos_gerados",
+          "params": [
+            "projects_dir"
+          ],
+          "description": ""
+        },
+        {
+          "name": "responder_criacao_projeto_se_aplicavel",
+          "params": [
+            "texto"
+          ],
+          "description": "Intercepta pedidos de criação de site/sistema/API no chat e gera o projeto real em disco."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida geração real de site web, API Python FastAPI, Node Express, Rust e Go em diretório temporário."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-23T13:30:48"
+    },
+    {
       "name": "voice_biometrics",
       "path": "skills/voice_biometrics.py",
       "summary": "ONIX Skill — Reconhecimento & Cadastro Biométrico de Voz (voice_biometrics.py)",
@@ -5390,7 +5453,7 @@
           "description": "Valida criação do servidor, /api/health, RBAC e bloqueio real HTTP contra VPN/Tor."
         }
       ],
-      "updated_at": "2026-12-23T13:20:52"
+      "updated_at": "2026-12-23T13:31:30"
     },
     {
       "name": "wikipedia_learner",

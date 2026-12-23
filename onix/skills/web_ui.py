@@ -2152,6 +2152,17 @@ def criar_servidor(
                     self._send_json({"error": str(exc)}, code=500)
                 return
 
+            if rota == "/api/v1/projects/list":
+                try:
+                    try:
+                        from skills.universal_project_generator import listar_projetos_gerados
+                    except ImportError:
+                        from universal_project_generator import listar_projetos_gerados  # type: ignore[import-not-found]
+                    self._send_json({"ok": True, "projects": listar_projetos_gerados()})
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
             if rota == "/api/neural/map":
                 try:
                     try:
@@ -2687,6 +2698,24 @@ def criar_servidor(
                     except ImportError:
                         from hybrid_model_orchestrator import aprimorar_modelos_proprios_com_destilacao  # type: ignore[import-not-found]
                     self._send_json(aprimorar_modelos_proprios_com_destilacao(epochs=ep_d))
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/v1/projects/generate":
+                usr = self._exigir_auth()
+                if not usr:
+                    return
+                pr_txt = str(dados.get("prompt") or dados.get("description") or "").strip()
+                if not pr_txt:
+                    self._send_json({"error": "Campo 'prompt' obrigatório."}, code=400)
+                    return
+                try:
+                    try:
+                        from skills.universal_project_generator import gerar_estrutura_projeto
+                    except ImportError:
+                        from universal_project_generator import gerar_estrutura_projeto  # type: ignore[import-not-found]
+                    self._send_json(gerar_estrutura_projeto(pr_txt))
                 except Exception as exc:
                     self._send_json({"error": str(exc)}, code=500)
                 return
