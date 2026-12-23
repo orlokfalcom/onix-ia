@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T14:09:50.397661+00:00",
+  "updated_at": "2026-12-23T14:16:00.929895+00:00",
   "sources": [
     {
       "id": "crossref_ai",
@@ -19,7 +19,7 @@
       "kind": "worldbank",
       "enabled": true,
       "last_ok_at": "2026-12-03T13:36:54.312406+00:00",
-      "last_status": "offline_or_err:TimeoutError"
+      "last_status": "offline_or_err:HTTPError"
     },
     {
       "id": "hn_algolia_tech",
@@ -28,7 +28,7 @@
       "url": "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=5",
       "kind": "hn_algolia",
       "enabled": true,
-      "last_ok_at": "2026-12-23T14:09:50.122404+00:00",
+      "last_ok_at": "2026-12-23T14:16:00.342119+00:00",
       "last_status": "connected"
     },
     {
@@ -39,7 +39,7 @@
       "kind": "pubmed",
       "enabled": true,
       "last_status": "connected",
-      "last_ok_at": "2026-12-23T14:09:50.397423+00:00"
+      "last_ok_at": "2026-12-23T14:16:00.929636+00:00"
     }
   ]
 }
