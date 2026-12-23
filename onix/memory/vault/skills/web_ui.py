@@ -2108,12 +2108,14 @@ def criar_servidor(
                     rate_limiter.registrar_infracao(self._client_ip(), motivo="json_depth_bomb", peso=3)
                 self._send_json({"error": "Payload JSON rejeitado (profundidade excessiva / proteção DoS).", "code": "dos_blocked"}, code=400)
                 return
-            # No chat e feedback, bloqueia apenas ameaças CRITICAL (evita falso positivo ao colar código/dúvidas SQL)
-            if not self._checar_payload_waf(
-                f"{self.path} {json.dumps(dados, ensure_ascii=False)}",
-                apenas_criticos=(rota in {"/api/chat", "/api/chat/feedback", "/api/admin/llm"}),
-            ):
-                return
+            # No chat e feedback, bloqueia apenas ameaças CRITICAL (evita falso positivo ao colar código/dúvidas SQL).
+            # Em `/api/product/audit-document`, o documento é inspecionado em quarentena CaMeL dedicada sem execução.
+            if rota != "/api/product/audit-document":
+                if not self._checar_payload_waf(
+                    f"{self.path} {json.dumps(dados, ensure_ascii=False)}",
+                    apenas_criticos=(rota in {"/api/chat", "/api/chat/feedback", "/api/admin/llm"}),
+                ):
+                    return
 
             if rota == "/a2a/tasks":
                 usr = self._exigir_auth()
