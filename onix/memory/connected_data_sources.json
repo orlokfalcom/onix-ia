@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T14:16:00.929895+00:00",
+  "updated_at": "2026-12-23T14:19:53.669089+00:00",
   "sources": [
     {
       "id": "crossref_ai",
@@ -8,8 +8,8 @@
       "url": "https://api.crossref.org/works?query=artificial+intelligence+neuroscience&rows=4",
       "kind": "crossref",
       "enabled": true,
-      "last_ok_at": "2026-12-03T13:36:54.042952+00:00",
-      "last_status": "offline_or_err:TimeoutError"
+      "last_ok_at": "2026-12-23T14:19:52.692756+00:00",
+      "last_status": "connected"
     },
     {
       "id": "worldbank_gdp",
@@ -28,7 +28,7 @@
       "url": "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=5",
       "kind": "hn_algolia",
       "enabled": true,
-      "last_ok_at": "2026-12-23T14:16:00.342119+00:00",
+      "last_ok_at": "2026-12-23T14:19:53.388628+00:00",
       "last_status": "connected"
     },
     {
@@ -39,7 +39,7 @@
       "kind": "pubmed",
       "enabled": true,
       "last_status": "connected",
-      "last_ok_at": "2026-12-23T14:16:00.929636+00:00"
+      "last_ok_at": "2026-12-23T14:19:53.668873+00:00"
     }
   ]
 }

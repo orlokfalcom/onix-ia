@@ -1,22 +1,22 @@
 # Ecossistema Global de IAs Open-Source no GitHub (Base ONIX)
 
-Sincronizado em 2026-12-23T11:15:31 (13/22 repositórios consultados ao vivo via GitHub API).
+Sincronizado em 2026-12-23T11:19:27 (0/22 repositórios consultados ao vivo via GitHub API).
 
 | Repositório | Categoria | Estrelas | Linguagem | Licença | Característica absorvida pela ONIX |
 |---|---|---:|---|---|---|
-| [ollama/ollama](https://github.com/ollama/ollama) | Inference Engine | 191.166 | Go | MIT | Execução local-first de LLMs e embeddings em CPU ou GPU sem depender de nuvem. |
-| [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | Inference Engine | 140.357 | C++ | MIT | Quantização GGUF e inferência eficiente em CPU/ARM/hardware modesto. |
-| [deepseek-ai/DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3) | LLM / MoE | 105.056 | Python | MIT | Eficiência Mixture-of-Experts para alta qualidade com baixo custo computacional. |
-| [All-Hands-AI/OpenHands](https://github.com/OpenHands/OpenHands) | Coding Agent | 96.177 | TypeScript | MIT | Engenharia de software autônoma em sandbox com edição, testes e terminal. |
-| [deepseek-ai/DeepSeek-R1](https://github.com/deepseek-ai/DeepSeek-R1) | LLM / Reasoning | 92.113 | N/A | MIT | Raciocínio Chain-of-Thought nativo e auto-verificação antes de responder. |
-| [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) | Multi-Agent | 62.165 | Python | MIT | Equipes multi-agente baseadas em papéis (Pesquisador, Arquiteto, Engenheiro, Revisor). |
-| [microsoft/autogen](https://github.com/microsoft/autogen) | Multi-Agent | 62.041 | Python | CC-BY-4.0 | Colaboração conversacional entre agentes e execução iterativa de código. |
-| [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | Agent Orchestration | 46.698 | Python | MIT | Grafos cíclicos com estado persistente, checkpoints e controle determinístico. |
-| [huggingface/smolagents](https://github.com/huggingface/smolagents) | Code-as-Actions | 30.957 | Python | Apache-2.0 | Agentes minimalistas que expressam ações diretamente como código Python seguro. |
-| [QwenLM/Qwen3](https://github.com/QwenLM/Qwen3) | LLM / Coding & General | 27.835 | Python | N/A | Modelos open-weight Apache 2.0 otimizados para inferência local e código. |
-| [open-jarvis/OpenJarvis](https://github.com/open-jarvis/OpenJarvis) | Autonomous Agent | 23.508 | Python | Apache-2.0 | Agente contínuo `operative`, traces locais e loop de auto-melhoria. |
-| [QwenLM/Qwen2.5-Coder](https://github.com/QwenLM/Qwen3-Coder) | LLM / Coding | 16.896 | Python | N/A | Especialista compacto em engenharia de software local (1.5B a 32B). |
-| [meta-llama/llama-models](https://github.com/meta-llama/llama-models) | LLM / Foundation | 7.748 | Python | NOASSERTION | Janelas de contexto extensas e compatibilidade universal em runtimes locais. |
+| [deepseek-ai/DeepSeek-R1](https://github.com/deepseek-ai/DeepSeek-R1) | LLM / Reasoning | offline | N/A | N/A | Raciocínio Chain-of-Thought nativo e auto-verificação antes de responder. |
+| [deepseek-ai/DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3) | LLM / MoE | offline | N/A | N/A | Eficiência Mixture-of-Experts para alta qualidade com baixo custo computacional. |
+| [QwenLM/Qwen3](https://github.com/QwenLM/Qwen3) | LLM / Coding & General | offline | N/A | N/A | Modelos open-weight Apache 2.0 otimizados para inferência local e código. |
+| [QwenLM/Qwen2.5-Coder](https://github.com/QwenLM/Qwen2.5-Coder) | LLM / Coding | offline | N/A | N/A | Especialista compacto em engenharia de software local (1.5B a 32B). |
+| [meta-llama/llama-models](https://github.com/meta-llama/llama-models) | LLM / Foundation | offline | N/A | N/A | Janelas de contexto extensas e compatibilidade universal em runtimes locais. |
+| [ollama/ollama](https://github.com/ollama/ollama) | Inference Engine | offline | N/A | N/A | Execução local-first de LLMs e embeddings em CPU ou GPU sem depender de nuvem. |
+| [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | Inference Engine | offline | N/A | N/A | Quantização GGUF e inferência eficiente em CPU/ARM/hardware modesto. |
+| [open-jarvis/OpenJarvis](https://github.com/open-jarvis/OpenJarvis) | Autonomous Agent | offline | N/A | N/A | Agente contínuo `operative`, traces locais e loop de auto-melhoria. |
+| [All-Hands-AI/OpenHands](https://github.com/All-Hands-AI/OpenHands) | Coding Agent | offline | N/A | N/A | Engenharia de software autônoma em sandbox com edição, testes e terminal. |
+| [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | Agent Orchestration | offline | N/A | N/A | Grafos cíclicos com estado persistente, checkpoints e controle determinístico. |
+| [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) | Multi-Agent | offline | N/A | N/A | Equipes multi-agente baseadas em papéis (Pesquisador, Arquiteto, Engenheiro, Revisor). |
+| [microsoft/autogen](https://github.com/microsoft/autogen) | Multi-Agent | offline | N/A | N/A | Colaboração conversacional entre agentes e execução iterativa de código. |
+| [huggingface/smolagents](https://github.com/huggingface/smolagents) | Code-as-Actions | offline | N/A | N/A | Agentes minimalistas que expressam ações diretamente como código Python seguro. |
 | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) | Type-Safe Agents | offline | N/A | N/A | Validação estrita de entradas/saídas e contratos tipados para reduzir alucinações. |
 | [browser-use/browser-use](https://github.com/browser-use/browser-use) | Web Automation | offline | N/A | N/A | Interação autônoma com páginas web e fluxos visuais via DOM. |
 | [Aider-AI/aider](https://github.com/Aider-AI/aider) | Coding Agent | offline | N/A | N/A | Edição multi-arquivo orientada a Git com diffs limpos e validação automática. |
@@ -29,70 +29,70 @@ Sincronizado em 2026-12-23T11:15:31 (13/22 repositórios consultados ao vivo via
 
 ## Detalhes Técnicos Coletados
 
-### ollama/ollama (Inference Engine)
-- **Descrição:** Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.
-- **Tópicos:** deepseek, gemma, glm, go, golang, gpt-oss
-- **Recurso integrado na ONIX:** Execução local-first de LLMs e embeddings em CPU ou GPU sem depender de nuvem.
-
-### ggml-org/llama.cpp (Inference Engine)
-- **Descrição:** LLM inference in C/C++
-- **Tópicos:** ggml
-- **Recurso integrado na ONIX:** Quantização GGUF e inferência eficiente em CPU/ARM/hardware modesto.
+### deepseek-ai/DeepSeek-R1 (LLM / Reasoning)
+- **Descrição:** Raciocínio Chain-of-Thought nativo e auto-verificação antes de responder.
+- **Tópicos:** LLM / Reasoning
+- **Recurso integrado na ONIX:** Raciocínio Chain-of-Thought nativo e auto-verificação antes de responder.
 
 ### deepseek-ai/DeepSeek-V3 (LLM / MoE)
 - **Descrição:** Eficiência Mixture-of-Experts para alta qualidade com baixo custo computacional.
 - **Tópicos:** LLM / MoE
 - **Recurso integrado na ONIX:** Eficiência Mixture-of-Experts para alta qualidade com baixo custo computacional.
 
-### All-Hands-AI/OpenHands (Coding Agent)
-- **Descrição:** 🙌 OpenHands: AI-Driven Development
-- **Tópicos:** agent, artificial-intelligence, chatgpt, claude-ai, cli, developer-tools
-- **Recurso integrado na ONIX:** Engenharia de software autônoma em sandbox com edição, testes e terminal.
-
-### deepseek-ai/DeepSeek-R1 (LLM / Reasoning)
-- **Descrição:** Raciocínio Chain-of-Thought nativo e auto-verificação antes de responder.
-- **Tópicos:** LLM / Reasoning
-- **Recurso integrado na ONIX:** Raciocínio Chain-of-Thought nativo e auto-verificação antes de responder.
-
-### crewAIInc/crewAI (Multi-Agent)
-- **Descrição:** Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks.
-- **Tópicos:** agents, ai, ai-agents, aiagentframework, llms
-- **Recurso integrado na ONIX:** Equipes multi-agente baseadas em papéis (Pesquisador, Arquiteto, Engenheiro, Revisor).
-
-### microsoft/autogen (Multi-Agent)
-- **Descrição:** A programming framework for agentic AI
-- **Tópicos:** agentic, agentic-agi, agents, ai, autogen, autogen-ecosystem
-- **Recurso integrado na ONIX:** Colaboração conversacional entre agentes e execução iterativa de código.
-
-### langchain-ai/langgraph (Agent Orchestration)
-- **Descrição:** Build resilient agents.
-- **Tópicos:** agents, ai, ai-agents, chatgpt, deepagents, enterprise
-- **Recurso integrado na ONIX:** Grafos cíclicos com estado persistente, checkpoints e controle determinístico.
-
-### huggingface/smolagents (Code-as-Actions)
-- **Descrição:** 🤗 smolagents: a barebones library for agents that think in code.
-- **Tópicos:** Code-as-Actions
-- **Recurso integrado na ONIX:** Agentes minimalistas que expressam ações diretamente como código Python seguro.
-
 ### QwenLM/Qwen3 (LLM / Coding & General)
-- **Descrição:** Qwen3 is the large language model series developed by Qwen team, Alibaba Group.
+- **Descrição:** Modelos open-weight Apache 2.0 otimizados para inferência local e código.
 - **Tópicos:** LLM / Coding & General
 - **Recurso integrado na ONIX:** Modelos open-weight Apache 2.0 otimizados para inferência local e código.
 
-### open-jarvis/OpenJarvis (Autonomous Agent)
-- **Descrição:** Personal AI, On Personal Devices
-- **Tópicos:** Autonomous Agent
-- **Recurso integrado na ONIX:** Agente contínuo `operative`, traces locais e loop de auto-melhoria.
-
 ### QwenLM/Qwen2.5-Coder (LLM / Coding)
-- **Descrição:** Qwen3-Coder is the code version of Qwen3, the large language model series developed by Qwen team.
+- **Descrição:** Especialista compacto em engenharia de software local (1.5B a 32B).
 - **Tópicos:** LLM / Coding
 - **Recurso integrado na ONIX:** Especialista compacto em engenharia de software local (1.5B a 32B).
 
 ### meta-llama/llama-models (LLM / Foundation)
-- **Descrição:** Utilities intended for use with Llama models.
+- **Descrição:** Janelas de contexto extensas e compatibilidade universal em runtimes locais.
 - **Tópicos:** LLM / Foundation
 - **Recurso integrado na ONIX:** Janelas de contexto extensas e compatibilidade universal em runtimes locais.
+
+### ollama/ollama (Inference Engine)
+- **Descrição:** Execução local-first de LLMs e embeddings em CPU ou GPU sem depender de nuvem.
+- **Tópicos:** Inference Engine
+- **Recurso integrado na ONIX:** Execução local-first de LLMs e embeddings em CPU ou GPU sem depender de nuvem.
+
+### ggml-org/llama.cpp (Inference Engine)
+- **Descrição:** Quantização GGUF e inferência eficiente em CPU/ARM/hardware modesto.
+- **Tópicos:** Inference Engine
+- **Recurso integrado na ONIX:** Quantização GGUF e inferência eficiente em CPU/ARM/hardware modesto.
+
+### open-jarvis/OpenJarvis (Autonomous Agent)
+- **Descrição:** Agente contínuo `operative`, traces locais e loop de auto-melhoria.
+- **Tópicos:** Autonomous Agent
+- **Recurso integrado na ONIX:** Agente contínuo `operative`, traces locais e loop de auto-melhoria.
+
+### All-Hands-AI/OpenHands (Coding Agent)
+- **Descrição:** Engenharia de software autônoma em sandbox com edição, testes e terminal.
+- **Tópicos:** Coding Agent
+- **Recurso integrado na ONIX:** Engenharia de software autônoma em sandbox com edição, testes e terminal.
+
+### langchain-ai/langgraph (Agent Orchestration)
+- **Descrição:** Grafos cíclicos com estado persistente, checkpoints e controle determinístico.
+- **Tópicos:** Agent Orchestration
+- **Recurso integrado na ONIX:** Grafos cíclicos com estado persistente, checkpoints e controle determinístico.
+
+### crewAIInc/crewAI (Multi-Agent)
+- **Descrição:** Equipes multi-agente baseadas em papéis (Pesquisador, Arquiteto, Engenheiro, Revisor).
+- **Tópicos:** Multi-Agent
+- **Recurso integrado na ONIX:** Equipes multi-agente baseadas em papéis (Pesquisador, Arquiteto, Engenheiro, Revisor).
+
+### microsoft/autogen (Multi-Agent)
+- **Descrição:** Colaboração conversacional entre agentes e execução iterativa de código.
+- **Tópicos:** Multi-Agent
+- **Recurso integrado na ONIX:** Colaboração conversacional entre agentes e execução iterativa de código.
+
+### huggingface/smolagents (Code-as-Actions)
+- **Descrição:** Agentes minimalistas que expressam ações diretamente como código Python seguro.
+- **Tópicos:** Code-as-Actions
+- **Recurso integrado na ONIX:** Agentes minimalistas que expressam ações diretamente como código Python seguro.
 
 ### pydantic/pydantic-ai (Type-Safe Agents)
 - **Descrição:** Validação estrita de entradas/saídas e contratos tipados para reduzir alucinações.
