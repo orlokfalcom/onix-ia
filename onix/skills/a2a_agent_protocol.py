@@ -5,7 +5,7 @@ ONIX Skill — Protocolo A2A (Agent2Agent Agent Cards & Delegação Segura) (a2a
 Implementa o padrão aberto **A2A (Agent2Agent)** para descoberta e colaboração
 padronizada entre agentes heterogêneos (100% Python stdlib, Zero-Trust):
   1. Manifesto `Agent Card` (`/.well-known/agent.json`) descrevendo capacidades,
-     protocolos suportados (A2A + MCP), autenticação e limites de segurança da ONIX v5.0;
+     protocolos suportados (A2A + MCP), autenticação e limites de segurança da ONIX v6.0;
   2. Validação estrita de Agent Cards remotos (`validar_agent_card`);
   3. Despacho/recepção de tarefas `tasks/send` com blindagem **CaMeL** (todo dado
      vindo de outro agente entra em quarentena antes de qualquer execução).
@@ -31,17 +31,17 @@ if str(SKILLS_DIR) not in sys.path:
 
 
 def gerar_agent_card(base_url: str = "http://127.0.0.1:8765") -> dict[str, Any]:
-    """Gera o Agent Card JSON padrão A2A (`.well-known/agent.json`) da ONIX v5.0."""
+    """Gera o Agent Card JSON padrão A2A (`.well-known/agent.json`) da ONIX v6.0."""
     url = base_url.rstrip("/")
     return {
         "protocolVersion": "0.2",
-        "name": "ONIX v5.0 — Autonomous 16D Cognitive Agent",
+        "name": "ONIX v6.0 — Autonomous 16D Cognitive Agent",
         "description": (
             "Agente local-first com Connectoma 512L/16D, Neuroplasticidade Situacional (Titans), "
             "Memória Atômica Temporal (Mem0/HippoRAG/Letta), Defesa Cibernética Autônoma (CaMeL) e MCP."
         ),
         "url": url,
-        "version": "5.0.0",
+        "version": "6.0.0",
         "provider": {"organization": "ONIX Local-First AI", "url": url},
         "capabilities": {
             "streaming": False,

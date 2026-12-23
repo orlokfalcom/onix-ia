@@ -1,4 +1,4 @@
-# NOTICE — Atribuições, Licenças Opcionais e Governança de Dados (ONIX v5.0)
+# NOTICE — Atribuições, Licenças Opcionais e Governança de Dados (ONIX v6.0)
 
 ## 1. Núcleo Proprietário (Zero Dependências Externas Obrigatórias)
 O núcleo operacional da ONIX (`onix/` e `tests/`) foi auditado via AST (`onix/skills/ip_license_auditor.py`) e executa **100% sobre a Python Standard Library** (Python Software Foundation License — permissiva, compatível com uso comercial proprietário), com:

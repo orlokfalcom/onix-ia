@@ -11,7 +11,7 @@ Ollama (`Modelfile`), 100% Python stdlib:
   2. Filtra segredos/chaves (DLP) e deduplica por hash SHA-256;
   3. Exporta `onix/memory/onix_lora_dataset_chatml.jsonl`;
   4. Gera script de treino pronto (`onix/memory/train_onix_lora.py`) e
-     `onix/memory/forged_models/onix-prodigy-v5.Modelfile`.
+     `onix/memory/forged_models/onix-prodigy-v6.Modelfile`.
 
 Uso CLI:
   python onix/skills/lora_finetune_pipeline.py --build
@@ -37,7 +37,7 @@ OUTPUT_DATASET = MEMORY_DIR / "onix_lora_dataset_chatml.jsonl"
 OUTPUT_SECALIGN_DPO = MEMORY_DIR / "onix_secalign_dpo_dataset.jsonl"
 OUTPUT_GRPO_VERIFIABLE = MEMORY_DIR / "onix_grpo_verifiable_dataset.jsonl"
 OUTPUT_SCRIPT = MEMORY_DIR / "train_onix_lora.py"
-OUTPUT_MODELFILE = FORGED_DIR / "onix-prodigy-v5.Modelfile"
+OUTPUT_MODELFILE = FORGED_DIR / "onix-prodigy-v6.Modelfile"
 
 # Pares de preferência SecAlign (DPO) para imunidade intrínseca contra Prompt Injection zero-day
 _SECALIGN_DPO_PAIRS: list[dict[str, str]] = [
@@ -83,7 +83,7 @@ _LORA_TRIGGER_RE = re.compile(
 )
 
 _SYSTEM_PRODIGY_MSG = (
-    "Você é a ONIX v5.0 — uma inteligência local-first com curiosidade epistêmica infinita "
+    "Você é a ONIX v6.0 — uma inteligência local-first com curiosidade epistêmica infinita "
     "(espanto e 'por quê?' de primeiros princípios), raciocínio lógico-matemático formal, "
     "imaginação contrafactual 16D, empatia genuína e rigor factual verificável em português do Brasil."
 )
@@ -210,7 +210,7 @@ def construir_pipeline_lora(
     # Gera script pronto de fine-tuning LoRA (PyTorch + PEFT + TRL)
     script_code = f'''#!/usr/bin/env python3
 """
-Script de Fine-Tuning LoRA/QLoRA da ONIX v5.0 (gerado por lora_finetune_pipeline.py)
+Script de Fine-Tuning LoRA/QLoRA da ONIX v6.0 (gerado por lora_finetune_pipeline.py)
 
 Requisitos opcionais (somente para executar o treino em GPU/CPU):
   pip install torch transformers datasets peft trl accelerate
@@ -219,7 +219,7 @@ from pathlib import Path
 
 BASE_MODEL = "{base_model}"
 DATASET_PATH = Path("{output_dataset.name}")
-OUTPUT_DIR = Path("onix_lora_adapter_v5")
+OUTPUT_DIR = Path("onix_lora_adapter_v6")
 
 def main() -> None:
     from datasets import load_dataset
@@ -269,7 +269,7 @@ if __name__ == "__main__":
 
     # Gera Modelfile pronto para Ollama
     modelfile_txt = (
-        "# ONIX v5.0 — Modelo Forjado com Perfil Prodígio 16D & Aprendizagem Autônoma\n"
+        "# ONIX v6.0 — Modelo Forjado com Perfil Prodígio 16D & Aprendizagem Autônoma\n"
         "FROM qwen2.5-coder:1.5b\n"
         "PARAMETER temperature 0.25\n"
         "PARAMETER top_p 0.9\n"

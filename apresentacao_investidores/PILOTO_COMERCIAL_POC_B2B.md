@@ -62,7 +62,7 @@
 CARTA DE INTENÇÃO — PILOTO COMERCIAL (PoC 30 DIAS) — ONIX SOVEREIGN GUARD
 
 Empresa Participante: [RAZÃO SOCIAL], CNPJ [00.000.000/0001-00]
-Fornecedora: ONIX IA (Solução ONIX Sovereign Guard v5.0)
+Fornecedora: ONIX IA (Solução ONIX Sovereign Guard v6.0)
 
 1. OBJETO: Avaliação em ambiente controlado (on-premise / 0 bytes egress externo) do
    ONIX Sovereign Guard para auditoria automatizada LGPD, revisão de riscos contratuais

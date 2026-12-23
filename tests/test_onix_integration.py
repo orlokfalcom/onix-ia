@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Suíte de Testes de Integração Ponta-a-Ponta da ONIX v5.0 (100% stdlib `unittest`).
+Suíte de Testes de Integração Ponta-a-Ponta da ONIX v6.0 (100% stdlib `unittest`).
 
 Execução:
   python -m unittest discover -s tests -p "test_*.py" -v
@@ -146,7 +146,7 @@ class TestOnixCoreIntegration(unittest.TestCase):
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/.well-known/agent.json", timeout=5) as resp:
                 self.assertEqual(resp.status, 200)
                 card = json.loads(resp.read().decode("utf-8"))
-                self.assertEqual(card["version"], "5.0.0")
+                self.assertEqual(card["version"], "6.0.0")
                 self.assertTrue(card["capabilities"]["camelQuarantineDefense"])
 
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/product/guard", timeout=5) as resp:

@@ -37,7 +37,7 @@ _DATAROOM_TEMPLATE = r"""<!doctype html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>ONIX v5.0 — Investor Data Room (Due Diligence & Produto Comercial)</title>
+<title>ONIX v6.0 — Investor Data Room (Due Diligence & Produto Comercial)</title>
 <style>
   :root {
     --bg:#040812; --bg2:#0a1326; --card:rgba(13,22,42,0.92);
@@ -131,7 +131,7 @@ _DATAROOM_TEMPLATE = r"""<!doctype html>
 <div class="wrap">
   <header>
     <div class="brand">
-      <h1>ONIX v5.0 — Investor Data Room</h1>
+      <h1>ONIX v6.0 — Investor Data Room</h1>
       <p>IA Soberana Air-Gapped • Auditoria LGPD &amp; Anti-Injeção CaMeL • Provas Técnicas Reproduzíveis</p>
     </div>
     <div class="badges">
@@ -184,7 +184,7 @@ _DATAROOM_TEMPLATE = r"""<!doctype html>
       <div class="card">
         <h2>Diferencial Competitivo Comprovado vs. APIs Cloud</h2>
         <table>
-          <thead><tr><th>Critério</th><th>APIs Cloud Comuns</th><th>ONIX v5.0 Soberana</th></tr></thead>
+          <thead><tr><th>Critério</th><th>APIs Cloud Comuns</th><th>ONIX v6.0 Soberana</th></tr></thead>
           <tbody>
             <tr><td><b>Privacidade / LGPD</b></td><td>Dados trafegam em nuvem de terceiros</td><td><b style="color:#34d399">0 bytes egress (Air-Gapped)</b></td></tr>
             <tr><td><b>Defesa Prompt Injection</b></td><td>Prompt defensivo probabilístico</td><td><b style="color:#34d399">Quarentena CaMeL + 16/16 Red-Team</b></td></tr>
@@ -530,7 +530,7 @@ def self_test() -> bool:
         "data_rights_governance": [],
     }
     html = gerar_html_dataroom(bench_stub, ip_stub)
-    assert "ONIX v5.0 — Investor Data Room" in html
+    assert "ONIX v6.0 — Investor Data Room" in html
     assert "runGuardDemo" in html
     assert "fetch(" not in html
     assert "https://" not in html

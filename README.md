@@ -1,4 +1,4 @@
-# ONIX v5.0 — Plataforma de Inteligência Artificial Autônoma, Local-First e Corporativa
+# ONIX v6.0 — Plataforma de Inteligência Artificial Autônoma, Local-First e Corporativa
 
 > **Soberania total de dados • Custo marginal previsível • Operação local sem dependência obrigatória de nuvem • Arquitetura híbrida flexível • Pronta para uso final em Desktop, Web, Mobile e Enterprise**
 

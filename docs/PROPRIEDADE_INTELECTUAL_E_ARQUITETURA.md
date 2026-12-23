@@ -1,4 +1,4 @@
-# ONIX v5.0 — Propriedade Intelectual, Arquitetura e Governança de Dados
+# ONIX v6.0 — Propriedade Intelectual, Arquitetura e Governança de Dados
 
 > Documento de Due Diligence Técnica e Jurídica (Condição 5 — Propriedade Intelectual).
 > Auditoria reproduzível via: `py -3 onix/skills/ip_license_auditor.py --audit`
