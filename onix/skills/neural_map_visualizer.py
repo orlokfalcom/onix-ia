@@ -119,6 +119,21 @@ def gerar_dados_mapa_neural() -> dict[str, Any]:
     tensor_micro = int(topo.get("total_tensor_synapses_10d", 25165824))
     dims_count = int(topo.get("dimensions_count", 16))
 
+    syn_accounting: dict[str, Any] = {}
+    metric_specs: dict[str, Any] = {}
+    try:
+        from cognitive_metrics_spec import METRIC_SPECIFICATIONS, gerar_contabilidade_sinaptica  # type: ignore[import-not-found]
+        syn_accounting = gerar_contabilidade_sinaptica(
+            stored_python_params=532211,
+            stored_web_params=2880,
+            calculated_matrix_capacity=int(topo["total_synapses"]),
+            visual_edges_rendered=len(enriched_edges),
+            theoretical_micro_capacity=tensor_micro,
+        )
+        metric_specs = METRIC_SPECIFICATIONS
+    except Exception:
+        pass
+
     return {
         "version": (
             f"ONIX v5.0 • Cérebro Humano {dims_count}D + Hiper-Tesseracto 4D "
@@ -137,6 +152,8 @@ def gerar_dados_mapa_neural() -> dict[str, Any]:
             "total_tensor_synapses_10d": tensor_micro,
             "total_tensor_synapses_6d": tensor_micro,
             "visual_edges_count": len(enriched_edges),
+            "synaptic_accounting": syn_accounting,
+            "metric_specifications": metric_specs,
             "synapse_breakdown": topo.get("synapse_breakdown", {}),
             "pfit_bundles": topo.get("pfit_bundles", {"SLF": 12, "Arcuate": 12, "IFOF": 12, "Cingulum": 12}),
             "pfit_myelination_avg": pfit_myel_avg,
@@ -332,7 +349,8 @@ _HTML_TEMPLATE = r"""<!doctype html>
   /* Workspace */
   main { flex: 1; position: relative; display: flex; overflow: hidden; min-height: 0; }
   .stage { flex: 1; position: relative; overflow: hidden; min-width: 0; }
-  canvas#net { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+  canvas#netGl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+  canvas#net { position: relative; z-index: 2; display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
   canvas#net:active { cursor: grabbing; }
 
   /* Top-left search & block bar */
@@ -706,6 +724,66 @@ _HTML_TEMPLATE = r"""<!doctype html>
   .dom.cyan { border-color: rgba(56, 189, 248, 0.25); color: #7dd3fc; }
   .dom.purple { border-color: rgba(192, 132, 252, 0.28); color: #d8b4fe; }
 
+  /* Audit Upgrades: Badges, Accounting, Training & IndexedDB UI */
+  .tag-badge {
+    display: inline-block;
+    font-size: 8.5px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+  .tag-real { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.4); }
+  .tag-proxy { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(251, 191, 36, 0.4); }
+  .tag-illus { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.32); }
+  .acct-grid { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .acct-row {
+    background: rgba(7, 13, 25, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 10.5px;
+    line-height: 1.35;
+  }
+  .acct-row-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 2px; }
+  .acct-val { font-weight: 700; color: #38bdf8; font-variant-numeric: tabular-nums; }
+  .metric-card-full {
+    background: rgba(7, 13, 25, 0.76);
+    border: 1px solid rgba(148, 163, 184, 0.13);
+    border-radius: 8px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .metric-formula { font-family: ui-monospace, Consolas, monospace; font-size: 9px; color: #7dd3fc; word-break: break-word; }
+  .metric-meta { font-size: 9px; color: #94a3b8; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .db-banner {
+    margin-top: 6px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    font-size: 10px;
+    color: #a7f3d0;
+    line-height: 1.38;
+  }
+  .db-list { display: flex; flex-direction: column; gap: 4px; max-height: 130px; overflow-y: auto; margin-top: 5px; scrollbar-width: thin; }
+  .ckpt-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    padding: 4px 7px; border-radius: 7px;
+    background: rgba(8, 15, 30, 0.8); border: 1px solid rgba(148, 163, 184, 0.14);
+    font-size: 10px;
+  }
+  .teach-row { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .teach-select {
+    background: #0d172b; color: #e2e8f0; border: 1px solid var(--border);
+    border-radius: 7px; padding: 5px 7px; font-size: 11px; outline: none;
+  }
+
   @media (max-width: 960px) {
     aside { position: absolute; right: 0; top: 0; bottom: 0; width: min(330px, 88vw); box-shadow: -12px 0 36px rgba(0,0,0,0.65); }
     aside.collapsed { width: 0; }
@@ -742,6 +820,7 @@ _HTML_TEMPLATE = r"""<!doctype html>
 
 <main>
   <div class="stage">
+    <canvas id="netGl"></canvas>
     <canvas id="net"></canvas>
 
     <div class="overlay-top-left">
@@ -788,6 +867,7 @@ _HTML_TEMPLATE = r"""<!doctype html>
           <input id="rngSpeed" type="range" min="0" max="2.5" step="0.1" value="1.0" oninput="rotSpeed=parseFloat(this.value)" />
         </label>
         <button id="btnEdges" class="btn active" onclick="toggleBackbone()" title="Mostrar/ocultar espinha estrutural densa">∿ Malha</button>
+        <button id="btnGpu" class="btn active" onclick="toggleGpuMode()" title="Alternar Aceleração GPU WebGL / Canvas 2D">⚡ GPU</button>
         <button class="btn primary" onclick="atualizarVivo(true)" title="Sincronizar estado vivo da ONIX">↻ Vivo</button>
       </div>
       <div class="hud-hint" id="hudHint">Arraste p/ girar 3D/4D • Scroll p/ zoom • Clique em L001–L512 • Teclas 1–4 modos • Espaço pausa</div>
@@ -797,7 +877,8 @@ _HTML_TEMPLATE = r"""<!doctype html>
   <aside id="sidebar">
     <div class="tabs">
       <button class="tab active" data-tab="inspector" onclick="switchTab('inspector')">⚡ Inspetor</button>
-      <button class="tab" data-tab="brain16d" onclick="switchTab('brain16d')">🧬 Cérebro 16D</button>
+      <button class="tab" data-tab="learning" onclick="switchTab('learning')">🎓 Treino/DB</button>
+      <button class="tab" data-tab="brain16d" onclick="switchTab('brain16d')">🧬 Métricas</button>
       <button class="tab" data-tab="connectome" onclick="switchTab('connectome')">🕸 Conectoma</button>
     </div>
 
@@ -837,7 +918,43 @@ _HTML_TEMPLATE = r"""<!doctype html>
         </div>
       </div>
 
-      <!-- TAB 2: BRAIN 16D & HEALTH -->
+      <!-- TAB 2: REAL NEURAL TRAINING, AUTONOMOUS CYCLE & INDEXEDDB -->
+      <div class="tab-panel" id="tab-learning">
+        <div class="card">
+          <h3>🎓 Rede Neural Real (64→32→16→16 • 2.880 Float32) <span class="tag-badge tag-real">REAL</span></h3>
+          <p style="font-size:10.5px;color:#94a3b8;line-height:1.38">
+            Forward <code style="color:#7dd3fc">tanh+softmax</code>, Backprop analítico + <b>Adam</b> + <b>EWC</b>, validação <b>Holdout</b> (16 exemplos inéditos) e persistência em <b>IndexedDB</b>.
+          </p>
+          <div id="realNetMeters" class="meter-grid"></div>
+          <div class="btn-row">
+            <button id="btnRunCycle" class="btn primary" onclick="executarCicloAutonomoReal(8)">🧠 Ciclo Autônomo (+8 Épocas)</button>
+            <button class="btn" onclick="saveNeuralCheckpoint('manual')">💾 Checkpoint</button>
+            <button class="btn" onclick="verifyRetentionNow()">🔍 Validar Retenção</button>
+            <button class="btn" onclick="exportCheckpointJSON()">⬇ JSON</button>
+            <button class="btn" onclick="resetFactoryWeights()">↺ Reset Época 0</button>
+          </div>
+          <div id="dbStatusBanner" class="db-banner">Inicializando IndexedDB (ONIX_NeuralDB_v1) e Web Worker...</div>
+        </div>
+
+        <div class="card">
+          <h3>📚 Ensinar Novo Conceito (Memória Longo Prazo)</h3>
+          <div class="teach-row">
+            <input id="teachInput" class="sim-input" type="text" placeholder="Ex: fotossíntese converte luz solar em energia química..." />
+            <select id="teachDim" class="teach-select"></select>
+            <button class="btn primary" onclick="teachNewConcept()">+ Ensinar, Treinar (EWC) & Persistir</button>
+          </div>
+          <div id="teachFeedback" class="sim-result"></div>
+        </div>
+
+        <div class="card">
+          <h3>💾 Checkpoints Versionados (<span id="ckptCount">0</span>)</h3>
+          <div id="checkpointList" class="db-list"></div>
+          <h3 style="margin-top:9px">🧠 Memória de Longo Prazo (<span id="memCount">0</span>)</h3>
+          <div id="memoryList" class="db-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: BRAIN 16D & FORMAL METRICS -->
       <div class="tab-panel" id="tab-brain16d">
         <div class="card">
           <h3>🧬 Radar Cognitivo 16D <span id="domDimBadge" style="font-size:10px;color:#fbbf24;text-transform:none"></span></h3>
@@ -847,8 +964,8 @@ _HTML_TEMPLATE = r"""<!doctype html>
         </div>
 
         <div class="card">
-          <h3>🧪 Neuromoduladores & Homeostase</h3>
-          <div id="neuroGrid" class="meter-grid"></div>
+          <h3>📐 Indicadores: Fórmula, Unidade, Limite & Origem</h3>
+          <div id="neuroGrid" style="display:flex;flex-direction:column;gap:6px;margin-top:6px"></div>
         </div>
 
         <div class="card">
@@ -857,8 +974,13 @@ _HTML_TEMPLATE = r"""<!doctype html>
         </div>
       </div>
 
-      <!-- TAB 3: CONNECTOME & WIKI -->
+      <!-- TAB 4: CONNECTOME & SYNAPTIC ACCOUNTING -->
       <div class="tab-panel" id="tab-connectome">
+        <div class="card">
+          <h3>📊 Contabilidade Sináptica (4 Níveis Transparentes)</h3>
+          <div id="synapticAccountingCard" class="acct-grid"></div>
+        </div>
+
         <div class="card">
           <h3>🕸 Tratos Sinápticos (Filtro Rápido)</h3>
           <div id="legendList" class="legend-list"></div>
@@ -882,11 +1004,31 @@ _HTML_TEMPLATE = r"""<!doctype html>
 <script>
 let DATA = __PAYLOAD_JSON__;
 
+const glCanvas = document.getElementById('netGl');
 const canvas = document.getElementById('net');
 const ctx = canvas.getContext('2d');
 const radarCanvas = document.getElementById('radar16d');
 const rctx = radarCanvas.getContext('2d');
 const tooltipEl = document.getElementById('tooltip');
+
+// Scalability: WebGL GPU + Sparse TypedArrays + Adaptive LOD + Inline Web Worker
+let gl = null, glProg = null, glVbo = null, glPosLoc = -1, glColLoc = -1;
+let glVertBuf = new Float32Array(60000);
+let gpuEnabled = true;
+let lodStride = 1;
+let frameMsAvg = 12.0;
+let lastFrameStamp = performance.now();
+let sparseEdgeCount = 0;
+let edgeSrcIdx = new Uint16Array(0);
+let edgeDstIdx = new Uint16Array(0);
+let edgePrioArr = new Uint8Array(0);
+let edgeKindArr = [];
+let edgeRgbArr = new Float32Array(0);
+let layerIndexById = {};
+let trainWorker = null;
+let workerReady = false;
+let workerPending = new Map();
+let workerReqSeq = 1;
 
 // Visual & interaction state
 let viewMode = 'tesseract'; // 'tesseract' | 'cortex' | 'sphere' | 'matrix'
@@ -1041,6 +1183,77 @@ function buildIndices() {
     if (adjMap[e.from]) adjMap[e.from].push({ peer: e.to, dir: 'out', kind: e.kind, bundle: e.bundle, reason: e.reason, myelination: e.myelination });
     if (adjMap[e.to]) adjMap[e.to].push({ peer: e.from, dir: 'in', kind: e.kind, bundle: e.bundle, reason: e.reason, myelination: e.myelination });
   });
+
+  // Build compact Sparse TypedArray buffers for GPU WebGL & high-throughput batch rendering
+  layerIndexById = {};
+  layers.forEach((l, i) => { layerIndexById[l.id] = i; });
+  const edges = DATA.edges || [];
+  sparseEdgeCount = edges.length;
+  edgeSrcIdx = new Uint16Array(sparseEdgeCount);
+  edgeDstIdx = new Uint16Array(sparseEdgeCount);
+  edgePrioArr = new Uint8Array(sparseEdgeCount);
+  edgeKindArr = new Array(sparseEdgeCount);
+  edgeRgbArr = new Float32Array(sparseEdgeCount * 3);
+  for (let i = 0; i < sparseEdgeCount; i++) {
+    const e = edges[i];
+    edgeSrcIdx[i] = layerIndexById[e.from] ?? 0;
+    edgeDstIdx[i] = layerIndexById[e.to] ?? 0;
+    edgeKindArr[i] = e.kind || 'seq';
+    const meta = TRACT_META[e.kind];
+    edgePrioArr[i] = (meta && meta.priority) ? 1 : 0;
+    const hex = (meta && meta.color) ? meta.color : '#64748b';
+    edgeRgbArr[i * 3]     = parseInt(hex.slice(1, 3), 16) / 255.0;
+    edgeRgbArr[i * 3 + 1] = parseInt(hex.slice(3, 5), 16) / 255.0;
+    edgeRgbArr[i * 3 + 2] = parseInt(hex.slice(5, 7), 16) / 255.0;
+  }
+  const neededFloats = Math.max(60000, sparseEdgeCount * 12);
+  if (glVertBuf.length < neededFloats) glVertBuf = new Float32Array(neededFloats);
+}
+
+function initWebGL() {
+  if (!glCanvas) return;
+  try {
+    gl = glCanvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true })
+      || glCanvas.getContext('experimental-webgl');
+    if (!gl) { gpuEnabled = false; return; }
+    const vsSrc = 'attribute vec2 a_pos; attribute vec4 a_col; varying vec4 v_col; void main(){ gl_Position = vec4(a_pos, 0.0, 1.0); v_col = a_col; }';
+    const fsSrc = 'precision mediump float; varying vec4 v_col; void main(){ gl_FragColor = v_col; }';
+    const mk = (type, src) => {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
+    };
+    const vs = mk(gl.VERTEX_SHADER, vsSrc), fs = mk(gl.FRAGMENT_SHADER, fsSrc);
+    if (!vs || !fs) { gl = null; gpuEnabled = false; return; }
+    glProg = gl.createProgram();
+    gl.attachShader(glProg, vs);
+    gl.attachShader(glProg, fs);
+    gl.linkProgram(glProg);
+    if (!gl.getProgramParameter(glProg, gl.LINK_STATUS)) { gl = null; gpuEnabled = false; return; }
+    glVbo = gl.createBuffer();
+    glPosLoc = gl.getAttribLocation(glProg, 'a_pos');
+    glColLoc = gl.getAttribLocation(glProg, 'a_col');
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  } catch (e) {
+    gl = null;
+    gpuEnabled = false;
+  }
+}
+
+function toggleGpuMode() {
+  if (!gl) { gpuEnabled = false; }
+  else { gpuEnabled = !gpuEnabled; }
+  if (!gpuEnabled && gl) {
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+  }
+  const b = document.getElementById('btnGpu');
+  if (b) {
+    b.classList.toggle('active', gpuEnabled && !!gl);
+    b.textContent = (gpuEnabled && gl) ? '⚡ GPU WebGL' : '🖥 Canvas 2D';
+  }
 }
 
 function heatColor(val01) {
@@ -1098,17 +1311,47 @@ function renderMeta() {
   const totalSyn = s.total_synapses || (totalLayers * totalLayers);
   const micro16d = s.total_tensor_synapses_16d || s.total_tensor_synapses_10d || 25165824;
   const sb = s.synapse_breakdown || {};
+  const visualEdges = (DATA.edges || []).length;
+  const acc = s.synaptic_accounting || {};
+  const storedPy = (acc.stored_materialized && acc.stored_materialized.python_core_float32_params) || 532211;
+  const storedWeb = (acc.stored_materialized && acc.stored_materialized.web_mlp_float32_params) || 2880;
 
   document.getElementById('subVersion').textContent =
-    `${totalLayers} Camadas (4×4×4×8) • ${totalSyn.toLocaleString('pt-BR')} Sinapses • ${(micro16d / 1e6).toFixed(2).replace('.', ',')}M Micro-Sinapses ${s.dimensions_count || 16}D`;
+    `${totalLayers} Camadas • ${storedWeb.toLocaleString('pt-BR')} Pesos Web Float32 (${storedPy.toLocaleString('pt-BR')} Núcleo) • ${visualEdges.toLocaleString('pt-BR')} Arestas Visuais • ${totalSyn.toLocaleString('pt-BR')} Implícitas • ${(micro16d / 1e6).toFixed(2).replace('.', ',')}M Teóricas`;
+
+  const gpuLbl = (gpuEnabled && gl) ? 'WebGL' : '2D';
+  const wrkLbl = workerReady ? 'Worker' : 'Batch';
+  const lodPct = Math.round(100 / Math.max(1, lodStride));
+  const netState = (typeof webNetState !== 'undefined') ? webNetState : { epochs: 0, valAcc: 0 };
 
   document.getElementById('statsPills').innerHTML =
-    `<span class="pill live"><span class="live-dot"></span><b id="liveClock">${new Date().toLocaleTimeString('pt-BR')}</b> • <span id="fpsReadout">${currentFps}fps</span></span>` +
-    `<span class="pill">Passes: <b>${(s.total_passes || 0).toLocaleString('pt-BR')}</b></span>` +
-    `<span class="pill">Plasticidade: <b>${(s.plasticity_gain || 5.0).toFixed(1)}×</b></span>` +
-    `<span class="pill">P-FIT: <b>${Math.round((s.pfit_integration || 0.97) * 100)}%</b></span>` +
-    `<span class="pill">Skills: <b>${s.skills_total || 0}</b></span>` +
-    `<span class="pill">Wiki: <b>${(s.wiki_articles || 0).toLocaleString('pt-BR')}</b></span>`;
+    `<span class="pill live"><span class="live-dot"></span><b id="liveClock">${DATA.demo_mode ? 'DEMO OFFLINE' : new Date().toLocaleTimeString('pt-BR')}</b> • <span id="fpsReadout">${currentFps}fps</span></span>` +
+    `<span class="pill" title="Motor de renderização, Worker e LOD adaptativo">Render: <b id="renderModePill">${gpuLbl}/${wrkLbl} • LOD ${lodPct}%</b></span>` +
+    `<span class="pill" title="Épocas reais de Backpropagation executadas na rede Float32">Épocas: <b id="pillEpochs">${netState.epochs}</b></span>` +
+    `<span class="pill" title="Acurácia real no conjunto de validação Holdout (16 exemplos inéditos)">Val Acc: <b id="pillValAcc">${Number(netState.valAcc || 0).toFixed(1)}%</b></span>` +
+    `<span class="pill">Arestas: <b>${visualEdges.toLocaleString('pt-BR')}</b></span>`;
+
+  // Populate 4-Tier Synaptic Accounting Transparency Card
+  const acctEl = document.getElementById('synapticAccountingCard');
+  if (acctEl) {
+    acctEl.innerHTML =
+      `<div class="acct-row">
+        <div class="acct-row-head"><span><b>1. Armazenadas (Materializadas)</b> <span class="tag-badge tag-real">REAL</span></span><span class="acct-val">${storedWeb.toLocaleString('pt-BR')} Web / ${storedPy.toLocaleString('pt-BR')} Núcleo</span></div>
+        <div class="metric-meta">Pesos Float32 efetivamente alocados em RAM e persistidos em IndexedDB (rede 64→32→16→16) e banco de parâmetros do núcleo.</div>
+      </div>` +
+      `<div class="acct-row">
+        <div class="acct-row-head"><span><b>2. Calculadas Matematicamente</b> <span class="tag-badge tag-proxy">IMPLÍCITO</span></span><span class="acct-val">${totalSyn.toLocaleString('pt-BR')} (512×512)</span></div>
+        <div class="metric-meta">Acoplamento inter-camadas fatorado em blocos (sem materializar matriz densa 512×512 completa).</div>
+      </div>` +
+      `<div class="acct-row">
+        <div class="acct-row-head"><span><b>3. Representadas Visualmente</b> <span class="tag-badge tag-real">GRAFO</span></span><span class="acct-val">${visualEdges.toLocaleString('pt-BR')} arestas</span></div>
+        <div class="metric-meta">Arestas esparsas reais em buffers Uint16Array (Tesseracto 4D, P-FIT 48, Hiper-Pontes 16D, Rich-Club, Corpo Caloso e espinha).</div>
+      </div>` +
+      `<div class="acct-row">
+        <div class="acct-row-head"><span><b>4. Capacidade Teórica / Estimada</b> <span class="tag-badge tag-illus">TEÓRICO</span></span><span class="acct-val">${micro16d.toLocaleString('pt-BR')}</span></div>
+        <div class="metric-meta">Envelope combinatório arquitetural (512×512×96). Estimativa teórica — NÃO materializada em memória nem renderizada.</div>
+      </div>`;
+  }
 
   // Populate tract filter select & interactive legend
   const tractOptions = [
@@ -1151,25 +1394,72 @@ function renderMeta() {
       return `<button class="b-chip ${isAct ? 'active' : ''} ${isHot ? 'pulse-hot' : ''}" onclick="toggleBlockFilter('${b.id}')" title="${b.id} • ${b.name} (${b.area} • L${String(b.start).padStart(3,'0')}–L${String(b.end).padStart(3,'0')})"><span class="dot" style="background:${b.color}"></span>${b.id}</button>`;
     }).join('');
 
-  // Neuromodulators & Health gauges
-  const nm = s.neuromodulators || { dopamine: 0.85, acetylcholine: 0.6, norepinephrine: 0.78 };
-  const gauges = [
-    { name: 'Dopamina (DA)', val: nm.dopamine || 0.85, col: '#4ade80' },
-    { name: 'Acetilcolina (ACh)', val: nm.acetylcholine || 0.55, col: '#38bdf8' },
-    { name: 'Noradrenalina (NE)', val: nm.norepinephrine || 0.78, col: '#fb923c' },
-    { name: 'Coerência Hemisf.', val: s.hemispheric_coherence || 0.95, col: '#22d3ee' },
-    { name: 'Integração P-FIT', val: s.pfit_integration || 0.96, col: '#facc15' },
-    { name: 'Converg. Metacog.', val: s.metacognitive_convergence || 0.94, col: '#c084fc' },
-    { name: 'Sinergia 16D', val: s.cross_dimensional_synergy || 0.67, col: '#e879f9' },
-    { name: 'Vigilância Imune', val: s.immune_vigilance || 1.0, col: '#f43f5e' },
+  // Formal Cognitive Metrics (with Formulas, Units, Bounds, Origin & REAL / PROXY / ILUSTRATIVO classification)
+  const ns = (typeof webNetState !== 'undefined') ? webNetState : {
+    trainLoss: 2.7726, valLoss: 2.7726, valAcc: 0, gradNorm: 0, deltaW: 0,
+    effectiveLr: 0.04, surprise: 0.5, hemiCoherence: 0.5, metacogConv: 0.0, dopamineProxy: 0.5,
+  };
+  const metricCards = [
+    {
+      name: 'Loss de Validação (Holdout)', cls: 'REAL', tag: 'tag-real', col: '#34d399',
+      valText: `${Number(ns.valLoss).toFixed(4)} nats`, pct: Math.max(4, Math.min(100, Math.round((1 - Math.min(ns.valLoss, 3.0) / 3.0) * 100))),
+      formula: 'L_val = -(1/16) * sum(log(p_y)) [Holdout]',
+      meta: 'Unidade: nats | Limite: [0, ∞) | Origem: 16 amostras inéditas',
+    },
+    {
+      name: 'Acurácia de Validação', cls: 'REAL', tag: 'tag-real', col: '#38bdf8',
+      valText: `${Number(ns.valAcc).toFixed(1)}%`, pct: Math.max(0, Math.min(100, Math.round(ns.valAcc))),
+      formula: 'Acc = (acertos_holdout / total_holdout) * 100',
+      meta: 'Unidade: % | Limite: [0%, 100%] | Origem: argmax(softmax) Holdout',
+    },
+    {
+      name: 'Plasticidade Efetiva (η_eff)', cls: 'REAL', tag: 'tag-real', col: '#a855f7',
+      valText: `${Number(ns.effectiveLr).toFixed(4)}`, pct: Math.min(100, Math.round((ns.effectiveLr / 0.12) * 100)),
+      formula: 'η_eff = η_0*(1+surprise)/(1+λ_ewc*mean(Fisher))',
+      meta: 'Unidade: taxa | Limite: [0.001, 0.25] | Origem: Otimizador Adam + EWC',
+    },
+    {
+      name: 'Coerência Hemisférica', cls: 'REAL', tag: 'tag-real', col: '#22d3ee',
+      valText: `${(Number(ns.hemiCoherence) * 100).toFixed(1)}%`, pct: Math.round(ns.hemiCoherence * 100),
+      formula: 'C_hemi = (1 + cos(a_D0..D7, a_D8..D15)) / 2',
+      meta: 'Unidade: cosseno [0..1] | Origem: Ativação real da camada latente 16D',
+    },
+    {
+      name: 'Convergência Metacognitiva', cls: 'REAL', tag: 'tag-real', col: '#c084fc',
+      valText: `${(Number(ns.metacogConv) * 100).toFixed(1)}%`, pct: Math.round(ns.metacogConv * 100),
+      formula: 'Conv = 1 - H(p)/log(16), H(p) = -sum(p_i*log(p_i))',
+      meta: 'Unidade: índice [0..1] | Origem: Entropia real da distribuição Softmax',
+    },
+    {
+      name: 'Sinal Dopaminérgico (TD-Error)', cls: 'PROXY', tag: 'tag-proxy', col: '#fbbf24',
+      valText: `${(Number(ns.dopamineProxy) * 100).toFixed(1)}%`, pct: Math.round(ns.dopamineProxy * 100),
+      formula: 'DA_proxy = sigmoid(2.5*(L_prev - L_curr)/max(L_prev,1e-4))',
+      meta: 'Unidade: [0..1] | Proxy biomimético derivado da queda real de Loss',
+    },
+    {
+      name: 'Sinal de Surpresa (Novidade)', cls: 'REAL', tag: 'tag-real', col: '#fb923c',
+      valText: `${(Number(ns.surprise) * 100).toFixed(1)}%`, pct: Math.round(ns.surprise * 100),
+      formula: 'S = 1 - max_k cos(v_input_64d, mem_k_64d)',
+      meta: 'Unidade: [0..1] | Origem: Distância de cosseno frente à memória salva',
+    },
+    {
+      name: 'Pulsos Luminosos & Halo 4D', cls: 'ILUSTRATIVO', tag: 'tag-illus', col: '#94a3b8',
+      valText: `${pulses.length} pulsos`, pct: 100,
+      formula: 'alpha(t) = max(0, alpha_0 - 0.022*frames)',
+      meta: 'Puramente visual/ilustrativo (não participa do cálculo de pesos)',
+    },
   ];
-  document.getElementById('neuroGrid').innerHTML = gauges.map(g => {
-    const pct = Math.max(0, Math.min(100, Math.round(g.val * 100)));
-    return `<div class="meter">
-      <div class="meter-top"><span>${g.name}</span><b>${pct}%</b></div>
-      <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${g.col}"></div></div>
-    </div>`;
-  }).join('');
+  document.getElementById('neuroGrid').innerHTML = metricCards.map(g =>
+    `<div class="metric-card-full">
+      <div class="meter-top" style="margin-bottom:1px">
+        <span><b>${g.name}</b> <span class="tag-badge ${g.tag}">${g.cls}</span></span>
+        <b style="color:${g.col}">${g.valText}</b>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${g.pct}%;background:${g.col}"></div></div>
+      <div class="metric-formula">${g.formula}</div>
+      <div class="metric-meta">${g.meta}</div>
+    </div>`
+  ).join('');
 
   renderDimensionsAndRadar();
 
@@ -1321,6 +1611,11 @@ function resize() {
   canvas.width = Math.round(cw * dpr);
   canvas.height = Math.round(ch * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (glCanvas) {
+    glCanvas.width = Math.round(cw * dpr);
+    glCanvas.height = Math.round(ch * dpr);
+    if (gl) gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+  }
 }
 
 function rotate3D(x3, y3, z3) {
@@ -1446,9 +1741,16 @@ function drawBackdrop(now) {
 }
 
 function draw(now) {
+  const frameDt = Math.max(1, Math.min(100, now - lastFrameStamp));
+  lastFrameStamp = now;
+  frameMsAvg = frameMsAvg * 0.92 + frameDt * 0.08;
+  // Adaptive LOD Governor: scales dense backbone edge batching when frame budget exceeds 22ms
+  if (frameMsAvg > 24 && lodStride < 4) lodStride++;
+  else if (frameMsAvg < 15 && lodStride > 1) lodStride--;
+
   ctx.clearRect(0, 0, cw, ch);
 
-  // FPS tracker
+  // FPS & Scalability readout tracker
   fpsFrames++;
   if (now - fpsLast >= 700) {
     currentFps = Math.round((fpsFrames * 1000) / (now - fpsLast));
@@ -1456,6 +1758,12 @@ function draw(now) {
     fpsLast = now;
     const fpsEl = document.getElementById('fpsReadout');
     if (fpsEl) fpsEl.textContent = `${currentFps}fps`;
+    const rPill = document.getElementById('renderModePill');
+    if (rPill) {
+      const gpuLbl = (gpuEnabled && gl) ? 'WebGL' : '2D';
+      const wrkLbl = workerReady ? 'Worker' : 'Batch';
+      rPill.textContent = `${gpuLbl}/${wrkLbl} • LOD ${Math.round(100 / lodStride)}%`;
+    }
   }
 
   // Smooth zoom & drag inertia
@@ -1517,38 +1825,89 @@ function draw(now) {
     return p;
   });
 
-  // Draw Synaptic Edges
-  const edges = DATA.edges || [];
-  for (let i = 0; i < edges.length; i++) {
-    const e = edges[i];
-    if (filtroTrato !== 'all' && e.kind !== filtroTrato) continue;
-    const meta = TRACT_META[e.kind];
-    const isPriority = meta ? meta.priority : false;
-    const touchesFocus = focusId && (e.from === focusId || e.to === focusId);
+  // Draw Synaptic Edges via GPU WebGL single-draw-call batch (Sparse TypedArrays + Adaptive LOD) or Canvas 2D fallback
+  const focusIdx = focusId ? (layerIndexById[focusId] ?? -1) : -1;
+  const useGl = !!(gpuEnabled && gl && glProg && glVbo);
 
-    // Performance & visual clarity: hide dense backbone when toggled off unless connected to focused node
-    if (!showBackbone && !isPriority && filtroTrato === 'all' && !touchesFocus) continue;
+  if (useGl) {
+    let vOff = 0;
+    const invW = 2.0 / Math.max(1, cw);
+    const invH = 2.0 / Math.max(1, ch);
+    for (let i = 0; i < sparseEdgeCount; i++) {
+      const isPrio = edgePrioArr[i] === 1;
+      const si = edgeSrcIdx[i], di = edgeDstIdx[i];
+      const touchesFocus = focusIdx >= 0 && (si === focusIdx || di === focusIdx);
+      if (filtroTrato !== 'all' && edgeKindArr[i] !== filtroTrato) continue;
+      if (!showBackbone && !isPrio && filtroTrato === 'all' && !touchesFocus) continue;
+      if (!isPrio && !touchesFocus && lodStride > 1 && (i % lodStride) !== 0) continue;
 
-    const a = projected[e.from], b = projected[e.to];
-    if (!a || !b) continue;
+      const a = listProj[si], b = listProj[di];
+      if (!a || !b) continue;
+      if (filtering && !a.matched && !b.matched && !touchesFocus) continue;
 
-    if (filtering && !a.matched && !b.matched && !touchesFocus) continue;
+      let alpha = isPrio ? 0.34 : 0.095;
+      if (filtroTrato !== 'all') alpha = Math.min(0.75, alpha * 2.1);
+      if (filtering && a.matched && b.matched) alpha = Math.min(0.68, alpha * 1.6);
+      if (focusIdx >= 0) {
+        if (touchesFocus) alpha = 0.94;
+        else alpha *= 0.22;
+      }
 
-    let alpha = isPriority ? 0.30 : 0.075;
-    let lw = meta ? meta.lw : 0.7;
-    if (filtroTrato !== 'all') alpha = Math.min(0.68, alpha * 2.1);
-    if (filtering && a.matched && b.matched) alpha = Math.min(0.62, alpha * 1.6);
-    if (focusId) {
-      if (touchesFocus) { alpha = 0.92; lw = Math.max(lw + 0.9, 2.0); }
-      else { alpha *= 0.22; }
+      const r = touchesFocus ? 0.22 : edgeRgbArr[i * 3];
+      const g = touchesFocus ? 0.74 : edgeRgbArr[i * 3 + 1];
+      const bl = touchesFocus ? 0.97 : edgeRgbArr[i * 3 + 2];
+      const ax = a.x * invW - 1.0, ay = 1.0 - a.y * invH;
+      const bx = b.x * invW - 1.0, by = 1.0 - b.y * invH;
+
+      glVertBuf[vOff++] = ax; glVertBuf[vOff++] = ay;
+      glVertBuf[vOff++] = r;  glVertBuf[vOff++] = g; glVertBuf[vOff++] = bl; glVertBuf[vOff++] = alpha;
+      glVertBuf[vOff++] = bx; glVertBuf[vOff++] = by;
+      glVertBuf[vOff++] = r;  glVertBuf[vOff++] = g; glVertBuf[vOff++] = bl; glVertBuf[vOff++] = alpha;
     }
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    if (vOff > 0) {
+      gl.useProgram(glProg);
+      gl.bindBuffer(gl.ARRAY_BUFFER, glVbo);
+      gl.bufferData(gl.ARRAY_BUFFER, glVertBuf.subarray(0, vOff), gl.DYNAMIC_DRAW);
+      gl.enableVertexAttribArray(glPosLoc);
+      gl.vertexAttribPointer(glPosLoc, 2, gl.FLOAT, false, 24, 0);
+      gl.enableVertexAttribArray(glColLoc);
+      gl.vertexAttribPointer(glColLoc, 4, gl.FLOAT, false, 24, 8);
+      gl.drawArrays(gl.LINES, 0, vOff / 6);
+    }
+  } else {
+    const edges = DATA.edges || [];
+    for (let i = 0; i < edges.length; i++) {
+      const e = edges[i];
+      if (filtroTrato !== 'all' && e.kind !== filtroTrato) continue;
+      const meta = TRACT_META[e.kind];
+      const isPriority = meta ? meta.priority : false;
+      const touchesFocus = focusId && (e.from === focusId || e.to === focusId);
 
-    ctx.strokeStyle = touchesFocus ? `rgba(56,189,248,${alpha})` : `${meta ? meta.rgba : 'rgba(148,163,184,'}${alpha.toFixed(3)})`;
-    ctx.lineWidth = lw;
-    ctx.beginPath();
-    ctx.moveTo(a.x, a.y);
-    ctx.lineTo(b.x, b.y);
-    ctx.stroke();
+      if (!showBackbone && !isPriority && filtroTrato === 'all' && !touchesFocus) continue;
+      if (!isPriority && !touchesFocus && lodStride > 1 && (i % lodStride) !== 0) continue;
+
+      const a = projected[e.from], b = projected[e.to];
+      if (!a || !b) continue;
+      if (filtering && !a.matched && !b.matched && !touchesFocus) continue;
+
+      let alpha = isPriority ? 0.30 : 0.075;
+      let lw = meta ? meta.lw : 0.7;
+      if (filtroTrato !== 'all') alpha = Math.min(0.68, alpha * 2.1);
+      if (filtering && a.matched && b.matched) alpha = Math.min(0.62, alpha * 1.6);
+      if (focusId) {
+        if (touchesFocus) { alpha = 0.92; lw = Math.max(lw + 0.9, 2.0); }
+        else { alpha *= 0.22; }
+      }
+
+      ctx.strokeStyle = touchesFocus ? `rgba(56,189,248,${alpha})` : `${meta ? meta.rgba : 'rgba(148,163,184,'}${alpha.toFixed(3)})`;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
   }
 
   // Animated synaptic comet pulses
@@ -1786,9 +2145,852 @@ function clearSelection() {
   document.getElementById('selNeighborsWrap').style.display = 'none';
 }
 
-// Cognitive 16D Stimulus Simulator (uses real FLOW_DIMENSIONS triggers!)
+// =========================================================================
+// REDE NEURAL REAL NO NAVEGADOR (64 -> 32 tanh -> 16 tanh -> 16 Softmax)
+// 2.880 Pesos Float32Array reais • Backprop Analítico • Adam + L2 + EWC
+// Validação Holdout estrita (16 exemplos inéditos) • Web Worker • IndexedDB
+// =========================================================================
+const NET_IN = 64, NET_H1 = 32, NET_H2 = 16, NET_OUT = 16;
+const NET_TOTAL_PARAMS = (NET_IN * NET_H1 + NET_H1) + (NET_H1 * NET_H2 + NET_H2) + (NET_H2 * NET_OUT + NET_OUT); // 2880
+
+const WEB_TRAIN_SET = [
+  ['defina o significado semantico e conceito linguistico desta palavra', 0],
+  ['resuma o verbete da enciclopedia wikipedia sobre literatura', 0],
+  ['calcule a equacao matematica e prove a tautologia logica causal', 1],
+  ['resolva o algoritmo dedutivo de bhaskara e teorema formal sat', 1],
+  ['projete a cronologia historica e consequencias temporais no futuro', 2],
+  ['compare evolucao passada presente e tendencias de terceira ordem', 2],
+  ['elabore plano executivo com governanca etica lei e privacidade', 3],
+  ['defina estrategia de decisao com responsabilidade e justica', 3],
+  ['simule leis da fisica gravidade energia e biologia no planeta', 4],
+  ['analise geometria espacial clima e sistema fisico do mundo real', 4],
+  ['crie analogia filosofica com autorreflexao metacognitiva e hipotese', 5],
+  ['avalie pontos cegos epistemicos com criatividade e comparacao', 5],
+  ['demonstre empatia acolhimento emocional e escuta social humana', 6],
+  ['compreenda sentimento humor e apoio em relacionamento humano', 6],
+  ['capture audio do microfone para falar por voz tts e stt visual', 7],
+  ['processe prosodia falada som imagem e percepcao multimodal', 7],
+  ['proteja firewall contra vulnerabilidade owasp cve injecao e ataque', 8],
+  ['audite criptografia imunidade zero trust e defesa contra malware', 8],
+  ['integre neuroplasticidade 16d tesseracto 4d e evolucao quantica', 9],
+  ['otimize conectoma sinapses mielinizacao pfit e auto evolucao', 9],
+  ['recorde episodios autobiograficos consolidados no hipocampo', 10],
+  ['recupere historico de sessao vivencia e memoria episodica antiga', 10],
+  ['execute sequencia motora procedural passo a passo no cerebelo', 11],
+  ['coordene rotina tecnica precisa com ajuste fino motor e treino', 11],
+  ['detecte sinal critico de atencao saliencia e foco prioritario', 12],
+  ['filtre ruido ambiental destacando alerta urgente de saliencia', 12],
+  ['desperte curiosidade intrinseca motivacao e recompensa por meta', 13],
+  ['reforce objetivo exploratorio com incentivo e aprendizado ativo', 13],
+  ['regule homeostase interocepcao equilibrio interno e estabilidade', 14],
+  ['monitore fadiga carga termica energia vital e balanco sistemico', 14],
+  ['sonhe cenarios contrafactuais na imaginacao livre da rede dmn', 15],
+  ['invente universo hipotetico em ensaio mental criativo dmn', 15],
+];
+
+// Holdout de Validação: 16 exemplos inéditos NUNCA usados na atualização de pesos
+const WEB_VAL_SET = [
+  ['explique conceito e definicao semantica na literatura', 0],
+  ['demonstrar prova logica matematica de causa e equacao', 1],
+  ['linha temporal de tendencias historicas para o futuro', 2],
+  ['decisao executiva alinhada com etica e privacidade', 3],
+  ['fenomenos de gravidade energia fisica e biologia espacial', 4],
+  ['hipotese criativa com reflexao metacognitiva e filosofia', 5],
+  ['acolher sentimento humano com empatia social genuina', 6],
+  ['falar e ouvir audio multimodal por voz no microfone', 7],
+  ['bloquear ataque malware cve com defesa zero trust', 8],
+  ['sinapses 16d tesseracto quantica e neuroplasticidade', 9],
+  ['lembrar vivencia autobiografica no hipocampo episodico', 10],
+  ['plano procedural motor passo a passo com precisao', 11],
+  ['foco de atencao imediata em alerta de alta saliencia', 12],
+  ['curiosidade motivacao exploratoria e recompensa ativa', 13],
+  ['equilibrio interno de homeostase e interocepcao estavel', 14],
+  ['imaginacao contrafactual em sonho criativo da dmn', 15],
+];
+
 function normText(t) {
-  return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function fnv1a32(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h >>> 0;
+}
+
+function extractVec64(text) {
+  const norm = normText(text);
+  const v = new Float32Array(NET_IN);
+  if (!norm) return v;
+  const toks = norm.split(' ');
+  for (let ti = 0; ti < toks.length; ti++) {
+    const tok = toks[ti];
+    if (tok.length < 2) continue;
+    const h1 = fnv1a32('w:' + tok);
+    v[h1 & 63] += ((h1 & 1) === 0 ? 1.4 : -1.4);
+    if (tok.length >= 5) {
+      const hr = fnv1a32('r:' + tok.slice(0, 5));
+      v[hr & 63] += ((hr & 1) === 0 ? 1.1 : -1.1);
+    }
+    const pad = '<' + tok + '>';
+    for (let j = 0; j < pad.length - 2; j++) {
+      const h3 = fnv1a32('t:' + pad.slice(j, j + 3));
+      v[h3 & 63] += ((h3 & 1) === 0 ? 0.45 : -0.45);
+    }
+  }
+  let sq = 0;
+  for (let i = 0; i < NET_IN; i++) sq += v[i] * v[i];
+  const l2 = Math.sqrt(sq);
+  if (l2 > 1e-9) { for (let i = 0; i < NET_IN; i++) v[i] /= l2; }
+  return v;
+}
+
+function computeWeightsChecksum(wArr) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < wArr.length; i++) {
+    const q = Math.round(wArr[i] * 10000);
+    h ^= (q & 0xff); h = Math.imul(h, 16777619) >>> 0;
+    h ^= ((q >> 8) & 0xff); h = Math.imul(h, 16777619) >>> 0;
+  }
+  return ('00000000' + (h >>> 0).toString(16)).slice(-8);
+}
+
+function createInitialWeights(seed = 20260512) {
+  let s = seed >>> 0;
+  const nextR = () => {
+    s = (s + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296.0;
+  };
+  const w = new Float32Array(NET_TOTAL_PARAMS);
+  let p = 0;
+  const fillXavier = (fi, fo) => {
+    const lim = Math.sqrt(6.0 / (fi + fo));
+    for (let i = 0; i < fi * fo; i++) w[p++] = (nextR() * 2.0 - 1.0) * lim;
+    for (let i = 0; i < fo; i++) w[p++] = 0.0;
+  };
+  fillXavier(NET_IN, NET_H1);
+  fillXavier(NET_H1, NET_H2);
+  fillXavier(NET_H2, NET_OUT);
+  return w;
+}
+
+let webNetState = {
+  weights: createInitialWeights(20260512),
+  fisher: new Float32Array(NET_TOTAL_PARAMS),
+  anchor: createInitialWeights(20260512),
+  adamM: new Float32Array(NET_TOTAL_PARAMS),
+  adamV: new Float32Array(NET_TOTAL_PARAMS),
+  adamT: 0,
+  epochs: 0,
+  trainLoss: Math.log(16),
+  trainAcc: 0.0,
+  valLoss: Math.log(16),
+  valAcc: 0.0,
+  prevLoss: Math.log(16),
+  gradNorm: 0.0,
+  deltaW: 0.0,
+  effectiveLr: 0.04,
+  surprise: 0.5,
+  hemiCoherence: 0.5,
+  metacogConv: 0.0,
+  dopamineProxy: 0.5,
+  checksum: '',
+  trainingBusy: false,
+  memories: [],     // Long-term memory records { id, text, dimIdx, dimKey, learnedAt, recallCount }
+  checkpoints: [],  // Saved versioned checkpoints metadata
+  episodes: [],     // Training audit log
+  dbBackend: 'inicializando',
+};
+webNetState.checksum = computeWeightsChecksum(webNetState.weights);
+
+function webNetForwardVec(x, w = webNetState.weights) {
+  const offB1 = NET_IN * NET_H1;
+  const offW2 = offB1 + NET_H1;
+  const offB2 = offW2 + NET_H1 * NET_H2;
+  const offW3 = offB2 + NET_H2;
+  const offB3 = offW3 + NET_H2 * NET_OUT;
+
+  const h1 = new Float32Array(NET_H1);
+  for (let j = 0; j < NET_H1; j++) {
+    let s = w[offB1 + j];
+    const base = j * NET_IN;
+    for (let i = 0; i < NET_IN; i++) s += w[base + i] * x[i];
+    h1[j] = Math.tanh(s);
+  }
+  const h2 = new Float32Array(NET_H2);
+  for (let j = 0; j < NET_H2; j++) {
+    let s = w[offB2 + j];
+    const base = offW2 + j * NET_H1;
+    for (let i = 0; i < NET_H1; i++) s += w[base + i] * h1[i];
+    h2[j] = Math.tanh(s);
+  }
+  const logits = new Float32Array(NET_OUT);
+  let maxL = -1e9;
+  for (let j = 0; j < NET_OUT; j++) {
+    let s = w[offB3 + j];
+    const base = offW3 + j * NET_H2;
+    for (let i = 0; i < NET_H2; i++) s += w[base + i] * h2[i];
+    logits[j] = s;
+    if (s > maxL) maxL = s;
+  }
+  const probs = new Float32Array(NET_OUT);
+  let sumE = 0;
+  for (let j = 0; j < NET_OUT; j++) { const e = Math.exp(logits[j] - maxL); probs[j] = e; sumE += e; }
+  let bestIdx = 0, bestP = -1;
+  for (let j = 0; j < NET_OUT; j++) {
+    probs[j] /= (sumE + 1e-12);
+    if (probs[j] > bestP) { bestP = probs[j]; bestIdx = j; }
+  }
+  return { x, h1, h2, logits, probs, bestIdx, bestP };
+}
+
+function evaluateWebDataset(dataset, w = webNetState.weights) {
+  let lossSum = 0, correct = 0;
+  const perDimLoss = new Float32Array(NET_OUT);
+  const perDimCnt = new Uint16Array(NET_OUT);
+  for (let k = 0; k < dataset.length; k++) {
+    const [txt, y] = dataset[k];
+    const out = webNetForwardVec(extractVec64(txt), w);
+    const l = -Math.log(Math.max(1e-9, out.probs[y]));
+    lossSum += l;
+    perDimLoss[y] += l;
+    perDimCnt[y]++;
+    if (out.bestIdx === y) correct++;
+  }
+  const n = Math.max(1, dataset.length);
+  let worstDim = 0, worstLoss = -1;
+  for (let d = 0; d < NET_OUT; d++) {
+    const avg = perDimCnt[d] ? perDimLoss[d] / perDimCnt[d] : 0;
+    if (avg > worstLoss) { worstLoss = avg; worstDim = d; }
+  }
+  return { loss: lossSum / n, acc: (correct / n) * 100.0, correct, total: n, worstDim, worstLoss };
+}
+
+function computeCosineSurprise(xVec) {
+  const refs = WEB_TRAIN_SET.map(p => extractVec64(p[0])).concat(webNetState.memories.map(m => extractVec64(m.text)));
+  if (!refs.length) return 1.0;
+  let maxSim = 0;
+  for (let r = 0; r < refs.length; r++) {
+    const rv = refs[r];
+    let dot = 0;
+    for (let i = 0; i < NET_IN; i++) dot += xVec[i] * rv[i];
+    if (dot > maxSim) maxSim = dot;
+  }
+  return Math.max(0, Math.min(1, 1.0 - maxSim));
+}
+
+function updateOperationalMetricsFromForward(fwd, surpriseScore) {
+  // Coerência hemisférica real entre D0..D7 e D8..D15 da camada latente h2
+  let dot = 0, nl = 0, nr = 0;
+  for (let i = 0; i < 8; i++) {
+    const a = fwd.h2[i], b = fwd.h2[i + 8];
+    dot += a * b; nl += a * a; nr += b * b;
+  }
+  const cosH = dot / (Math.sqrt(nl) * Math.sqrt(nr) + 1e-9);
+  webNetState.hemiCoherence = Math.max(0, Math.min(1, (1 + cosH) * 0.5));
+  // Convergência metacognitiva real: 1 - H(p)/log(16)
+  let ent = 0;
+  for (let i = 0; i < NET_OUT; i++) {
+    const p = Math.max(1e-9, fwd.probs[i]);
+    ent -= p * Math.log(p);
+  }
+  webNetState.metacogConv = Math.max(0, Math.min(1, 1.0 - ent / Math.log(NET_OUT)));
+  webNetState.surprise = surpriseScore;
+  let meanF = 0;
+  for (let i = 0; i < webNetState.fisher.length; i++) meanF += webNetState.fisher[i];
+  meanF /= webNetState.fisher.length;
+  webNetState.effectiveLr = Math.max(0.001, Math.min(0.25, 0.04 * (1 + surpriseScore) / (1 + 0.25 * meanF)));
+}
+
+function trainEpochsSync(samplesVecY, epochs, lr = 0.042, l2 = 0.0008, ewc = 0.04) {
+  const offB1 = NET_IN * NET_H1;
+  const offW2 = offB1 + NET_H1;
+  const offB2 = offW2 + NET_H1 * NET_H2;
+  const offW3 = offB2 + NET_H2;
+  const offB3 = offW3 + NET_H2 * NET_OUT;
+  const w = webNetState.weights;
+  const fisher = webNetState.fisher;
+  const anchor = webNetState.anchor;
+  const mArr = webNetState.adamM;
+  const vArr = webNetState.adamV;
+  let lastTrainLoss = webNetState.trainLoss, lastTrainAcc = webNetState.trainAcc;
+  let lastGradNorm = 0, lastDeltaW = 0;
+  const n = Math.max(1, samplesVecY.length);
+
+  for (let ep = 0; ep < epochs; ep++) {
+    const grads = new Float32Array(NET_TOTAL_PARAMS);
+    let lossSum = 0, correct = 0;
+    for (let s = 0; s < n; s++) {
+      const x = samplesVecY[s].x, y = samplesVecY[s].y;
+      const fwd = webNetForwardVec(x, w);
+      lossSum += -Math.log(Math.max(1e-9, fwd.probs[y]));
+      if (fwd.bestIdx === y) correct++;
+      const dLogits = new Float32Array(fwd.probs);
+      dLogits[y] -= 1.0;
+
+      const dh2 = new Float32Array(NET_H2);
+      for (let j = 0; j < NET_OUT; j++) {
+        const dj = dLogits[j];
+        grads[offB3 + j] += dj;
+        const base = offW3 + j * NET_H2;
+        for (let i = 0; i < NET_H2; i++) {
+          grads[base + i] += dj * fwd.h2[i];
+          dh2[i] += dj * w[base + i];
+        }
+      }
+      const dh1 = new Float32Array(NET_H1);
+      for (let j = 0; j < NET_H2; j++) {
+        const dj = dh2[j] * (1.0 - fwd.h2[j] * fwd.h2[j]);
+        grads[offB2 + j] += dj;
+        const base = offW2 + j * NET_H1;
+        for (let i = 0; i < NET_H1; i++) {
+          grads[base + i] += dj * fwd.h1[i];
+          dh1[i] += dj * w[base + i];
+        }
+      }
+      for (let j = 0; j < NET_H1; j++) {
+        const dj = dh1[j] * (1.0 - fwd.h1[j] * fwd.h1[j]);
+        grads[offB1 + j] += dj;
+        const base = j * NET_IN;
+        for (let i = 0; i < NET_IN; i++) grads[base + i] += dj * x[i];
+      }
+    }
+    webNetState.adamT++;
+    const b1 = 0.9, b2 = 0.999, eps = 1e-8;
+    const bc1 = 1.0 - Math.pow(b1, webNetState.adamT);
+    const bc2 = 1.0 - Math.pow(b2, webNetState.adamT);
+    const invN = 1.0 / n;
+    let gSq = 0, dSq = 0;
+    for (let i = 0; i < NET_TOTAL_PARAMS; i++) {
+      const g = grads[i] * invN + l2 * w[i] + ewc * fisher[i] * (w[i] - anchor[i]);
+      gSq += g * g;
+      mArr[i] = b1 * mArr[i] + (1 - b1) * g;
+      vArr[i] = b2 * vArr[i] + (1 - b2) * g * g;
+      const step = lr * ((mArr[i] / bc1) / (Math.sqrt(vArr[i] / bc2) + eps));
+      w[i] -= step;
+      dSq += step * step;
+      fisher[i] = 0.92 * fisher[i] + 0.08 * Math.min(5.0, g * g);
+    }
+    webNetState.epochs++;
+    lastTrainLoss = lossSum / n;
+    lastTrainAcc = (correct / n) * 100.0;
+    lastGradNorm = Math.sqrt(gSq);
+    lastDeltaW = Math.sqrt(dSq);
+  }
+  return { trainLoss: lastTrainLoss, trainAcc: lastTrainAcc, gradNorm: lastGradNorm, deltaW: lastDeltaW };
+}
+
+// Inline Blob Web Worker (100% offline, zero external scripts) to offload neural training off the UI thread
+function initTrainingWorker() {
+  if (typeof Worker === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined') return;
+  try {
+    const src = `
+      const NET_IN=64, NET_H1=32, NET_H2=16, NET_OUT=16, TOTAL=2880;
+      const offB1=NET_IN*NET_H1, offW2=offB1+NET_H1, offB2=offW2+NET_H1*NET_H2, offW3=offB2+NET_H2, offB3=offW3+NET_H2*NET_OUT;
+      function fwd(x, w){
+        const h1=new Float32Array(NET_H1), h2=new Float32Array(NET_H2), lg=new Float32Array(NET_OUT), pr=new Float32Array(NET_OUT);
+        for(let j=0;j<NET_H1;j++){ let s=w[offB1+j], b=j*NET_IN; for(let i=0;i<NET_IN;i++) s+=w[b+i]*x[i]; h1[j]=Math.tanh(s); }
+        for(let j=0;j<NET_H2;j++){ let s=w[offB2+j], b=offW2+j*NET_H1; for(let i=0;i<NET_H1;i++) s+=w[b+i]*h1[i]; h2[j]=Math.tanh(s); }
+        let mx=-1e9;
+        for(let j=0;j<NET_OUT;j++){ let s=w[offB3+j], b=offW3+j*NET_H2; for(let i=0;i<NET_H2;i++) s+=w[b+i]*h2[i]; lg[j]=s; if(s>mx) mx=s; }
+        let se=0, bi=0, bp=-1;
+        for(let j=0;j<NET_OUT;j++){ const e=Math.exp(lg[j]-mx); pr[j]=e; se+=e; }
+        for(let j=0;j<NET_OUT;j++){ pr[j]/=(se+1e-12); if(pr[j]>bp){ bp=pr[j]; bi=j; } }
+        return {h1, h2, probs: pr, bestIdx: bi};
+      }
+      self.onmessage = function(ev){
+        const d = ev.data;
+        const w = new Float32Array(d.weights), fisher = new Float32Array(d.fisher), anchor = new Float32Array(d.anchor);
+        const mA = new Float32Array(d.adamM), vA = new Float32Array(d.adamV);
+        let adamT = d.adamT, n = d.samplesX.length, lLoss = 0, lAcc = 0, gNorm = 0, dW = 0;
+        for(let ep=0; ep<d.epochs; ep++){
+          const gr = new Float32Array(TOTAL); let ls=0, ok=0;
+          for(let s=0; s<n; s++){
+            const x = d.samplesX[s], y = d.samplesY[s], f = fwd(x, w);
+            ls += -Math.log(Math.max(1e-9, f.probs[y])); if(f.bestIdx===y) ok++;
+            const dl = new Float32Array(f.probs); dl[y]-=1.0;
+            const dh2 = new Float32Array(NET_H2);
+            for(let j=0;j<NET_OUT;j++){ const dj=dl[j]; gr[offB3+j]+=dj; const b=offW3+j*NET_H2; for(let i=0;i<NET_H2;i++){ gr[b+i]+=dj*f.h2[i]; dh2[i]+=dj*w[b+i]; } }
+            const dh1 = new Float32Array(NET_H1);
+            for(let j=0;j<NET_H2;j++){ const dj=dh2[j]*(1-f.h2[j]*f.h2[j]); gr[offB2+j]+=dj; const b=offW2+j*NET_H1; for(let i=0;i<NET_H1;i++){ gr[b+i]+=dj*f.h1[i]; dh1[i]+=dj*w[b+i]; } }
+            for(let j=0;j<NET_H1;j++){ const dj=dh1[j]*(1-f.h1[j]*f.h1[j]); gr[offB1+j]+=dj; const b=j*NET_IN; for(let i=0;i<NET_IN;i++) gr[b+i]+=dj*x[i]; }
+          }
+          adamT++; const b1=0.9, b2=0.999, eps=1e-8, bc1=1-Math.pow(b1,adamT), bc2=1-Math.pow(b2,adamT), invN=1/Math.max(1,n);
+          let gs=0, ds=0;
+          for(let i=0;i<TOTAL;i++){
+            const g=gr[i]*invN + d.l2*w[i] + d.ewc*fisher[i]*(w[i]-anchor[i]); gs+=g*g;
+            mA[i]=b1*mA[i]+(1-b1)*g; vA[i]=b2*vA[i]+(1-b2)*g*g;
+            const st=d.lr*((mA[i]/bc1)/(Math.sqrt(vA[i]/bc2)+eps)); w[i]-=st; ds+=st*st;
+            fisher[i]=0.92*fisher[i]+0.08*Math.min(5.0, g*g);
+          }
+          lLoss = ls/Math.max(1,n); lAcc = (ok/Math.max(1,n))*100; gNorm = Math.sqrt(gs); dW = Math.sqrt(ds);
+        }
+        self.postMessage({ id: d.id, weights: w, fisher, adamM: mA, adamV: vA, adamT, trainLoss: lLoss, trainAcc: lAcc, gradNorm: gNorm, deltaW: dW });
+      };
+    `;
+    const blob = new Blob([src], { type: 'application/javascript' });
+    trainWorker = new Worker(URL.createObjectURL(blob));
+    trainWorker.onmessage = (ev) => {
+      const p = workerPending.get(ev.data.id);
+      if (p) { workerPending.delete(ev.data.id); p.resolve(ev.data); }
+    };
+    trainWorker.onerror = () => { workerReady = false; trainWorker = null; };
+    workerReady = true;
+  } catch (e) {
+    workerReady = false;
+    trainWorker = null;
+  }
+}
+
+async function runTrainingEpochsAsync(samplesVecY, epochs, lr = 0.042) {
+  if (workerReady && trainWorker) {
+    const id = workerReqSeq++;
+    return new Promise((resolve) => {
+      workerPending.set(id, {
+        resolve: (res) => {
+          webNetState.weights = new Float32Array(res.weights);
+          webNetState.fisher = new Float32Array(res.fisher);
+          webNetState.adamM = new Float32Array(res.adamM);
+          webNetState.adamV = new Float32Array(res.adamV);
+          webNetState.adamT = res.adamT;
+          webNetState.epochs += epochs;
+          resolve({ trainLoss: res.trainLoss, trainAcc: res.trainAcc, gradNorm: res.gradNorm, deltaW: res.deltaW });
+        }
+      });
+      trainWorker.postMessage({
+        id,
+        epochs,
+        lr,
+        l2: 0.0008,
+        ewc: 0.04,
+        weights: Array.from(webNetState.weights),
+        fisher: Array.from(webNetState.fisher),
+        anchor: Array.from(webNetState.anchor),
+        adamM: Array.from(webNetState.adamM),
+        adamV: Array.from(webNetState.adamV),
+        adamT: webNetState.adamT,
+        samplesX: samplesVecY.map(s => Array.from(s.x)),
+        samplesY: samplesVecY.map(s => s.y),
+      });
+    });
+  }
+  return trainEpochsSync(samplesVecY, epochs, lr, 0.0008, 0.04);
+}
+
+// =========================================================================
+// PERSISTÊNCIA VERSIONADA: IndexedDB (ONIX_NeuralDB_v1) + Fallback localStorage
+// =========================================================================
+const OnixDB = {
+  db: null,
+  name: 'ONIX_NeuralDB_v1',
+  lsKey: 'ONIX_NeuralDB_Fallback_v1',
+  open() {
+    return new Promise((resolve) => {
+      if (typeof indexedDB === 'undefined') { webNetState.dbBackend = 'localStorage'; resolve(null); return; }
+      try {
+        const req = indexedDB.open(this.name, 1);
+        req.onupgradeneeded = (ev) => {
+          const d = ev.target.result;
+          if (!d.objectStoreNames.contains('checkpoints')) d.createObjectStore('checkpoints', { keyPath: 'id', autoIncrement: true });
+          if (!d.objectStoreNames.contains('memories')) d.createObjectStore('memories', { keyPath: 'id', autoIncrement: true });
+          if (!d.objectStoreNames.contains('episodes')) d.createObjectStore('episodes', { keyPath: 'id', autoIncrement: true });
+        };
+        req.onsuccess = (ev) => { this.db = ev.target.result; webNetState.dbBackend = 'IndexedDB'; resolve(this.db); };
+        req.onerror = () => { webNetState.dbBackend = 'localStorage'; resolve(null); };
+      } catch (e) {
+        webNetState.dbBackend = 'localStorage';
+        resolve(null);
+      }
+    });
+  },
+  _lsRead() {
+    try { return JSON.parse(localStorage.getItem(this.lsKey) || '{"checkpoints":[],"memories":[],"episodes":[]}'); }
+    catch (e) { return { checkpoints: [], memories: [], episodes: [] }; }
+  },
+  _lsWrite(obj) {
+    try { localStorage.setItem(this.lsKey, JSON.stringify(obj)); } catch (e) {}
+  },
+  put(storeName, record) {
+    return new Promise((resolve) => {
+      if (this.db) {
+        try {
+          const tx = this.db.transaction(storeName, 'readwrite');
+          const req = tx.objectStore(storeName).put(record);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+          return;
+        } catch (e) {}
+      }
+      const all = this._lsRead();
+      const arr = all[storeName] || [];
+      if (!record.id) record.id = (arr.length ? Math.max(...arr.map(x => x.id || 0)) + 1 : 1);
+      const idx = arr.findIndex(x => x.id === record.id);
+      if (idx >= 0) arr[idx] = record; else arr.push(record);
+      all[storeName] = arr.slice(-25);
+      this._lsWrite(all);
+      resolve(record.id);
+    });
+  },
+  getAll(storeName) {
+    return new Promise((resolve) => {
+      if (this.db) {
+        try {
+          const tx = this.db.transaction(storeName, 'readonly');
+          const req = tx.objectStore(storeName).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+          return;
+        } catch (e) {}
+      }
+      const all = this._lsRead();
+      resolve(all[storeName] || []);
+    });
+  },
+  clearAll() {
+    return new Promise((resolve) => {
+      if (this.db) {
+        try {
+          const tx = this.db.transaction(['checkpoints', 'memories', 'episodes'], 'readwrite');
+          tx.objectStore('checkpoints').clear();
+          tx.objectStore('memories').clear();
+          tx.objectStore('episodes').clear();
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+          return;
+        } catch (e) {}
+      }
+      try { localStorage.removeItem(this.lsKey); } catch (e) {}
+      resolve(true);
+    });
+  }
+};
+
+function renderLearningPanel() {
+  const el = document.getElementById('realNetMeters');
+  if (el) {
+    const items = [
+      { k: 'Épocas', v: String(webNetState.epochs), c: '#38bdf8', p: Math.min(100, webNetState.epochs * 2) },
+      { k: 'Val Acc (Holdout)', v: `${webNetState.valAcc.toFixed(1)}%`, c: '#34d399', p: webNetState.valAcc },
+      { k: 'Train Loss', v: `${webNetState.trainLoss.toFixed(4)}`, c: '#a855f7', p: Math.max(5, 100 - webNetState.trainLoss * 33) },
+      { k: 'Val Loss (Holdout)', v: `${webNetState.valLoss.toFixed(4)}`, c: '#22d3ee', p: Math.max(5, 100 - webNetState.valLoss * 33) },
+      { k: '||∇L||₂ Grad', v: `${webNetState.gradNorm.toFixed(4)}`, c: '#f59e0b', p: Math.min(100, webNetState.gradNorm * 100) },
+      { k: '||ΔW||₂ Pesos', v: `${webNetState.deltaW.toFixed(4)}`, c: '#ec4899', p: Math.min(100, webNetState.deltaW * 120) },
+      { k: 'Checksum Pesos', v: `#${webNetState.checksum}`, c: '#6ee7b7', p: 100 },
+      { k: 'Persistência / Exec', v: `${webNetState.dbBackend} • ${workerReady ? 'Worker' : 'Batch'}`, c: '#7dd3fc', p: 100 },
+    ];
+    el.innerHTML = items.map(it =>
+      `<div class="meter"><div class="meter-top"><span>${it.k}</span><b style="color:${it.c}">${it.v}</b></div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(4, Math.min(100, Math.round(it.p)))}%;background:${it.c}"></div></div></div>`
+    ).join('');
+  }
+
+  const selDim = document.getElementById('teachDim');
+  if (selDim && !selDim.options.length) {
+    selDim.innerHTML = (DATA.flow_dimensions || []).map((d, idx) =>
+      `<option value="${idx}">${d.id} — ${d.name}</option>`
+    ).join('');
+  }
+
+  const ckEl = document.getElementById('checkpointList');
+  const ckCnt = document.getElementById('ckptCount');
+  if (ckCnt) ckCnt.textContent = String(webNetState.checkpoints.length);
+  if (ckEl) {
+    ckEl.innerHTML = webNetState.checkpoints.slice().reverse().slice(0, 12).map(ck =>
+      `<div class="ckpt-row">
+        <span><b style="color:#38bdf8">v${ck.id}</b> (${ck.tag}) • Ep ${ck.epochs} • Val <b>${Number(ck.valAcc).toFixed(1)}%</b> • <code style="color:#6ee7b7">#${ck.checksum}</code></span>
+        <button class="btn" style="padding:2px 6px;font-size:9.5px" onclick="restoreCheckpointById(${ck.id})">Restaurar</button>
+      </div>`
+    ).join('') || '<span style="font-size:10px;color:#64748b">Nenhum checkpoint salvo ainda. Execute um ciclo autônomo ou clique em Checkpoint.</span>';
+  }
+
+  const memEl = document.getElementById('memoryList');
+  const memCnt = document.getElementById('memCount');
+  if (memCnt) memCnt.textContent = String(webNetState.memories.length);
+  if (memEl) {
+    memEl.innerHTML = webNetState.memories.slice().reverse().slice(0, 15).map(m =>
+      `<div class="ckpt-row">
+        <span><b style="color:#a855f7">D${m.dimIdx}</b> ${m.text.slice(0, 56)}${m.text.length > 56 ? '…' : ''}</span>
+        <span class="tag-badge tag-real">EWC</span>
+      </div>`
+    ).join('') || '<span style="font-size:10px;color:#64748b">Nenhuma memória personalizada ensinada ainda.</span>';
+  }
+}
+
+async function saveNeuralCheckpoint(tag = 'auto') {
+  const ck = {
+    tag,
+    epochs: webNetState.epochs,
+    trainLoss: Number(webNetState.trainLoss.toFixed(5)),
+    valLoss: Number(webNetState.valLoss.toFixed(5)),
+    valAcc: Number(webNetState.valAcc.toFixed(2)),
+    checksum: computeWeightsChecksum(webNetState.weights),
+    weights: Array.from(webNetState.weights),
+    fisher: Array.from(webNetState.fisher),
+    anchor: Array.from(webNetState.anchor),
+    adamT: webNetState.adamT,
+    createdAt: new Date().toISOString(),
+  };
+  const newId = await OnixDB.put('checkpoints', ck);
+  ck.id = newId || (webNetState.checkpoints.length + 1);
+  webNetState.checkpoints = await OnixDB.getAll('checkpoints');
+  const b = document.getElementById('dbStatusBanner');
+  if (b) b.innerHTML = `💾 Checkpoint <b>v${ck.id}</b> salvo em <b>${webNetState.dbBackend}</b> • Época <b>${ck.epochs}</b> • Val Acc <b>${ck.valAcc}%</b> • Checksum <code>#${ck.checksum}</code>`;
+  renderLearningPanel();
+  return ck;
+}
+
+async function restoreCheckpointById(id) {
+  const all = await OnixDB.getAll('checkpoints');
+  const ck = all.find(x => x.id === id) || all[all.length - 1];
+  if (!ck || !ck.weights || ck.weights.length !== NET_TOTAL_PARAMS) return false;
+  webNetState.weights = new Float32Array(ck.weights);
+  webNetState.fisher = new Float32Array(ck.fisher || new Float32Array(NET_TOTAL_PARAMS));
+  webNetState.anchor = new Float32Array(ck.anchor || ck.weights);
+  webNetState.adamM = new Float32Array(NET_TOTAL_PARAMS);
+  webNetState.adamV = new Float32Array(NET_TOTAL_PARAMS);
+  webNetState.adamT = ck.adamT || 0;
+  webNetState.epochs = ck.epochs || 0;
+  webNetState.checksum = computeWeightsChecksum(webNetState.weights);
+  const valEv = evaluateWebDataset(WEB_VAL_SET);
+  const trEv = evaluateWebDataset(WEB_TRAIN_SET);
+  webNetState.valLoss = valEv.loss;
+  webNetState.valAcc = valEv.acc;
+  webNetState.trainLoss = trEv.loss;
+  webNetState.trainAcc = trEv.acc;
+  const match = (webNetState.checksum === ck.checksum);
+  const b = document.getElementById('dbStatusBanner');
+  if (b) b.innerHTML = `✅ Restaurado <b>v${ck.id}</b> de <b>${webNetState.dbBackend}</b> • Integridade Checksum: <b>${match ? 'OK' : 'DIVERGENTE'}</b> (<code>#${webNetState.checksum}</code>) • Val Acc: <b>${valEv.acc.toFixed(1)}%</b>`;
+  renderLearningPanel();
+  renderMeta();
+  return match;
+}
+
+async function verifyRetentionNow() {
+  const all = await OnixDB.getAll('checkpoints');
+  if (!all.length) {
+    const b = document.getElementById('dbStatusBanner');
+    if (b) b.innerHTML = '⚠️ Nenhum checkpoint salvo ainda. Execute um Ciclo Autônomo primeiro para validar retenção.';
+    return;
+  }
+  const latest = all[all.length - 1];
+  const curCheck = computeWeightsChecksum(webNetState.weights);
+  const ev = evaluateWebDataset(WEB_VAL_SET);
+  const ok = (curCheck === latest.checksum);
+  const b = document.getElementById('dbStatusBanner');
+  if (b) b.innerHTML = `🔍 <b>Auditoria de Retenção (${webNetState.dbBackend})</b>: Checksum RAM <code>#${curCheck}</code> vs DB v${latest.id} <code>#${latest.checksum}</code> → <b>${ok ? 'IDÊNTICO' : 'ALTERADO (salve checkpoint)'}</b> • Holdout Val Acc: <b>${ev.acc.toFixed(1)}%</b> (${ev.correct}/${ev.total}) • Memórias: <b>${webNetState.memories.length}</b>.`;
+}
+
+async function resetFactoryWeights() {
+  await OnixDB.clearAll();
+  webNetState.weights = createInitialWeights(20260512);
+  webNetState.anchor = createInitialWeights(20260512);
+  webNetState.fisher = new Float32Array(NET_TOTAL_PARAMS);
+  webNetState.adamM = new Float32Array(NET_TOTAL_PARAMS);
+  webNetState.adamV = new Float32Array(NET_TOTAL_PARAMS);
+  webNetState.adamT = 0;
+  webNetState.epochs = 0;
+  webNetState.gradNorm = 0;
+  webNetState.deltaW = 0;
+  webNetState.memories = [];
+  webNetState.checkpoints = [];
+  webNetState.episodes = [];
+  webNetState.checksum = computeWeightsChecksum(webNetState.weights);
+  const trEv = evaluateWebDataset(WEB_TRAIN_SET);
+  const valEv = evaluateWebDataset(WEB_VAL_SET);
+  webNetState.trainLoss = trEv.loss; webNetState.trainAcc = trEv.acc;
+  webNetState.valLoss = valEv.loss; webNetState.valAcc = valEv.acc;
+  const b = document.getElementById('dbStatusBanner');
+  if (b) b.innerHTML = `↺ Pesos resetados para Época 0 (Xavier determinístico, <code>#${webNetState.checksum}</code>). Val Acc inicial: <b>${valEv.acc.toFixed(1)}%</b>.`;
+  renderLearningPanel();
+  renderMeta();
+}
+
+function exportCheckpointJSON() {
+  const payload = {
+    schema: 'ONIX_RealNeuralCheckpoint_v1',
+    architecture: '64->32(tanh)->16(tanh)->16(softmax)',
+    materialized_float32_params: NET_TOTAL_PARAMS,
+    epochs: webNetState.epochs,
+    train_loss: webNetState.trainLoss,
+    val_loss_holdout: webNetState.valLoss,
+    val_accuracy_holdout: webNetState.valAcc,
+    weights_checksum: webNetState.checksum,
+    weights: Array.from(webNetState.weights),
+    memories: webNetState.memories,
+    episodes: webNetState.episodes,
+    exported_at: new Date().toISOString(),
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `onix_checkpoint_ep${webNetState.epochs}_${webNetState.checksum}.json`;
+  a.click();
+}
+
+async function teachNewConcept() {
+  const txt = (document.getElementById('teachInput')?.value || '').trim();
+  const dimIdx = parseInt(document.getElementById('teachDim')?.value || '0', 10);
+  if (!txt || webNetState.trainingBusy) return;
+  webNetState.trainingBusy = true;
+  const dims = DATA.flow_dimensions || [];
+  const dimObj = dims[dimIdx] || { id: `D${dimIdx}`, key: 'semantica', name: 'Dimensão', color: '#38bdf8' };
+
+  const memRec = { text: txt, dimIdx, dimKey: dimObj.key, learnedAt: new Date().toISOString(), recallCount: 1 };
+  memRec.id = await OnixDB.put('memories', memRec);
+  webNetState.memories = await OnixDB.getAll('memories');
+
+  const beforePred = webNetForwardVec(extractVec64(txt));
+  const beforeProb = beforePred.probs[dimIdx];
+  const samples = WEB_TRAIN_SET.map(p => ({ x: extractVec64(p[0]), y: p[1] }))
+    .concat(webNetState.memories.map(m => ({ x: extractVec64(m.text), y: m.dimIdx })));
+  // Reforço extra (2x) no novo conceito sob proteção EWC
+  samples.push({ x: extractVec64(txt), y: dimIdx }, { x: extractVec64(txt), y: dimIdx });
+
+  const trRes = await runTrainingEpochsAsync(samples, 6, 0.045);
+  const valEv = evaluateWebDataset(WEB_VAL_SET);
+  const afterPred = webNetForwardVec(extractVec64(txt));
+  webNetState.prevLoss = webNetState.trainLoss;
+  webNetState.trainLoss = trRes.trainLoss;
+  webNetState.trainAcc = trRes.trainAcc;
+  webNetState.valLoss = valEv.loss;
+  webNetState.valAcc = valEv.acc;
+  webNetState.gradNorm = trRes.gradNorm;
+  webNetState.deltaW = trRes.deltaW;
+  webNetState.checksum = computeWeightsChecksum(webNetState.weights);
+  webNetState.anchor = new Float32Array(webNetState.weights);
+  await saveNeuralCheckpoint(`ensino_D${dimIdx}`);
+  webNetState.trainingBusy = false;
+
+  const fb = document.getElementById('teachFeedback');
+  if (fb) {
+    fb.innerHTML =
+      `✅ <b>Conceito aprendido & persistido em ${webNetState.dbBackend}</b><br>` +
+      `Probabilidade em <b style="color:${dimObj.color}">${dimObj.id}</b>: <b>${(beforeProb * 100).toFixed(1)}% → ${(afterPred.probs[dimIdx] * 100).toFixed(1)}%</b><br>` +
+      `Holdout Val Acc preservada (EWC): <b>${valEv.acc.toFixed(1)}%</b> • ||ΔW||₂: <b>${trRes.deltaW.toFixed(4)}</b>`;
+    fb.classList.add('show');
+  }
+  document.getElementById('teachInput').value = '';
+  renderLearningPanel();
+  renderMeta();
+}
+
+async function executarCicloAutonomoReal(epochs = 8) {
+  if (webNetState.trainingBusy) return;
+  webNetState.trainingBusy = true;
+  const btn = document.getElementById('btnRunCycle');
+  if (btn) btn.textContent = '⏳ Treinando Backprop...';
+
+  const valBefore = evaluateWebDataset(WEB_VAL_SET);
+  const lossBefore = webNetState.trainLoss;
+  const dims = DATA.flow_dimensions || [];
+  const alvo = dims[valBefore.worstDim] || dims[0] || { id: 'D0', key: 'semantica', name: 'Semântica', color: '#38bdf8' };
+
+  // Monta lote real (dataset base + memórias consolidadas + foco na dimensão de maior loss)
+  const samples = WEB_TRAIN_SET.map(p => ({ x: extractVec64(p[0]), y: p[1] }))
+    .concat(webNetState.memories.map(m => ({ x: extractVec64(m.text), y: m.dimIdx })));
+  WEB_TRAIN_SET.forEach(p => { if (p[1] === valBefore.worstDim) samples.push({ x: extractVec64(p[0]), y: p[1] }); });
+
+  const trRes = await runTrainingEpochsAsync(samples, epochs, 0.045);
+  const valAfter = evaluateWebDataset(WEB_VAL_SET);
+
+  webNetState.prevLoss = lossBefore;
+  webNetState.trainLoss = trRes.trainLoss;
+  webNetState.trainAcc = trRes.trainAcc;
+  webNetState.valLoss = valAfter.loss;
+  webNetState.valAcc = valAfter.acc;
+  webNetState.gradNorm = trRes.gradNorm;
+  webNetState.deltaW = trRes.deltaW;
+  webNetState.checksum = computeWeightsChecksum(webNetState.weights);
+  // Proxy Dopaminérgico real derivado da redução de Loss (TD-Error)
+  const relDrop = (lossBefore - trRes.trainLoss) / Math.max(lossBefore, 1e-4);
+  webNetState.dopamineProxy = 1.0 / (1.0 + Math.exp(-Math.max(-8, Math.min(8, 2.5 * relDrop))));
+  webNetState.anchor = new Float32Array(webNetState.weights);
+
+  const ck = await saveNeuralCheckpoint(`ciclo_ep${webNetState.epochs}`);
+  const epRec = {
+    epoch: webNetState.epochs,
+    targetDim: alvo.id,
+    lossBefore: Number(lossBefore.toFixed(4)),
+    lossAfter: Number(trRes.trainLoss.toFixed(4)),
+    valAccBefore: Number(valBefore.acc.toFixed(1)),
+    valAccAfter: Number(valAfter.acc.toFixed(1)),
+    deltaW: Number(trRes.deltaW.toFixed(5)),
+    gradNorm: Number(trRes.gradNorm.toFixed(5)),
+    checkpointId: ck.id,
+    at: new Date().toISOString(),
+  };
+  await OnixDB.put('episodes', epRec);
+  webNetState.episodes = await OnixDB.getAll('episodes');
+
+  // Atualiza radar 16D com ativações médias reais da validação
+  const dimAccMap = {};
+  dims.forEach((d, idx) => {
+    const sample = WEB_VAL_SET[idx];
+    const f = sample ? webNetForwardVec(extractVec64(sample[0])) : null;
+    dimAccMap[d.key] = f ? Number(Math.max(0.12, Math.min(0.99, f.probs[idx])).toFixed(4)) : 0.5;
+  });
+  simDimEnergies = dimAccMap;
+  if (DATA.stats) DATA.stats.dimension_energies = dimAccMap;
+  const sampleFwd = webNetForwardVec(extractVec64(WEB_VAL_SET[valBefore.worstDim]?.[0] || 'onix'));
+  updateOperationalMetricsFromForward(sampleFwd, Math.min(1, valAfter.loss / 2.8));
+
+  // Ondas visuais nos blocos da dimensão de maior erro tratada
+  const blks = new Set(['B01', 'B10', 'B16', ...(DIM_BLOCKS[alvo.key] || [])]);
+  const col = alvo.color || '#38bdf8';
+  (DATA.layers || []).forEach((l, idx) => {
+    if (blks.has(l.block_id)) {
+      setTimeout(() => {
+        liveEnergyOverrides[l.id] = 1.0;
+        if (l.is_rich_club_hub || idx % 12 === 0) spawnShockwave(l.id, col);
+      }, Math.min(750, (l.index / 512) * 600));
+    }
+  });
+  pulses.forEach(p => {
+    const la = layerMap[p.from], lb = layerMap[p.to];
+    if ((la && blks.has(la.block_id)) || (lb && blks.has(lb.block_id))) { p.boost = 1.0; p.color = col; }
+  });
+
+  webNetState.trainingBusy = false;
+  if (btn) btn.textContent = '🧠 Ciclo Autônomo (+8 Épocas)';
+
+  const resEl = document.getElementById('simResult');
+  if (resEl) {
+    resEl.innerHTML =
+      `<div style="margin-bottom:3px">🧠 <b>Ciclo Autônomo Real • Época ${webNetState.epochs}</b> <span class="tag-badge tag-real">BACKPROP + EWC</span></div>` +
+      `<div>Maior erro Holdout tratado: <b style="color:${col}">${alvo.id} ${alvo.name}</b></div>` +
+      `<div>Train Loss: <b>${lossBefore.toFixed(4)} → ${trRes.trainLoss.toFixed(4)}</b> • Val Acc (Holdout): <b>${valBefore.acc.toFixed(1)}% → ${valAfter.acc.toFixed(1)}%</b></div>` +
+      `<div style="color:#94a3b8;margin-top:2px">||ΔW||₂: <b>${trRes.deltaW.toFixed(4)}</b> • Checksum: <code>#${webNetState.checksum}</code> • Salvo em ${webNetState.dbBackend} (v${ck.id})</div>`;
+    resEl.classList.add('show');
+  }
+  renderLearningPanel();
+  renderMeta();
+}
+
+async function initPersistenceAndRestore() {
+  await OnixDB.open();
+  webNetState.checkpoints = await OnixDB.getAll('checkpoints');
+  webNetState.memories = await OnixDB.getAll('memories');
+  webNetState.episodes = await OnixDB.getAll('episodes');
+  if (webNetState.checkpoints.length > 0) {
+    const latest = webNetState.checkpoints[webNetState.checkpoints.length - 1];
+    await restoreCheckpointById(latest.id);
+  } else {
+    // Avalia estado inicial (Época 0) e executa 1º ciclo de bootstrap se desejado apenas sob demanda
+    const trEv = evaluateWebDataset(WEB_TRAIN_SET);
+    const valEv = evaluateWebDataset(WEB_VAL_SET);
+    webNetState.trainLoss = trEv.loss;
+    webNetState.trainAcc = trEv.acc;
+    webNetState.valLoss = valEv.loss;
+    webNetState.valAcc = valEv.acc;
+    const b = document.getElementById('dbStatusBanner');
+    if (b) b.innerHTML = `🗄 <b>${webNetState.dbBackend}</b> ativo (vazio — Época 0, Val Acc inicial <b>${valEv.acc.toFixed(1)}%</b>). Clique em <b>Ciclo Autônomo</b> para treinar e persistir pesos reais!`;
+    renderLearningPanel();
+    renderMeta();
+  }
 }
 
 function presetSim(text) {
@@ -1796,58 +2998,42 @@ function presetSim(text) {
   simularEstimulo();
 }
 
+// Inferência Neural REAL (Zero Math.random! Forward pass 64->32->16->16 sobre Float32Array)
 function simularEstimulo() {
   const input = document.getElementById('simInput').value.trim();
   if (!input) return;
-  const low = normText(input);
   const dims = DATA.flow_dimensions || [];
+  const xVec = extractVec64(input);
+  const fwd = webNetForwardVec(xVec);
+  const surpriseScore = computeCosineSurprise(xVec);
+  updateOperationalMetricsFromForward(fwd, surpriseScore);
+
   const energies = {};
-  const matchedDims = [];
-
-  dims.forEach(d => {
-    const triggers = d.triggers || [];
-    let hits = 0;
-    triggers.forEach(kw => {
-      const k = normText(kw);
-      const root = (!k.includes(' ') && k.length > 4) ? k.slice(0, Math.max(4, k.length - 2)) : k;
-      if (low.includes(root)) hits++;
-    });
-    const score = Math.min(0.98, 0.30 + hits * 0.26 + (Math.random() * 0.06));
-    energies[d.key] = Number(score.toFixed(4));
-    if (hits > 0) matchedDims.push({ d, score, hits });
+  const ranked = [];
+  dims.forEach((d, idx) => {
+    const p = fwd.probs[idx] || 0;
+    // Energia visual combina probabilidade Softmax real + magnitude da ativação latente tanh(|h2|)
+    const act = Math.max(0.08, Math.min(0.99, p * 0.78 + Math.abs(fwd.h2[idx] || 0) * 0.22));
+    energies[d.key] = Number(act.toFixed(4));
+    ranked.push({ d, prob: p, act, idx });
   });
-
-  if (!matchedDims.length && dims.length) {
-    // Deterministic hash activation when no explicit keyword matched
-    let h = 0;
-    for (let i = 0; i < low.length; i++) h = ((h << 5) - h + low.charCodeAt(i)) | 0;
-    const d1 = dims[Math.abs(h) % dims.length];
-    const d2 = dims[(Math.abs(h) + 5) % dims.length];
-    energies[d1.key] = 0.86;
-    energies[d2.key] = 0.72;
-    matchedDims.push({ d: d1, score: 0.86, hits: 1 }, { d: d2, score: 0.72, hits: 1 });
-  }
-
-  matchedDims.sort((a, b) => b.score - a.score);
+  ranked.sort((a, b) => b.prob - a.prob);
   simDimEnergies = energies;
   renderDimensionsAndRadar();
+  renderMeta();
 
-  // Identify target blocks & propagate luminous wave from B01 -> matched blocks -> B16
   const topBlocks = new Set(['B01', 'B16']);
-  matchedDims.slice(0, 3).forEach(m => {
-    (DIM_BLOCKS[m.d.key] || []).forEach(b => topBlocks.add(b));
-  });
+  ranked.slice(0, 3).forEach(m => { (DIM_BLOCKS[m.d.key] || []).forEach(b => topBlocks.add(b)); });
 
-  const waveColor = matchedDims[0].d.color || '#38bdf8';
+  const waveColor = ranked[0] ? ranked[0].d.color : '#38bdf8';
   const targetLayers = (DATA.layers || []).filter(l => topBlocks.has(l.block_id));
   targetLayers.forEach((l, idx) => {
     setTimeout(() => {
       liveEnergyOverrides[l.id] = 1.0;
       if (l.is_rich_club_hub || idx % 14 === 0) spawnShockwave(l.id, waveColor);
-    }, Math.min(900, (l.index / 512) * 750));
+    }, Math.min(850, (l.index / 512) * 700));
   });
 
-  // Boost synaptic pulses touching active blocks
   pulses.forEach(p => {
     const la = layerMap[p.from], lb = layerMap[p.to];
     if ((la && topBlocks.has(la.block_id)) || (lb && topBlocks.has(lb.block_id))) {
@@ -1856,12 +3042,15 @@ function simularEstimulo() {
     }
   });
 
-  const topStr = matchedDims.slice(0, 3).map(m => `<b style="color:${m.d.color}">${m.d.id} ${m.d.name.split('&')[0].trim()}</b> (${Math.round(m.score * 100)}%)`).join(' • ');
+  const topStr = ranked.slice(0, 3).map(m =>
+    `<b style="color:${m.d.color}">${m.d.id} ${m.d.name.split('&')[0].trim()}</b> (${(m.prob * 100).toFixed(1)}%)`
+  ).join(' • ');
   const resEl = document.getElementById('simResult');
   resEl.innerHTML =
-    `<div style="margin-bottom:3px">⚡ <b>Propagação 16D concluída</b> (${targetLayers.length} camadas ativadas)</div>` +
-    `<div>Dimensões dominantes: ${topStr}</div>` +
-    `<div style="color:#94a3b8;margin-top:2px">Blocos excitados: ${Array.from(topBlocks).sort().join(', ')}</div>`;
+    `<div style="margin-bottom:3px">⚡ <b>Forward Pass Real (MLP 2.880 Float32 • Época ${webNetState.epochs})</b> <span class="tag-badge tag-real">REAL</span></div>` +
+    `<div>Softmax Top-3: ${topStr}</div>` +
+    `<div style="color:#94a3b8;margin-top:2px">Confiança Calibrada: <b>${(webNetState.metacogConv * 100).toFixed(1)}%</b> • Surpresa: <b>${(surpriseScore * 100).toFixed(1)}%</b> • Checksum: <code>#${webNetState.checksum}</code></div>` +
+    (webNetState.epochs === 0 ? `<div style="color:#fcd34d;margin-top:2px">💡 Rede em Época 0 (pesos iniciais). Clique em <b>Treino/DB → Ciclo Autônomo</b> para observar a acurácia subir com Backprop real!</div>` : '');
   resEl.classList.add('show');
 }
 
@@ -2093,10 +3282,14 @@ async function atualizarVivo(manual = false) {
 
 window.addEventListener('resize', resize);
 initStars();
+initWebGL();
+initTrainingWorker();
 buildIndices();
 resize();
 renderMeta();
+renderLearningPanel();
 initPulses();
+initPersistenceAndRestore();
 requestAnimationFrame(draw);
 setInterval(() => atualizarVivo(false), 3000);
 </script>
@@ -2276,6 +3469,8 @@ def gerar_dados_demo_sanitizados() -> dict[str, Any]:
             "total_tensor_synapses_16d": int(st_orig.get("total_tensor_synapses_16d", 25165824)),
             "total_tensor_synapses_10d": int(st_orig.get("total_tensor_synapses_10d", 25165824)),
             "visual_edges_count": len(demo_edges),
+            "synaptic_accounting": dict(st_orig.get("synaptic_accounting", {})),
+            "metric_specifications": dict(st_orig.get("metric_specifications", {})),
             "synapse_breakdown": dict(st_orig.get("synapse_breakdown", {})),
             "pfit_bundles": {"SLF": 12, "Arcuate": 12, "IFOF": 12, "Cingulum": 12},
             "pfit_myelination_avg": 2.94,
@@ -2380,80 +3575,40 @@ function atualizarVivo() {
   }
 }
 
-// Simulador interativo de Ciclo de Aprendizagem Autônoma (Curiosidade -> Estudo 16D -> Consolidação REM/EWC)
-let demoAutoCycles = 0;
+// Ciclo de Aprendizagem Autônoma REAL (Backprop + Adam + EWC + Holdout + IndexedDB)
 function simularCicloAutonomoDemo() {
-  const dims = DATA.flow_dimensions || [];
-  if (!dims.length) return;
-  const baseEn = simDimEnergies || Object.assign({}, (DATA.stats || {}).dimension_energies || {});
-  const sorted = dims.slice().sort((a, b) => Number(baseEn[a.key] ?? 0.5) - Number(baseEn[b.key] ?? 0.5));
-  const alvo = sorted[0];
-  const antes = Number(baseEn[alvo.key] ?? 0.65);
-  const depois = Number(Math.min(0.98, antes + 0.14 + Math.random() * 0.05).toFixed(4));
-  baseEn[alvo.key] = depois;
-  simDimEnergies = baseEn;
-  demoAutoCycles++;
-  if (DATA.stats) {
-    DATA.stats.total_passes = (DATA.stats.total_passes || 2048) + 16;
-    DATA.stats.dimension_energies = baseEn;
-  }
-  renderMeta();
-
-  const blks = new Set(['B01', 'B10', 'B16', ...(DIM_BLOCKS[alvo.key] || [])]);
-  const col = alvo.color || '#38bdf8';
-  (DATA.layers || []).forEach((l, idx) => {
-    if (blks.has(l.block_id)) {
-      setTimeout(() => {
-        liveEnergyOverrides[l.id] = 1.0;
-        if (l.is_rich_club_hub || idx % 10 === 0) spawnShockwave(l.id, col);
-      }, Math.min(800, (l.index / 512) * 650));
-    }
-  });
-  pulses.forEach(p => {
-    const la = layerMap[p.from], lb = layerMap[p.to];
-    if ((la && blks.has(la.block_id)) || (lb && blks.has(lb.block_id))) {
-      p.boost = 1.0;
-      p.color = col;
-    }
-  });
-
-  const resEl = document.getElementById('simResult');
-  resEl.innerHTML =
-    `<div style="margin-bottom:3px">🧠 <b>Ciclo Autônomo #${demoAutoCycles} (Simulação Offline)</b></div>` +
-    `<div>Lacuna detectada por curiosidade: <b style="color:${col}">${alvo.id} ${alvo.name}</b></div>` +
-    `<div>Energia elevada: <b>${Math.round(antes*100)}% → ${Math.round(depois*100)}%</b> • Consolidação REM/EWC aplicada nos blocos ${Array.from(blks).sort().join(', ')}.</div>`;
-  resEl.classList.add('show');
+  return executarCicloAutonomoReal(8);
 }
 
-// Modo Apresentação Guiada (Storyteller automático em 5 cenas para demonstrações)
+// Modo Apresentação Guiada (Storyteller automático em 5 cenas auditáveis)
 let demoShowActive = false;
 let demoShowStep = 0;
 let demoShowTimer = null;
 const DEMO_SCENES = [
   {
-    title: '1/5 • Hiper-Tesseracto 4D (4×4×4×8)',
-    text: '512 camadas interligadas por 262.144 sinapses e 25,16 milhões de micro-sinapses 16D com projeção perspectiva real 4D → 3D → 2D.',
-    run: () => { setMode('tesseract'); colorMode = 'block'; document.getElementById('selColor').value = 'block'; setTractFilter('all'); filterBlock = null; renderMeta(); }
+    title: '1/5 • Hiper-Tesseracto 4D & Contabilidade Sináptica (4 Níveis)',
+    text: '512 camadas, 3.910 arestas visuais em GPU WebGL, 2.880 pesos Float32 ativos na web (532.211 no núcleo), 262.144 implícitas e 25,16M teóricas.',
+    run: () => { setMode('tesseract'); colorMode = 'block'; document.getElementById('selColor').value = 'block'; setTractFilter('all'); filterBlock = null; switchTab('connectome'); renderMeta(); }
   },
   {
-    title: '2/5 • Córtex Cerebral Bi-Hemisférico 3D',
-    text: 'Hemisfério Esquerdo (Analítico) e Direito (Holístico) conectados pelo Corpo Caloso e pelos 48 tratos frontoparietais P-FIT.',
+    title: '2/5 • Córtex Cerebral Bi-Hemisférico 3D (WebGL + LOD)',
+    text: 'Renderização acelerada por GPU WebGL com buffers esparsos Uint16Array, controle de LOD adaptativo e 48 tratos frontoparietais P-FIT.',
     run: () => { setMode('cortex'); setTractFilter('pfit_frontoparietal'); colorMode = 'hemisphere'; document.getElementById('selColor').value = 'hemisphere'; }
   },
   {
-    title: '3/5 • Estímulo Cognitivo & Propagação 16D',
-    text: 'Um estímulo dispara ondas sinápticas do Córtex Sensorial (B01) até a Síntese 16D (B16), ativando múltiplas dimensões simultaneamente.',
-    run: () => { setMode('sphere'); setTractFilter('deep_multidim_bridge'); colorMode = 'block'; document.getElementById('selColor').value = 'block'; presetSim('analise computação quântica, lógica causal e imaginação DMN 4D'); }
+    title: '3/5 • Inferência Neural Real (Forward Pass 64→32→16→16)',
+    text: 'Sem aleatoriedade: o estímulo passa por Feature Hashing 64D, duas camadas tanh e Softmax 16D sobre pesos Float32 reais.',
+    run: () => { setMode('sphere'); setTractFilter('deep_multidim_bridge'); colorMode = 'block'; document.getElementById('selColor').value = 'block'; switchTab('inspector'); presetSim('analise computação quântica, lógica causal e imaginação DMN 4D'); }
   },
   {
-    title: '4/5 • Aprendizagem Autônoma & Consolidação REM',
-    text: 'O motor de curiosidade detecta lacunas no Radar 16D, estuda autonomamente e consolida os pesos com EWC sem esquecimento catastrófico.',
-    run: () => { setMode('tesseract'); setTractFilter('neuroplasticity_master_tract'); switchTab('brain16d'); simularCicloAutonomoDemo(); }
+    title: '4/5 • Ciclo Autônomo Real (Backprop + Holdout + IndexedDB)',
+    text: 'O Web Worker executa 8 épocas de Backpropagation + Adam + EWC, valida em 16 exemplos inéditos (Holdout) e grava checkpoint no IndexedDB.',
+    run: () => { setMode('tesseract'); setTractFilter('neuroplasticity_master_tract'); switchTab('learning'); simularCicloAutonomoDemo(); }
   },
   {
-    title: '5/5 • Mapa de Calor de Neuroplasticidade (32×16)',
-    text: 'Visão matricial dos 16 macro-blocos (B01–B16) exibindo plasticidade Hebbiana, limiares BCM e proteção sináptica EWC em tempo real.',
-    run: () => { setMode('matrix'); setTractFilter('rich_club_workspace'); colorMode = 'hebbian'; document.getElementById('selColor').value = 'hebbian'; switchTab('inspector'); }
+    title: '5/5 • Indicadores Operacionais com Fórmulas & Limites',
+    text: 'Cada métrica separa claramente valores REAIS (Loss, Val Acc, Coerência), PROXIES biomiméticos (TD-Error) e efeitos ILUSTRATIVOS.',
+    run: () => { setMode('matrix'); setTractFilter('rich_club_workspace'); colorMode = 'hebbian'; document.getElementById('selColor').value = 'hebbian'; switchTab('brain16d'); }
   },
 ];
 
@@ -2832,17 +3987,29 @@ def self_test() -> bool:
     assert "neuromodulators" in d["stats"]
     html_out = gerar_html_mapa_neural(d)
     assert '<canvas id="net">' in html_out
+    assert '<canvas id="netGl">' in html_out
     assert "project4D" in html_out
     assert "Rotativo" in html_out
     assert "simularEstimulo" in html_out
+    assert "executarCicloAutonomoReal" in html_out
+    assert "initWebGL" in html_out
+    assert "initTrainingWorker" in html_out
+    assert "ONIX_NeuralDB_v1" in html_out
+    assert "WEB_VAL_SET" in html_out
+    assert "synapticAccountingCard" in html_out
     assert "drawRadar16D" in html_out
     assert "__PAYLOAD_JSON__" not in html_out
+    assert "synaptic_accounting" in d["stats"]
+    assert "metric_specifications" in d["stats"]
 
     # Valida isolamento estrito da versão Demo Autônoma Offline
     demo_html = gerar_html_demo_autonomo()
     assert "DEMO AUTÔNOMA" in demo_html
     assert "toggleDemoPresentation" in demo_html
     assert "simularCicloAutonomoDemo" in demo_html
+    assert "ONIX_NeuralDB_v1" in demo_html
+    assert "initWebGL" in demo_html
+    assert "initTrainingWorker" in demo_html
     assert "fetch(" not in demo_html
     assert "/api/neural/map" not in demo_html
     assert "d0_semantic_engine" not in demo_html

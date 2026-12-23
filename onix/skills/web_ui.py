@@ -1861,6 +1861,23 @@ def criar_servidor(
                     obs["errors_session"] = resumo_erros_sessao()
                 if callable(ler_ultimos_logs):
                     obs["recent_logs"] = ler_ultimos_logs(limite=15)
+                try:
+                    try:
+                        from skills.cognitive_metrics_spec import METRIC_SPECIFICATIONS, gerar_contabilidade_sinaptica
+                    except ImportError:
+                        from cognitive_metrics_spec import METRIC_SPECIFICATIONS, gerar_contabilidade_sinaptica  # type: ignore[import-not-found]
+                    obs["synaptic_accounting"] = gerar_contabilidade_sinaptica()
+                    obs["metric_specifications"] = METRIC_SPECIFICATIONS
+                except Exception:
+                    pass
+                try:
+                    try:
+                        from skills.persistent_checkpoint_store import PersistentNeuralStore
+                    except ImportError:
+                        from persistent_checkpoint_store import PersistentNeuralStore  # type: ignore[import-not-found]
+                    obs["sqlite_persistence"] = PersistentNeuralStore().resumo_persistencia()
+                except Exception:
+                    pass
                 self._send_json(obs)
                 return
 

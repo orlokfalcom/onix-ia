@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T08:29:05",
-  "count": 109,
+  "generated_at": "2026-12-23T08:59:13",
+  "count": 111,
   "mtime_signature": {
     "a2a_agent_protocol.py": 1798025328490089800,
     "ai_cross_evolution.py": 1797973755913529800,
@@ -14,13 +14,14 @@
     "auto_treino_2026_revisar.py": 1797973755917526900,
     "autonomous_cyber_defense.py": 1798024656447070800,
     "autonomous_engine.py": 1797973755918614900,
-    "autonomous_learning_engine.py": 1798022822748975200,
+    "autonomous_learning_engine.py": 1798026741576790000,
     "bncc_math_analyzer.py": 1797973755919572500,
     "camel_security_sandbox.py": 1798024985169175300,
     "chat_history.py": 1797973755919572500,
     "cloud_cell_bridge.py": 1797973755920571800,
     "code_quality_audit.py": 1797973755920571800,
     "cognitive_growth_pillars.py": 1797973755921570700,
+    "cognitive_metrics_spec.py": 1798026251747849300,
     "cognitive_router.py": 1797973755925575100,
     "continuous_evolver.py": 1798024031547071200,
     "creator_studio.py": 1797973755926567400,
@@ -78,7 +79,7 @@
     "moe_neural_router.py": 1797973755960548300,
     "multi_agent_orchestrator.py": 1797973755961548400,
     "multi_encyclopedia_trainer.py": 1797973755806773400,
-    "neural_map_visualizer.py": 1798023189408975800,
+    "neural_map_visualizer.py": 1798027031131181800,
     "neural_param_bank.py": 1798024005582381900,
     "neural_pipeline.py": 1798025090306809300,
     "neuroplasticity_hub.py": 1798024921469003900,
@@ -86,6 +87,7 @@
     "onix_hub.py": 1797973755966132600,
     "onix_logger.py": 1798023952674601400,
     "online_ai_bridge.py": 1797973755966132600,
+    "persistent_checkpoint_store.py": 1798026294896639400,
     "platform_compat.py": 1797973755967131400,
     "poe_multi_bot_orchestrator.py": 1797973755814768400,
     "project_enhancer.py": 1797973755970131200,
@@ -107,7 +109,7 @@
     "token_manager.py": 1797973755981124200,
     "voice_biometrics.py": 1797973755981124200,
     "web_deep_researcher.py": 1797973755982124500,
-    "web_ui.py": 1798025090611007900,
+    "web_ui.py": 1798026741900353500,
     "wikipedia_learner.py": 1797973755984123600,
     "windows_ai_bridge.py": 1797973755984123600,
     "world_model_cognition.py": 1797973755985128800
@@ -760,7 +762,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T07:47:02"
+      "updated_at": "2026-12-23T08:52:21"
     },
     {
       "name": "bncc_math_analyzer",
@@ -1025,6 +1027,35 @@
         }
       ],
       "updated_at": "2026-12-22T18:09:15"
+    },
+    {
+      "name": "cognitive_metrics_spec",
+      "path": "skills/cognitive_metrics_spec.py",
+      "summary": "ONIX Skill — Especificação Formal de Indicadores Cognitivos & Contabilidade Sináptica",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "gerar_contabilidade_sinaptica",
+          "params": [],
+          "description": "Retorna a separação rigorosa e auditável das 4 categorias de conexões/parâmetros,"
+        },
+        {
+          "name": "calcular_metricas_operacionais",
+          "params": [],
+          "description": "Calcula todos os indicadores operacionais e proxies biomiméticos com fórmulas exatas."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida especificações formais de métricas e contabilidade sináptica 4-níveis."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-23T08:44:11"
     },
     {
       "name": "cognitive_router",
@@ -3527,7 +3558,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T07:53:09"
+      "updated_at": "2026-12-23T08:57:11"
     },
     {
       "name": "neural_param_bank",
@@ -3923,6 +3954,44 @@
         }
       ],
       "updated_at": "2026-12-22T18:09:15"
+    },
+    {
+      "name": "persistent_checkpoint_store",
+      "path": "skills/persistent_checkpoint_store.py",
+      "summary": "ONIX Skill — Aprendizagem Neural Real (Backprop + EWC) & Persistência Versionada em SQLite",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "extrair_vetor_64d",
+          "params": [
+            "texto"
+          ],
+          "description": "Extrai representação determinística 64D via Feature Hashing de palavras + trigramas."
+        },
+        {
+          "name": "executar_ciclo_treino_persistente",
+          "params": [],
+          "description": "Carrega último checkpoint (se houver), treina N épocas reais, valida em holdout e persiste no SQLite."
+        },
+        {
+          "name": "verificar_retencao_pos_reinicio",
+          "params": [
+            "db_path"
+          ],
+          "description": "Comprova ponta-a-ponta: treino real -> persistência SQLite -> descarte total da memória RAM ->"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida aprendizagem neural real, queda de loss, generalização holdout e retenção pós-reinício."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-23T08:44:54"
     },
     {
       "name": "platform_compat",
@@ -4927,7 +4996,7 @@
           "description": "Valida criação do servidor, /api/health, RBAC e bloqueio real HTTP contra VPN/Tor."
         }
       ],
-      "updated_at": "2026-12-23T08:24:50"
+      "updated_at": "2026-12-23T08:52:21"
     },
     {
       "name": "wikipedia_learner",

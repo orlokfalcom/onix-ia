@@ -324,6 +324,22 @@ def executar_ciclo_aprendizagem_autonoma(
     except Exception:
         pass
 
+    # 6.5 Aprendizagem Neural Real com Backprop + Validação Holdout + Checkpoint SQLite
+    neural_persist_rep: dict[str, Any] = {}
+    try:
+        from persistent_checkpoint_store import (  # type: ignore[import-not-found]
+            DEFAULT_DB_PATH,
+            executar_ciclo_treino_persistente,
+        )
+        ckpt_db = DEFAULT_DB_PATH if eh_producao else (auto_state_path.parent / "onix_neural_state_tmp.db")
+        neural_persist_rep = executar_ciclo_treino_persistente(
+            epochs=8 if eh_producao else 5,
+            db_path=ckpt_db,
+            version_tag=f"auto_cycle_{int(_carregar_estado_autonomo(auto_state_path).get('cycles_completed', 0)) + 1}",
+        )
+    except Exception:
+        pass
+
     # 7. Memória Semântica + Notificação Neuroplasticidade + Reexportação do Mapa
     if eh_producao:
         try:
@@ -404,6 +420,7 @@ def executar_ciclo_aprendizagem_autonoma(
         },
         "pfit_integration_score": last_tel.get("pfit_integration_score", 0.0),
         "tesseract_4d_coherence": last_tel.get("tesseract_4d_coherence", 0.0),
+        "persistent_neural_training": neural_persist_rep,
         "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
 

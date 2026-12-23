@@ -113,6 +113,9 @@ class TestOnixCoreIntegration(unittest.TestCase):
                 self.assertTrue(obs["ok"])
                 self.assertIn("synaptic_health", obs)
                 self.assertIn("errors_session", obs)
+                self.assertIn("synaptic_accounting", obs)
+                self.assertIn("metric_specifications", obs)
+                self.assertIn("sqlite_persistence", obs)
 
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/.well-known/agent.json", timeout=5) as resp:
                 self.assertEqual(resp.status, 200)
@@ -142,6 +145,25 @@ class TestOnixCoreIntegration(unittest.TestCase):
 
         vm = detectar_motores_voz_modernos()
         self.assertTrue(vm["ok"] and vm["recommended_tts"] and vm["recommended_stt"])
+
+    def test_audit_fixes_real_learning_metrics_sqlite_and_webgl_demo(self) -> None:
+        from cognitive_metrics_spec import self_test as cms_st
+        from neural_map_visualizer import gerar_html_demo_autonomo
+        from persistent_checkpoint_store import verificar_retencao_pos_reinicio
+
+        self.assertTrue(cms_st())
+        ret = verificar_retencao_pos_reinicio()
+        self.assertTrue(ret["ok"])
+        self.assertTrue(ret["weights_sha256_match"])
+        self.assertGreaterEqual(ret["val_accuracy_after_reload"], 75.0)
+        self.assertLess(ret["val_loss_after_reload"], ret["val_loss_initial"])
+
+        demo = gerar_html_demo_autonomo()
+        for token in ("ONIX_NeuralDB_v1", "initWebGL", "initTrainingWorker", "WEB_VAL_SET", "executarCicloAutonomoReal", "synapticAccountingCard"):
+            self.assertIn(token, demo)
+        # Garante que simularEstimulo não usa Math.random()
+        sim_block = demo.split("function simularEstimulo()", 1)[1][:1500]
+        self.assertNotIn("Math.random", sim_block)
 
     def test_security_ast_zero_findings(self) -> None:
         from autonomous_cyber_defense import auditar_codigo_profundo, self_test as acd_st
