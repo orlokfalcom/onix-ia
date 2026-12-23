@@ -113,9 +113,35 @@ class TestOnixCoreIntegration(unittest.TestCase):
                 self.assertTrue(obs["ok"])
                 self.assertIn("synaptic_health", obs)
                 self.assertIn("errors_session", obs)
+
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/.well-known/agent.json", timeout=5) as resp:
+                self.assertEqual(resp.status, 200)
+                card = json.loads(resp.read().decode("utf-8"))
+                self.assertEqual(card["version"], "5.0.0")
+                self.assertTrue(card["capabilities"]["camelQuarantineDefense"])
         finally:
             srv.shutdown()
             srv.server_close()
+
+    def test_frontier_upgrades_camel_atomic_a2a_models_voice(self) -> None:
+        from a2a_agent_protocol import self_test as a2a_st
+        from atomic_temporal_memory import self_test as atm_st
+        from camel_security_sandbox import self_test as camel_st
+        from model_router import construir_config_speculative_decoding, rotear_modelo
+        from standalone_voice import detectar_motores_voz_modernos
+
+        self.assertTrue(camel_st())
+        self.assertTrue(atm_st())
+        self.assertTrue(a2a_st())
+
+        rm = rotear_modelo("escreva codigo python", modelos_disponiveis=["qwen3-coder:latest", "phi4-mini"])
+        self.assertEqual(rm["selected_model"], "qwen3-coder:latest")
+        self.assertTrue(rm["speculative_decoding"]["enabled"])
+        sp = construir_config_speculative_decoding("qwen3:14b")
+        self.assertEqual(sp["strategy"], "draft_model")
+
+        vm = detectar_motores_voz_modernos()
+        self.assertTrue(vm["ok"] and vm["recommended_tts"] and vm["recommended_stt"])
 
     def test_security_ast_zero_findings(self) -> None:
         from autonomous_cyber_defense import auditar_codigo_profundo, self_test as acd_st

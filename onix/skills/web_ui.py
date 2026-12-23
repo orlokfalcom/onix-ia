@@ -1764,6 +1764,17 @@ def criar_servidor(
                 self._safe_write(body)
                 return
 
+            if rota == "/.well-known/agent.json":
+                try:
+                    try:
+                        from skills.a2a_agent_protocol import gerar_agent_card
+                    except ImportError:
+                        from a2a_agent_protocol import gerar_agent_card  # type: ignore[import-not-found]
+                    self._send_json(gerar_agent_card(f"http://{host}:{port}"))
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
             if rota == "/manifest.json":
                 manifest = {
                     "name": "ONIX v5.0 — Assistente de IA",
@@ -2067,6 +2078,20 @@ def criar_servidor(
                 f"{self.path} {json.dumps(dados, ensure_ascii=False)}",
                 apenas_criticos=(rota in {"/api/chat", "/api/chat/feedback", "/api/admin/llm"}),
             ):
+                return
+
+            if rota == "/a2a/tasks":
+                usr = self._exigir_auth()
+                if not usr:
+                    return
+                try:
+                    try:
+                        from skills.a2a_agent_protocol import processar_tarefa_a2a
+                    except ImportError:
+                        from a2a_agent_protocol import processar_tarefa_a2a  # type: ignore[import-not-found]
+                    self._send_json(processar_tarefa_a2a(dados))
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=400)
                 return
 
             if rota == "/api/auth/register":

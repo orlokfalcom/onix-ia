@@ -42,6 +42,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SKILLS_DIR = BASE_DIR / "skills"
 MEMORY_DIR = BASE_DIR / "memory"
 PLASTICITY_REPORT_FILE = MEMORY_DIR / "synaptic_plasticity_report.json"
+SITUATIONAL_SCHEMAS_FILE = MEMORY_DIR / "situational_schemas.json"
 
 if str(SKILLS_DIR) not in sys.path:
     sys.path.insert(0, str(SKILLS_DIR))
@@ -369,17 +370,225 @@ def executar_consolidacao_sono_rem(
     return relatorio
 
 
+def _extrair_tokens_situacao(texto: str) -> list[str]:
+    import re
+    import unicodedata
+    nfd = unicodedata.normalize("NFD", (texto or "").lower())
+    clean = "".join(c for c in nfd if unicodedata.category(c) != "Mn")
+    stop = {"para", "como", "isso", "este", "esta", "com", "sem", "uma", "sobre", "entre", "pelo", "pela", "mais", "muito", "onde", "quando", "qual"}
+    return [t for t in re.findall(r"[a-z0-9]{4,}", clean) if t not in stop][:24]
+
+
+def _assinatura_situacional(texto: str, dim_energies: Optional[dict[str, float]] = None) -> tuple[list[float], list[str]]:
+    """Gera vetor normalizado de 32D (16D semântico-hash + 16D energias cerebrais) para cálculo de surpresa (Titans)."""
+    import hashlib
+    tokens = _extrair_tokens_situacao(texto)
+    vec = [0.0] * 32
+    for idx, tok in enumerate(tokens):
+        h = hashlib.blake2b(tok.encode("utf-8"), digest_size=4).digest()
+        pos = h[0] % 16
+        sign = 1.0 if (h[1] & 1) == 0 else -1.0
+        vec[pos] += sign / (1.0 + 0.08 * idx)
+    if dim_energies:
+        vals = list(dim_energies.values())[:16]
+        for k, v in enumerate(vals):
+            vec[16 + k] = float(v)
+    else:
+        for k in range(16):
+            vec[16 + k] = 0.5
+    norm = math.sqrt(sum(x * x for x in vec)) or 1.0
+    return [round(x / norm, 5) for x in vec], tokens
+
+
+def adaptar_a_nova_situacao(
+    situacao: str,
+    dim_energies: Optional[dict[str, float]] = None,
+    blocos_ativos: Optional[list[str]] = None,
+    state_path: Optional[Path] = None,
+    param_bin_path: Optional[Path] = None,
+    schemas_path: Path = SITUATIONAL_SCHEMAS_FILE,
+    persistir: bool = True,
+) -> dict[str, Any]:
+    """
+    Neuroplasticidade Situacional Auto-Adaptativa (inspirada em Google Titans / MIRAS Test-Time Training):
+      1. Calcula 'Surpresa Situacional' comparando a situação atual com todos os esquemas já aprendidos;
+      2. Se situação for INÉDITA (surpresa >= 0.35):
+         - Eleva Acetilcolina (ACh) e Noradrenalina (NE) + ganho meta-plástico proporcional à surpresa;
+         - Reconfigura acoplamentos STDP (`block_couplings` + `W_stdp_16x16`) para os novos blocos;
+         - Reduz temporariamente `bcm_theta` nas camadas dos blocos relevantes (abre janela de plasticidade)
+           protegendo memórias consolidadas via EWC;
+         - Cria novo Esquema Situacional transferível (`situational_schemas.json`) para reconhecimento futuro;
+      3. Se situação for FAMILIAR (surpresa < 0.35):
+         - Reforça o esquema já dominado preservando homeostase e baixa latência.
+    """
+    t0 = time.perf_counter()
+    from interlaced_neural_core import MACRO_BLOCKS, STATE_FILE, TOTAL_LAYERS, _carregar_estado, _salvar_estado  # type: ignore[import-not-found]
+    import neural_param_bank as npb  # type: ignore[import-not-found]
+
+    st_file = state_path if state_path is not None else STATE_FILE
+    st = _carregar_estado(st_file)
+    d_en = dim_energies if dim_energies is not None else (st.get("last_dimension_energies") or {})
+    vec_cur, tokens = _assinatura_situacional(situacao, d_en)
+
+    # Carrega biblioteca de esquemas situacionais
+    esquemas: list[dict[str, Any]] = []
+    if schemas_path.is_file():
+        try:
+            raw_s = json.loads(schemas_path.read_text(encoding="utf-8"))
+            if isinstance(raw_s, list):
+                esquemas = raw_s
+        except (OSError, json.JSONDecodeError):
+            esquemas = []
+
+    best_sim = 0.0
+    best_schema: Optional[dict[str, Any]] = None
+    for sch in esquemas:
+        s_vec = sch.get("vector")
+        if isinstance(s_vec, list) and len(s_vec) == len(vec_cur):
+            sim = sum(a * b for a, b in zip(vec_cur, s_vec))
+            if sim > best_sim:
+                best_sim = sim
+                best_schema = sch
+
+    surprise_score = round(max(0.0, min(1.0, 1.0 - max(0.0, best_sim))), 4)
+    eh_nova = (best_schema is None) or (surprise_score >= 0.35)
+    blocos = list(blocos_ativos or st.get("last_active_blocks") or ["B04", "B10", "B16"])[:4]
+    if "B10" not in blocos:
+        blocos.append("B10")
+
+    regime = "ALTA_PLASTICIDADE_NOVA_SITUACAO" if eh_nova else "CONSOLIDACAO_SITUACAO_FAMILIAR"
+    couplings_updated = 0
+    layers_primed = 0
+
+    if eh_nova:
+        # 1. Eleva ACh/NE + ganho plástico proporcional à surpresa (Titans Surprise-Gated Plasticity)
+        nm = dict(st.get("neuromodulators", {}) or {})
+        nm["acetylcholine"] = round(min(0.97, max(0.72, float(nm.get("acetylcholine", 0.72)) + 0.14 * surprise_score)), 4)
+        nm["norepinephrine"] = round(min(0.97, max(0.75, float(nm.get("norepinephrine", 0.78)) + 0.12 * surprise_score)), 4)
+        nm["dopamine"] = round(min(0.97, max(0.82, float(nm.get("dopamine", 0.85)) + 0.06 * surprise_score)), 4)
+        st["neuromodulators"] = nm
+        st["plasticity_gain"] = round(min(5.8, max(4.2, float(st.get("plasticity_gain", 5.0)) + 0.35 * surprise_score)), 2)
+
+        # 2. Rewiring STDP adaptativo conectando B01 (percepção) -> blocos novos -> B10 -> B16
+        couplings = dict(st.get("block_couplings", {}) or {})
+        delta_c = round(0.025 + 0.035 * surprise_score, 4)
+        pares_novos = [("B01", b) for b in blocos if b != "B01"] + [(b, "B16") for b in blocos if b != "B16"]
+        for sb, db in pares_novos:
+            k = f"{sb}->{db}"
+            couplings[k] = round(min(0.68, float(couplings.get(k, 0.04)) + delta_c), 4)
+            couplings_updated += 1
+        st["block_couplings"] = couplings
+
+        # 3. Priming metaplástico BCM (reduz limiar nas camadas dos blocos relevantes preservando âncoras EWC)
+        bcm = [float(x) for x in (st.get("bcm_theta") or [0.28] * TOTAL_LAYERS)]
+        ewc_imp = [float(x) for x in (st.get("ewc_importance") or [0.15] * TOTAL_LAYERS)]
+        while len(bcm) < TOTAL_LAYERS:
+            bcm.append(0.28)
+        while len(ewc_imp) < TOTAL_LAYERS:
+            ewc_imp.append(0.15)
+        for blk in MACRO_BLOCKS:
+            if blk["id"] in blocos:
+                for idx_l in range(int(blk["start"]), int(blk["end"]) + 1):
+                    # Quanto maior a importância EWC, menor o relaxamento do limiar (protege memórias críticas)
+                    protecao = 1.0 - 0.55 * min(1.0, ewc_imp[idx_l - 1])
+                    bcm[idx_l - 1] = round(max(0.14, bcm[idx_l - 1] - 0.03 * surprise_score * protecao), 4)
+                    layers_primed += 1
+        st["bcm_theta"] = bcm
+
+        # 4. Cria novo Esquema Situacional transferível
+        novo_schema = {
+            "id": f"schema_{len(esquemas) + 1:03d}",
+            "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "summary": situacao[:160],
+            "keywords": tokens[:10],
+            "blocks": blocos,
+            "surprise_on_discovery": surprise_score,
+            "reuse_count": 1,
+            "vector": vec_cur,
+        }
+        esquemas.append(novo_schema)
+        esquemas = esquemas[-64:]  # mantém os 64 esquemas mais relevantes
+        schema_id = novo_schema["id"]
+    else:
+        assert best_schema is not None
+        best_schema["reuse_count"] = int(best_schema.get("reuse_count", 1)) + 1
+        best_schema["last_used_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        # Atualiza vetor do esquema com média móvel exponencial suave
+        old_v = best_schema["vector"]
+        merged = [0.85 * a + 0.15 * b for a, b in zip(old_v, vec_cur)]
+        n_m = math.sqrt(sum(x * x for x in merged)) or 1.0
+        best_schema["vector"] = [round(x / n_m, 5) for x in merged]
+        schema_id = str(best_schema.get("id", "schema_known"))
+
+    if persistir:
+        _salvar_estado(st, st_file)
+        try:
+            schemas_path.parent.mkdir(parents=True, exist_ok=True)
+            schemas_path.write_text(json.dumps(esquemas, ensure_ascii=False, indent=2), encoding="utf-8")
+        except OSError:
+            pass
+        if eh_nova:
+            bin_target = param_bin_path if param_bin_path is not None else (
+                npb.PARAM_BIN_FILE if st_file == STATE_FILE else st_file.with_suffix(".params.bin")
+            )
+            buf = npb.carregar_banco(bin_target)
+            for sb, db in [("B01", b) for b in blocos if b != "B01"]:
+                r_i, c_i = int(sb[1:]) - 1, int(db[1:]) - 1
+                if 0 <= r_i < 16 and 0 <= c_i < 16:
+                    pos = npb.OFF_W_STDP + r_i * 16 + c_i
+                    buf[pos] = min(0.72, buf[pos] + 0.03 * surprise_score)
+            npb.salvar_banco(buf, bin_target, forcar=False)
+
+    return {
+        "ok": True,
+        "regime": regime,
+        "is_novel_situation": eh_nova,
+        "surprise_score": surprise_score,
+        "matched_similarity": round(best_sim, 4),
+        "schema_id": schema_id,
+        "schemas_known_total": len(esquemas),
+        "adapted_blocks": blocos,
+        "couplings_updated": couplings_updated,
+        "layers_bcm_primed": layers_primed,
+        "plasticity_gain": st.get("plasticity_gain", 5.0),
+        "neuromodulators": st.get("neuromodulators", {}),
+        "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+    }
+
+
 def self_test() -> bool:
-    """Valida diagnóstico, poda homeostática, LTP/STDP e consolidação REM em diretório temporário."""
+    """Valida diagnóstico, poda homeostática, LTP/STDP, consolidação REM e adaptação a novas situações."""
     with tempfile.TemporaryDirectory() as td:
         td_p = Path(td)
         st_f = td_p / "neural_test.json"
         bin_f = td_p / "neural_test.params.bin"
+        sch_f = td_p / "schemas_test.json"
         rep = executar_consolidacao_sono_rem(state_path=st_f, param_bin_path=bin_f, persistir_relatorio=False)
         assert rep["ok"] is True
         assert rep["after_health_score"] >= 70.0
         assert rep["ltp_stdp_upgrade"]["new_cross_w_bridges"] == len(_PONTES_REM_CROSS_W)
         assert rep["ewc_anchoring"]["ok"] is True
+
+        # Testa adaptação automática a situação inédita (surpresa alta -> cria esquema)
+        a1 = adaptar_a_nova_situacao(
+            "projetar algoritmo de navegação autônoma para robô submarino em fossas oceânicas",
+            state_path=st_f,
+            param_bin_path=bin_f,
+            schemas_path=sch_f,
+            persistir=True,
+        )
+        assert a1["ok"] is True and a1["is_novel_situation"] is True and a1["surprise_score"] >= 0.35
+        assert a1["layers_bcm_primed"] > 0 and a1["schemas_known_total"] == 1
+
+        # Repetindo situação semelhante -> reconhece como familiar e reutiliza esquema
+        a2 = adaptar_a_nova_situacao(
+            "navegação autônoma para robô submarino em fossas oceânicas profundas",
+            state_path=st_f,
+            param_bin_path=bin_f,
+            schemas_path=sch_f,
+            persistir=True,
+        )
+        assert a2["ok"] is True and a2["is_novel_situation"] is False and a2["schemas_known_total"] == 1
     return True
 
 

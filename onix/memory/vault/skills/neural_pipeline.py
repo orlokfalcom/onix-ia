@@ -1040,6 +1040,27 @@ def _disparar_consolidacao(
             notificar_evento_neuroplasticidade(ev_nome, sucesso=True, detalhe=camada)
         except Exception:
             pass
+        # Neuroplasticidade Situacional Auto-Adaptativa (Titans/Surprise): adapta sinapses a novas situações automaticamente
+        if pergunta_orig and len(pergunta_orig.strip()) >= 12:
+            try:
+                from synaptic_plasticity_engine import adaptar_a_nova_situacao  # type: ignore[import-not-found]
+                ad_res = adaptar_a_nova_situacao(pergunta_orig, persistir=True)
+                if ad_res.get("is_novel_situation"):
+                    try:
+                        from neuroplasticity_hub import notificar_evento_neuroplasticidade  # type: ignore[import-not-found]
+                        notificar_evento_neuroplasticidade(
+                            "situational_adaptation_triggered",
+                            sucesso=True,
+                            detalhe=f"surprise={ad_res.get('surprise_score', 0)}",
+                        )
+                    except Exception:
+                        pass
+            except Exception as exc:
+                try:
+                    from onix_logger import log_exception  # type: ignore[import-not-found]
+                    log_exception("neural_pipeline", "situational_adaptation", exc, nivel="DEBUG")
+                except Exception:
+                    pass
         resp_txt = str(res.get("reply", "")).strip()
         if pergunta_orig and len(resp_txt) >= 90 and res.get("backend") in {"ollama_neural", "neural_codegen"}:
             try:

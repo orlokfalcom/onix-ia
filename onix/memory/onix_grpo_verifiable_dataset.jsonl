@@ -1,0 +1,6 @@
+{"domain": "formal_logic_sat", "prompt": "Verifique se ((A -> B) & (B -> C)) -> (A -> C) é uma tautologia.", "expected_answer": "tautologia=True", "verifier": "formal_logic_engine.resolver_sat_proposicional"}
+{"domain": "formal_logic_sat", "prompt": "Verifique se (A & ~A) é satisfatível.", "expected_answer": "satisfiable=False", "verifier": "formal_logic_engine.resolver_sat_proposicional"}
+{"domain": "bncc_math", "prompt": "Resolva a equação quadrática x^2 - 5x + 6 = 0.", "expected_answer": "roots=[2, 3]", "verifier": "bncc_math_analyzer.resolver_bhaskara"}
+{"domain": "bncc_math", "prompt": "Resolva a equação quadrática x^2 - 10x + 25 = 0.", "expected_answer": "roots=[5]", "verifier": "bncc_math_analyzer.resolver_bhaskara"}
+{"domain": "sequence_reasoning", "prompt": "Qual o próximo termo da sequência 1, 1, 2, 3, 5, 8, 13?", "expected_answer": "21", "verifier": "reasoning_engine.resolver_sequencia_logica"}
+{"domain": "sequence_reasoning", "prompt": "Qual o próximo termo da sequência 2, 6, 18, 54?", "expected_answer": "162", "verifier": "reasoning_engine.resolver_sequencia_logica"}

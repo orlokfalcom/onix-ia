@@ -32,12 +32,18 @@ routing:
   hardware_profiler_skill: ./skills/hardware_profile.py
   adaptive_compute: true  # Ajusta num_gpu, num_thread e num_ctx para GPU ou CPU-only
   specialists:
-    coding: qwen2.5-coder:1.5b
-    coding_large: qwen2.5-coder:7b
+    coding: qwen3-coder
+    coding_fallback: qwen2.5-coder:7b
     reasoning: deepseek-r1:8b
-    vision: llama3.2-vision
-    fast: qwen2.5:0.5b
+    vision: gemma3
+    multimodal_next: gemma4
+    fast: phi4-mini
+    ultra_low_bit: bitnet-b1.58
     embeddings: nomic-embed-text
+  speculative_decoding:
+    enabled: true
+    strategy: ngram_or_draft
+    draft_max_tokens: 5
 
 # Arquitetura de Raciocínio Profundo (Plan-Act-Reflect / Tree-of-Thought)
 reasoning:
@@ -137,6 +143,26 @@ lora_finetune:
   pipeline_skill: ./skills/lora_finetune_pipeline.py
   base_model: "Qwen/Qwen2.5-3B-Instruct"
   output_dataset: ./memory/onix_lora_dataset_chatml.jsonl
+  secalign_dpo: ./memory/onix_secalign_dpo_dataset.jsonl
+  grpo_verifiable: ./memory/onix_grpo_verifiable_dataset.jsonl
+
+a2a_protocol:
+  enabled: true
+  skill: ./skills/a2a_agent_protocol.py
+  agent_card_path: "/.well-known/agent.json"
+
+camel_security:
+  enabled: true
+  skill: ./skills/camel_security_sandbox.py
+
+atomic_temporal_memory:
+  enabled: true
+  skill: ./skills/atomic_temporal_memory.py
+  db_path: ./memory/atomic_temporal_memory.db
+
+realtime_voice_engines:
+  tts_priority: [kokoro_82m, piper_tts, chatterbox_turbo, winmm_stdlib_fallback]
+  stt_priority: [moonshine_voice, whisper_cpp_turbo, offline_acoustic_store]
 
 # Prontidão Multimodal (Visão, Áudio STT/TTS totalmente locais quando instalados)
 multimodal:

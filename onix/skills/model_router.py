@@ -26,19 +26,30 @@ from typing import Any, Optional
 OLLAMA_TAGS_URL = "http://127.0.0.1:11434/api/tags"
 DEFAULT_MODEL = "qwen2.5-coder:7b"
 
-# Preferência de especialistas locais por categoria de tarefa
+# Preferência de especialistas locais 2025/2026 por categoria de tarefa (inclui Qwen3/3.5, Gemma 3/4, Phi-4, BitNet 1.58-bit)
 MODEL_PREFERENCES: dict[str, list[str]] = {
     "coding": [
-        "qwen3-coder", "devstral", "qwen2.5-coder:14b", "qwen2.5-coder:7b",
-        "qwen2.5-coder:3b", "qwen2.5-coder:1.5b", "deepseek-coder-v2", "codellama",
+        "qwen3-coder", "qwen3.5", "qwen3", "devstral", "qwen2.5-coder:14b",
+        "qwen2.5-coder:7b", "qwen2.5-coder:3b", "qwen2.5-coder:1.5b", "deepseek-coder-v2", "codellama",
     ],
     "reasoning": [
         "deepseek-r1:14b", "deepseek-r1:8b", "deepseek-r1:1.5b",
-        "qwen3", "phi4", "qwen2.5:14b", "qwen2.5-coder:7b", "qwen2.5-coder:1.5b",
+        "qwen3", "phi4", "phi4-mini", "gemma4", "qwen2.5:14b", "qwen2.5-coder:7b", "qwen2.5-coder:1.5b",
     ],
-    "vision": ["llama4", "gemma3", "llama3.2-vision", "llava", "qwen2.5-coder:7b", "qwen2.5-coder:1.5b"],
-    "fast": ["qwen2.5:0.5b", "gemma3:1b", "phi4-mini", "qwen2.5-coder:1.5b", "qwen2.5-coder:3b", "llama3.2:3b", "qwen2.5-coder:7b"],
-    "general": ["qwen3", "llama4", "gemma3", "qwen2.5:7b", "llama3.1:8b", "qwen2.5:0.5b", "qwen2.5-coder:1.5b", "qwen2.5-coder:7b"],
+    "vision": ["gemma4", "gemma3", "llama4", "llama3.2-vision", "llava", "qwen2.5-coder:7b", "qwen2.5-coder:1.5b"],
+    "fast": ["bitnet", "phi4-mini", "qwen3:1.7b", "qwen2.5:0.5b", "gemma3:1b", "qwen2.5-coder:1.5b", "qwen2.5-coder:3b", "qwen2.5-coder:7b"],
+    "general": ["qwen3.5", "qwen3", "gemma4", "gemma3", "llama4", "phi4", "qwen2.5:7b", "qwen2.5-coder:1.5b", "qwen2.5-coder:7b"],
+}
+
+# Pares recomendados para Speculative Decoding em llama.cpp (1.5x a 5x mais rápido sem perda de qualidade)
+SPECULATIVE_DRAFT_PAIRS: dict[str, str] = {
+    "qwen3": "qwen3:0.6b",
+    "qwen3.5": "qwen3:1.7b",
+    "qwen2.5-coder:14b": "qwen2.5-coder:1.5b",
+    "qwen2.5-coder:7b": "qwen2.5-coder:0.5b",
+    "gemma3": "gemma3:1b",
+    "gemma4": "gemma3:1b",
+    "phi4": "phi4-mini",
 }
 
 CATEGORY_KEYWORDS: dict[str, list[str]] = {
@@ -78,12 +89,39 @@ def listar_modelos_ollama(url: str = OLLAMA_TAGS_URL, timeout_s: float = 2.0) ->
         return []
 
 
+def construir_config_speculative_decoding(modelo_alvo: str) -> dict[str, Any]:
+    """Gera configuração recomendada de Speculative Decoding para `llama.cpp` (draft model ou n-gram lookup)."""
+    low = (modelo_alvo or "").lower()
+    draft = None
+    for prefix, cand in SPECULATIVE_DRAFT_PAIRS.items():
+        if low.startswith(prefix) and low != cand:
+            draft = cand
+            break
+    if draft:
+        return {
+            "enabled": True,
+            "strategy": "draft_model",
+            "target_model": modelo_alvo,
+            "draft_model": draft,
+            "llama_cpp_flags": ["--draft-max", "5", "--spec-type", "ngram-mod"],
+            "expected_speedup": "1.8x-3.5x",
+        }
+    return {
+        "enabled": True,
+        "strategy": "ngram_zero_vram",
+        "target_model": modelo_alvo,
+        "draft_model": None,
+        "llama_cpp_flags": ["--spec-type", "ngram-mod", "--draft-max", "4"],
+        "expected_speedup": "1.3x-2.0x",
+    }
+
+
 def rotear_modelo(
     tarefa: str,
     modelos_disponiveis: Optional[list[str]] = None,
     modelo_padrao: str = DEFAULT_MODEL,
 ) -> dict[str, Any]:
-    """Escolhe o melhor modelo local disponível para a tarefa fornecida."""
+    """Escolhe o melhor modelo local disponível para a tarefa fornecida + plano de Speculative Decoding."""
     categoria = classificar_tarefa(tarefa)
     instalados = (
         modelos_disponiveis
@@ -110,6 +148,7 @@ def rotear_modelo(
         "selected_model": escolhido,
         "reason": motivo,
         "installed_count": len(instalados),
+        "speculative_decoding": construir_config_speculative_decoding(escolhido),
     }
 
 

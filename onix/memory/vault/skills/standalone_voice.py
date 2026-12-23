@@ -46,6 +46,43 @@ MEMORY_DIR = BASE_DIR / "memory"
 VOICE_CMD_DB = MEMORY_DIR / "voice_commands.db"
 
 
+def detectar_motores_voz_modernos() -> dict[str, Any]:
+    """
+    Detecta motores de voz local em tempo real instalados (Kokoro-82M, Piper, Phonon,
+    Chatterbox Turbo, Moonshine, whisper.cpp) com fallback garantido para `winmm`/stdlib.
+    """
+    import importlib.util
+    import shutil
+
+    def _has_mod(nome: str) -> bool:
+        try:
+            return importlib.util.find_spec(nome) is not None
+        except Exception:
+            return False
+
+    tts_disponiveis = {
+        "kokoro_82m": _has_mod("kokoro") or _has_mod("kokoro_onnx"),
+        "piper_tts": bool(shutil.which("piper")) or _has_mod("piper"),
+        "chatterbox_turbo": _has_mod("chatterbox"),
+        "winmm_stdlib_fallback": True,
+    }
+    stt_disponiveis = {
+        "moonshine_voice": _has_mod("moonshine") or _has_mod("moonshine_onnx"),
+        "whisper_cpp_turbo": bool(shutil.which("whisper-cli") or shutil.which("whisper")) or _has_mod("faster_whisper"),
+        "offline_acoustic_store": True,
+    }
+    tts_escolhido = next((k for k, v in tts_disponiveis.items() if v), "winmm_stdlib_fallback")
+    stt_escolhido = next((k for k, v in stt_disponiveis.items() if v), "offline_acoustic_store")
+    return {
+        "ok": True,
+        "recommended_tts": tts_escolhido,
+        "recommended_stt": stt_escolhido,
+        "tts_engines": tts_disponiveis,
+        "stt_engines": stt_disponiveis,
+        "microphones_detected": contar_microfones(),
+    }
+
+
 def contar_microfones() -> int:
     """Retorna a quantidade de dispositivos de entrada de áudio (microfones) via winmm.dll."""
     if os.name != "nt":
