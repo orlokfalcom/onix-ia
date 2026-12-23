@@ -361,6 +361,7 @@ HTML_PAGE = """<!DOCTYPE html>
         <button class="chip" onclick="window.open('/product/guard','_blank')">🛡️ Sovereign Guard</button>
         <button class="chip" onclick="window.open('/ute/capability-center','_blank')">🧭 Capability Center</button>
         <button class="chip" onclick="window.open('/educa','_blank')">🎓 ONIX Educa</button>
+        <button class="chip" onclick="window.open('/creative','_blank')">🎨 ONIX Creative</button>
       </div>
 
       <div id="attachBar" class="attach-bar hidden"></div>
@@ -2227,6 +2228,29 @@ def criar_servidor(
                     self._send_json({"error": str(exc)}, code=500)
                 return
 
+            if rota == "/api/v1/creative/capability-center":
+                try:
+                    from creative import gerar_creation_capability_center  # type: ignore[import-not-found]
+                    self._send_json(gerar_creation_capability_center())
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
+            if rota == "/creative":
+                try:
+                    from creative import gerar_html_creative_studio  # type: ignore[import-not-found]
+                    body = gerar_html_creative_studio().encode("utf-8")
+                    self.send_response(200)
+                    self._send_security_headers()
+                    self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
+                    self.send_header("Content-Type", "text/html; charset=utf-8")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self._safe_write(body)
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
             if rota == "/api/neural/map":
                 try:
                     try:
@@ -2857,6 +2881,28 @@ def criar_servidor(
                             area=str(dados.get("area") or "tecnologia_computacao"),
                             discipline=str(dados.get("discipline") or ""),
                             material_type=str(dados.get("material_type") or "sequencia_didatica"),
+                        )
+                    )
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/v1/creative/produce":
+                usr = self._exigir_auth()
+                if not usr:
+                    return
+                pr_c = str(dados.get("prompt") or "").strip()
+                if not pr_c:
+                    self._send_json({"error": "Campo 'prompt' obrigatório."}, code=400)
+                    return
+                mods_c = dados.get("modules") if isinstance(dados.get("modules"), list) else None
+                try:
+                    from creative import criar_produto_universal  # type: ignore[import-not-found]
+                    self._send_json(
+                        criar_produto_universal(
+                            pr_c,
+                            title=str(dados.get("title") or "").strip() or None,
+                            modules=mods_c,
                         )
                     )
                 except Exception as exc:
