@@ -35,6 +35,7 @@ ROOT_DIR = Path(__file__).resolve().parent
 ONIX_DIR = ROOT_DIR / "onix"
 OUTPUT_EXE = ONIX_DIR / "ONIX.exe"
 OUTPUT_PROD_EXE = ONIX_DIR / "ONIX_Production.exe"
+ICON_ICO = ONIX_DIR / "assets" / "onix_icon.ico"
 
 CSHARP_COMMON_HELPERS = r'''
         private static string ResolveOnixDir(string exeDir)
@@ -419,7 +420,10 @@ def _compilar_cs(codigo: str, destino: Path, target: str) -> Path:
     with tempfile.TemporaryDirectory() as tmp:
         src = Path(tmp) / (destino.stem + ".cs")
         src.write_text(codigo, encoding="utf-8")
-        cmd = [str(csc), "/nologo", "/optimize+", f"/target:{target}", f"/out:{destino}", str(src)]
+        cmd = [str(csc), "/nologo", "/optimize+", f"/target:{target}", f"/out:{destino}"]
+        if ICON_ICO.is_file():
+            cmd.append(f"/win32icon:{ICON_ICO}")
+        cmd.append(str(src))
         proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
         if proc.returncode != 0:
             raise RuntimeError(f"Falha ao compilar {destino.name}:\n{proc.stdout}\n{proc.stderr}")

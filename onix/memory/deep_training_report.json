@@ -1,26 +1,26 @@
 {
   "ok": true,
-  "timestamp": "2026-12-23T10:43:25.762918+00:00",
+  "timestamp": "2026-12-23T14:09:36.116409+00:00",
   "mode": "offline_deep",
   "engines_total": 10,
   "engines_healthy": 10,
   "training_score_pct": 100.0,
-  "latency_ms": 53714.9,
+  "latency_ms": 18616.9,
   "engines": {
     "motor_01_disco_graphrag": {
       "ok": true,
-      "files_indexed": 236,
-      "files_updated": 4
+      "files_indexed": 285,
+      "files_updated": 5
     },
     "motor_02_memoria_semantica": {
       "ok": true,
-      "records_est": 10
+      "records_est": 25
     },
     "motor_03_wikipedia": {
       "ok": true,
       "learned_now": 0,
-      "total_articles": 19,
-      "domains": 18
+      "total_articles": 31,
+      "domains": 20
     },
     "motor_04_noticias_ciencia_global": {
       "ok": true,
@@ -34,12 +34,12 @@
     },
     "motor_06_curadoria_rlhf": {
       "ok": true,
-      "records_clean": 212,
-      "quality_pct": 98.6
+      "records_clean": 358,
+      "quality_pct": 98.9
     },
     "motor_07_modelo_mundo_rl": {
       "ok": true,
-      "samples": 6,
+      "samples": 8,
       "avg_reward": 1.0
     },
     "motor_08_logica_matematica_bncc": {
@@ -57,13 +57,13 @@
         "D10",
         "D9"
       ],
-      "layers": 256,
-      "synapses": 65536,
+      "layers": 512,
+      "synapses": 262144,
       "tensor_10d_micro_synapses": 25165824,
-      "mean_10d_energy": 0.8261,
-      "pfit_integration_score": 0.9789,
-      "cross_dimensional_synergy": 0.6508,
-      "tesseract_4d_coherence": 0.9379
+      "mean_10d_energy": 0.8193,
+      "pfit_integration_score": 0.9852,
+      "cross_dimensional_synergy": 0.6573,
+      "tesseract_4d_coherence": 0.9503
     },
     "motor_10_neuroplasticidade_seguranca": {
       "ok": true,

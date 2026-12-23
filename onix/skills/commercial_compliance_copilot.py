@@ -303,6 +303,8 @@ def gerar_html_sovereign_guard() -> str:
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>ONIX Sovereign Guard — Auditoria Corporativa LGPD & Anti-Injeção On-Premise</title>
+<link rel="icon" type="image/svg+xml" href="/onix-icon.svg" />
+<link rel="alternate icon" type="image/x-icon" href="/favicon.ico" />
 <style>
   :root { --bg:#050b17; --card:#0d172b; --border:rgba(56,189,248,0.22); --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; --warn:#f59e0b; --danger:#f43f5e; }
   * { box-sizing:border-box; }

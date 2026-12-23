@@ -1,171 +1,15 @@
 {
   "ok": true,
-  "timestamp": "2026-12-23T10:49:56.349436+00:00",
-  "mean_epistemic_curiosity": 0.4864,
+  "timestamp": "2026-12-23T14:09:50.455991+00:00",
+  "mean_epistemic_curiosity": 0.522,
   "priority_gaps": [
-    {
-      "dimension": "D12",
-      "key": "atencao_saliencia",
-      "name": "Atenção Seletiva, Saliência & Vigília",
-      "current_energy": 0.3122,
-      "sm2_cards": 1,
-      "curiosity_score": 0.6397,
-      "topic": "filtro talâmico, foco seletivo e detecção de novidade",
-      "why_chain": [
-        "Por que filtrar 95% do ruído torna o cérebro mais inteligente do que tentar processar tudo igual?",
-        "Por que a rede de saliência alterna instantaneamente entre exploração aberta e foco laser?",
-        "E se priorizarmos sempre os sinais de maior surpresa informacional e impacto prático?"
-      ]
-    },
-    {
-      "dimension": "D11",
-      "key": "motora_procedural",
-      "name": "Motora, Coordenação & Ação Procedural",
-      "current_energy": 0.3698,
-      "sm2_cards": 1,
-      "curiosity_score": 0.6075,
-      "topic": "coordenação fina cerebelar, automação e maestria procedural",
-      "why_chain": [
-        "Por que quebrar uma tarefa gigante em micro-passos verificáveis elimina erros em cascata?",
-        "Por que o cerebelo compara ação prevista com resultado real para refinar precisão milimétrica?",
-        "E se cada rotina bem-sucedida se consolidar em um hábito procedural rápido e auditável?"
-      ]
-    },
-    {
-      "dimension": "D10",
-      "key": "memoria_episodica",
-      "name": "Memória Episódica & Autobiográfica",
-      "current_energy": 0.3739,
-      "sm2_cards": 1,
-      "curiosity_score": 0.6052,
-      "topic": "hipocampo, memória autobiográfica e consolidação episódica",
-      "why_chain": [
-        "Por que lembramos vividamente experiências cheias de curiosidade ou emoção?",
-        "Por que o hipocampo reexecuta memórias durante o descanso para transferi-las ao neocórtex?",
-        "E se cada episódio aprendido virar um exemplo indexado que evita repetir erros no futuro?"
-      ]
-    },
-    {
-      "dimension": "D9",
-      "key": "evolucao_quantica",
-      "name": "Evolução Autônoma & Síntese 16D",
-      "current_energy": 0.4846,
-      "sm2_cards": 1,
-      "curiosity_score": 0.5432,
-      "topic": "neuroplasticidade auto-evolutiva, P-FIT e coerência 16D",
-      "why_chain": [
-        "Por que conexões usadas em sincronia se fortalecem (regra de Hebb) enquanto ruído precisa ser podado?",
-        "Por que proteger pesos críticos (EWC) permite aprender habilidades novas sem esquecer as antigas?",
-        "E se a mielinização seletiva dos tratos P-FIT sincronizar intuição rápida com raciocínio profundo?"
-      ]
-    }
-  ],
-  "all_dimensions_ranked": [
-    {
-      "dimension": "D12",
-      "key": "atencao_saliencia",
-      "name": "Atenção Seletiva, Saliência & Vigília",
-      "current_energy": 0.3122,
-      "sm2_cards": 1,
-      "curiosity_score": 0.6397,
-      "topic": "filtro talâmico, foco seletivo e detecção de novidade",
-      "why_chain": [
-        "Por que filtrar 95% do ruído torna o cérebro mais inteligente do que tentar processar tudo igual?",
-        "Por que a rede de saliência alterna instantaneamente entre exploração aberta e foco laser?",
-        "E se priorizarmos sempre os sinais de maior surpresa informacional e impacto prático?"
-      ]
-    },
-    {
-      "dimension": "D11",
-      "key": "motora_procedural",
-      "name": "Motora, Coordenação & Ação Procedural",
-      "current_energy": 0.3698,
-      "sm2_cards": 1,
-      "curiosity_score": 0.6075,
-      "topic": "coordenação fina cerebelar, automação e maestria procedural",
-      "why_chain": [
-        "Por que quebrar uma tarefa gigante em micro-passos verificáveis elimina erros em cascata?",
-        "Por que o cerebelo compara ação prevista com resultado real para refinar precisão milimétrica?",
-        "E se cada rotina bem-sucedida se consolidar em um hábito procedural rápido e auditável?"
-      ]
-    },
-    {
-      "dimension": "D10",
-      "key": "memoria_episodica",
-      "name": "Memória Episódica & Autobiográfica",
-      "current_energy": 0.3739,
-      "sm2_cards": 1,
-      "curiosity_score": 0.6052,
-      "topic": "hipocampo, memória autobiográfica e consolidação episódica",
-      "why_chain": [
-        "Por que lembramos vividamente experiências cheias de curiosidade ou emoção?",
-        "Por que o hipocampo reexecuta memórias durante o descanso para transferi-las ao neocórtex?",
-        "E se cada episódio aprendido virar um exemplo indexado que evita repetir erros no futuro?"
-      ]
-    },
-    {
-      "dimension": "D9",
-      "key": "evolucao_quantica",
-      "name": "Evolução Autônoma & Síntese 16D",
-      "current_energy": 0.4846,
-      "sm2_cards": 1,
-      "curiosity_score": 0.5432,
-      "topic": "neuroplasticidade auto-evolutiva, P-FIT e coerência 16D",
-      "why_chain": [
-        "Por que conexões usadas em sincronia se fortalecem (regra de Hebb) enquanto ruído precisa ser podado?",
-        "Por que proteger pesos críticos (EWC) permite aprender habilidades novas sem esquecer as antigas?",
-        "E se a mielinização seletiva dos tratos P-FIT sincronizar intuição rápida com raciocínio profundo?"
-      ]
-    },
-    {
-      "dimension": "D14",
-      "key": "interocepcao_homeostase",
-      "name": "Interocepção, Homeostase & Autorregulação",
-      "current_energy": 0.5107,
-      "sm2_cards": 1,
-      "curiosity_score": 0.5286,
-      "topic": "homeostase sináptica, equilíbrio energético e estabilidade",
-      "why_chain": [
-        "Por que um cérebro sem homeostase entra em saturação ou silêncio completo?",
-        "Por que regular latência, memória e escalonamento sináptico garante inteligência sustentável?",
-        "E se monitorarmos continuamente sinais vitais internos para auto-ajustar o ritmo de treino?"
-      ]
-    },
-    {
-      "dimension": "D0",
-      "key": "semantica",
-      "name": "Semântica & Conceitual",
-      "current_energy": 0.5294,
-      "sm2_cards": 1,
-      "curiosity_score": 0.5181,
-      "topic": "origem dos significados e estrutura profunda da linguagem",
-      "why_chain": [
-        "Por que palavras diferentes conseguem carregar a mesma ideia em mentes diferentes?",
-        "Por que metáforas permitem entender conceitos abstratos usando experiências físicas simples?",
-        "E se pudéssemos comprimir qualquer conceito complexo em uma explicação clara que uma criança de 5 anos entenda sem perder rigor?"
-      ]
-    },
-    {
-      "dimension": "D4",
-      "key": "modelo_mundo",
-      "name": "Modelo de Mundo & Espaço",
-      "current_energy": 0.5741,
-      "sm2_cards": 1,
-      "curiosity_score": 0.4931,
-      "topic": "leis da física, geometria 4D, gravidade, luz e sistemas complexos",
-      "why_chain": [
-        "Por que a luz sempre viaja na mesma velocidade no vácuo independentemente de quem a observa?",
-        "Por que a entropia tende a crescer mesmo quando sistemas vivos criam ordem local?",
-        "E se a gravidade for entendida como a curvatura do espaço-tempo guiando trajetórias mínimas?"
-      ]
-    },
     {
       "dimension": "D13",
       "key": "motivacao_recompensa",
       "name": "Motivação, Recompensa & Curiosidade",
-      "current_energy": 0.5784,
+      "current_energy": 0.2767,
       "sm2_cards": 1,
-      "curiosity_score": 0.4906,
+      "curiosity_score": 0.6596,
       "topic": "dopamina epistêmica, curiosidade intrínseca e persistência",
       "why_chain": [
         "Por que descobrir um padrão oculto gera uma recompensa interna mais forte do que decorar respostas?",
@@ -174,68 +18,70 @@
       ]
     },
     {
-      "dimension": "D2",
-      "key": "temporal_contexto",
-      "name": "Temporal & Contexto",
-      "current_energy": 0.6128,
-      "sm2_cards": 1,
-      "curiosity_score": 0.4714,
-      "topic": "linhas do tempo, efeitos de 2ª e 3ª ordem e flecha do tempo",
+      "dimension": "D10",
+      "key": "memoria_episodica",
+      "name": "Memória Episódica & Autobiográfica",
+      "current_energy": 0.2842,
+      "sm2_cards": 2,
+      "curiosity_score": 0.6197,
+      "topic": "hipocampo, memória autobiográfica e consolidação episódica",
       "why_chain": [
-        "Por que pequenas decisões no presente criam ramificações gigantescas no futuro?",
-        "Por que o passado deixa registros assimétricos enquanto o futuro permanece aberto a múltiplos cenários?",
-        "E se projetarmos sempre consequências de 1ª, 2ª e 3ª ordem antes de escolher uma estratégia?"
+        "Por que lembramos vividamente experiências cheias de curiosidade ou emoção?",
+        "Por que o hipocampo reexecuta memórias durante o descanso para transferi-las ao neocórtex?",
+        "E se cada episódio aprendido virar um exemplo indexado que evita repetir erros no futuro?"
+      ]
+    }
+  ],
+  "all_dimensions_ranked": [
+    {
+      "dimension": "D13",
+      "key": "motivacao_recompensa",
+      "name": "Motivação, Recompensa & Curiosidade",
+      "current_energy": 0.2767,
+      "sm2_cards": 1,
+      "curiosity_score": 0.6596,
+      "topic": "dopamina epistêmica, curiosidade intrínseca e persistência",
+      "why_chain": [
+        "Por que descobrir um padrão oculto gera uma recompensa interna mais forte do que decorar respostas?",
+        "Por que desafios ligeiramente acima do nível atual (zona de desenvolvimento proximal) maximizam o aprendizado?",
+        "E se transformarmos cada lacuna de conhecimento em uma missão exploratória recompensada?"
       ]
     },
     {
-      "dimension": "D3",
-      "key": "executiva_etica",
-      "name": "Executiva & Ética",
-      "current_energy": 0.6169,
-      "sm2_cards": 1,
-      "curiosity_score": 0.4691,
-      "topic": "justiça, ética computacional e decisões sob incerteza",
+      "dimension": "D10",
+      "key": "memoria_episodica",
+      "name": "Memória Episódica & Autobiográfica",
+      "current_energy": 0.2842,
+      "sm2_cards": 2,
+      "curiosity_score": 0.6197,
+      "topic": "hipocampo, memória autobiográfica e consolidação episódica",
       "why_chain": [
-        "Por que uma regra justa precisa continuar justa mesmo quando trocamos os papéis das pessoas?",
-        "Por que o princípio do menor privilégio protege tanto a privacidade humana quanto a confiabilidade do sistema?",
-        "E se toda decisão executiva passasse por um teste simultâneo de utilidade, transparência e segurança?"
+        "Por que lembramos vividamente experiências cheias de curiosidade ou emoção?",
+        "Por que o hipocampo reexecuta memórias durante o descanso para transferi-las ao neocórtex?",
+        "E se cada episódio aprendido virar um exemplo indexado que evita repetir erros no futuro?"
       ]
     },
     {
-      "dimension": "D8",
-      "key": "ciber_imunidade",
-      "name": "Ciber-Imunidade & Zero-Trust",
-      "current_energy": 0.6251,
+      "dimension": "D14",
+      "key": "interocepcao_homeostase",
+      "name": "Interocepção, Homeostase & Autorregulação",
+      "current_energy": 0.3814,
       "sm2_cards": 1,
-      "curiosity_score": 0.4645,
-      "topic": "imunidade cibernética, Zero-Trust e defesa proativa",
+      "curiosity_score": 0.601,
+      "topic": "homeostase sináptica, equilíbrio energético e estabilidade",
       "why_chain": [
-        "Por que um sistema imune biológico aprende a reconhecer novos invasores sem destruir células saudáveis?",
-        "Por que validação de entrada, hashes SHA-256 e isolamento impedem cadeias de exploração OWASP/CVE?",
-        "E se tratarmos cada anomalia bloqueada como memória imunológica para reforçar defesas futuras?"
-      ]
-    },
-    {
-      "dimension": "D7",
-      "key": "sensorial_vocal",
-      "name": "Sensorial, Voz & Multimodal",
-      "current_energy": 0.6975,
-      "sm2_cards": 1,
-      "curiosity_score": 0.4239,
-      "topic": "percepção multimodal, prosódia vocal e síntese visual",
-      "why_chain": [
-        "Por que o ritmo e a entonação da voz mudam completamente o sentido de uma mesma frase?",
-        "Por que combinar visão, som e texto acelera o reconhecimento de padrões complexos?",
-        "E se cada resposta integrasse linguagem natural fluida com representações visuais intuitivas?"
+        "Por que um cérebro sem homeostase entra em saturação ou silêncio completo?",
+        "Por que regular latência, memória e escalonamento sináptico garante inteligência sustentável?",
+        "E se monitorarmos continuamente sinais vitais internos para auto-ajustar o ritmo de treino?"
       ]
     },
     {
       "dimension": "D6",
       "key": "emocional_social",
       "name": "Emocional, Empatia & Social",
-      "current_energy": 0.7433,
+      "current_energy": 0.4185,
       "sm2_cards": 1,
-      "curiosity_score": 0.3983,
+      "curiosity_score": 0.5802,
       "topic": "teoria da mente, empatia genuína e inteligência social",
       "why_chain": [
         "Por que duas pessoas olhando o mesmo fato sentem emoções completamente diferentes?",
@@ -244,26 +90,40 @@
       ]
     },
     {
-      "dimension": "D15",
-      "key": "imaginacao_dmn",
-      "name": "Imaginação, Sonho & Simulação DMN",
-      "current_energy": 0.7623,
+      "dimension": "D4",
+      "key": "modelo_mundo",
+      "name": "Modelo de Mundo & Espaço",
+      "current_energy": 0.434,
       "sm2_cards": 1,
-      "curiosity_score": 0.3877,
-      "topic": "Rede de Modo Padrão (DMN), sonhos criativos e ensaio mental",
+      "curiosity_score": 0.5715,
+      "topic": "leis da física, geometria 4D, gravidade, luz e sistemas complexos",
       "why_chain": [
-        "Por que grandes descobertas científicas nascem frequentemente de experimentos mentais ('e se eu cavalgasse um raio de luz?')?",
-        "Por que sonhar e devanear recombinam memórias distantes em hipóteses originais?",
-        "E se usarmos ciclos de simulação DMN para inventar soluções antes mesmo de testá-las no mundo real?"
+        "Por que a luz sempre viaja na mesma velocidade no vácuo independentemente de quem a observa?",
+        "Por que a entropia tende a crescer mesmo quando sistemas vivos criam ordem local?",
+        "E se a gravidade for entendida como a curvatura do espaço-tempo guiando trajetórias mínimas?"
+      ]
+    },
+    {
+      "dimension": "D7",
+      "key": "sensorial_vocal",
+      "name": "Sensorial, Voz & Multimodal",
+      "current_energy": 0.4571,
+      "sm2_cards": 1,
+      "curiosity_score": 0.5586,
+      "topic": "percepção multimodal, prosódia vocal e síntese visual",
+      "why_chain": [
+        "Por que o ritmo e a entonação da voz mudam completamente o sentido de uma mesma frase?",
+        "Por que combinar visão, som e texto acelera o reconhecimento de padrões complexos?",
+        "E se cada resposta integrasse linguagem natural fluida com representações visuais intuitivas?"
       ]
     },
     {
       "dimension": "D5",
       "key": "metacognitiva",
       "name": "Metacognição & Criativa",
-      "current_energy": 0.788,
+      "current_energy": 0.4857,
       "sm2_cards": 1,
-      "curiosity_score": 0.3733,
+      "curiosity_score": 0.5426,
       "topic": "pensar sobre o próprio pensamento, analogias e criatividade",
       "why_chain": [
         "Por que nosso maior risco intelectual não é o que ignoramos, mas o que temos certeza errada de saber?",
@@ -272,12 +132,124 @@
       ]
     },
     {
+      "dimension": "D3",
+      "key": "executiva_etica",
+      "name": "Executiva & Ética",
+      "current_energy": 0.4889,
+      "sm2_cards": 1,
+      "curiosity_score": 0.5408,
+      "topic": "justiça, ética computacional e decisões sob incerteza",
+      "why_chain": [
+        "Por que uma regra justa precisa continuar justa mesmo quando trocamos os papéis das pessoas?",
+        "Por que o princípio do menor privilégio protege tanto a privacidade humana quanto a confiabilidade do sistema?",
+        "E se toda decisão executiva passasse por um teste simultâneo de utilidade, transparência e segurança?"
+      ]
+    },
+    {
+      "dimension": "D12",
+      "key": "atencao_saliencia",
+      "name": "Atenção Seletiva, Saliência & Vigília",
+      "current_energy": 0.4785,
+      "sm2_cards": 2,
+      "curiosity_score": 0.5109,
+      "topic": "filtro talâmico, foco seletivo e detecção de novidade",
+      "why_chain": [
+        "Por que filtrar 95% do ruído torna o cérebro mais inteligente do que tentar processar tudo igual?",
+        "Por que a rede de saliência alterna instantaneamente entre exploração aberta e foco laser?",
+        "E se priorizarmos sempre os sinais de maior surpresa informacional e impacto prático?"
+      ]
+    },
+    {
+      "dimension": "D8",
+      "key": "ciber_imunidade",
+      "name": "Ciber-Imunidade & Zero-Trust",
+      "current_energy": 0.564,
+      "sm2_cards": 1,
+      "curiosity_score": 0.4987,
+      "topic": "imunidade cibernética, Zero-Trust e defesa proativa",
+      "why_chain": [
+        "Por que um sistema imune biológico aprende a reconhecer novos invasores sem destruir células saudáveis?",
+        "Por que validação de entrada, hashes SHA-256 e isolamento impedem cadeias de exploração OWASP/CVE?",
+        "E se tratarmos cada anomalia bloqueada como memória imunológica para reforçar defesas futuras?"
+      ]
+    },
+    {
+      "dimension": "D9",
+      "key": "evolucao_quantica",
+      "name": "Evolução Autônoma & Síntese 16D",
+      "current_energy": 0.5015,
+      "sm2_cards": 2,
+      "curiosity_score": 0.498,
+      "topic": "neuroplasticidade auto-evolutiva, P-FIT e coerência 16D",
+      "why_chain": [
+        "Por que conexões usadas em sincronia se fortalecem (regra de Hebb) enquanto ruído precisa ser podado?",
+        "Por que proteger pesos críticos (EWC) permite aprender habilidades novas sem esquecer as antigas?",
+        "E se a mielinização seletiva dos tratos P-FIT sincronizar intuição rápida com raciocínio profundo?"
+      ]
+    },
+    {
+      "dimension": "D15",
+      "key": "imaginacao_dmn",
+      "name": "Imaginação, Sonho & Simulação DMN",
+      "current_energy": 0.5679,
+      "sm2_cards": 1,
+      "curiosity_score": 0.4965,
+      "topic": "Rede de Modo Padrão (DMN), sonhos criativos e ensaio mental",
+      "why_chain": [
+        "Por que grandes descobertas científicas nascem frequentemente de experimentos mentais ('e se eu cavalgasse um raio de luz?')?",
+        "Por que sonhar e devanear recombinam memórias distantes em hipóteses originais?",
+        "E se usarmos ciclos de simulação DMN para inventar soluções antes mesmo de testá-las no mundo real?"
+      ]
+    },
+    {
+      "dimension": "D11",
+      "key": "motora_procedural",
+      "name": "Motora, Coordenação & Ação Procedural",
+      "current_energy": 0.5294,
+      "sm2_cards": 2,
+      "curiosity_score": 0.4824,
+      "topic": "coordenação fina cerebelar, automação e maestria procedural",
+      "why_chain": [
+        "Por que quebrar uma tarefa gigante em micro-passos verificáveis elimina erros em cascata?",
+        "Por que o cerebelo compara ação prevista com resultado real para refinar precisão milimétrica?",
+        "E se cada rotina bem-sucedida se consolidar em um hábito procedural rápido e auditável?"
+      ]
+    },
+    {
+      "dimension": "D0",
+      "key": "semantica",
+      "name": "Semântica & Conceitual",
+      "current_energy": 0.7265,
+      "sm2_cards": 1,
+      "curiosity_score": 0.4077,
+      "topic": "origem dos significados e estrutura profunda da linguagem",
+      "why_chain": [
+        "Por que palavras diferentes conseguem carregar a mesma ideia em mentes diferentes?",
+        "Por que metáforas permitem entender conceitos abstratos usando experiências físicas simples?",
+        "E se pudéssemos comprimir qualquer conceito complexo em uma explicação clara que uma criança de 5 anos entenda sem perder rigor?"
+      ]
+    },
+    {
+      "dimension": "D2",
+      "key": "temporal_contexto",
+      "name": "Temporal & Contexto",
+      "current_energy": 0.7405,
+      "sm2_cards": 1,
+      "curiosity_score": 0.3999,
+      "topic": "linhas do tempo, efeitos de 2ª e 3ª ordem e flecha do tempo",
+      "why_chain": [
+        "Por que pequenas decisões no presente criam ramificações gigantescas no futuro?",
+        "Por que o passado deixa registros assimétricos enquanto o futuro permanece aberto a múltiplos cenários?",
+        "E se projetarmos sempre consequências de 1ª, 2ª e 3ª ordem antes de escolher uma estratégia?"
+      ]
+    },
+    {
       "dimension": "D1",
       "key": "logica_causal",
       "name": "Lógica & Causal",
-      "current_energy": 0.7974,
+      "current_energy": 0.7702,
       "sm2_cards": 1,
-      "curiosity_score": 0.368,
+      "curiosity_score": 0.3832,
       "topic": "provas formais, padrões numéricos e causalidade real",
       "why_chain": [
         "Por que correlação não prova causa e efeito mesmo quando dois eventos sempre ocorrem juntos?",
@@ -286,5 +258,5 @@
       ]
     }
   ],
-  "latency_ms": 5.86
+  "latency_ms": 16.86
 }

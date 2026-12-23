@@ -80,10 +80,17 @@ def abrir_janela_onix(
         from web_ui import limpar_resposta_sem_html  # type: ignore[import-not-found]
 
     root = tk.Tk()
-    root.title("ONIX v5.0 — Assistente Autônoma Local")
+    root.title("ONIX v6.0 — Assistente Autônoma Local")
     root.geometry("1120x720")
     root.minsize(880, 560)
     root.configure(bg="#0a0d14")
+    try:
+        from pathlib import Path as _Path
+        _ico = _Path(__file__).resolve().parent.parent / "assets" / "onix_icon.ico"
+        if _ico.is_file():
+            root.iconbitmap(str(_ico))
+    except Exception:
+        pass
 
     estado: dict[str, Any] = {
         "voz": voz_inicial,

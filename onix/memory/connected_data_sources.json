@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T13:36:55.366580+00:00",
+  "updated_at": "2026-12-23T14:09:50.397661+00:00",
   "sources": [
     {
       "id": "crossref_ai",
@@ -9,7 +9,7 @@
       "kind": "crossref",
       "enabled": true,
       "last_ok_at": "2026-12-03T13:36:54.042952+00:00",
-      "last_status": "connected"
+      "last_status": "offline_or_err:TimeoutError"
     },
     {
       "id": "worldbank_gdp",
@@ -19,7 +19,7 @@
       "kind": "worldbank",
       "enabled": true,
       "last_ok_at": "2026-12-03T13:36:54.312406+00:00",
-      "last_status": "connected"
+      "last_status": "offline_or_err:TimeoutError"
     },
     {
       "id": "hn_algolia_tech",
@@ -28,7 +28,7 @@
       "url": "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=5",
       "kind": "hn_algolia",
       "enabled": true,
-      "last_ok_at": "2026-12-03T13:36:55.262044+00:00",
+      "last_ok_at": "2026-12-23T14:09:50.122404+00:00",
       "last_status": "connected"
     },
     {
@@ -38,7 +38,8 @@
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=neuroplasticity&retmax=5&retmode=json",
       "kind": "pubmed",
       "enabled": true,
-      "last_status": "offline_or_err:URLError"
+      "last_status": "connected",
+      "last_ok_at": "2026-12-23T14:09:50.397423+00:00"
     }
   ]
 }

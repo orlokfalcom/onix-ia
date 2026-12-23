@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#13223f"/>
+      <stop offset="55%" stop-color="#0a1120"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </radialGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.75"/>
+      <stop offset="50%" stop-color="#8b5cf6" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.80"/>
+    </linearGradient>
+    <linearGradient id="neuralGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="52%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="obsidianCore" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="48%" stop-color="#0b1222"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <radialGradient id="corePulse" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="38%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Base rounded-square obsidian -->
+  <rect x="20" y="20" width="472" height="472" rx="108" fill="url(#bgGlow)" stroke="url(#borderGrad)" stroke-width="10"/>
+
+  <!-- Halo neural externo -->
+  <circle cx="256" cy="256" r="176" fill="none" stroke="url(#neuralGrad)" stroke-width="6" stroke-opacity="0.32"/>
+
+  <!-- Hexagono externo (anel neural estilizado O) -->
+  <polygon points="256,80 408,168 408,344 256,432 104,344 104,168"
+           fill="url(#obsidianCore)" stroke="url(#neuralGrad)" stroke-width="18" stroke-linejoin="round"/>
+
+  <!-- Faceta superior vitrea da gema Onix -->
+  <polygon points="256,88 400,171 256,256 112,171" fill="#38bdf8" fill-opacity="0.10"/>
+
+  <!-- Conectividade interna 4D / Tesseracto -->
+  <g stroke="url(#neuralGrad)" stroke-width="7" stroke-opacity="0.72" stroke-linecap="round">
+    <line x1="256" y1="80" x2="256" y2="164"/>
+    <line x1="408" y1="168" x2="336" y2="210"/>
+    <line x1="408" y1="344" x2="336" y2="302"/>
+    <line x1="256" y1="432" x2="256" y2="348"/>
+    <line x1="104" y1="344" x2="176" y2="302"/>
+    <line x1="104" y1="168" x2="176" y2="210"/>
+  </g>
+
+  <!-- Hexagono interno (nucleo 16D) -->
+  <polygon points="256,164 336,210 336,302 256,348 176,302 176,210"
+           fill="#070d1a" stroke="url(#neuralGrad)" stroke-width="12" stroke-linejoin="round"/>
+
+  <!-- 6 Nos sinapticos luminosos nos vertices -->
+  <g>
+    <circle cx="256" cy="80" r="16" fill="#22d3ee" stroke="#060a14" stroke-width="5"/>
+    <circle cx="408" cy="168" r="16" fill="#38bdf8" stroke="#060a14" stroke-width="5"/>
+    <circle cx="408" cy="344" r="16" fill="#818cf8" stroke="#060a14" stroke-width="5"/>
+    <circle cx="256" cy="432" r="16" fill="#a855f7" stroke="#060a14" stroke-width="5"/>
+    <circle cx="104" cy="344" r="16" fill="#818cf8" stroke="#060a14" stroke-width="5"/>
+    <circle cx="104" cy="168" r="16" fill="#22d3ee" stroke="#060a14" stroke-width="5"/>
+  </g>
+
+  <!-- Pulso central Onix -->
+  <circle cx="256" cy="256" r="64" fill="url(#corePulse)"/>
+  <circle cx="256" cy="256" r="24" fill="#e0f2fe" stroke="#06b6d4" stroke-width="6"/>
+</svg>
