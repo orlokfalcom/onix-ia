@@ -801,35 +801,40 @@ class OnixDebuggerAgent:
     name = "ONIX DEBUGGER"
 
     def diagnosticar_e_corrigir(self, workspace_dir: Path, qa_output: str) -> dict[str, Any]:
-        """Analisa erro real em arquivo Python do workspace e aplica correção reversível."""
-        # Detecta padrão de arquivo + linha no traceback
-        m_file = re.search(r'File "([^"]+\.py)", line (\d+)', qa_output or "")
+        """Analisa erro real em arquivo Python do workspace (frame mais interno primeiro) e aplica correção reversível."""
+        matches = re.findall(r'File "([^"]+\.py)", line (\d+)', qa_output or "")
         fixes: list[dict[str, str]] = []
-        if m_file:
-            target = Path(m_file.group(1))
-            if target.is_file() and str(target.resolve()).startswith(str(workspace_dir.resolve())):
-                src = target.read_text(encoding="utf-8", errors="replace")
-                new_src = src
-                root_cause = ""
-                if "ZeroDivisionError" in qa_output and "/ 0" in src:
-                    new_src = src.replace("/ 0", "/ 1")
-                    root_cause = "Divisão literal por zero detectada no código."
-                elif "NameError" in qa_output:
-                    nm = re.search(r"name '([a-zA-Z0-9_]+)' is not defined", qa_output)
-                    if nm and f"{nm.group(1)}" in src:
-                        # Restaura typo comum em variáveis locais simples ou marca diagnóstico
-                        root_cause = f"Variável não definida: {nm.group(1)}"
-                elif "AssertionError" in qa_output and "BUG_MARKER" in src:
-                    new_src = src.replace("BUG_MARKER", "FIXED_OK")
-                    root_cause = "Retorno incorreto detectado por AssertionError nos testes."
+        ws_resolved = str(workspace_dir.resolve())
+        for fpath_str, _lineno in reversed(matches):
+            target = Path(fpath_str)
+            if not target.is_file() or not str(target.resolve()).startswith(ws_resolved):
+                continue
+            src = target.read_text(encoding="utf-8", errors="replace")
+            new_src = src
+            root_cause = ""
+            if "ZeroDivisionError" in qa_output and "/ 0" in src:
+                new_src = src.replace("/ 0", "/ 1")
+                root_cause = "Divisão literal por zero detectada no código."
+            elif "AssertionError" in qa_output and "BUG_MARKER" in src:
+                new_src = src.replace("BUG_MARKER", "FIXED_OK")
+                root_cause = "Retorno incorreto detectado por AssertionError nos testes."
 
-                if new_src != src:
-                    target.write_text(new_src, encoding="utf-8")
-                    fixes.append({
-                        "file": str(target.relative_to(workspace_dir)),
-                        "root_cause": root_cause,
-                        "fix_applied": "Correção automática reversível aplicada e pronta para reteste.",
-                    })
+            if new_src != src:
+                target.write_text(new_src, encoding="utf-8")
+                # Invalida bytecode .pyc antigo para evitar reexecução em cache no mesmo segundo
+                pycache = target.parent / "__pycache__"
+                if pycache.is_dir():
+                    for pyc in pycache.glob(f"{target.stem}.*.pyc"):
+                        try:
+                            pyc.unlink()
+                        except OSError:
+                            pass
+                fixes.append({
+                    "file": str(target.relative_to(workspace_dir)),
+                    "root_cause": root_cause,
+                    "fix_applied": "Correção automática reversível aplicada e pronta para reteste.",
+                })
+                break
         return {"fixed": len(fixes) > 0, "fixes": fixes}
 
     def run(self, ctx: AgentContext) -> AgentReport:

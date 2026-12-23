@@ -359,6 +359,7 @@ HTML_PAGE = """<!DOCTYPE html>
         <button class="chip" onclick="trocarAba('research')">🌐 Pesquisar & Aprender</button>
         <button class="chip" onclick="window.open('/neural-map','_blank')">🧠 Mapa Neural</button>
         <button class="chip" onclick="window.open('/product/guard','_blank')">🛡️ Sovereign Guard</button>
+        <button class="chip" onclick="window.open('/ute/capability-center','_blank')">🧭 Capability Center</button>
       </div>
 
       <div id="attachBar" class="attach-bar hidden"></div>
@@ -2179,6 +2180,29 @@ def criar_servidor(
                     self._send_json({"error": str(exc)}, code=500)
                 return
 
+            if rota == "/api/v1/ute/capability-center":
+                try:
+                    from ute import gerar_relatorio_capability_center  # type: ignore[import-not-found]
+                    self._send_json(gerar_relatorio_capability_center())
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
+            if rota == "/ute/capability-center":
+                try:
+                    from ute import gerar_html_capability_center  # type: ignore[import-not-found]
+                    body = gerar_html_capability_center().encode("utf-8")
+                    self.send_response(200)
+                    self._send_security_headers()
+                    self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
+                    self.send_header("Content-Type", "text/html; charset=utf-8")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self._safe_write(body)
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
             if rota == "/api/neural/map":
                 try:
                     try:
@@ -2748,6 +2772,46 @@ def criar_servidor(
                 try:
                     from dev_engine import executar_dev_engine  # type: ignore[import-not-found]
                     self._send_json(executar_dev_engine(pr_dev, project_name=pname))
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/v1/ute/orchestrate":
+                usr = self._exigir_auth()
+                if not usr:
+                    return
+                pr_ute = str(dados.get("prompt") or dados.get("text") or "").strip()
+                if not pr_ute:
+                    self._send_json({"error": "Campo 'prompt' obrigatório."}, code=400)
+                    return
+                try:
+                    from ute import OnixUniversalTechnologyEngine  # type: ignore[import-not-found]
+                    self._send_json(OnixUniversalTechnologyEngine().orchestrate(pr_ute))
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/v1/ute/evolution/evaluate":
+                usr = self._exigir_auth()
+                if not usr:
+                    return
+                t_name = str(dados.get("name") or "").strip()
+                t_cat = str(dados.get("category") or "framework").strip()
+                if not t_name:
+                    self._send_json({"error": "Campo 'name' obrigatório."}, code=400)
+                    return
+                try:
+                    from ute import OnixUniversalTechnologyEngine  # type: ignore[import-not-found]
+                    self._send_json(
+                        OnixUniversalTechnologyEngine().evaluate_technology(
+                            name=t_name,
+                            category=t_cat,
+                            license_spdx=str(dados.get("license_spdx") or "MIT"),
+                            source_url=str(dados.get("source_url") or ""),
+                            requires_external_install=bool(dados.get("requires_external_install", True)),
+                            explicitly_approved=bool(dados.get("explicitly_approved", False)),
+                        )
+                    )
                 except Exception as exc:
                     self._send_json({"error": str(exc)}, code=500)
                 return
