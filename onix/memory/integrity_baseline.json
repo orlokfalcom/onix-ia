@@ -1,5 +1,5 @@
 {
-  "sealed_at": "2026-12-23T07:50:03",
+  "sealed_at": "2026-12-23T07:53:18",
   "files_protected": 104,
   "hashes": {
     "onix_autonomous.py": "e17b6222163565bdab8ba7e1a24597be27576951f75d325bb908d69edb0d55e7",
@@ -76,7 +76,7 @@
     "skills/moe_neural_router.py": "396a36de0e44684d78da7a20ac3aa5e2ccdd5b8ae6e38ab518822202211d2f8c",
     "skills/multi_agent_orchestrator.py": "199355bf0ff9e29b089f562fb6ff5180c19c26b0d3a5952eb9bceaf1fac4e8d4",
     "skills/multi_encyclopedia_trainer.py": "e56936af9f2be8f056b0c5753c2ec7463cf69ea9b8a153902848f67530078fab",
-    "skills/neural_map_visualizer.py": "264d2919cb5b69f039d93256d88fbeca9a4f7290ee6478eef2e74c1f3db766ef",
+    "skills/neural_map_visualizer.py": "35971952d5157879972a5ab48c837d0e6334b59f5983c0654783de02d442c618",
     "skills/neural_param_bank.py": "05bb6119974415b90597d4cc9e0d884603536ef19f9b243116f6291f72badfc2",
     "skills/neural_pipeline.py": "52181329d34de66ff9377c9a9439834bb2e006d12ec61cba56b59321bfe10814",
     "skills/neuroplasticity_hub.py": "2a5104f990bcf613866857862de72c642ac14e5da23798e0b6e816a5aa03e692",

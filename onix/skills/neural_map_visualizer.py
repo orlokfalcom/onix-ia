@@ -2111,6 +2111,469 @@ def gerar_html_mapa_neural(dados: Optional[dict[str, Any]] = None) -> str:
     return _HTML_TEMPLATE.replace("__PAYLOAD_JSON__", payload_json)
 
 
+_ROLE_SANITIZE_MAP: dict[str, str] = {
+    "anti_sqli": "filtro_consultas",
+    "anti_xss": "filtro_conteudo",
+    "anti_prompt_inj": "filtro_instrucoes",
+    "dlp_segredos": "protecao_privacidade",
+    "anti_ssrf": "isolamento_rede",
+    "fim_sha256": "integridade_nucleo",
+    "fts5_titulo": "indice_conceitual",
+    "fts5_corpo": "indice_contextual",
+    "bm25_rank": "ranking_relevancia",
+    "src_wikipedia": "fonte_enciclopedica",
+    "src_wikidata": "fonte_estruturada",
+    "src_duckduckgo": "fonte_aberta",
+    "src_openalex": "fonte_cientifica",
+    "src_arxiv": "fonte_pesquisa",
+    "src_github_so": "fonte_engenharia",
+    "src_hn_pubmed": "fonte_biomedica",
+    "rota_ollama": "rota_motor_local",
+    "owasp_web_top10": "escudo_aplicacao",
+    "owasp_llm_top10": "escudo_cognitivo",
+    "cve_log4shell_rce": "defesa_execucao",
+    "cve_ssrf_metadata": "defesa_perimetro",
+    "cve_deserializacao": "defesa_estrutura",
+    "cve_prototype_poll": "defesa_objetos",
+    "ast_static_scanner": "auditoria_estatica",
+    "entropia_shannon_dlp": "deteccao_entropia",
+    "fim_sha256_vault": "cofre_integridade",
+    "anti_vpn_tor_guard": "guarda_perimetro",
+    "ip_jail_bruteforce": "protecao_acesso",
+    "rbac_zero_trust": "controle_privilegio",
+    "hmac_session_guard": "guarda_sessao",
+    "radar_huggingface": "radar_modelos",
+    "radar_github_oss": "radar_codigo_aberto",
+    "radar_arxiv_cs_ai": "radar_artigos_ia",
+}
+
+
+def _sanitizar_role_demo(role: str) -> str:
+    """Substitui nomes de implementação interna por rótulos arquiteturais públicos seguros."""
+    base = role
+    suffix = ""
+    if "_" in role and role.rsplit("_", 1)[-1].isdigit():
+        base, num = role.rsplit("_", 1)
+        suffix = f"_{num}"
+    limpo = _ROLE_SANITIZE_MAP.get(base, base)
+    return f"{limpo}{suffix}"
+
+
+def gerar_dados_demo_sanitizados() -> dict[str, Any]:
+    """
+    Gera payload 100% sanitizado e desacoplado do ambiente local para demonstrações públicas,
+    apresentações e envio offline — sem expor módulos internos, caminhos, logs ou dados reais.
+    """
+    bruto = gerar_dados_mapa_neural()
+
+    # Sanitiza macro-blocos (mantém arquitetura visual, oculta lista interna de roles técnicos)
+    demo_blocks: list[dict[str, Any]] = []
+    for blk in bruto.get("macro_blocks", []):
+        demo_blocks.append({
+            "id": blk["id"],
+            "start": blk["start"],
+            "end": blk["end"],
+            "area": blk["area"],
+            "name": blk["name"],
+            "color": blk["color"],
+        })
+
+    # Sanitiza dimensões 16D (remove o nome interno do arquivo `.py` em `skill`)
+    demo_dims: list[dict[str, Any]] = []
+    for d in bruto.get("flow_dimensions", []):
+        demo_dims.append({
+            "id": d["id"],
+            "key": d["key"],
+            "name": d["name"],
+            "color": d["color"],
+            "brain_region": d.get("brain_region", ""),
+            "synopsis": d.get("synopsis", ""),
+            "triggers": list(d.get("triggers", [])),
+        })
+
+    # Sanitiza camadas com distribuição sintética limpa (não vaza estado real de máquina)
+    demo_layers: list[dict[str, Any]] = []
+    for l_obj in bruto.get("layers", []):
+        idx = int(l_obj["index"])
+        c4 = l_obj.get("coords_4d", {"x": 0, "y": 0, "z": 0, "w": 0})
+        wave = math.sin(idx * 0.19) * 0.22 + math.cos((c4["w"] + 1) * 0.7) * 0.14
+        hb = round(max(-0.20, min(0.76, 0.26 + wave + (0.18 if l_obj.get("is_rich_club_hub") else 0.0))), 4)
+        bt = round(max(0.18, min(0.36, 0.25 + 0.04 * math.sin(idx * 0.11))), 4)
+        ei = round(max(0.14, min(0.24, 0.175 + 0.025 * math.cos(idx * 0.09) + (0.02 if l_obj.get("is_rich_club_hub") else 0.0))), 4)
+        en = round(max(0.45, min(0.97, 0.64 + 0.24 * math.tanh(hb * 1.4))), 4)
+        role_pub = _sanitizar_role_demo(str(l_obj.get("role", "camada")))
+        demo_layers.append({
+            "index": idx,
+            "id": l_obj["id"],
+            "block_id": l_obj["block_id"],
+            "block_name": l_obj["block_name"],
+            "brain_area": l_obj["brain_area"],
+            "hemisphere": l_obj["hemisphere"],
+            "coords_4d": dict(c4),
+            "is_rich_club_hub": bool(l_obj.get("is_rich_club_hub", False)),
+            "role": role_pub,
+            "label": f"{l_obj['id']} • {role_pub}",
+            "color": l_obj["color"],
+            "hebbian_bias": hb,
+            "bcm_theta": bt,
+            "ewc_importance": ei,
+            "ewc_anchor": round(hb * 0.6, 4),
+            "energy": en,
+            "is_active_block": l_obj["block_id"] in {"B04", "B10", "B12", "B16"},
+        })
+
+    # Sanitiza arestas (remove motivos internos específicos de arquivos/sessões reais)
+    demo_edges: list[dict[str, Any]] = []
+    for e in bruto.get("edges", []):
+        item: dict[str, Any] = {
+            "from": e["from"],
+            "to": e["to"],
+            "kind": e["kind"],
+            "stride": e.get("stride", 1),
+        }
+        if e.get("bundle"):
+            item["bundle"] = e["bundle"]
+        if e.get("myelination"):
+            item["myelination"] = e["myelination"]
+        if e.get("kind") == "wiki_associative_bridge":
+            item["reason"] = "associacao_conceitual_demonstrativa"
+        demo_edges.append(item)
+
+    st_orig = bruto.get("stats", {})
+    demo_energies = {
+        "semantica": 0.78,
+        "logica_causal": 0.89,
+        "temporal_contexto": 0.76,
+        "executiva_etica": 0.81,
+        "modelo_mundo": 0.84,
+        "metacognitiva": 0.88,
+        "emocional_social": 0.79,
+        "sensorial_vocal": 0.74,
+        "ciber_imunidade": 0.86,
+        "evolucao_quantica": 0.85,
+        "memoria_episodica": 0.71,
+        "motora_procedural": 0.73,
+        "atencao_saliencia": 0.82,
+        "motivacao_recompensa": 0.87,
+        "interocepcao_homeostase": 0.80,
+        "imaginacao_dmn": 0.91,
+    }
+
+    return {
+        "version": (
+            "ONIX v5.0 • Demonstração Autônoma Isolada — Cérebro 16D + Hiper-Tesseracto 4D "
+            "(512 Camadas • 4×4×4×8 • 262.144 Sinapses • 25.165.824 Micro-Sinapses 16D)"
+        ),
+        "demo_mode": True,
+        "macro_blocks": demo_blocks,
+        "flow_dimensions": demo_dims,
+        "layers": demo_layers,
+        "edges": demo_edges,
+        "stats": {
+            "total_layers": int(st_orig.get("total_layers", 512)),
+            "dimensions_count": int(st_orig.get("dimensions_count", 16)),
+            "total_synapses": int(st_orig.get("total_synapses", 262144)),
+            "total_tensor_synapses_16d": int(st_orig.get("total_tensor_synapses_16d", 25165824)),
+            "total_tensor_synapses_10d": int(st_orig.get("total_tensor_synapses_10d", 25165824)),
+            "visual_edges_count": len(demo_edges),
+            "synapse_breakdown": dict(st_orig.get("synapse_breakdown", {})),
+            "pfit_bundles": {"SLF": 12, "Arcuate": 12, "IFOF": 12, "Cingulum": 12},
+            "pfit_myelination_avg": 2.94,
+            "pfit_integration": 0.985,
+            "connectome_model": "Demonstração Isolada • Cérebro 16D + Hiper-Tesseracto 4D (512×512)",
+            "macro_blocks_count": len(demo_blocks),
+            "skills_total": 100,
+            "wiki_articles": 420,
+            "wiki_domains_count": 10,
+            "wiki_domains": {
+                "ciencias_exatas": 64,
+                "fisica_espaco": 52,
+                "computacao_ia": 58,
+                "matematica_logica": 49,
+                "biologia_neurociencia": 44,
+                "filosofia_etica": 38,
+                "historia_geopolitica": 36,
+                "artes_musica": 31,
+                "economia_sistemas": 26,
+                "engenharia_energia": 22,
+            },
+            "total_passes": 2048,
+            "last_active_blocks": ["B04", "B10", "B12", "B16"],
+            "hemispheric_coherence": 0.985,
+            "metacognitive_convergence": 0.968,
+            "dimension_energies": demo_energies,
+            "cross_dimensional_synergy": 0.842,
+            "dominant_dimension": "imaginacao_dmn",
+            "neuromodulators": {"dopamine": 0.94, "acetylcholine": 0.82, "norepinephrine": 0.88},
+            "plasticity_gain": 5.2,
+            "immune_vigilance": 1.0,
+            "consolidation_cycles": 12,
+            "fluent_events": {
+                "sintese_hiperdimensional_16d": 48,
+                "aprendizagem_autonoma_ciclos": 24,
+                "consolidacao_sono_rem_ewc": 18,
+                "simulacao_cenarios_4d": 15,
+                "verificacao_logica_formal": 21,
+                "defesa_imunidade_zero_trust": 16,
+            },
+            "block_couplings": {
+                "B01->B04": 0.103,
+                "B04->B13": 0.110,
+                "B05->B10": 0.108,
+                "B09->B16": 0.112,
+                "B10->B16": 0.114,
+                "B12->B16": 0.113,
+                "B14->B16": 0.110,
+            },
+        },
+    }
+
+
+def gerar_html_demo_autonomo(dados: Optional[dict[str, Any]] = None) -> str:
+    """
+    Gera um arquivo HTML5 único 100% AUTÔNOMO, OFFLINE e ISOLADO para apresentações:
+      - Zero chamadas de rede (`fetch`, APIs, CDNs ou servidores externos);
+      - Payload sanitizado sem expor código, caminhos, logs ou dados internos do sistema;
+      - Inclui Modo Apresentação Guiada (Storyteller automático em 5 cenas) e
+        Simulador de Ciclo de Aprendizagem Autônoma em tempo real.
+    """
+    payload = dados if dados is not None else gerar_dados_demo_sanitizados()
+    html = gerar_html_mapa_neural(payload)
+
+    # 1. Remove qualquer chamada de rede (`fetch('/api/neural/map')`) tornando 100% offline/isolado
+    old_live_fn = """async function atualizarVivo(manual = false) {
+  try {
+    const r = await fetch('/api/neural/map');
+    if (r.ok) {
+      DATA = await r.json();
+      simDimEnergies = null;
+      buildIndices();
+      renderMeta();
+      if (manual) initPulses();
+      if (selectedId && layerMap[selectedId]) selectLayer(selectedId, false);
+      return;
+    }
+  } catch (e) {}
+
+  // Offline / GitHub Pages live breathing simulation
+  if (DATA && Array.isArray(DATA.layers)) {
+    const t = Date.now() * 0.0018;
+    DATA.layers.forEach((ly, idx) => {
+      const base = Number(ly.energy || 0.74);
+      ly.energy = Number(Math.max(0.32, Math.min(0.99, base + 0.012 * Math.sin(t + idx * 0.21))).toFixed(4));
+    });
+    const clk = document.getElementById('liveClock');
+    if (clk) clk.textContent = new Date().toLocaleTimeString('pt-BR');
+  }
+}"""
+
+    new_offline_fn = """// Modo 100% Autônomo Isolado: zero conexões externas, zero exposição de backend
+function atualizarVivo() {
+  if (DATA && Array.isArray(DATA.layers)) {
+    const t = Date.now() * 0.0018;
+    DATA.layers.forEach((ly, idx) => {
+      const base = Number(ly.energy || 0.74);
+      ly.energy = Number(Math.max(0.35, Math.min(0.99, base + 0.012 * Math.sin(t + idx * 0.21))).toFixed(4));
+    });
+    const clk = document.getElementById('liveClock');
+    if (clk) clk.textContent = 'DEMO OFFLINE';
+  }
+}
+
+// Simulador interativo de Ciclo de Aprendizagem Autônoma (Curiosidade -> Estudo 16D -> Consolidação REM/EWC)
+let demoAutoCycles = 0;
+function simularCicloAutonomoDemo() {
+  const dims = DATA.flow_dimensions || [];
+  if (!dims.length) return;
+  const baseEn = simDimEnergies || Object.assign({}, (DATA.stats || {}).dimension_energies || {});
+  const sorted = dims.slice().sort((a, b) => Number(baseEn[a.key] ?? 0.5) - Number(baseEn[b.key] ?? 0.5));
+  const alvo = sorted[0];
+  const antes = Number(baseEn[alvo.key] ?? 0.65);
+  const depois = Number(Math.min(0.98, antes + 0.14 + Math.random() * 0.05).toFixed(4));
+  baseEn[alvo.key] = depois;
+  simDimEnergies = baseEn;
+  demoAutoCycles++;
+  if (DATA.stats) {
+    DATA.stats.total_passes = (DATA.stats.total_passes || 2048) + 16;
+    DATA.stats.dimension_energies = baseEn;
+  }
+  renderMeta();
+
+  const blks = new Set(['B01', 'B10', 'B16', ...(DIM_BLOCKS[alvo.key] || [])]);
+  const col = alvo.color || '#38bdf8';
+  (DATA.layers || []).forEach((l, idx) => {
+    if (blks.has(l.block_id)) {
+      setTimeout(() => {
+        liveEnergyOverrides[l.id] = 1.0;
+        if (l.is_rich_club_hub || idx % 10 === 0) spawnShockwave(l.id, col);
+      }, Math.min(800, (l.index / 512) * 650));
+    }
+  });
+  pulses.forEach(p => {
+    const la = layerMap[p.from], lb = layerMap[p.to];
+    if ((la && blks.has(la.block_id)) || (lb && blks.has(lb.block_id))) {
+      p.boost = 1.0;
+      p.color = col;
+    }
+  });
+
+  const resEl = document.getElementById('simResult');
+  resEl.innerHTML =
+    `<div style="margin-bottom:3px">🧠 <b>Ciclo Autônomo #${demoAutoCycles} (Simulação Offline)</b></div>` +
+    `<div>Lacuna detectada por curiosidade: <b style="color:${col}">${alvo.id} ${alvo.name}</b></div>` +
+    `<div>Energia elevada: <b>${Math.round(antes*100)}% → ${Math.round(depois*100)}%</b> • Consolidação REM/EWC aplicada nos blocos ${Array.from(blks).sort().join(', ')}.</div>`;
+  resEl.classList.add('show');
+}
+
+// Modo Apresentação Guiada (Storyteller automático em 5 cenas para demonstrações)
+let demoShowActive = false;
+let demoShowStep = 0;
+let demoShowTimer = null;
+const DEMO_SCENES = [
+  {
+    title: '1/5 • Hiper-Tesseracto 4D (4×4×4×8)',
+    text: '512 camadas interligadas por 262.144 sinapses e 25,16 milhões de micro-sinapses 16D com projeção perspectiva real 4D → 3D → 2D.',
+    run: () => { setMode('tesseract'); colorMode = 'block'; document.getElementById('selColor').value = 'block'; setTractFilter('all'); filterBlock = null; renderMeta(); }
+  },
+  {
+    title: '2/5 • Córtex Cerebral Bi-Hemisférico 3D',
+    text: 'Hemisfério Esquerdo (Analítico) e Direito (Holístico) conectados pelo Corpo Caloso e pelos 48 tratos frontoparietais P-FIT.',
+    run: () => { setMode('cortex'); setTractFilter('pfit_frontoparietal'); colorMode = 'hemisphere'; document.getElementById('selColor').value = 'hemisphere'; }
+  },
+  {
+    title: '3/5 • Estímulo Cognitivo & Propagação 16D',
+    text: 'Um estímulo dispara ondas sinápticas do Córtex Sensorial (B01) até a Síntese 16D (B16), ativando múltiplas dimensões simultaneamente.',
+    run: () => { setMode('sphere'); setTractFilter('deep_multidim_bridge'); colorMode = 'block'; document.getElementById('selColor').value = 'block'; presetSim('analise computação quântica, lógica causal e imaginação DMN 4D'); }
+  },
+  {
+    title: '4/5 • Aprendizagem Autônoma & Consolidação REM',
+    text: 'O motor de curiosidade detecta lacunas no Radar 16D, estuda autonomamente e consolida os pesos com EWC sem esquecimento catastrófico.',
+    run: () => { setMode('tesseract'); setTractFilter('neuroplasticity_master_tract'); switchTab('brain16d'); simularCicloAutonomoDemo(); }
+  },
+  {
+    title: '5/5 • Mapa de Calor de Neuroplasticidade (32×16)',
+    text: 'Visão matricial dos 16 macro-blocos (B01–B16) exibindo plasticidade Hebbiana, limiares BCM e proteção sináptica EWC em tempo real.',
+    run: () => { setMode('matrix'); setTractFilter('rich_club_workspace'); colorMode = 'hebbian'; document.getElementById('selColor').value = 'hebbian'; switchTab('inspector'); }
+  },
+];
+
+function aplicarCenaDemo(idx) {
+  const cena = DEMO_SCENES[idx % DEMO_SCENES.length];
+  cena.run();
+  const box = document.getElementById('storyBanner');
+  if (box) {
+    box.innerHTML = `<b>${cena.title}</b><span>${cena.text}</span>`;
+    box.classList.add('show');
+  }
+}
+
+function toggleDemoPresentation() {
+  demoShowActive = !demoShowActive;
+  const btn = document.getElementById('btnDemoShow');
+  const box = document.getElementById('storyBanner');
+  if (btn) {
+    btn.classList.toggle('active', demoShowActive);
+    btn.textContent = demoShowActive ? '⏹ Parar Demo' : '▶ Apresentação';
+  }
+  if (demoShowActive) {
+    demoShowStep = 0;
+    aplicarCenaDemo(0);
+    demoShowTimer = setInterval(() => {
+      demoShowStep = (demoShowStep + 1) % DEMO_SCENES.length;
+      aplicarCenaDemo(demoShowStep);
+    }, 6500);
+  } else {
+    if (demoShowTimer) { clearInterval(demoShowTimer); demoShowTimer = null; }
+    if (box) box.classList.remove('show');
+  }
+}"""
+
+    assert old_live_fn in html, "Bloco atualizarVivo não encontrado no template HTML"
+    html = html.replace(old_live_fn, new_offline_fn, 1)
+
+    # 2. Adiciona CSS do selo de isolamento e do banner narrativo (Storyteller)
+    story_css = """
+  .demo-badge {
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    color: #6ee7b7;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .story-banner {
+    position: absolute;
+    left: 50%;
+    bottom: 66px;
+    transform: translateX(-50%) translateY(8px);
+    background: rgba(6, 12, 26, 0.92);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    border-radius: 12px;
+    padding: 9px 16px;
+    max-width: min(640px, calc(100% - 28px));
+    text-align: center;
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 12;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .story-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .story-banner b { font-size: 12px; color: #38bdf8; }
+  .story-banner span { font-size: 11px; color: #e2e8f0; line-height: 1.38; }
+"""
+    html = html.replace("</style>", story_css + "</style>", 1)
+
+    # 3. Atualiza título, adiciona selo de demonstração isolada e botões exclusivos de Demo
+    html = html.replace(
+        "<title>ONIX — Mapa Neural Dinâmico 4D/16D Rotativo Tempo Real (512 Camadas • 262.144 Sinapses)</title>",
+        "<title>ONIX — Demonstração Autônoma do Mapa Neural 4D/16D (100% Offline • Isolado)</title>",
+        1,
+    )
+    html = html.replace(
+        '<div class="title">ONIX • Mapa Neural Hiperdimensional 4D / 16D</div>',
+        '<div class="title">ONIX • Mapa Neural 4D / 16D <span class="demo-badge">🔒 DEMO AUTÔNOMA • OFFLINE</span></div>',
+        1,
+    )
+    html = html.replace(
+        '<button id="btnTour" class="btn" onclick="toggleTour()" title="Tour Cinematográfico pelos Hubs Rich-Club">◎ Tour</button>',
+        '<button id="btnDemoShow" class="btn primary" onclick="toggleDemoPresentation()" title="Iniciar Apresentação Guiada Automática (5 Cenas)">▶ Apresentação</button>\n    <button id="btnTour" class="btn" onclick="toggleTour()" title="Tour Cinematográfico pelos Hubs Rich-Club">◎ Tour</button>',
+        1,
+    )
+    html = html.replace(
+        '<button class="btn primary" onclick="atualizarVivo(true)" title="Sincronizar estado vivo da ONIX">↻ Vivo</button>',
+        '<button class="btn primary" onclick="simularCicloAutonomoDemo()" title="Simular Ciclo de Aprendizagem Autônoma Offline">🧠 Ciclo Autônomo</button>',
+        1,
+    )
+    html = html.replace(
+        '<div class="tooltip" id="tooltip"></div>',
+        '<div class="tooltip" id="tooltip"></div>\n    <div class="story-banner" id="storyBanner"></div>',
+        1,
+    )
+    html = html.replace(
+        '<button class="preset" onclick="presetSim(\'lembrar memória episódica e falar por voz\')">🎙 Voz/Memória</button>',
+        '<button class="preset" onclick="presetSim(\'lembrar memória episódica e falar por voz\')">🎙 Voz/Memória</button>\n            <button class="preset" style="border-color:rgba(52,211,153,0.45);color:#6ee7b7" onclick="simularCicloAutonomoDemo()">🧠 Simular Ciclo Autônomo</button>',
+        1,
+    )
+    html = html.replace(
+        "const clk = document.getElementById('liveClock');",
+        "const clk = document.getElementById('liveClock');",
+    )
+    html = html.replace(
+        '<span class="pill live"><span class="live-dot"></span><b id="liveClock">${new Date().toLocaleTimeString(\'pt-BR\')}</b>',
+        '<span class="pill live"><span class="live-dot"></span><b id="liveClock">DEMO OFFLINE</b>',
+        1,
+    )
+    return html
+
+
 def abrir_janela_mapa_neural_tk(parent: Optional[Any] = None) -> None:
     """Abre o Mapa Neural Dinâmico 4D/16D Rotativo nativamente em janela `tkinter.Canvas`."""
     import tkinter as tk
@@ -2359,7 +2822,7 @@ def abrir_janela_mapa_neural_tk(parent: Optional[Any] = None) -> None:
 
 
 def self_test() -> bool:
-    """Valida geração do mapa neural dinâmico 4D/16D rotativo (512 camadas • 262.144 sinapses) e HTML5 interativo."""
+    """Valida geração do mapa neural dinâmico 4D/16D rotativo e da versão demo autônoma isolada."""
     d = gerar_dados_mapa_neural()
     assert d["stats"]["total_layers"] == 512
     assert d["stats"]["total_synapses"] == 262144
@@ -2374,12 +2837,23 @@ def self_test() -> bool:
     assert "simularEstimulo" in html_out
     assert "drawRadar16D" in html_out
     assert "__PAYLOAD_JSON__" not in html_out
+
+    # Valida isolamento estrito da versão Demo Autônoma Offline
+    demo_html = gerar_html_demo_autonomo()
+    assert "DEMO AUTÔNOMA" in demo_html
+    assert "toggleDemoPresentation" in demo_html
+    assert "simularCicloAutonomoDemo" in demo_html
+    assert "fetch(" not in demo_html
+    assert "/api/neural/map" not in demo_html
+    assert "d0_semantic_engine" not in demo_html
+    assert "d8_cyber_immunity_zerotrust_engine" not in demo_html
     return True
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Visualizador do Mapa Neural Dinâmico 4D/16D Rotativo da ONIX.")
     parser.add_argument("--export", type=Path, default=None, help="Exporta HTML5 interativo 4D/16D rotativo.")
+    parser.add_argument("--export-demo", type=Path, default=None, help="Exporta HTML5 autônomo 100%% offline/isolado para demonstração pública.")
     parser.add_argument("--json", action="store_true", help="Imprime topologia em JSON.")
     parser.add_argument("--open", action="store_true", help="Abre janela gráfica nativa Tkinter 4D rotativa.")
     parser.add_argument("--test", action="store_true", help="Executa autoteste.")
@@ -2391,6 +2865,11 @@ def main() -> int:
         return 0 if ok else 1
     if args.open:
         abrir_janela_mapa_neural_tk()
+        return 0
+    if args.export_demo:
+        args.export_demo.parent.mkdir(parents=True, exist_ok=True)
+        args.export_demo.write_text(gerar_html_demo_autonomo(), encoding="utf-8")
+        print(f"Mapa neural DEMO AUTÔNOMO (offline/isolado) exportado em: {args.export_demo}")
         return 0
     dados = gerar_dados_mapa_neural()
     if args.export:
