@@ -70,6 +70,9 @@ HTML_PAGE = """<!DOCTYPE html>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>ONIX v6.0 — Assistente de IA</title>
+<link rel="icon" type="image/svg+xml" href="/onix-icon.svg" />
+<link rel="alternate icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" href="/onix-icon.png" />
 <link rel="manifest" href="/manifest.json" />
 <style>
   :root {
@@ -1767,6 +1770,27 @@ def criar_servidor(
                 self._send_json({"alive": True, "service": "ONIX", "version": "6.0.0"})
                 return
 
+            if rota in {"/favicon.ico", "/onix-icon.svg", "/onix-icon.png"}:
+                assets_dir = Path(__file__).resolve().parent.parent / "assets"
+                asset_map = {
+                    "/favicon.ico": (assets_dir / "onix_icon.ico", "image/x-icon"),
+                    "/onix-icon.svg": (assets_dir / "onix_icon.svg", "image/svg+xml; charset=utf-8"),
+                    "/onix-icon.png": (assets_dir / "onix_icon.png", "image/png"),
+                }
+                fpath, ctype = asset_map[rota]
+                if fpath.is_file():
+                    raw = fpath.read_bytes()
+                    self.send_response(200)
+                    self._send_security_headers()
+                    self.send_header("Cache-Control", "public, max-age=86400")
+                    self.send_header("Content-Type", ctype)
+                    self.send_header("Content-Length", str(len(raw)))
+                    self.end_headers()
+                    self._safe_write(raw)
+                else:
+                    self._send_json({"error": "Ícone não encontrado."}, code=404)
+                return
+
             if rota == "/api/ready":
                 mem_dir = Path(__file__).resolve().parent.parent / "memory"
                 ready_ok = mem_dir.is_dir()
@@ -1870,7 +1894,11 @@ def criar_servidor(
                     "start_url": "/",
                     "display": "standalone",
                     "background_color": "#090d16",
-                    "theme_color": "#3b82f6",
+                    "theme_color": "#06b6d4",
+                    "icons": [
+                        {"src": "/onix-icon.png", "sizes": "512x512", "type": "image/png"},
+                        {"src": "/onix-icon.svg", "sizes": "any", "type": "image/svg+xml"},
+                    ],
                 }
                 self._send_json(manifest)
                 return
