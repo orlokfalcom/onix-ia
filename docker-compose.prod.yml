@@ -1,0 +1,58 @@
+services:
+  onix:
+    build:
+      context: ./onix
+      dockerfile: Dockerfile
+    image: onix-ia:6.0.0
+    container_name: onix-v6-production
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      ONIX_ENV: production
+      ONIX_HOST: 0.0.0.0
+      ONIX_PORT: 8765
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - onix_memory_data:/onix/memory
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,noexec,nosuid
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2048M
+    command: ["--strict", "--backup-on-start"]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/ready', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 12s
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: onix-tls-proxy
+    profiles: ["tls"]
+    restart: unless-stopped
+    depends_on:
+      onix:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    command: caddy reverse-proxy --from ${ONIX_DOMAIN:-localhost} --to onix:8765
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  onix_memory_data:
+  caddy_data:
+  caddy_config:

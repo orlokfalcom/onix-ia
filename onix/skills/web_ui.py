@@ -23,6 +23,7 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -30,6 +31,14 @@ from pathlib import Path
 from typing import Any, Callable, Optional
 
 _SERVER_STARTED_AT = time.monotonic()
+_METRICS_LOCK = threading.Lock()
+_HTTP_METRICS: dict[str, int] = {
+    "requests_total": 0,
+    "status_2xx": 0,
+    "status_4xx": 0,
+    "status_5xx": 0,
+    "waf_blocks_total": 0,
+}
 
 
 def limpar_resposta_sem_html(texto: str) -> str:
@@ -1581,6 +1590,16 @@ def criar_servidor(
                 pass
 
         def _send_json(self, payload: dict[str, Any], code: int = 200, set_cookie: Optional[str] = None) -> None:
+            with _METRICS_LOCK:
+                _HTTP_METRICS["requests_total"] += 1
+                if 200 <= code < 300:
+                    _HTTP_METRICS["status_2xx"] += 1
+                elif 400 <= code < 500:
+                    _HTTP_METRICS["status_4xx"] += 1
+                    if code == 403 and payload.get("code") in {"waf_blocked", "protocol_blocked"}:
+                        _HTTP_METRICS["waf_blocks_total"] += 1
+                elif code >= 500:
+                    _HTTP_METRICS["status_5xx"] += 1
             body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
             self.send_response(code)
             self._send_cors_headers()
@@ -1740,6 +1759,70 @@ def criar_servidor(
         def do_GET(self) -> None:
             parsed = urllib.parse.urlparse(self.path)
             rota = parsed.path
+
+            if rota == "/api/live":
+                self._send_json({"alive": True, "service": "ONIX", "version": "6.0.0"})
+                return
+
+            if rota == "/api/ready":
+                mem_dir = Path(__file__).resolve().parent.parent / "memory"
+                ready_ok = mem_dir.is_dir()
+                self._send_json(
+                    {
+                        "ready": ready_ok,
+                        "service": "ONIX",
+                        "version": "6.0.0",
+                        "uptime_s": round(time.monotonic() - _SERVER_STARTED_AT, 1),
+                    },
+                    code=200 if ready_ok else 503,
+                )
+                return
+
+            if rota == "/metrics":
+                uptime_s = round(time.monotonic() - _SERVER_STARTED_AT, 2)
+                ckpts_total = 0
+                mems_total = 0
+                try:
+                    try:
+                        from skills.persistent_checkpoint_store import PersistentNeuralStore
+                    except ImportError:
+                        from persistent_checkpoint_store import PersistentNeuralStore  # type: ignore[import-not-found]
+                    ps = PersistentNeuralStore().resumo_persistencia()
+                    ckpts_total = int(ps.get("checkpoints_total", 0))
+                    mems_total = int(ps.get("long_term_memories_total", 0))
+                except Exception:
+                    pass
+                with _METRICS_LOCK:
+                    req_tot = _HTTP_METRICS["requests_total"]
+                    s2 = _HTTP_METRICS["status_2xx"]
+                    s4 = _HTTP_METRICS["status_4xx"]
+                    s5 = _HTTP_METRICS["status_5xx"]
+                    waf_b = _HTTP_METRICS["waf_blocks_total"]
+                lines = [
+                    "# HELP onix_up ONIX 6.0 service availability (1=up).",
+                    "# TYPE onix_up gauge",
+                    "onix_up 1",
+                    "# HELP onix_uptime_seconds Process uptime in seconds.",
+                    "# TYPE onix_uptime_seconds gauge",
+                    f"onix_uptime_seconds {uptime_s}",
+                    "# HELP onix_http_requests_total Total JSON HTTP responses served.",
+                    "# TYPE onix_http_requests_total counter",
+                    f"onix_http_requests_total {req_tot}",
+                    f'onix_http_responses_total{{class="2xx"}} {s2}',
+                    f'onix_http_responses_total{{class="4xx"}} {s4}',
+                    f'onix_http_responses_total{{class="5xx"}} {s5}',
+                    "# HELP onix_waf_blocks_total Total requests blocked by WAF/protocol guards.",
+                    "# TYPE onix_waf_blocks_total counter",
+                    f"onix_waf_blocks_total {waf_b}",
+                    "# HELP onix_sqlite_checkpoints_total Persisted neural checkpoints.",
+                    "# TYPE onix_sqlite_checkpoints_total gauge",
+                    f"onix_sqlite_checkpoints_total {ckpts_total}",
+                    "# HELP onix_sqlite_memories_total Persisted long-term memories.",
+                    "# TYPE onix_sqlite_memories_total gauge",
+                    f"onix_sqlite_memories_total {mems_total}",
+                ]
+                self._send_text("\n".join(lines) + "\n", content_type="text/plain; version=0.0.4; charset=utf-8", code=200)
+                return
 
             if rota == "/api/health":
                 self._send_json(
@@ -2583,7 +2666,19 @@ def criar_servidor(
             else:
                 self._send_json({"error": "Rota não encontrada"}, code=404)
 
-    return ThreadingHTTPServer((host, port), OnixHandler)
+    class _OnixProductionHTTPServer(ThreadingHTTPServer):
+        daemon_threads = True
+        allow_reuse_address = True
+        request_queue_size = 64
+
+        def process_request(self, request: Any, client_address: Any) -> None:
+            try:
+                request.settimeout(30.0)
+            except Exception:
+                pass
+            super().process_request(request, client_address)
+
+    return _OnixProductionHTTPServer((host, port), OnixHandler)
 
 
 def self_test() -> bool:

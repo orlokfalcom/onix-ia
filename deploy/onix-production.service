@@ -1,0 +1,25 @@
+[Unit]
+Description=ONIX v6.0 Sovereign AI Production Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=onix
+Group=onix
+WorkingDirectory=/opt/onix-ia
+EnvironmentFile=/opt/onix-ia/.env
+ExecStart=/usr/bin/python3 /opt/onix-ia/onix/run_production.py --host 127.0.0.1 --port 8765 --strict --backup-on-start
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+
+# Hardening systemd
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/onix-ia/onix/memory
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

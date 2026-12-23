@@ -227,6 +227,15 @@ class TestOnixCoreIntegration(unittest.TestCase):
         self.assertTrue((ROOT / "LICENSE").is_file())
         self.assertTrue((ROOT / "NOTICE.md").is_file())
 
+    def test_production_readiness_preflight_backup_restore_and_smoke(self) -> None:
+        from production_readiness_engine import self_test as prod_st
+
+        self.assertTrue(prod_st())
+        self.assertTrue((ROOT / "docker-compose.prod.yml").is_file())
+        self.assertTrue((ROOT / ".env.production.example").is_file())
+        self.assertTrue((ROOT / "onix" / "run_production.py").is_file())
+        self.assertTrue((ROOT / "docs" / "RUNBOOK_PRODUCAO.md").is_file())
+
     def test_security_ast_zero_findings(self) -> None:
         from autonomous_cyber_defense import auditar_codigo_profundo, self_test as acd_st
         from auth_rbac import self_test as rbac_st
