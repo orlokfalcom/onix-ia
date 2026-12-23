@@ -236,6 +236,14 @@ class TestOnixCoreIntegration(unittest.TestCase):
         self.assertTrue((ROOT / "onix" / "run_production.py").is_file())
         self.assertTrue((ROOT / "docs" / "RUNBOOK_PRODUCAO.md").is_file())
 
+    def test_auto_training_v6_and_executables(self) -> None:
+        from auto_training_orchestrator_v6 import self_test as at6_st
+
+        self.assertTrue(at6_st())
+        self.assertTrue((ROOT / "onix" / "ONIX.exe").is_file())
+        self.assertTrue((ROOT / "onix" / "ONIX_Production.exe").is_file())
+        self.assertTrue((ROOT / "onix.pyz").is_file())
+
     def test_security_ast_zero_findings(self) -> None:
         from autonomous_cyber_defense import auditar_codigo_profundo, self_test as acd_st
         from auth_rbac import self_test as rbac_st

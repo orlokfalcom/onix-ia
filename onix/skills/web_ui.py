@@ -1886,6 +1886,17 @@ def criar_servidor(
                     self._send_json({"error": str(exc)}, code=500)
                 return
 
+            if rota == "/api/v1/auto-train/history":
+                try:
+                    try:
+                        from skills.auto_training_orchestrator_v6 import AutoTrainingRunStore
+                    except ImportError:
+                        from auto_training_orchestrator_v6 import AutoTrainingRunStore  # type: ignore[import-not-found]
+                    self._send_json({"ok": True, "runs": AutoTrainingRunStore().listar_historico(limite=20)})
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
             if rota == "/api/neural/map":
                 try:
                     try:
@@ -2353,6 +2364,21 @@ def criar_servidor(
                     except ImportError:
                         from reasoning_engine import executar_raciocinio_estruturado_10_etapas  # type: ignore[import-not-found]
                     self._send_json(executar_raciocinio_estruturado_10_etapas(texto_r, evidencias=[str(x) for x in evs_r]))
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/v1/auto-train":
+                usr = self._exigir_auth(somente_admin=True)
+                if not usr:
+                    return
+                ep_req = max(1, min(40, int(dados.get("epochs", 16))))
+                try:
+                    try:
+                        from skills.auto_training_orchestrator_v6 import executar_auto_treinamento_adaptativo
+                    except ImportError:
+                        from auto_training_orchestrator_v6 import executar_auto_treinamento_adaptativo  # type: ignore[import-not-found]
+                    self._send_json(executar_auto_treinamento_adaptativo(epochs=ep_req))
                 except Exception as exc:
                     self._send_json({"error": str(exc)}, code=500)
                 return

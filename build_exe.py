@@ -1,25 +1,28 @@
 #!/usr/bin/env python3
 """
-Construtor de Executável Nativo da ONIX (build_exe.py)
+ONIX v6.0 — Construtor de Executáveis Nativos Windows (build_exe.py)
 
-Gera `onix/ONIX.exe` — executável nativo do Windows (~15 KB, zero dependências
-de build além do .NET Framework embutido no Windows) com:
-- Duplo clique: sobe o Ollama local (se instalado), inicia o Painel Web da ONIX
-  em http://127.0.0.1:8765 e abre automaticamente o navegador;
-- Linha de comando: aceita `--loop` (loop autônomo), `--chat`, `--train`,
-  `--once`, `--help` e todas as flags de `onix_autonomous.py`.
-
-Também oferece `--standalone` para gerar um executável autocontido com Python
-embutido via PyInstaller (se desejado).
+Gera executáveis nativos PE/Windows (sem pip obrigatório, via `csc.exe` do .NET Framework
+embutido no Windows):
+  1. `onix/ONIX.exe` (`/target:winexe`):
+     - Duplo clique sem janela preta: inicia o Painel Web da ONIX v6.0 em
+       http://127.0.0.1:8765 e abre automaticamente o navegador;
+     - Suporta flags `--production`, `--auto-train`, `--check-only`, `--chat`, `--once`, `--help`.
+  2. `onix/ONIX_Production.exe` (`/target:exe` console/serviço):
+     - Executa diretamente `onix/run_production.py` preservando stdout/stderr, códigos de saída,
+       preflight gate (`--strict`), `--backup-on-start`, `--check-only` e graceful shutdown.
+  3. Detecção robusta de Python 3.10+: prioriza `py.exe -3` e valida a versão real para
+     nunca cair em instalações legadas de Python 2.x presentes no PATH.
 
 Uso:
-  python build_exe.py
-  python build_exe.py --standalone
+  py -3 build_exe.py
+  py -3 build_exe.py --production-only
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import os
 import shutil
 import subprocess
@@ -31,142 +34,97 @@ from typing import Optional
 ROOT_DIR = Path(__file__).resolve().parent
 ONIX_DIR = ROOT_DIR / "onix"
 OUTPUT_EXE = ONIX_DIR / "ONIX.exe"
+OUTPUT_PROD_EXE = ONIX_DIR / "ONIX_Production.exe"
 
-CSHARP_LAUNCHER = r'''
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
-using System.Net.Sockets;
-using System.Threading;
-
-namespace OnixLauncher
-{
-    internal static class Program
-    {
-        private static int Main(string[] args)
-        {
-            try
-            {
-                string exeDir = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
-                string onixDir = ResolveOnixDir(exeDir);
-                string scriptPath = Path.Combine(onixDir, "onix_autonomous.py");
-                string pyzPath = Path.Combine(exeDir, "onix.pyz");
-                if (!File.Exists(pyzPath))
-                    pyzPath = Path.Combine(onixDir, "onix.pyz");
-
-                string target = File.Exists(scriptPath) ? scriptPath : (File.Exists(pyzPath) ? pyzPath : null);
-                if (target == null)
-                {
-                    Console.Error.WriteLine("[ONIX ERRO] onix_autonomous.py ou onix.pyz nao encontrado em: " + onixDir);
-                    PauseIfInteractive(args);
-                    return 1;
-                }
-
-                string pythonExe = FindPython();
-                if (pythonExe == null)
-                {
-                    Console.Error.WriteLine("[ONIX ERRO] Python 3.10+ nao encontrado no PATH. Instale em https://python.org");
-                    PauseIfInteractive(args);
-                    return 1;
-                }
-
-                string modelsDir = Path.Combine(onixDir, "models");
-                Directory.CreateDirectory(modelsDir);
-                Environment.SetEnvironmentVariable("PYTHONUTF8", "1");
-                if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("OLLAMA_MODELS")))
-                    Environment.SetEnvironmentVariable("OLLAMA_MODELS", modelsDir);
-
-                TryStartOllamaIfInstalled(modelsDir);
-
-                bool doubleClickWebMode = (args.Length == 0);
-                var pyArgs = new List<string>();
-                if (pythonExe.EndsWith("py.exe", StringComparison.OrdinalIgnoreCase))
-                    pyArgs.Add("-3");
-
-                pyArgs.Add(Quote(target));
-
-                if (doubleClickWebMode)
-                {
-                    pyArgs.Add("--desktop");
-                    pyArgs.Add("--host");
-                    pyArgs.Add("127.0.0.1");
-                    pyArgs.Add("--port");
-                    pyArgs.Add("8765");
-                }
-                else
-                {
-                    foreach (string a in args)
-                    {
-                        if (a == "--loop") continue;
-                        pyArgs.Add(Quote(a));
-                    }
-                }
-
-                var psi = new ProcessStartInfo
-                {
-                    FileName = pythonExe,
-                    Arguments = string.Join(" ", pyArgs),
-                    WorkingDirectory = onixDir,
-                    UseShellExecute = false
-                };
-
-                if (doubleClickWebMode)
-                {
-                    string pyw = pythonExe.EndsWith("python.exe", StringComparison.OrdinalIgnoreCase)
-                        ? pythonExe.Substring(0, pythonExe.Length - "python.exe".Length) + "pythonw.exe"
-                        : pythonExe;
-                    var psiDesktop = new ProcessStartInfo
-                    {
-                        FileName = File.Exists(pyw) ? pyw : pythonExe,
-                        Arguments = string.Join(" ", pyArgs),
-                        WorkingDirectory = onixDir,
-                        UseShellExecute = false,
-                        CreateNoWindow = true
-                    };
-                    var proc = Process.Start(psiDesktop);
-                    if (proc == null) return 1;
-                    proc.WaitForExit();
-                    return proc.ExitCode;
-                }
-                else
-                {
-                    var proc = Process.Start(psi);
-                    if (proc == null) return 1;
-                    proc.WaitForExit();
-                    return proc.ExitCode;
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.Error.WriteLine("[ONIX ERRO] " + ex.Message);
-                PauseIfInteractive(args);
-                return 1;
-            }
-        }
-
+CSHARP_COMMON_HELPERS = r'''
         private static string ResolveOnixDir(string exeDir)
         {
-            if (File.Exists(Path.Combine(exeDir, "onix_autonomous.py")))
+            if (File.Exists(Path.Combine(exeDir, "onix_autonomous.py")) || File.Exists(Path.Combine(exeDir, "run_production.py")))
                 return exeDir;
             string sub = Path.Combine(exeDir, "onix");
-            if (File.Exists(Path.Combine(sub, "onix_autonomous.py")))
+            if (File.Exists(Path.Combine(sub, "onix_autonomous.py")) || File.Exists(Path.Combine(sub, "run_production.py")))
                 return sub;
+            string parent = Directory.GetParent(exeDir) != null ? Directory.GetParent(exeDir).FullName : exeDir;
+            if (File.Exists(Path.Combine(parent, "onix_autonomous.py")))
+                return parent;
             return exeDir;
         }
 
-        private static string FindPython()
+        private static bool IsPython3(string exePath, string extraArg)
         {
-            string[] candidates = { "python.exe", "py.exe", "python3.exe" };
+            try
+            {
+                var psi = new ProcessStartInfo
+                {
+                    FileName = exePath,
+                    Arguments = string.IsNullOrEmpty(extraArg) ? "--version" : (extraArg + " --version"),
+                    UseShellExecute = false,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    CreateNoWindow = true
+                };
+                using (var p = Process.Start(psi))
+                {
+                    if (p == null) return false;
+                    string outTxt = p.StandardOutput.ReadToEnd() + " " + p.StandardError.ReadToEnd();
+                    p.WaitForExit(3000);
+                    return p.ExitCode == 0 && outTxt.IndexOf("Python 3.", StringComparison.OrdinalIgnoreCase) >= 0;
+                }
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private static string FindPython3(out bool usePyLauncherFlag)
+        {
+            usePyLauncherFlag = false;
+
+            // 1. Prioriza py.exe -3 (launcher oficial Windows que ignora Python 2.x no PATH)
+            string winDir = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
+            string winPy = Path.Combine(winDir, "py.exe");
+            if (File.Exists(winPy) && IsPython3(winPy, "-3"))
+            {
+                usePyLauncherFlag = true;
+                return winPy;
+            }
+
             string pathEnv = Environment.GetEnvironmentVariable("PATH") ?? "";
-            foreach (string name in candidates)
+            string[] names = { "py.exe", "python3.exe", "python.exe" };
+            foreach (string name in names)
             {
                 foreach (string dir in pathEnv.Split(';'))
                 {
                     if (string.IsNullOrWhiteSpace(dir)) continue;
                     string full = Path.Combine(dir.Trim(), name);
-                    if (File.Exists(full)) return full;
+                    if (!File.Exists(full)) continue;
+                    bool flag = name.Equals("py.exe", StringComparison.OrdinalIgnoreCase);
+                    if (IsPython3(full, flag ? "-3" : ""))
+                    {
+                        usePyLauncherFlag = flag;
+                        return full;
+                    }
                 }
+            }
+
+            // 2. Fallback para diretórios padrão C:\Python3* e LocalAppData
+            var roots = new List<string> { @"C:\", Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Python") };
+            foreach (string r in roots)
+            {
+                try
+                {
+                    if (!Directory.Exists(r)) continue;
+                    string[] dirs = Directory.GetDirectories(r, "Python3*");
+                    Array.Sort(dirs);
+                    Array.Reverse(dirs);
+                    foreach (string d in dirs)
+                    {
+                        string cand = Path.Combine(d, "python.exe");
+                        if (File.Exists(cand) && IsPython3(cand, "")) return cand;
+                    }
+                }
+                catch { }
             }
             return null;
         }
@@ -177,7 +135,6 @@ namespace OnixLauncher
             string localApp = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             string ollamaExe = Path.Combine(localApp, "Programs", "Ollama", "ollama.exe");
             if (!File.Exists(ollamaExe)) return;
-
             try
             {
                 var psi = new ProcessStartInfo
@@ -213,33 +170,226 @@ namespace OnixLauncher
             return false;
         }
 
-        private static bool WaitForPort(string host, int port, int maxWaitMs)
-        {
-            int elapsed = 0;
-            while (elapsed < maxWaitMs)
-            {
-                if (IsPortOpen(host, port, 150)) return true;
-                Thread.Sleep(150);
-                elapsed += 150;
-            }
-            return false;
-        }
-
         private static string Quote(string s)
         {
             if (string.IsNullOrEmpty(s)) return "\"\"";
             if (!s.Contains(" ") && !s.Contains("\"")) return s;
             return "\"" + s.Replace("\"", "\\\"") + "\"";
         }
+'''
 
-        private static void PauseIfInteractive(string[] args)
+CSHARP_GUI_LAUNCHER = r'''
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Net.Sockets;
+using System.Reflection;
+using System.Threading;
+
+[assembly: AssemblyTitle("ONIX v6.0 Desktop & Production Launcher")]
+[assembly: AssemblyProduct("ONIX v6.0 Sovereign AI Platform")]
+[assembly: AssemblyVersion("6.0.0.0")]
+[assembly: AssemblyFileVersion("6.0.0.0")]
+
+namespace OnixLauncher
+{
+    internal static class Program
+    {
+        private static int Main(string[] args)
         {
-            if (args.Length == 0)
+            try
             {
-                Console.WriteLine("Pressione ENTER para sair...");
-                Console.ReadLine();
+                string exeDir = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
+                string onixDir = ResolveOnixDir(exeDir);
+                bool usePy3Flag;
+                string pythonExe = FindPython3(out usePy3Flag);
+                if (pythonExe == null)
+                {
+                    Console.Error.WriteLine("[ONIX v6.0 ERRO] Python 3.10+ nao encontrado. Instale em https://python.org");
+                    return 1;
+                }
+
+                string modelsDir = Path.Combine(onixDir, "models");
+                Directory.CreateDirectory(modelsDir);
+                Environment.SetEnvironmentVariable("PYTHONUTF8", "1");
+                if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("OLLAMA_MODELS")))
+                    Environment.SetEnvironmentVariable("OLLAMA_MODELS", modelsDir);
+
+                bool isProdFlag = false;
+                bool isAutoTrainFlag = false;
+                var forwardArgs = new List<string>();
+                foreach (string a in args)
+                {
+                    if (a == "--production") { isProdFlag = true; continue; }
+                    if (a == "--auto-train") { isAutoTrainFlag = true; continue; }
+                    if (a == "--version")
+                    {
+                        Console.WriteLine("ONIX v6.0 (6.0.0)");
+                        return 0;
+                    }
+                    forwardArgs.Add(a);
+                }
+
+                string target;
+                if (isAutoTrainFlag)
+                {
+                    target = Path.Combine(onixDir, "skills", "auto_training_orchestrator_v6.py");
+                    if (forwardArgs.Count == 0) forwardArgs.Add("--run");
+                }
+                else if (isProdFlag || forwardArgs.Contains("--check-only") || forwardArgs.Contains("--strict"))
+                {
+                    target = Path.Combine(onixDir, "run_production.py");
+                }
+                else
+                {
+                    string autoScript = Path.Combine(onixDir, "onix_autonomous.py");
+                    string prodScript = Path.Combine(onixDir, "run_production.py");
+                    string pyzPath = Path.Combine(exeDir, "onix.pyz");
+                    target = File.Exists(autoScript) ? autoScript : (File.Exists(prodScript) ? prodScript : pyzPath);
+                }
+
+                if (!File.Exists(target))
+                {
+                    Console.Error.WriteLine("[ONIX v6.0 ERRO] Script alvo nao encontrado: " + target);
+                    return 1;
+                }
+
+                TryStartOllamaIfInstalled(modelsDir);
+
+                bool doubleClickMode = (args.Length == 0);
+                var pyArgs = new List<string>();
+                if (usePy3Flag) pyArgs.Add("-3");
+                pyArgs.Add(Quote(target));
+
+                if (doubleClickMode && target.EndsWith("onix_autonomous.py", StringComparison.OrdinalIgnoreCase))
+                {
+                    pyArgs.Add("--desktop");
+                    pyArgs.Add("--host");
+                    pyArgs.Add("127.0.0.1");
+                    pyArgs.Add("--port");
+                    pyArgs.Add("8765");
+                }
+                else
+                {
+                    foreach (string a in forwardArgs)
+                    {
+                        if (a == "--loop") continue;
+                        pyArgs.Add(Quote(a));
+                    }
+                }
+
+                var psi = new ProcessStartInfo
+                {
+                    FileName = pythonExe,
+                    Arguments = string.Join(" ", pyArgs),
+                    WorkingDirectory = onixDir,
+                    UseShellExecute = false,
+                    CreateNoWindow = doubleClickMode
+                };
+                var proc = Process.Start(psi);
+                if (proc == null) return 1;
+                proc.WaitForExit();
+                return proc.ExitCode;
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine("[ONIX v6.0 ERRO] " + ex.Message);
+                return 1;
             }
         }
+''' + CSHARP_COMMON_HELPERS + r'''
+    }
+}
+'''
+
+CSHARP_PROD_CONSOLE = r'''
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Net.Sockets;
+using System.Reflection;
+
+[assembly: AssemblyTitle("ONIX v6.0 Production Server Executable")]
+[assembly: AssemblyProduct("ONIX v6.0 Sovereign AI Platform")]
+[assembly: AssemblyVersion("6.0.0.0")]
+[assembly: AssemblyFileVersion("6.0.0.0")]
+
+namespace OnixProduction
+{
+    internal static class Program
+    {
+        private static int Main(string[] args)
+        {
+            try
+            {
+                foreach (string a in args)
+                {
+                    if (a == "--version")
+                    {
+                        Console.WriteLine("ONIX_Production v6.0 (6.0.0)");
+                        return 0;
+                    }
+                }
+
+                string exeDir = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
+                string onixDir = ResolveOnixDir(exeDir);
+                bool usePy3Flag;
+                string pythonExe = FindPython3(out usePy3Flag);
+                if (pythonExe == null)
+                {
+                    Console.Error.WriteLine("[ONIX_Production ERRO] Python 3.10+ nao encontrado.");
+                    return 1;
+                }
+
+                bool isAutoTrain = false;
+                var forwardArgs = new List<string>();
+                foreach (string a in args)
+                {
+                    if (a == "--auto-train") { isAutoTrain = true; continue; }
+                    forwardArgs.Add(a);
+                }
+
+                string target = isAutoTrain
+                    ? Path.Combine(onixDir, "skills", "auto_training_orchestrator_v6.py")
+                    : Path.Combine(onixDir, "run_production.py");
+
+                if (!File.Exists(target))
+                {
+                    Console.Error.WriteLine("[ONIX_Production ERRO] Arquivo nao encontrado: " + target);
+                    return 1;
+                }
+
+                if (isAutoTrain && forwardArgs.Count == 0)
+                    forwardArgs.Add("--run");
+
+                Environment.SetEnvironmentVariable("PYTHONUTF8", "1");
+                var pyArgs = new List<string>();
+                if (usePy3Flag) pyArgs.Add("-3");
+                pyArgs.Add(Quote(target));
+                foreach (string a in forwardArgs)
+                    pyArgs.Add(Quote(a));
+
+                var psi = new ProcessStartInfo
+                {
+                    FileName = pythonExe,
+                    Arguments = string.Join(" ", pyArgs),
+                    WorkingDirectory = onixDir,
+                    UseShellExecute = false
+                };
+                var proc = Process.Start(psi);
+                if (proc == null) return 1;
+                proc.WaitForExit();
+                return proc.ExitCode;
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine("[ONIX_Production ERRO] " + ex.Message);
+                return 1;
+            }
+        }
+''' + CSHARP_COMMON_HELPERS + r'''
     }
 }
 '''
@@ -258,108 +408,40 @@ def encontrar_csc() -> Optional[Path]:
     return Path(achado) if achado else None
 
 
-def compilar_launcher_nativo(destino: Path = OUTPUT_EXE) -> Path:
-    """Compila `ONIX.exe` nativo usando o `csc.exe` do Windows."""
+def _compilar_cs(codigo: str, destino: Path, target: str) -> Path:
     if os.name != "nt":
-        raise RuntimeError("A compilação de .exe nativo via csc.exe requer Windows. Em Linux/macOS use `python build_portable.py` (onix.pyz).")
-
+        raise RuntimeError("Compilação .exe via csc.exe requer Windows. Use build_portable.py (onix.pyz) em Linux/macOS.")
     csc = encontrar_csc()
     if csc is None:
         raise FileNotFoundError("Compilador csc.exe (.NET Framework) não encontrado.")
 
     destino.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
-        src = Path(tmp) / "OnixLauncher.cs"
-        src.write_text(CSHARP_LAUNCHER, encoding="utf-8")
-        cmd = [
-            str(csc),
-            "/nologo",
-            "/optimize+",
-            "/target:winexe",
-            f"/out:{destino}",
-            str(src),
-        ]
+        src = Path(tmp) / (destino.stem + ".cs")
+        src.write_text(codigo, encoding="utf-8")
+        cmd = [str(csc), "/nologo", "/optimize+", f"/target:{target}", f"/out:{destino}", str(src)]
         proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
         if proc.returncode != 0:
-            raise RuntimeError(f"Falha ao compilar ONIX.exe:\n{proc.stdout}\n{proc.stderr}")
+            raise RuntimeError(f"Falha ao compilar {destino.name}:\n{proc.stdout}\n{proc.stderr}")
     return destino
 
 
-def compilar_pyinstaller() -> Path:
-    """Gera executável autocontido com Python embutido via PyInstaller."""
-    if subprocess.run([sys.executable, "-m", "PyInstaller", "--version"], capture_output=True, check=False).returncode != 0:
-        print("[ONIX] Instalando PyInstaller...")
-        subprocess.run([sys.executable, "-m", "pip", "install", "pyinstaller"], check=True)
-
-    sep = ";" if os.name == "nt" else ":"
-    hidden_imports = [
-        "http.server",
-        "html",
-        "hmac",
-        "secrets",
-        "ipaddress",
-        "sqlite3",
-        "statistics",
-        "struct",
-        "csv",
-        "ctypes",
-        "uuid",
-        "wave",
-        "webbrowser",
-        "xml.etree.ElementTree",
-        "zipfile",
-        "zlib",
-        "concurrent.futures",
-        "importlib.util",
-        "urllib.request",
-        "urllib.parse",
-        "urllib.error",
-        "tkinter",
-        "tkinter.ttk",
-        "tkinter.scrolledtext",
-        "tkinter.filedialog",
-        "tkinter.messagebox",
-    ]
-    if os.name == "nt":
-        hidden_imports.extend(["winreg", "winsound"])
-
-    cmd = [
-        sys.executable,
-        "-m",
-        "PyInstaller",
-        "--onefile",
-        "--noconsole",
-        "--name",
-        "ONIX_standalone",
-        "--distpath",
-        str(ONIX_DIR),
-        "--add-data",
-        f"{ONIX_DIR / 'skills'}{sep}skills",
-        "--add-data",
-        f"{ONIX_DIR / 'system_prompt.md'}{sep}.",
-        "--add-data",
-        f"{ONIX_DIR / 'config.yaml'}{sep}.",
-    ]
-    for mod in hidden_imports:
-        cmd.extend(["--hidden-import", mod])
-    cmd.append(str(ONIX_DIR / "onix_autonomous.py"))
-    subprocess.run(cmd, cwd=str(ONIX_DIR), check=True)
-    return ONIX_DIR / "ONIX_standalone.exe"
+def _sha256_file(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Gera executável nativo ONIX.exe para Windows.")
-    parser.add_argument("--standalone", action="store_true", help="Empacota também o interpretador Python via PyInstaller.")
+    parser = argparse.ArgumentParser(description="ONIX v6.0 — Construtor de Executáveis Nativos Windows.")
+    parser.add_argument("--production-only", action="store_true", help="Compila apenas ONIX_Production.exe.")
     args = parser.parse_args()
 
-    if args.standalone:
-        exe = compilar_pyinstaller()
-    else:
-        exe = compilar_launcher_nativo()
+    built: list[Path] = []
+    if not args.production_only:
+        built.append(_compilar_cs(CSHARP_GUI_LAUNCHER, OUTPUT_EXE, target="winexe"))
+    built.append(_compilar_cs(CSHARP_PROD_CONSOLE, OUTPUT_PROD_EXE, target="exe"))
 
-    print(f"[OK] Executável nativo gerado: {exe} ({exe.stat().st_size // 1024} KB)")
-    print("     Duplo clique: inicia a ONIX + abre o Painel Web em http://127.0.0.1:8765")
-    print(f'     Terminal:     "{exe}" --chat | --loop | --train | --once | --help')
+    for exe in built:
+        print(f"[OK] {exe.name} gerado: {exe} ({exe.stat().st_size / 1024:.1f} KB | SHA-256: {_sha256_file(exe)[:16]}...)")
     return 0
 
 

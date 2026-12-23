@@ -113,9 +113,13 @@ def main() -> int:
         return "Tarefa registrada na fila de produção."
 
     def _on_train() -> str:
-        from persistent_checkpoint_store import executar_ciclo_treino_persistente  # type: ignore[import-not-found]
-        res = executar_ciclo_treino_persistente(epochs=10, version_tag="prod_manual")
-        return f"Checkpoint #{res['checkpoint']['checkpoint_id']} salvo (val_acc={res['after']['val_accuracy']}%)."
+        from auto_training_orchestrator_v6 import executar_auto_treinamento_adaptativo  # type: ignore[import-not-found]
+        res = executar_auto_treinamento_adaptativo(epochs=16)
+        status_gate = "PROMOVIDO" if res["promoted"] else "ROLLBACK"
+        return (
+            f"Auto-treino v6.0 {status_gate} (run={res['run_id']}, ckpt=#{res['checkpoint_id']}, "
+            f"val={res['val_acc_after']}%, test={res['test_acc_after']}%, hard={res['hard_dims']})."
+        )
 
     srv = criar_servidor(
         host=host,

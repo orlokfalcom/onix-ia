@@ -327,15 +327,16 @@ def executar_ciclo_aprendizagem_autonoma(
     # 6.5 Aprendizagem Neural Real com Backprop + Validação Holdout + Checkpoint SQLite
     neural_persist_rep: dict[str, Any] = {}
     try:
-        from persistent_checkpoint_store import (  # type: ignore[import-not-found]
+        from auto_training_orchestrator_v6 import (  # type: ignore[import-not-found]
             DEFAULT_DB_PATH,
-            executar_ciclo_treino_persistente,
+            executar_auto_treinamento_adaptativo,
         )
         ckpt_db = DEFAULT_DB_PATH if eh_producao else (auto_state_path.parent / "onix_neural_state_tmp.db")
-        neural_persist_rep = executar_ciclo_treino_persistente(
-            epochs=8 if eh_producao else 5,
+        neural_persist_rep = executar_auto_treinamento_adaptativo(
+            epochs=14 if eh_producao else 8,
+            patience=5,
             db_path=ckpt_db,
-            version_tag=f"auto_cycle_{int(_carregar_estado_autonomo(auto_state_path).get('cycles_completed', 0)) + 1}",
+            strategy=f"auto_cycle_{int(_carregar_estado_autonomo(auto_state_path).get('cycles_completed', 0)) + 1}",
         )
     except Exception:
         pass
