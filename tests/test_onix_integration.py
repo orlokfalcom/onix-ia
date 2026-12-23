@@ -118,10 +118,16 @@ class TestOnixCoreIntegration(unittest.TestCase):
             srv.server_close()
 
     def test_security_ast_zero_findings(self) -> None:
+        from autonomous_cyber_defense import auditar_codigo_profundo, self_test as acd_st
+        from auth_rbac import self_test as rbac_st
         from threat_intel_defense import auditar_vulnerabilidades_codigo
 
         rep = auditar_vulnerabilidades_codigo(SKILLS_DIR)
         self.assertEqual(rep["findings_count"], 0)
+        deep_rep = auditar_codigo_profundo(SKILLS_DIR)
+        self.assertEqual(deep_rep["findings_count"], 0)
+        self.assertTrue(acd_st())
+        self.assertTrue(rbac_st())
 
 
 if __name__ == "__main__":

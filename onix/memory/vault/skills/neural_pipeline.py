@@ -242,6 +242,33 @@ def processar_neural(
     """
     t0 = time.perf_counter()
 
+    # Camada -1: Defesa Cibernética Autônoma (Anti-Evasão, DLP automático e bloqueio de hijacking CRITICAL)
+    try:
+        from autonomous_cyber_defense import avaliar_e_defender_automaticamente  # type: ignore[import-not-found]
+        acd_res = avaliar_e_defender_automaticamente(texto, origem="neural_pipeline")
+        if acd_res.get("dlp_redacted_count", 0) > 0:
+            texto = str(acd_res.get("sanitized_text", texto))
+        if acd_res.get("action") == "BLOCK_AND_JAIL":
+            threats_list = [f["threat"] for f in acd_res.get("findings", [])[:3]]
+            return {
+                "reply": (
+                    f"Requisição bloqueada automaticamente pelo Escudo Cibernético Autônomo da ONIX "
+                    f"(risco `{acd_res['risk_score']}/100` • assinaturas: `{', '.join(threats_list)}`)."
+                ),
+                "backend": "autonomous_cyber_defense",
+                "model": "onix-zero-trust-shield",
+                "layer": "L-1_autonomous_cyber_defense",
+                "confidence": "EXATA",
+                "blocked": True,
+                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+            }
+    except Exception as exc:
+        try:
+            from onix_logger import log_exception  # type: ignore[import-not-found]
+            log_exception("neural_pipeline", "autonomous_cyber_defense_guard", exc, nivel="DEBUG")
+        except Exception:
+            pass
+
     # Camada 0: Reflexo instantâneo (< 5ms)
     reflexo = _camada_reflexo(texto, usar_cache=not incognito)
     if reflexo is not None:

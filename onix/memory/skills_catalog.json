@@ -1,15 +1,16 @@
 {
-  "generated_at": "2026-12-23T08:12:19",
-  "count": 105,
+  "generated_at": "2026-12-23T08:16:53",
+  "count": 106,
   "mtime_signature": {
     "ai_cross_evolution.py": 1797973755913529800,
     "ai_mastery_engine.py": 1797973755914529300,
     "ai_radar.py": 1797973755914529300,
     "ai_reliability_guard.py": 1797973755915528800,
-    "auth_rbac.py": 1797973755915528800,
+    "auth_rbac.py": 1798024541998699500,
     "auto_data_connector.py": 1797973755761085200,
     "auto_heal_evolve_engine.py": 1797973755762084400,
     "auto_treino_2026_revisar.py": 1797973755917526900,
+    "autonomous_cyber_defense.py": 1798024541248370000,
     "autonomous_engine.py": 1797973755918614900,
     "autonomous_learning_engine.py": 1798022822748975200,
     "bncc_math_analyzer.py": 1797973755919572500,
@@ -21,7 +22,7 @@
     "continuous_evolver.py": 1798024031547071200,
     "creator_studio.py": 1797973755926567400,
     "curiosity_gap_explorer.py": 1798022821634820500,
-    "cyber_shield.py": 1797973755927568100,
+    "cyber_shield.py": 1798024574884501800,
     "d0_semantic_engine.py": 1797973755927568100,
     "d10_episodic_memory_hippocampus_engine.py": 1797973755772079200,
     "d11_motor_coordination_cerebellum_engine.py": 1797973755772079200,
@@ -76,7 +77,7 @@
     "multi_encyclopedia_trainer.py": 1797973755806773400,
     "neural_map_visualizer.py": 1798023189408975800,
     "neural_param_bank.py": 1798024005582381900,
-    "neural_pipeline.py": 1798024207921583800,
+    "neural_pipeline.py": 1798024575629697200,
     "neuroplasticity_hub.py": 1798022839414529100,
     "offline_brain.py": 1797973755965133500,
     "onix_hub.py": 1797973755966132600,
@@ -103,7 +104,7 @@
     "token_manager.py": 1797973755981124200,
     "voice_biometrics.py": 1797973755981124200,
     "web_deep_researcher.py": 1797973755982124500,
-    "web_ui.py": 1798024096800998400,
+    "web_ui.py": 1798024575348550700,
     "wikipedia_learner.py": 1797973755984123600,
     "windows_ai_bridge.py": 1797973755984123600,
     "world_model_cognition.py": 1797973755985128800
@@ -321,7 +322,7 @@
         {
           "name": "self_test",
           "params": [],
-          "description": "Valida criação de usuários, cadastro exclusivo por e-mail, login PBKDF2, RBAC e cota diária."
+          "description": "Valida criação de usuários, cadastro exclusivo por e-mail, login PBKDF2, RBAC, anti-senha-fraca e cota diária."
         },
         {
           "name": "main",
@@ -329,7 +330,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-22T18:09:15"
+      "updated_at": "2026-12-23T08:15:41"
     },
     {
       "name": "auto_data_connector",
@@ -470,6 +471,91 @@
         }
       ],
       "updated_at": "2026-12-22T18:09:15"
+    },
+    {
+      "name": "autonomous_cyber_defense",
+      "path": "skills/autonomous_cyber_defense.py",
+      "summary": "ONIX Skill — Motor de Defesa Cibernética Autônoma & Contramedidas Multi-Camada",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "canonizar_para_inspecao",
+          "params": [
+            "texto"
+          ],
+          "description": "Normaliza e desofusca texto contra técnicas comuns de evasão de WAF:"
+        },
+        {
+          "name": "sanitizar_dlp",
+          "params": [
+            "texto"
+          ],
+          "description": "Redige automaticamente chaves privadas, tokens de API e URIs com senhas."
+        },
+        {
+          "name": "validar_profundidade_json",
+          "params": [
+            "obj",
+            "max_depth",
+            "_cur"
+          ],
+          "description": "Protege contra JSON Depth Bombs (DoS por recursão/memória)."
+        },
+        {
+          "name": "validar_cabecalhos_http_defensivos",
+          "params": [
+            "headers",
+            "method",
+            "has_session_cookie",
+            "has_token_header",
+            "max_content_length"
+          ],
+          "description": "Verifica ataques de camada de protocolo HTTP:"
+        },
+        {
+          "name": "analisar_ameacas_completas",
+          "params": [
+            "texto",
+            "origem",
+            "max_len"
+          ],
+          "description": "Executa detecção completa anti-evasão cobrindo todas as 12 categorias hacker conhecidas."
+        },
+        {
+          "name": "avaliar_e_defender_automaticamente",
+          "params": [
+            "texto",
+            "origem",
+            "notificar_imunidade"
+          ],
+          "description": "Motor SOAR Autônomo: analisa entrada, calcula Threat Risk Score (0..100), decide"
+        },
+        {
+          "name": "auditar_codigo_profundo",
+          "params": [
+            "diretorio"
+          ],
+          "description": "Auditoria estática profunda cobrindo:"
+        },
+        {
+          "name": "executar_simulacao_red_team_defensiva",
+          "params": [
+            "persistir"
+          ],
+          "description": "Executa bateria defensiva simulada (16 vetores de ataque reais + 3 entradas limpas"
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Executa simulação defensiva completa (16 vetores + 0 falsos positivos + DLP + HTTP/JSON guards)."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-23T08:15:41"
     },
     {
       "name": "autonomous_engine",
@@ -1068,7 +1154,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-22T18:09:15"
+      "updated_at": "2026-12-23T08:16:14"
     },
     {
       "name": "d0_semantic_engine",
@@ -3448,7 +3534,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T08:10:07"
+      "updated_at": "2026-12-23T08:16:15"
     },
     {
       "name": "neuroplasticity_hub",
@@ -4716,7 +4802,7 @@
           "description": "Valida criação do servidor, /api/health, RBAC e bloqueio real HTTP contra VPN/Tor."
         }
       ],
-      "updated_at": "2026-12-23T08:08:16"
+      "updated_at": "2026-12-23T08:16:15"
     },
     {
       "name": "wikipedia_learner",

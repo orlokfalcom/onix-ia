@@ -3,6 +3,7 @@ senha.md
 .env
 .env.*
 !.env.example
+onix/memory/.onix_bootstrap_credentials.txt
 
 # Artefatos de build, executáveis e caches Python
 __pycache__/

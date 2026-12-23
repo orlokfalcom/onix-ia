@@ -54,6 +54,39 @@ def _hash_senha(senha: str, salt_hex: Optional[str] = None) -> tuple[str, str]:
     return salt.hex(), dk.hex()
 
 
+_WEAK_PASSWORDS = {
+    "1234", "12345", "123456", "12345678", "password", "senha", "senha123",
+    "admin", "admin123", "qwerty", "onix123", "000000", "letmein",
+}
+
+
+def _validar_forca_senha(senha: str, exigir_complexa: bool = False) -> None:
+    if len(senha) < 6:
+        raise ValueError("A senha deve ter pelo menos 6 caracteres.")
+    if senha.strip().lower() in _WEAK_PASSWORDS:
+        raise ValueError("Senha muito comum/fraca. Escolha uma senha mais forte.")
+    if exigir_complexa and (len(senha) < 8 or not any(c.isdigit() for c in senha)):
+        raise ValueError("Senha administrativa exige no mínimo 8 caracteres com letras e números.")
+
+
+def _obter_ou_gerar_senha_bootstrap(db_path: Path, env_var: str, label: str) -> str:
+    """Obtém senha de variável de ambiente ou gera senha CSPRNG aleatória sem credenciais hardcoded (CWE-798)."""
+    val = os.environ.get(env_var, "").strip()
+    if val:
+        return val
+    gerada = secrets.token_urlsafe(18)
+    secret_file = db_path.parent / ".onix_bootstrap_credentials.txt"
+    try:
+        secret_file.parent.mkdir(parents=True, exist_ok=True)
+        with secret_file.open("a", encoding="utf-8") as fh:
+            fh.write(f"{dt.datetime.now().isoformat(timespec='seconds')} | {label}={gerada}\n")
+        if os.name != "nt":
+            os.chmod(secret_file, 0o600)
+    except OSError:
+        pass
+    return gerada
+
+
 def _hoje() -> str:
     return dt.date.today().isoformat()
 
@@ -117,8 +150,6 @@ class AuthRBAC:
 
     def _garantir_contas_padrao(self) -> None:
         admin_user = os.environ.get("ONIX_ADMIN_USER", "orlokfalcom").strip().lower()
-        admin_pwd = os.environ.get("ONIX_ADMIN_PASSWORD", "R0n@ld0199575@@")
-        user_pwd = os.environ.get("ONIX_USER_PASSWORD", "user123")
 
         with self._conn() as conn:
             existe_admin = conn.execute("SELECT 1 FROM users WHERE username = ?", (admin_user,)).fetchone()
@@ -129,8 +160,10 @@ class AuthRBAC:
             conn.commit()
 
         if not existe_admin:
+            admin_pwd = _obter_ou_gerar_senha_bootstrap(self.db_path, "ONIX_ADMIN_PASSWORD", f"admin:{admin_user}")
             self.criar_usuario(admin_user, admin_pwd, role="admin", daily_token_limit=100000)
         if cnt == 0:
+            user_pwd = _obter_ou_gerar_senha_bootstrap(self.db_path, "ONIX_USER_PASSWORD", "user:usuario")
             self.criar_usuario("usuario", user_pwd, role="user", daily_token_limit=2000)
 
     def criar_usuario(
@@ -145,8 +178,7 @@ class AuthRBAC:
         uname = username.strip().lower()
         if not uname or len(uname) < 3 or not all(c.isalnum() or c in "._-@" for c in uname):
             raise ValueError("Nome de usuário inválido (mín. 3 caracteres alfanuméricos).")
-        if len(password) < 4:
-            raise ValueError("A senha deve ter pelo menos 4 caracteres.")
+        _validar_forca_senha(password, exigir_complexa=(role == "admin"))
         if role not in {"admin", "user"}:
             raise ValueError("Papel deve ser 'admin' ou 'user'.")
 
@@ -427,50 +459,72 @@ class AuthRBAC:
 
 
 def self_test() -> bool:
-    """Valida criação de usuários, cadastro exclusivo por e-mail, login PBKDF2, RBAC e cota diária."""
-    with tempfile.TemporaryDirectory() as tmp:
-        auth = AuthRBAC(Path(tmp) / "auth.db")
-        adm = auth.autenticar("orlokfalcom", "R0n@ld0199575@@")
-        assert adm is not None and adm["role"] == "admin"
-        assert auth.autenticar("admin", "onix123") is None
+    """Valida criação de usuários, cadastro exclusivo por e-mail, login PBKDF2, RBAC, anti-senha-fraca e cota diária."""
+    old_adm_u = os.environ.get("ONIX_ADMIN_USER")
+    old_adm_p = os.environ.get("ONIX_ADMIN_PASSWORD")
+    old_usr_p = os.environ.get("ONIX_USER_PASSWORD")
+    test_adm_pwd = "TestAdm#" + secrets.token_hex(4)
+    test_usr_pwd = "TestUsr#" + secrets.token_hex(4)
+    os.environ["ONIX_ADMIN_USER"] = "orlokfalcom"
+    os.environ["ONIX_ADMIN_PASSWORD"] = test_adm_pwd
+    os.environ["ONIX_USER_PASSWORD"] = test_usr_pwd
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            auth = AuthRBAC(Path(tmp) / "auth.db")
+            adm = auth.autenticar("orlokfalcom", test_adm_pwd)
+            assert adm is not None and adm["role"] == "admin"
+            assert auth.autenticar("admin", "onix123") is None
 
-        usr = auth.autenticar("usuario", "user123")
-        assert usr is not None and usr["role"] == "user"
-        assert auth.autenticar("usuario", "senha_errada") is None
+            usr = auth.autenticar("usuario", test_usr_pwd)
+            assert usr is not None and usr["role"] == "user"
+            assert auth.autenticar("usuario", "senha_errada") is None
 
-        # Autocadastro por e-mail exclusivo (sempre role='user')
-        reg = auth.registrar_por_email("ana@exemplo.com", "segredo123")
-        assert reg["role"] == "user" and reg["email"] == "ana@exemplo.com" and reg["token"]
-        login_email = auth.autenticar("ana@exemplo.com", "segredo123")
-        assert login_email is not None and login_email["username"] == reg["username"]
+            # Senha fraca deve ser bloqueada
+            try:
+                auth.registrar_por_email("fraco@exemplo.com", "123456")
+                raise AssertionError("Deveria rejeitar senha fraca")
+            except ValueError:
+                pass
 
-        # E-mail duplicado deve ser rejeitado
-        try:
-            auth.registrar_por_email("ANA@exemplo.com", "outrasenha")
-            raise AssertionError("Deveria rejeitar e-mail duplicado")
-        except ValueError:
-            pass
+            # Autocadastro por e-mail exclusivo (sempre role='user')
+            reg = auth.registrar_por_email("ana@exemplo.com", "Segredo#2026")
+            assert reg["role"] == "user" and reg["email"] == "ana@exemplo.com" and reg["token"]
+            login_email = auth.autenticar("ana@exemplo.com", "Segredo#2026")
+            assert login_email is not None and login_email["username"] == reg["username"]
 
-        ok_pre, _ = auth.verificar_e_consumir_cota("usuario", 0)
-        assert ok_pre is True
-        auth.verificar_e_consumir_cota("usuario", 2000)
-        ok_pos, info = auth.verificar_e_consumir_cota("usuario", 0)
-        assert ok_pos is False and info["remaining"] == 0
+            # E-mail duplicado deve ser rejeitado
+            try:
+                auth.registrar_por_email("ANA@exemplo.com", "OutraSenha#99")
+                raise AssertionError("Deveria rejeitar e-mail duplicado")
+            except ValueError:
+                pass
 
-        auth.atualizar_usuario("usuario", active=False)
-        assert auth.autenticar("usuario", "user123") is None
+            ok_pre, _ = auth.verificar_e_consumir_cota("usuario", 0)
+            assert ok_pre is True
+            auth.verificar_e_consumir_cota("usuario", 2000)
+            ok_pos, info = auth.verificar_e_consumir_cota("usuario", 0)
+            assert ok_pos is False and info["remaining"] == 0
 
-        # Persistência de sessão após reinício (nova instância AuthRBAC) e logout real
-        auth2 = AuthRBAC(Path(tmp) / "auth.db")
-        val = auth2.validar_token(adm["token"])
-        assert val is not None and val["username"] == "orlokfalcom"
-        assert auth2.revogar_token(adm["token"]) is True
-        assert auth2.validar_token(adm["token"]) is None
+            auth.atualizar_usuario("usuario", active=False)
+            assert auth.autenticar("usuario", test_usr_pwd) is None
 
-        # Alteração de senha
-        assert auth2.alterar_senha("orlokfalcom", "R0n@ld0199575@@", "NovaSenha#2026") is True
-        assert auth2.autenticar("orlokfalcom", "NovaSenha#2026") is not None
-    return True
+            # Persistência de sessão após reinício (nova instância AuthRBAC) e logout real
+            auth2 = AuthRBAC(Path(tmp) / "auth.db")
+            val = auth2.validar_token(adm["token"])
+            assert val is not None and val["username"] == "orlokfalcom"
+            assert auth2.revogar_token(adm["token"]) is True
+            assert auth2.validar_token(adm["token"]) is None
+
+            # Alteração de senha
+            assert auth2.alterar_senha("orlokfalcom", test_adm_pwd, "NovaSenha#2026") is True
+            assert auth2.autenticar("orlokfalcom", "NovaSenha#2026") is not None
+        return True
+    finally:
+        for k, prev in (("ONIX_ADMIN_USER", old_adm_u), ("ONIX_ADMIN_PASSWORD", old_adm_p), ("ONIX_USER_PASSWORD", old_usr_p)):
+            if prev is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = prev
 
 
 def main() -> int:

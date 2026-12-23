@@ -1622,7 +1622,18 @@ def criar_servidor(
             raw = self.rfile.read(min(length, 262144)).decode("utf-8", errors="replace") if length > 0 else "{}"
             try:
                 data = json.loads(raw)
-                return data if isinstance(data, dict) else {}
+                if not isinstance(data, dict):
+                    return {}
+                try:
+                    try:
+                        from skills.autonomous_cyber_defense import validar_profundidade_json
+                    except ImportError:
+                        from autonomous_cyber_defense import validar_profundidade_json  # type: ignore[import-not-found]
+                    if not validar_profundidade_json(data, max_depth=24):
+                        return {"__onix_json_bomb__": True}
+                except Exception:
+                    pass
+                return data
             except ValueError:
                 return {}
 
@@ -1842,6 +1853,25 @@ def criar_servidor(
                 self._send_json(obs)
                 return
 
+            if rota == "/api/security/matrix":
+                usr = self._exigir_auth()
+                if not usr:
+                    return
+                try:
+                    try:
+                        from skills.autonomous_cyber_defense import CATALOGO_TECNICAS_HACKER, auditar_codigo_profundo
+                    except ImportError:
+                        from autonomous_cyber_defense import CATALOGO_TECNICAS_HACKER, auditar_codigo_profundo  # type: ignore[import-not-found]
+                    self._send_json({
+                        "ok": True,
+                        "categories_count": len(CATALOGO_TECNICAS_HACKER),
+                        "categories": CATALOGO_TECNICAS_HACKER,
+                        "static_audit": auditar_codigo_profundo(),
+                    })
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
             if rota == "/api/auth/me":
                 usr = self._exigir_auth()
                 if usr:
@@ -2002,8 +2032,36 @@ def criar_servidor(
                 return
             if not self._checar_limite():
                 return
+            # Defesa de camada de protocolo HTTP: Anti-Smuggling (CL+TE), CRLF, Oversized & Anti-CSRF
+            try:
+                try:
+                    from skills.autonomous_cyber_defense import validar_cabecalhos_http_defensivos
+                except ImportError:
+                    from autonomous_cyber_defense import validar_cabecalhos_http_defensivos  # type: ignore[import-not-found]
+                h_check = validar_cabecalhos_http_defensivos(
+                    dict(self.headers.items()),
+                    method="POST",
+                    has_session_cookie=bool(self._extrair_token_cookie()),
+                    has_token_header=bool(self.headers.get("X-Onix-Token", "").strip()),
+                )
+                if not h_check.get("allowed", True):
+                    issue0 = h_check["issues"][0]
+                    if rate_limiter is not None and hasattr(rate_limiter, "registrar_infracao"):
+                        rate_limiter.registrar_infracao(self._client_ip(), motivo=f"http_guard:{issue0['threat']}", peso=2)
+                    self._send_json(
+                        {"error": f"Requisição bloqueada pela proteção de protocolo ({issue0['threat']}).", "code": "protocol_blocked"},
+                        code=403,
+                    )
+                    return
+            except Exception:
+                pass
             rota = urllib.parse.urlparse(self.path).path
             dados = self._read_json()
+            if dados.get("__onix_json_bomb__"):
+                if rate_limiter is not None and hasattr(rate_limiter, "registrar_infracao"):
+                    rate_limiter.registrar_infracao(self._client_ip(), motivo="json_depth_bomb", peso=3)
+                self._send_json({"error": "Payload JSON rejeitado (profundidade excessiva / proteção DoS).", "code": "dos_blocked"}, code=400)
+                return
             # No chat e feedback, bloqueia apenas ameaças CRITICAL (evita falso positivo ao colar código/dúvidas SQL)
             if not self._checar_payload_waf(
                 f"{self.path} {json.dumps(dados, ensure_ascii=False)}",

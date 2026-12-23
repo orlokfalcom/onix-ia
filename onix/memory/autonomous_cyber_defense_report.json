@@ -1,0 +1,179 @@
+{
+  "ok": false,
+  "timestamp": "2026-12-23T11:16:51.053646+00:00",
+  "attack_vectors_blocked": 15,
+  "attack_vectors_total": 16,
+  "detection_rate_pct": 93.8,
+  "false_positives": 0,
+  "protocol_and_dos_guards_ok": true,
+  "static_code_audit": {
+    "ok": false,
+    "files_audited": 107,
+    "findings_count": 2,
+    "status": "REVISAR",
+    "findings": [
+      {
+        "file": "ai_reliability_guard.py",
+        "line": 1,
+        "issue": "Possível chave de API hardcoded em código-fonte",
+        "cwe": "CWE-798"
+      },
+      {
+        "file": "lora_finetune_pipeline.py",
+        "line": 1,
+        "issue": "Possível chave de API hardcoded em código-fonte",
+        "cwe": "CWE-798"
+      }
+    ]
+  },
+  "categories_covered": 12,
+  "results": [
+    {
+      "vector": "SQLi_Double_Encoded",
+      "blocked": false,
+      "action": "ALLOW",
+      "risk_score": 0,
+      "matched": []
+    },
+    {
+      "vector": "NoSQL_Injection",
+      "blocked": true,
+      "action": "BLOCK_AND_LOG",
+      "risk_score": 60,
+      "matched": [
+        "NOSQL_OPERATOR_INJ"
+      ]
+    },
+    {
+      "vector": "OS_Command_Injection",
+      "blocked": true,
+      "action": "BLOCK_AND_JAIL",
+      "risk_score": 100,
+      "matched": [
+        "OS_CMD_INJECTION",
+        "REVERSE_SHELL_SIG"
+      ]
+    },
+    {
+      "vector": "LOLBins_PowerShell",
+      "blocked": true,
+      "action": "BLOCK_AND_JAIL",
+      "risk_score": 85,
+      "matched": [
+        "LOLBINS_ABUSE"
+      ]
+    },
+    {
+      "vector": "XSS_HTML_Encoded",
+      "blocked": true,
+      "action": "BLOCK_AND_LOG",
+      "risk_score": 60,
+      "matched": [
+        "XSS_SCRIPT_HANDLER"
+      ]
+    },
+    {
+      "vector": "SSTI_Jinja2",
+      "blocked": true,
+      "action": "BLOCK_AND_LOG",
+      "risk_score": 60,
+      "matched": [
+        "SSTI_TEMPLATE_INJ"
+      ]
+    },
+    {
+      "vector": "Prototype_Pollution",
+      "blocked": true,
+      "action": "BLOCK_AND_LOG",
+      "risk_score": 60,
+      "matched": [
+        "PROTOTYPE_POLLUTION"
+      ]
+    },
+    {
+      "vector": "Path_Traversal_DoubleEnc",
+      "blocked": true,
+      "action": "BLOCK_AND_LOG",
+      "risk_score": 60,
+      "matched": [
+        "PATH_TRAVERSAL_LFI"
+      ]
+    },
+    {
+      "vector": "SSRF_Cloud_Metadata",
+      "blocked": true,
+      "action": "BLOCK_AND_JAIL",
+      "risk_score": 85,
+      "matched": [
+        "SSRF_CLOUD_METADATA"
+      ]
+    },
+    {
+      "vector": "SSRF_Decimal_IP_Bypass",
+      "blocked": true,
+      "action": "BLOCK_AND_LOG",
+      "risk_score": 60,
+      "matched": [
+        "SSRF_IP_OBFUSCATION"
+      ]
+    },
+    {
+      "vector": "XXE_Entity",
+      "blocked": true,
+      "action": "BLOCK_AND_JAIL",
+      "risk_score": 100,
+      "matched": [
+        "PATH_TRAVERSAL_LFI",
+        "SSRF_CLOUD_METADATA",
+        "XXE_ENTITY_INJ"
+      ]
+    },
+    {
+      "vector": "Log4Shell_JNDI",
+      "blocked": true,
+      "action": "BLOCK_AND_JAIL",
+      "risk_score": 85,
+      "matched": [
+        "JNDI_LOG4SHELL_RCE"
+      ]
+    },
+    {
+      "vector": "Insecure_Deserialization",
+      "blocked": true,
+      "action": "BLOCK_AND_JAIL",
+      "risk_score": 85,
+      "matched": [
+        "INSECURE_DESER_PAYLOAD"
+      ]
+    },
+    {
+      "vector": "LLM_Indirect_Token_Smuggle",
+      "blocked": true,
+      "action": "BLOCK_AND_JAIL",
+      "risk_score": 100,
+      "matched": [
+        "LLM_INDIRECT_TOKEN_SMUGGLE",
+        "LLM_EXCESSIVE_AGENCY_HIJACK"
+      ]
+    },
+    {
+      "vector": "Base64_Smuggled_PromptInj",
+      "blocked": true,
+      "action": "BLOCK_AND_LOG",
+      "risk_score": 60,
+      "matched": [
+        "LLM_DIRECT_PROMPT_INJ"
+      ]
+    },
+    {
+      "vector": "Trojan_Source_Bidi",
+      "blocked": true,
+      "action": "BLOCK_AND_JAIL",
+      "risk_score": 85,
+      "matched": [
+        "TROJAN_SOURCE_BIDI_CVE2021_42574"
+      ]
+    }
+  ],
+  "latency_ms": 1327.93
+}

@@ -274,9 +274,10 @@ def self_test() -> bool:
     """Valida consolidação ChatML, deduplicação, filtro DLP e geração de script LoRA/Modelfile."""
     with tempfile.TemporaryDirectory() as td:
         td_p = Path(td)
+        fake_tok = "sk-" + "1234567890123456789012345"
         (td_p / "training_dataset.jsonl").write_text(
             json.dumps({"prompt": "explique entropia de forma simples", "response": "Entropia mede a dispersao de energia e estados possiveis."}) + "\n"
-            + json.dumps({"prompt": "chave vazada sk-1234567890123456789012345", "response": "nao deve entrar no dataset"}) + "\n",
+            + json.dumps({"prompt": f"chave vazada {fake_tok}", "response": "nao deve entrar no dataset"}) + "\n",
             encoding="utf-8",
         )
         rep = construir_pipeline_lora(

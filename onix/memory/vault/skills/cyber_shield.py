@@ -210,6 +210,18 @@ def inspecionar_texto_ameacas(texto: str, origem: str = "<entrada>") -> list[dic
                     achados.append({"source": origem, "threat": adv["threat"], "severity": adv["severity"]})
         except Exception:
             pass
+        try:
+            try:
+                from skills.autonomous_cyber_defense import analisar_ameacas_completas
+            except ImportError:
+                from autonomous_cyber_defense import analisar_ameacas_completas  # type: ignore[import-not-found]
+            vistos_acd = {a["threat"] for a in achados}
+            for acd in analisar_ameacas_completas(texto, origem=origem):
+                if acd["threat"] not in vistos_acd:
+                    vistos_acd.add(acd["threat"])
+                    achados.append({"source": origem, "threat": acd["threat"], "severity": acd["severity"]})
+        except Exception:
+            pass
         # Interação fluente Segurança (B02) <-> Neuroplasticidade & Evolução (B10)
         if any(a.get("severity") in {"CRITICAL", "HIGH"} for a in achados):
             try:
