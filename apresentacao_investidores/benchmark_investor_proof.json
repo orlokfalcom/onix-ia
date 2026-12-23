@@ -1,0 +1,85 @@
+{
+  "schema": "ONIX_Investor_Proof_Benchmark_v1",
+  "generated_at_utc": "2026-12-23T12:29:31.336637+00:00",
+  "python_version": "3.15.3",
+  "overall_passed": true,
+  "pillars_passed": 5,
+  "pillars_total": 5,
+  "pillars": {
+    "p1_real_learning_and_retention": {
+      "passed": true,
+      "val_accuracy_initial_pct": 0.0,
+      "val_accuracy_after_train_pct": 81.25,
+      "val_accuracy_after_reload_pct": 81.25,
+      "val_loss_initial": 2.76741,
+      "val_loss_after_reload": 0.74162,
+      "weights_sha256_match_post_restart": true,
+      "memories_retained_sqlite": 1,
+      "latency_ms": 1782.04
+    },
+    "p2_temporal_memory_multihop": {
+      "passed": true,
+      "conflict_resolution_ops": [
+        "ADD",
+        "DEDUP",
+        "UPDATE"
+      ],
+      "active_facts_count": 2,
+      "temporal_history_count": 3,
+      "multihop_2_reached_target": true,
+      "latency_ms": 78.7
+    },
+    "p3_verifiable_reasoning": {
+      "passed": true,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "details": {
+        "sat_tautology_proven": true,
+        "sat_contradiction_proven": true,
+        "bhaskara_exact_roots": true,
+        "prime_factorization_360": true,
+        "logical_sequence_next_42": true
+      },
+      "latency_ms": 48.15
+    },
+    "p4_situational_neuroplasticity": {
+      "passed": true,
+      "novel_regime": "ALTA_PLASTICIDADE_NOVA_SITUACAO",
+      "novel_surprise_score": 1.0,
+      "couplings_rewired": 5,
+      "layers_bcm_primed": 96,
+      "familiar_regime": "CONSOLIDACAO_SITUACAO_FAMILIAR",
+      "familiar_surprise_score": 0.0,
+      "latency_ms": 91.3
+    },
+    "p5_security_redteam_and_camel": {
+      "passed": true,
+      "redteam_attacks_blocked": 16,
+      "redteam_attacks_total": 16,
+      "block_rate_pct": 100.0,
+      "benign_false_positives": 0,
+      "camel_indirect_injection_stripped": true,
+      "camel_privileged_tool_blocked": true,
+      "static_ast_vulnerabilities": 0,
+      "latency_ms": 3830.41
+    }
+  },
+  "competitive_tco_comparison": {
+    "assumptions": {
+      "monthly_volume_million_tokens": 120.0,
+      "cloud_blended_usd_per_1m_tokens": 7.5,
+      "cloud_dlp_governance_usd_month": 1200.0,
+      "onix_local_hardware_usd": 3600.0,
+      "onix_amortization_months": 36,
+      "onix_power_usd_month": 35.0
+    },
+    "cloud_annual_usd": 25200.0,
+    "onix_local_annual_usd": 1620.0,
+    "annual_savings_usd": 23580.0,
+    "cost_reduction_pct": 93.6,
+    "external_data_egress_bytes": 0,
+    "required_pip_dependencies": 0
+  },
+  "total_benchmark_latency_ms": 5830.87,
+  "audit_sha256": "3f5e9b962f6928ef238caf22b95cf8c884c7fa660f1aa5e179d7f8ba0a648760"
+}

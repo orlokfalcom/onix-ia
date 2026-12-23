@@ -1827,6 +1827,24 @@ def criar_servidor(
                     self._send_json({"error": str(exc)}, code=500)
                 return
 
+            if rota == "/product/guard":
+                try:
+                    try:
+                        from skills.commercial_compliance_copilot import gerar_html_sovereign_guard
+                    except ImportError:
+                        from commercial_compliance_copilot import gerar_html_sovereign_guard  # type: ignore[import-not-found]
+                    body = gerar_html_sovereign_guard().encode("utf-8")
+                    self.send_response(200)
+                    self._send_security_headers()
+                    self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
+                    self.send_header("Content-Type", "text/html; charset=utf-8")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    self._safe_write(body)
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
             if rota == "/api/observability":
                 usr = self._exigir_auth()
                 if not usr:
@@ -2203,6 +2221,29 @@ def criar_servidor(
                     self._send_json(sess)
                 except Exception as exc:
                     self._send_json({"error": str(exc)}, code=400)
+                return
+
+            if rota == "/api/product/audit-document":
+                usr = self._exigir_auth()
+                if not usr:
+                    return
+                texto_doc = str(dados.get("text", "")).strip()
+                doc_name = str(dados.get("doc_name", "documento_corporativo.txt")).strip()[:160]
+                tenant = str(dados.get("tenant", usr.get("username", "empresa_piloto"))).strip()[:80]
+                if not texto_doc:
+                    self._send_json({"error": "Texto do documento vazio."}, code=400)
+                    return
+                try:
+                    try:
+                        from skills.commercial_compliance_copilot import auditar_documento_soberano
+                    except ImportError:
+                        from commercial_compliance_copilot import auditar_documento_soberano  # type: ignore[import-not-found]
+                    res = auditar_documento_soberano(
+                        texto_doc, doc_name=doc_name, tenant=tenant, persistir=True
+                    )
+                    self._send_json(res, code=200)
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
                 return
 
             if rota == "/api/chat":

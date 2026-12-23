@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T08:59:13",
-  "count": 111,
+  "generated_at": "2026-12-23T09:29:20",
+  "count": 115,
   "mtime_signature": {
     "a2a_agent_protocol.py": 1798025328490089800,
     "ai_cross_evolution.py": 1797973755913529800,
@@ -23,6 +23,7 @@
     "cognitive_growth_pillars.py": 1797973755921570700,
     "cognitive_metrics_spec.py": 1798026251747849300,
     "cognitive_router.py": 1797973755925575100,
+    "commercial_compliance_copilot.py": 1798028798270565400,
     "continuous_evolver.py": 1798024031547071200,
     "creator_studio.py": 1797973755926567400,
     "curiosity_gap_explorer.py": 1798022821634820500,
@@ -64,6 +65,9 @@
     "human_precision_calibrator.py": 1797973755796778900,
     "hyper_6d_synthesizer.py": 1797973755949554800,
     "interlaced_neural_core.py": 1798024031015099400,
+    "investor_dataroom_builder.py": 1798028942147888700,
+    "investor_proof_benchmark.py": 1798028719576236800,
+    "ip_license_auditor.py": 1798028824126100400,
     "jarvis_core.py": 1797973755950555200,
     "knowledge_graph.py": 1797973755951560000,
     "llm_config.py": 1797973755800777700,
@@ -109,7 +113,7 @@
     "token_manager.py": 1797973755981124200,
     "voice_biometrics.py": 1797973755981124200,
     "web_deep_researcher.py": 1797973755982124500,
-    "web_ui.py": 1798026741900353500,
+    "web_ui.py": 1798028824439871400,
     "wikipedia_learner.py": 1797973755984123600,
     "windows_ai_bridge.py": 1797973755984123600,
     "world_model_cognition.py": 1797973755985128800
@@ -1082,6 +1086,45 @@
         }
       ],
       "updated_at": "2026-12-22T18:09:15"
+    },
+    {
+      "name": "commercial_compliance_copilot",
+      "path": "skills/commercial_compliance_copilot.py",
+      "summary": "ONIX Produto Comercial — ONIX Sovereign Guard (commercial_compliance_copilot.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "auditar_documento_soberano",
+          "params": [
+            "texto_documento"
+          ],
+          "description": "Executa auditoria corporativa soberana 100% local:"
+        },
+        {
+          "name": "listar_auditorias_recentes",
+          "params": [
+            "limit",
+            "audit_db_path"
+          ],
+          "description": ""
+        },
+        {
+          "name": "gerar_html_sovereign_guard",
+          "params": [],
+          "description": "Gera a interface web comercial pronta para demonstração ao vivo em `/product/guard`."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida auditoria soberana completa: CaMeL, redação LGPD, risco contratual, memória temporal e SQLite."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-23T09:26:38"
     },
     {
       "name": "continuous_evolver",
@@ -2845,6 +2888,100 @@
         }
       ],
       "updated_at": "2026-12-23T08:07:11"
+    },
+    {
+      "name": "investor_dataroom_builder",
+      "path": "skills/investor_dataroom_builder.py",
+      "summary": "ONIX Skill — Construtor do Data Room Interativo Offline para Investidores",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "gerar_html_dataroom",
+          "params": [
+            "benchmark_data",
+            "ip_data"
+          ],
+          "description": "Gera o Data Room HTML5 interativo 100% offline com métricas reais e assinadas."
+        },
+        {
+          "name": "exportar_dataroom",
+          "params": [
+            "destino"
+          ],
+          "description": ""
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida geração do Data Room offline com dados reais e zero chamadas externas."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-23T09:29:02"
+    },
+    {
+      "name": "investor_proof_benchmark",
+      "path": "skills/investor_proof_benchmark.py",
+      "summary": "ONIX Skill — Benchmark Reproduzível de Prova Tecnológica & Diferencial Competitivo",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "calcular_tco_comparativo",
+          "params": [
+            "tokens_milhoes_mes"
+          ],
+          "description": "Calcula TCO anual transparente comparando ONIX On-Premise/Soberano vs. APIs Cloud proprietárias."
+        },
+        {
+          "name": "executar_benchmark_investidor",
+          "params": [
+            "export_path"
+          ],
+          "description": "Executa todos os pilares de prova técnica e diferencial competitivo com assinatura SHA-256."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida todos os 5 pilares reproduzíveis do benchmark para investidores."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-23T09:25:19"
+    },
+    {
+      "name": "ip_license_auditor",
+      "path": "skills/ip_license_auditor.py",
+      "summary": "ONIX Skill — Auditoria Automatizada de Propriedade Intelectual, Licenças & Governança de Dados",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "auditar_ip_e_licencas",
+          "params": [
+            "root_dir",
+            "export_path"
+          ],
+          "description": "Audita titularidade de código, LOC, SHA-256 de código-fonte e conformidade de licenças."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida auditoria de IP, zero dependências obrigatórias de terceiros e hash de titularidade."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-23T09:27:04"
     },
     {
       "name": "jarvis_core",
@@ -4996,7 +5133,7 @@
           "description": "Valida criação do servidor, /api/health, RBAC e bloqueio real HTTP contra VPN/Tor."
         }
       ],
-      "updated_at": "2026-12-23T08:52:21"
+      "updated_at": "2026-12-23T09:27:04"
     },
     {
       "name": "wikipedia_learner",

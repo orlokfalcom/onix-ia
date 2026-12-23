@@ -1,0 +1,33 @@
+ONIX v5.0 — Proprietary & Commercial Evaluation License
+Copyright (c) 2025-2026 ONIX IA / Titular do Repositório. All rights reserved.
+
+1. PROPRIETORSHIP & OWNERSHIP
+The ONIX software, source code (`onix/`, `tests/`, `docs/`, `apresentacao_investidores/`),
+architecture, neural core implementations, compliance engines, and proprietary synthetic
+alignment datasets ("Software") are the exclusive intellectual property of the copyright holder.
+
+2. EVALUATION & DUE DILIGENCE RIGHT
+Investors, prospective enterprise pilot customers, and authorized technical auditors are
+granted a limited, non-exclusive, non-transferable, revocable license to inspect, execute
+reproducible benchmarks, and evaluate the Software solely for due diligence or an authorized
+Proof of Concept (PoC).
+
+3. RESTRICTIONS
+Without a separate written Commercial License Agreement, you may not:
+  (a) redistribute, sublicense, sell, or offer the Software as a hosted/managed service;
+  (b) remove or alter copyright, attribution, or SHA-256 integrity notices;
+  (c) reverse-engineer or extract proprietary components for competing commercial products.
+
+4. CLIENT DATA SOVEREIGNTY
+All customer documents, databases, and operational records processed by the Software remain
+100% the exclusive property of the respective customer. ONIX operates local-first / air-gapped
+with zero mandatory external cloud telemetry or data exfiltration.
+
+5. THIRD-PARTY NOTICES
+The ONIX core relies solely on the Python Standard Library (PSF License) with zero mandatory
+third-party packages. Optional integrations and open encyclopedic datasets are segregated and
+documented in NOTICE.md.
+
+6. DISCLAIMER
+THE SOFTWARE IS PROVIDED FOR EVALUATION "AS IS", WITHOUT WARRANTY OF ANY KIND, EXCEPT AS
+EXPRESSLY AGREED IN A SIGNED COMMERCIAL SLA OR ENTERPRISE LICENSE AGREEMENT.

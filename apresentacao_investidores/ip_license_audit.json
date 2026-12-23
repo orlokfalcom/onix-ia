@@ -1,0 +1,54 @@
+{
+  "schema": "ONIX_IP_License_Audit_v1",
+  "generated_at_utc": "2026-12-23T12:29:32.522149+00:00",
+  "clean_ip_verified": true,
+  "proprietary_files_count": 118,
+  "proprietary_lines_of_code": 45027,
+  "proprietary_source_bytes": 1990874,
+  "source_tree_sha256": "3e9bc3b2f01b924ac4ad15872113c7c74bf2b5811d1b26d57ce526603545b34c",
+  "required_third_party_dependencies": [],
+  "gpl_copyleft_required_violations": 0,
+  "optional_third_party_integrations": [
+    {
+      "module": "faster_whisper",
+      "license": "MIT",
+      "copyleft": "no",
+      "role": "Transcrição STT local opcional",
+      "referenced_in_files": 1
+    },
+    {
+      "module": "numpy",
+      "license": "BSD-3-Clause",
+      "copyleft": "no",
+      "role": "Aceleração vetorial opcional",
+      "referenced_in_files": 1
+    }
+  ],
+  "parse_errors": [],
+  "data_rights_governance": [
+    {
+      "asset": "Código-fonte núcleo ONIX (`onix/`, `tests/`)",
+      "ownership": "100% Autoral / Proprietário",
+      "license": "Proprietary / Commercial Evaluation (ver LICENSE)",
+      "redistribution_risk": "BAIXO (0 dependências GPL obrigatórias)"
+    },
+    {
+      "asset": "Datasets de alinhamento e treino (`onix_secalign_dpo_dataset.jsonl`, `onix_grpo_verifiable_dataset.jsonl`)",
+      "ownership": "100% Sintético / Autoral gerado localmente",
+      "license": "Proprietário ONIX",
+      "redistribution_risk": "BAIXO"
+    },
+    {
+      "asset": "Base enciclopédica local opcional (`wiki_knowledge.db`)",
+      "ownership": "Conteúdo aberto Wikipedia (segregado em banco separado)",
+      "license": "CC BY-SA 4.0 (atribuição em NOTICE.md)",
+      "redistribution_risk": "CONTROLADO (segregado do núcleo proprietário)"
+    },
+    {
+      "asset": "Dados corporativos de clientes (contratos, documentos, SQLite on-premise)",
+      "ownership": "100% Propriedade exclusiva do Cliente",
+      "license": "Confidencial / Zero retenção em nuvem externa / LGPD by design",
+      "redistribution_risk": "ZERO (processamento local / air-gapped)"
+    }
+  ]
+}
