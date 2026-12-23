@@ -453,16 +453,18 @@ def descobrir_todos_modelos(
         has_env = bool(os.environ.get(om["env_key"], "").strip())
         has_cfg = bool(cfg_prov == om["provider"] and cfg_key)
         ready = has_env or has_cfg
+        env_k = om["env_key"]
+        detail_msg = "chave ativa" if ready else f"defina {env_k} ou configure no Painel Admin"
         modelos.append({
             "id": om["id"],
             "provider": om["provider"],
             "model": om["model"],
             "origin": "ONLINE_API",
             "status": "READY" if ready else "COMPATIBLE_NEEDS_KEY",
-            "env_key": om["env_key"],
+            "env_key": env_k,
             "tier": om["tier"],
             "specialties": list(om["specialties"]),
-            "details": f"API {om['provider'].upper()} ({'chave ativa' if ready else f'defina {om[\"env_key\"]} ou configure no Painel Admin'})",
+            "details": f"API {om['provider'].upper()} ({detail_msg})",
             "telemetry": stats.get(om["id"], {}),
         })
 
@@ -721,6 +723,165 @@ def aprimorar_modelos_proprios_com_destilacao(
     }
 
 
+def executar_pipeline_cognitivo_completo(
+    texto: str,
+    *,
+    preferencia_modelo: Optional[str] = None,
+    pesquisar_online_se_necessario: bool = True,
+    aprender_automaticamente: bool = True,
+    telemetry_db: Path = DEFAULT_TELEMETRY_DB,
+    distill_jsonl: Path = DEFAULT_DISTILL_JSONL,
+    executor_fn: Optional[Callable[[dict[str, Any], str], tuple[bool, str]]] = None,
+) -> dict[str, Any]:
+    """
+    Executa TODOS os motores e capacidades adquiridas da ONIX v6.0 em conjunto,
+    indo além de qualquer modelo padrão isolado:
+      1. Escudo Zero-Trust (detecção de ameaças críticas / Prompt Injection);
+      2. Memória Permanente Cache-First & Pesquisa Online Multi-Fontes + Blueprint;
+      3. Classificação Neural Real (MLP 64->32->16->16) + Connectoma 512L/16D;
+      4. Raciocínio Estruturado 10 Etapas + Verificação Formal AST/Sequências/Contradições;
+      5. Alternância Inteligente Multi-Modelo (armazenados + online compatíveis + failover);
+      6. Síntese Enriquecida + Destilação Contínua & Aprendizagem Permanente.
+    """
+    t0 = time.perf_counter()
+    motores_ativados: list[str] = []
+    evidencias_contexto: list[str] = []
+
+    # 1. Escudo Cibernético Zero-Trust
+    try:
+        from cyber_shield import inspecionar_texto_ameacas  # type: ignore[import-not-found]
+        ameacas = [a for a in inspecionar_texto_ameacas(texto, origem="cognitive_pipeline") if a.get("severity") == "CRITICAL"]
+        motores_ativados.append("cyber_shield_zero_trust")
+        if ameacas:
+            return {
+                "ok": False,
+                "blocked": True,
+                "engines_used": motores_ativados,
+                "reply": f"Solicitação bloqueada pelo Escudo Cibernético ONIX ({ameacas[0].get('threat', 'CRITICAL')}).",
+                "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+            }
+    except Exception:
+        pass
+
+    # 2. Memória Permanente & Pesquisa Online Cache-First
+    research_info: Optional[dict[str, Any]] = None
+    try:
+        from online_autonomous_research_engine import (  # type: ignore[import-not-found]
+            AutonomousKnowledgeHub,
+            responder_pesquisa_online_se_aplicavel,
+        )
+        local_hit = AutonomousKnowledgeHub().buscar_local(texto)
+        if local_hit is not None:
+            motores_ativados.append("permanent_knowledge_hub_local")
+            evidencias_contexto.append(f"[Memória Permanente • {local_hit['topic']}] {local_hit['summary'][:360]}")
+            research_info = {"from_cache": True, "topic": local_hit["topic"], "blueprint_dir": local_hit["blueprint_dir"]}
+        elif pesquisar_online_se_necessario:
+            r_on = responder_pesquisa_online_se_aplicavel(texto)
+            if r_on and r_on.get("ok"):
+                motores_ativados.append("online_autonomous_research")
+                rd = r_on.get("research") or {}
+                evidencias_contexto.append(f"[Pesquisa Online Aprendida • {rd.get('topic', '')}] {str(rd.get('summary', ''))[:360]}")
+                research_info = {
+                    "from_cache": bool(rd.get("from_cache")),
+                    "topic": rd.get("topic"),
+                    "sources": rd.get("sources_consulted", []),
+                    "blueprint_dir": rd.get("blueprint_dir"),
+                }
+    except Exception:
+        pass
+
+    # 3. Classificação Neural Real (MLP) + Connectoma 16D
+    dim_prevista = "semantica"
+    conf_neural = 0.0
+    try:
+        from persistent_checkpoint_store import OnixRealNeuralNet, PersistentNeuralStore  # type: ignore[import-not-found]
+        net = OnixRealNeuralNet(seed=42)
+        PersistentNeuralStore().restaurar_checkpoint(net)
+        pred = net.predict(texto)
+        dim_prevista = str(pred.get("predicted_dim", "semantica"))
+        conf_neural = float(pred.get("confidence", 0.0))
+        motores_ativados.append("mlp_neural_real_ewc")
+    except Exception:
+        pass
+
+    # 4. Raciocínio Estruturado 10 Etapas + Verificações Formais + Contradições
+    r10: dict[str, Any] = {}
+    try:
+        from reasoning_engine import executar_raciocinio_estruturado_10_etapas  # type: ignore[import-not-found]
+        r10 = executar_raciocinio_estruturado_10_etapas(texto, evidencias=evidencias_contexto)
+        motores_ativados.append("reasoning_engine_10_stages")
+    except Exception:
+        pass
+
+    # 5. Alternância Inteligente Multi-Modelo (com contexto enriquecido além do modelo padrão)
+    prompt_enriquecido = texto
+    if evidencias_contexto or r10.get("verifications"):
+        ctx_parts = list(evidencias_contexto)
+        if r10.get("verifications"):
+            ctx_parts.append("Verificações formais ONIX: " + "; ".join(r10["verifications"]))
+        prompt_enriquecido = f"{texto}\n\n[Contexto Verificado ONIX ({dim_prevista})]\n" + "\n".join(ctx_parts)
+
+    exec_res = executar_com_alternancia_e_destilacao(
+        prompt_enriquecido,
+        preferencia_modelo=preferencia_modelo,
+        telemetry_db=telemetry_db,
+        distill_jsonl=distill_jsonl,
+        executor_fn=executor_fn,
+    )
+    motores_ativados.append(f"hybrid_model:{exec_res.get('selected_model', 'onix/neural-v6')}")
+
+    # 6. Síntese Final (indo além do modelo padrão: agrega provas formais, contradições, blueprint e aprendizagem)
+    base_reply = str(exec_res.get("reply") or "")
+    extras: list[str] = []
+    if r10.get("verifications"):
+        extras.append("Provas formais verificadas: " + "; ".join(r10["verifications"]))
+    if r10.get("contradictions_detected"):
+        extras.append(f"Alerta de consistência: {len(r10['contradictions_detected'])} contradição(ões) detectada(s) nas evidências.")
+    if research_info and research_info.get("blueprint_dir"):
+        origem_lbl = "Memória Permanente Local (0 buscas online)" if research_info.get("from_cache") else "Pesquisa Online recém-aprendida"
+        extras.append(f"Conhecimento ({origem_lbl}) • Blueprint: {research_info['blueprint_dir']}")
+
+    final_reply = base_reply
+    if extras:
+        final_reply = (base_reply + "\n\n" + "\n".join(extras)).strip()
+
+    # Aprendizagem incremental contínua em memória de longo prazo
+    learned_memory = False
+    if aprender_automaticamente and len(texto.strip()) >= 12 and final_reply:
+        try:
+            from persistent_checkpoint_store import PersistentNeuralStore  # type: ignore[import-not-found]
+            fkey = "interaction:" + hashlib.sha256(texto.strip().lower().encode("utf-8")).hexdigest()[:16]
+            PersistentNeuralStore().consolidar_memoria(
+                fact_key=fkey,
+                content=f"Q: {texto[:180]} | A: {final_reply[:280]}",
+                dim_key=dim_prevista,
+            )
+            learned_memory = True
+            motores_ativados.append("continuous_long_term_learning")
+        except Exception:
+            pass
+
+    return {
+        "ok": bool(exec_res.get("ok")),
+        "reply": final_reply,
+        "selected_model": exec_res.get("selected_model"),
+        "provider": exec_res.get("provider"),
+        "origin": exec_res.get("origin"),
+        "category": exec_res.get("category"),
+        "failover_used": exec_res.get("failover_used", False),
+        "distilled_for_own_models": exec_res.get("distilled_for_own_models", False),
+        "neural_dimension": dim_prevista,
+        "neural_confidence": conf_neural,
+        "reasoning_steps": len(r10.get("plan_steps", [])),
+        "verifications": r10.get("verifications", []),
+        "contradictions_count": len(r10.get("contradictions_detected", [])),
+        "research": research_info,
+        "learned_in_memory": learned_memory,
+        "engines_used": motores_ativados,
+        "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+    }
+
+
 def self_test() -> bool:
     """Valida catálogo unificado, failover automático, circuit breaker, destilação e upgrade próprio."""
     with tempfile.TemporaryDirectory() as td:
@@ -788,6 +949,19 @@ def self_test() -> bool:
         assert upg["traces_consumed"] == 1
         assert upg["auto_training"]["promoted"] is True
         assert store.resumo_destilacao()["upgrades_completed"] == 1
+
+        # Testa pipeline cognitivo completo multi-motor
+        full = executar_pipeline_cognitivo_completo(
+            "Calcule 25 * 4 + 10 e explique arquitetura modular segura",
+            pesquisar_online_se_necessario=False,
+            aprender_automaticamente=False,
+            telemetry_db=tdb,
+            distill_jsonl=djsonl,
+        )
+        assert full["ok"] is True
+        assert full["reasoning_steps"] == 10
+        assert any("110" in v for v in full["verifications"])
+        assert len(full["engines_used"]) >= 3
     return True
 
 

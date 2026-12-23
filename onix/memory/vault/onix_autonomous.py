@@ -1308,6 +1308,20 @@ if __name__ == "__main__":
                 backend_usado = str(res_neural.get("backend", "neural"))
                 modelo_usado = str(res_neural.get("model", "onix-neural"))
                 confianca_usada = str(res_neural.get("confidence", "ALTA"))
+                # Enriquecimento multi-motor + destilação contínua para ir além de um modelo padrão
+                if not incognito:
+                    try:
+                        from skills.hybrid_model_orchestrator import HybridModelTelemetryStore, classificar_perfil_tarefa
+                        if backend_usado not in {"offline_brain", "onix_native"} and len(resposta) >= 24:
+                            HybridModelTelemetryStore().registrar_trace_destilacao(
+                                prompt=texto,
+                                category=classificar_perfil_tarefa(texto),
+                                teacher_model=f"{backend_usado}/{modelo_usado}",
+                                response_text=resposta,
+                                latency_ms=round((time.perf_counter() - t0) * 1000.0, 2),
+                            )
+                    except Exception:
+                        pass
             except Exception:
                 backend_usado = "offline_brain"
                 modelo_usado = "onix-offline"

@@ -103,10 +103,17 @@ def main() -> int:
 
     def _on_ask(texto: str) -> dict[str, Any]:
         try:
-            from online_autonomous_research_engine import responder_pesquisa_online_se_aplicavel  # type: ignore[import-not-found]
-            res_online = responder_pesquisa_online_se_aplicavel(texto)
-            if res_online is not None:
-                return res_online
+            from hybrid_model_orchestrator import executar_pipeline_cognitivo_completo  # type: ignore[import-not-found]
+            full = executar_pipeline_cognitivo_completo(texto)
+            if full.get("ok"):
+                return {
+                    "ok": True,
+                    "reply": full["reply"],
+                    "model": full.get("selected_model"),
+                    "engines_used": full.get("engines_used", []),
+                    "reasoning": {"plan_steps": list(range(full.get("reasoning_steps", 10))), "verifications": full.get("verifications", [])},
+                    "research": full.get("research"),
+                }
         except Exception:
             pass
         try:

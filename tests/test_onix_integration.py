@@ -249,6 +249,11 @@ class TestOnixCoreIntegration(unittest.TestCase):
 
         self.assertTrue(oar_st())
 
+    def test_hybrid_model_orchestrator_and_full_cognitive_pipeline(self) -> None:
+        from hybrid_model_orchestrator import self_test as hmo_st
+
+        self.assertTrue(hmo_st())
+
     def test_security_ast_zero_findings(self) -> None:
         from autonomous_cyber_defense import auditar_codigo_profundo, self_test as acd_st
         from auth_rbac import self_test as rbac_st

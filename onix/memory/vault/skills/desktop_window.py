@@ -606,6 +606,44 @@ def abrir_janela_onix(
         cursor="hand2",
     ).pack(side="left", padx=(0, 6))
 
+    def _mostrar_modelos_desktop() -> None:
+        def _w_m() -> None:
+            try:
+                try:
+                    from skills.hybrid_model_orchestrator import descobrir_todos_modelos
+                except ImportError:
+                    from hybrid_model_orchestrator import descobrir_todos_modelos  # type: ignore[import-not-found]
+                cat = descobrir_todos_modelos()
+                s = cat["summary"]
+                d = cat["distillation"]
+                linhas = [
+                    f"Catálogo Híbrido ONIX v6.0 — {s['total_cataloged']} modelos ({s['ready_now']} prontos agora, {s['local_and_own']} locais/próprios, {s['online_compatible']} online compatíveis)",
+                    f"Destilação: {d['traces_total']} traces ({d['traces_pending']} pendentes) | Upgrades próprios: {d['upgrades_completed']}",
+                    "",
+                ]
+                for m in cat["models"][:16]:
+                    linhas.append(f"• [{m['status']}] {m['id']} ({m['origin']}) — {', '.join(m.get('specialties', []))}")
+                msg = "\n".join(linhas)
+            except Exception as exc:
+                msg = f"Erro ao listar modelos: {exc}"
+            root.after(0, lambda: _append_chat("ONIX • Modelos & Motores", msg, "onix"))
+
+        threading.Thread(target=_w_m, daemon=True).start()
+
+    tk.Button(
+        chips,
+        text="🤖 Modelos",
+        command=_mostrar_modelos_desktop,
+        bg="#1e293b",
+        fg="#c084fc",
+        activebackground="#334155",
+        activeforeground="#ffffff",
+        relief="flat",
+        padx=9,
+        pady=4,
+        cursor="hand2",
+    ).pack(side="left", padx=(0, 6))
+
     def _executar_escudo() -> None:
         def _w() -> None:
             try:

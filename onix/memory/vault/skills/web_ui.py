@@ -227,7 +227,7 @@ HTML_PAGE = """<!DOCTYPE html>
   .send:disabled { opacity: 0.55; cursor: not-allowed; }
 
   /* Admin */
-  #adminPane, #researchPane { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  #adminPane, #researchPane, #modelsPane { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
   .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: 13px; padding: 16px; }
   .card h3 { margin: 0 0 12px; font-size: 1rem; color: #60a5fa; }
@@ -327,6 +327,7 @@ HTML_PAGE = """<!DOCTYPE html>
         <div class="tabs">
           <button id="tabChat" class="tab active" onclick="trocarAba('chat')">Conversa</button>
           <button id="tabResearch" class="tab" onclick="trocarAba('research')">🌐 Pesquisa & Blueprints</button>
+          <button id="tabModels" class="tab" onclick="trocarAba('models')">🤖 Modelos & Motores</button>
           <button id="tabAdmin" class="tab hidden" onclick="trocarAba('admin')">Painel Admin</button>
         </div>
       </div>
@@ -397,6 +398,29 @@ HTML_PAGE = """<!DOCTYPE html>
         <div id="learnedTopicsList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px">
           <div style="color:var(--muted);font-size:0.85rem">Carregando tópicos aprendidos...</div>
         </div>
+      </div>
+    </section>
+
+    <!-- ABA MODELOS & MOTORES (LOCAL + ONLINE + DESTILAÇÃO) -->
+    <section id="modelsPane" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <h3 style="margin:0">🤖 Catálogo Híbrido Multi-Modelo (Armazenados + Online Compatíveis)</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn ghost small" onclick="carregarCatalogoModelos()">🔄 Atualizar Catálogo</button>
+            <button id="btnDistillOwn" class="btn small" onclick="aprimorarModelosPropriosWeb()">✨ Aprimorar Modelos Próprios (Destilação + Auto-Treino v6)</button>
+          </div>
+        </div>
+        <div id="modelsSummary" style="font-size:0.84rem;color:var(--muted);margin-bottom:10px">Carregando modelos locais e online...</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <input id="routeTestInput" style="flex:1;min-width:220px;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text)" placeholder="Teste o Pipeline Completo Multi-Motor + Alternância de Modelos (ex.: Calcule 25*4 e explique arquitetura segura)" onkeydown="if(event.key==='Enter'){testarRoteamentoMultiMotor();}" />
+          <button class="btn ghost" onclick="testarRoteamentoMultiMotor()">⚡ Executar Pipeline Completo</button>
+        </div>
+        <pre id="modelsActionOut" class="outbox" style="min-height:80px">O ONIX alterna automaticamente entre todos os modelos disponíveis (próprios, Ollama, LM Studio e APIs online) usando todos os motores cognitivos e destilando respostas para melhorar seus próprios modelos.</pre>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">📋 Todos os Modelos Compatíveis</h3>
+        <div id="modelsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px"></div>
       </div>
     </section>
 
@@ -641,17 +665,84 @@ function iniciarSessaoUI(user) {
 function trocarAba(aba) {
   document.getElementById('chatPane').classList.toggle('hidden', aba !== 'chat');
   document.getElementById('researchPane').classList.toggle('hidden', aba !== 'research');
+  document.getElementById('modelsPane').classList.toggle('hidden', aba !== 'models');
   document.getElementById('adminPane').classList.toggle('hidden', aba !== 'admin');
   document.getElementById('tabChat').classList.toggle('active', aba === 'chat');
   document.getElementById('tabResearch').classList.toggle('active', aba === 'research');
+  document.getElementById('tabModels').classList.toggle('active', aba === 'models');
   document.getElementById('tabAdmin').classList.toggle('active', aba === 'admin');
   fecharSidebarMobile();
   if (aba === 'research') {
     carregarTopicosAprendidos();
   }
+  if (aba === 'models') {
+    carregarCatalogoModelos();
+  }
   if (aba === 'admin') {
     carregarUsuarios();
     carregarConfigLLM();
+  }
+}
+
+async function carregarCatalogoModelos() {
+  const sum = document.getElementById('modelsSummary');
+  const grid = document.getElementById('modelsGrid');
+  if (!grid) return;
+  try {
+    const r = await api('/api/v1/models/catalog');
+    const s = r.summary || {};
+    const d = r.distillation || {};
+    if (sum) {
+      sum.textContent =
+        `Total catalogado: ${s.total_cataloged || 0} modelos | Prontos agora (READY): ${s.ready_now || 0} | ` +
+        `Locais/Próprios: ${s.local_and_own || 0} | Online compatíveis: ${s.online_compatible || 0} | ` +
+        `Traces destilados: ${d.traces_total || 0} (${d.traces_pending || 0} pendentes) | Upgrades próprios: ${d.upgrades_completed || 0}`;
+    }
+    grid.innerHTML = (r.models || []).map(m => {
+      const cor = m.status === 'READY' ? 'var(--green)' : (m.status === 'STORED' ? 'var(--accent)' : 'var(--warn)');
+      return (
+        `<div style="border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--bg)">` +
+        `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">` +
+        `<strong style="font-size:0.88rem">${escapeHtml(m.id)}</strong>` +
+        `<span style="font-size:0.72rem;font-weight:700;color:${cor}">${escapeHtml(m.status)}</span></div>` +
+        `<div style="font-size:0.76rem;color:var(--muted);margin-top:4px">${escapeHtml(m.origin)} • ${(m.specialties || []).join(', ')}</div>` +
+        `<div style="font-size:0.76rem;margin-top:4px">${escapeHtml(m.details || '')}</div>` +
+        `</div>`
+      );
+    }).join('');
+  } catch (e) {
+    if (sum) sum.textContent = 'Erro ao carregar catálogo: ' + String(e);
+  }
+}
+
+async function testarRoteamentoMultiMotor() {
+  const inp = document.getElementById('routeTestInput');
+  const out = document.getElementById('modelsActionOut');
+  const txt = (inp ? inp.value : '').trim();
+  if (!txt) return;
+  if (out) out.textContent = 'Executando Pipeline Cognitivo Completo Multi-Motor + Alternância de Modelos...';
+  try {
+    const r = await api('/api/v1/models/route', { method: 'POST', body: JSON.stringify({ text: txt }) });
+    if (out) out.textContent = JSON.stringify(r, null, 2);
+    carregarCatalogoModelos();
+  } catch (e) {
+    if (out) out.textContent = 'Erro: ' + String(e);
+  }
+}
+
+async function aprimorarModelosPropriosWeb() {
+  const out = document.getElementById('modelsActionOut');
+  const btn = document.getElementById('btnDistillOwn');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Aprimorando modelos próprios...'; }
+  if (out) out.textContent = 'Consumindo traces destilados + executando Auto-Treino v6 (Promotion Gate) + atualizando Modelfiles...';
+  try {
+    const r = await api('/api/v1/models/distill', { method: 'POST', body: JSON.stringify({ epochs: 16 }) });
+    if (out) out.textContent = JSON.stringify(r, null, 2);
+    carregarCatalogoModelos();
+  } catch (e) {
+    if (out) out.textContent = 'Erro: ' + String(e);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '✨ Aprimorar Modelos Próprios (Destilação + Auto-Treino v6)'; }
   }
 }
 
@@ -2050,6 +2141,17 @@ def criar_servidor(
                     self._send_json({"error": str(exc)}, code=500)
                 return
 
+            if rota == "/api/v1/models/catalog":
+                try:
+                    try:
+                        from skills.hybrid_model_orchestrator import descobrir_todos_modelos
+                    except ImportError:
+                        from hybrid_model_orchestrator import descobrir_todos_modelos  # type: ignore[import-not-found]
+                    self._send_json(descobrir_todos_modelos())
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
             if rota == "/api/neural/map":
                 try:
                     try:
@@ -2551,6 +2653,40 @@ def criar_servidor(
                     except ImportError:
                         from online_autonomous_research_engine import pesquisar_aprender_e_estruturar  # type: ignore[import-not-found]
                     self._send_json(pesquisar_aprender_e_estruturar(topic_q, force_refresh=force_ref))
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/v1/models/route":
+                usr = self._exigir_auth()
+                if not usr:
+                    return
+                txt_m = str(dados.get("text") or dados.get("prompt") or "").strip()
+                if not txt_m:
+                    self._send_json({"error": "Campo 'text' obrigatório."}, code=400)
+                    return
+                pref_m = str(dados.get("model") or "").strip() or None
+                try:
+                    try:
+                        from skills.hybrid_model_orchestrator import executar_pipeline_cognitivo_completo
+                    except ImportError:
+                        from hybrid_model_orchestrator import executar_pipeline_cognitivo_completo  # type: ignore[import-not-found]
+                    self._send_json(executar_pipeline_cognitivo_completo(txt_m, preferencia_modelo=pref_m))
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/v1/models/distill":
+                usr = self._exigir_auth(somente_admin=True)
+                if not usr:
+                    return
+                ep_d = max(1, min(40, int(dados.get("epochs", 16))))
+                try:
+                    try:
+                        from skills.hybrid_model_orchestrator import aprimorar_modelos_proprios_com_destilacao
+                    except ImportError:
+                        from hybrid_model_orchestrator import aprimorar_modelos_proprios_com_destilacao  # type: ignore[import-not-found]
+                    self._send_json(aprimorar_modelos_proprios_com_destilacao(epochs=ep_d))
                 except Exception as exc:
                     self._send_json({"error": str(exc)}, code=500)
                 return

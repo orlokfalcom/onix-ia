@@ -1,8 +1,8 @@
 {
-  "sealed_at": "2026-12-23T11:26:09",
-  "files_protected": 122,
+  "sealed_at": "2026-12-23T13:22:01",
+  "files_protected": 123,
   "hashes": {
-    "onix_autonomous.py": "39865bce4f8b0132a0cf695267c7b98fdebdab11c07c2d8aa78161ca2a54d3bf",
+    "onix_autonomous.py": "292106976fc96e91dabf3c3f49cbbf87252af6811ead8f2cbafb8fdbc9d771dd",
     "config.yaml": "4303c305c06636ca7e0494c679be85ef16c86b841e97cfef34aecb95f36c73be",
     "system_prompt.md": "3577aacc8c5a590c45318bb9787da885a9d0a1ba509cb01d06e2f916a27d8560",
     "skills/__init__.py": "54add95d6b9d0aa53397e773a3a5e1490bfdf169b531ae2f012bebe8a16a5725",
@@ -55,7 +55,7 @@
     "skills/deep_researcher.py": "6b12a3bd67946aefccfbd8dc8f106347c0002c5490039183fd9beb2ac34e865d",
     "skills/deep_training_orchestrator.py": "fbc5617cf85113c6c13c291d72bcbd4a270e9c95fdd8e14b63355a321943dab1",
     "skills/desktop_system_bridge.py": "27f009f6c79f9e6ef533b766c9b71724df8e56387803d73b8f093ca9b88557e9",
-    "skills/desktop_window.py": "06507ba2ba2dddb254926f6a1542b29be83f7b680aee0773f75e00635a80adb7",
+    "skills/desktop_window.py": "ef7ccb02cfb0649ce14aa78767ca43405ed922ff9ea1b3df064fdd5374dcf011",
     "skills/dev_engineering_skills.py": "a61ee37ae8173c504cef7d60d127e7a6b4454847014ea9e0faf1474d3a895a27",
     "skills/devsecops_auditor.py": "dc8c10c227587a8ed9bc1a1455bc350f9b8794a36eabf670d423a9781e165d79",
     "skills/disk_trainer.py": "e60f19f26fe1021dfc8fc8bf450313327f72a62edd2b6880cdac0dff5ec27c15",
@@ -68,6 +68,7 @@
     "skills/healthcheck.py": "b240bb5f760086e038b339112b8f2258fb3573bd83821aa63e43f28c1e4e1386",
     "skills/human_interaction_skills.py": "30120f41b7eb461145a568b29e55baee06c8bfed6e7dac89446d10dc61d8e835",
     "skills/human_precision_calibrator.py": "827e4ad0da8557c425e0b485f1f4e184b820b3dc620a9af64d33db388d823dbd",
+    "skills/hybrid_model_orchestrator.py": "8a7028d43140f3a62cf92dcd386b87982cf11506fa95b491891d4f8b37af8c16",
     "skills/hyper_6d_synthesizer.py": "4aee091081adb512f7a7e7ffb1341a8fc6245d8e0e03c9ba88f60cda33dbe539",
     "skills/interlaced_neural_core.py": "de2042af8c728e2482caa1d14becf1e6f2e6ea256f61295b90bbea318b18353c",
     "skills/investor_dataroom_builder.py": "a9a0793a2beaba210056c7bbbca8a84e78d5122a90600a083f769da7d4a0d139",
@@ -120,7 +121,7 @@
     "skills/token_manager.py": "bf74d30b8c3d00674a1364f369508a2e47b0d6aa6ce4754b4e30ba115e83efae",
     "skills/voice_biometrics.py": "ac8c9f49a3f31b95ccd8a14b2d4771822e6d67536c78cb8c844f10eb8aedae7e",
     "skills/web_deep_researcher.py": "de666a1ec529e1106fef89d660af6d3de6862595a89f8d9910b5da6d4348eae6",
-    "skills/web_ui.py": "2dba2711dbbe438279def6abe028f769737ba63a4601ebee64230099301d84db",
+    "skills/web_ui.py": "f518cc805f6c96210cbfe5f1f25960a5d8d49564d01d1101cf66a2db1e3b7763",
     "skills/wikipedia_learner.py": "1b5f16ccd85c5fce8e6dcf6643696d8a17aa744dca0bf7555d6ef288ebe47d2d",
     "skills/windows_ai_bridge.py": "0050ebc4e01b12841ade9acfa85fa607c4bfaec7338b597803446d1631c4e78b",
     "skills/world_model_cognition.py": "4e5138b61bbdc078991249c2ea89e24b7ea35bb1c61604a41e2dddd7fbdfaa12"
