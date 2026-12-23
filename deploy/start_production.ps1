@@ -1,4 +1,4 @@
-﻿# ONIX v6.0 — Script Oficial de Inicialização em Produção (Windows)
+# ONIX v6.0 — Script Oficial de Inicialização em Produção (Windows)
 param(
     [string]$BindHost = "127.0.0.1",
     [int]$Port = 8765,
