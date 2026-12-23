@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import array
+import atexit
 import json
 import math
 import os
@@ -33,6 +34,13 @@ import tempfile
 import threading
 from pathlib import Path
 from typing import Any
+
+try:
+    import numpy as _np  # type: ignore[import-not-found]
+    HAS_NUMPY = True
+except ImportError:
+    _np = None
+    HAS_NUMPY = False
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 MEMORY_DIR = BASE_DIR / "memory"
@@ -77,6 +85,9 @@ OFF_W_STDP = OFF_W_DEEP + N_W_DEEP
 
 _BANK_LOCK = threading.RLock()
 _BANK_CACHE: dict[str, array.array] = {}
+_BANK_DIRTY_COUNT: dict[str, int] = {}
+_BANK_PATHS: dict[str, Path] = {}
+FLUSH_EVERY_N_WRITES = 4
 
 
 def _inicializar_buffer() -> array.array:
@@ -149,11 +160,18 @@ def carregar_banco(bin_path: Path = PARAM_BIN_FILE) -> array.array:
         return buf
 
 
-def salvar_banco(buf: array.array, bin_path: Path = PARAM_BIN_FILE) -> None:
-    """Persiste atomicamente o buffer float32 em disco."""
+def salvar_banco(buf: array.array, bin_path: Path = PARAM_BIN_FILE, forcar: bool = True) -> None:
+    """Persiste atomicamente o buffer float32 em disco (suporta flush em lote via `forcar=False`)."""
     key = str(bin_path.resolve())
     with _BANK_LOCK:
         _BANK_CACHE[key] = buf
+        _BANK_PATHS[key] = bin_path
+        if not forcar:
+            cnt = _BANK_DIRTY_COUNT.get(key, 0) + 1
+            if cnt < FLUSH_EVERY_N_WRITES:
+                _BANK_DIRTY_COUNT[key] = cnt
+                return
+        _BANK_DIRTY_COUNT[key] = 0
         try:
             bin_path.parent.mkdir(parents=True, exist_ok=True)
             tmp = bin_path.with_suffix(bin_path.suffix + f".tmp.{os.getpid()}")
@@ -164,18 +182,37 @@ def salvar_banco(buf: array.array, bin_path: Path = PARAM_BIN_FILE) -> None:
             pass
 
 
+def flush_todos_bancos() -> int:
+    """Garante persistência em disco de quaisquer bancos com alterações pendentes em RAM."""
+    flushed = 0
+    with _BANK_LOCK:
+        for key, cnt in list(_BANK_DIRTY_COUNT.items()):
+            if cnt > 0 and key in _BANK_CACHE and key in _BANK_PATHS:
+                salvar_banco(_BANK_CACHE[key], _BANK_PATHS[key], forcar=True)
+                flushed += 1
+    return flushed
+
+
+atexit.register(flush_todos_bancos)
+
+
 def aplicar_projecao_bloco_60x60(buf: array.array, block_idx: int, vec: list[float], blend: float = 0.18) -> list[float]:
-    """Aplica a matriz densa treinável 60×60 do macro-bloco (0..15) ao vetor 60D da camada hub."""
+    """Aplica a matriz densa treinável 96×96 do macro-bloco (0..15) ao vetor 96D (acelerado via NumPy se disponível)."""
     base = OFF_W_BLOCK + (block_idx % NUM_BLOCKS) * (VEC_DIM * VEC_DIM)
-    out: list[float] = []
     inv_b = 1.0 - blend
+    if HAS_NUMPY and _np is not None:
+        mat = _np.frombuffer(buf, dtype=_np.float32, count=VEC_DIM * VEC_DIM, offset=base * 4).reshape(VEC_DIM, VEC_DIM)
+        v_np = _np.asarray(vec, dtype=_np.float32)
+        res = inv_b * v_np + blend * _np.tanh(mat @ v_np)
+        return res.tolist()
+    out: list[float] = [0.0] * VEC_DIM
     _tanh = math.tanh
     for r in range(VEC_DIM):
         row_off = base + r * VEC_DIM
         s = 0.0
         for c in range(VEC_DIM):
             s += buf[row_off + c] * vec[c]
-        out.append(inv_b * vec[r] + blend * _tanh(s))
+        out[r] = inv_b * vec[r] + blend * _tanh(s)
     return out
 
 

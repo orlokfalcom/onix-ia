@@ -38,6 +38,14 @@ if str(SKILLS_DIR) not in sys.path:
     sys.path.insert(0, str(SKILLS_DIR))
 
 
+def _log_falha_ciclo(etapa: str, exc: BaseException) -> None:
+    try:
+        from onix_logger import log_exception  # type: ignore[import-not-found]
+        log_exception("continuous_evolver", etapa, exc, nivel="DEBUG")
+    except Exception:
+        pass
+
+
 class ContinuousEvolver:
     """Thread leve de auto-aprimoramento contínuo enquanto a ONIX está aberta."""
 
@@ -105,8 +113,8 @@ class ContinuousEvolver:
             from cyber_shield import executar_defesa_ativa  # type: ignore[import-not-found]
             defesa = executar_defesa_ativa(auto_restaurar=True)
             resumo_partes.append(f"Escudo={defesa['status']}")
-        except Exception:
-            pass
+        except Exception as exc:
+            _log_falha_ciclo("escudo_cibernetico", exc)
 
         # 2. Auto-treino incremental leve (máx. 300 arquivos para mínimo uso de CPU)
         try:
@@ -114,8 +122,8 @@ class ContinuousEvolver:
             raiz = Path(os.environ.get("ONIX_TRAIN_ROOT", str(BASE_DIR)))
             tr = treinar_com_disco(raiz=raiz, max_files=300)
             resumo_partes.append(f"Treino=+{tr['files_new_or_updated']} arq ({tr['files_total_indexed']} total)")
-        except Exception:
-            pass
+        except Exception as exc:
+            _log_falha_ciclo("disk_trainer", exc)
 
         # 3. Radar Global de IAs + Destilação Online Multi-IA (quando chaves estiverem configuradas)
         if online_radar and (self.cycles == 1 or self.cycles % self.radar_every_n_cycles == 0):
@@ -203,8 +211,8 @@ class ContinuousEvolver:
             from auto_heal_evolve_engine import diagnosticar_e_corrigir_bugs  # type: ignore[import-not-found]
             ah_res = diagnosticar_e_corrigir_bugs(corrigir_automaticamente=True)
             resumo_partes.append(f"AutoHeal={'OK' if ah_res['ok'] else 'ALERTA'} ({len(ah_res['repairs_applied'])} reparos)")
-        except Exception:
-            pass
+        except Exception as exc:
+            _log_falha_ciclo("auto_heal_evolve", exc)
 
         # 10. Conector Contínuo & Automático de Fontes de Dados (CrossRef, WorldBank, PubMed, HN, Open-Meteo, Wikimedia)
         if online_radar:
@@ -212,16 +220,16 @@ class ContinuousEvolver:
                 from auto_data_connector import sincronizar_fontes_continuamente  # type: ignore[import-not-found]
                 dc_res = sincronizar_fontes_continuamente(max_sources=4, timeout_s=4.5)
                 resumo_partes.append(f"Fontes={dc_res['sources_connected']}/{dc_res['sources_checked']} (+{dc_res['new_items_ingested']})")
-            except Exception:
-                pass
+            except Exception as exc:
+                _log_falha_ciclo("auto_data_connector", exc)
 
         # 11. Acelerador de Aprendizado Rápido (SM-2 + Active Learning por Incerteza)
         try:
             from fast_learning_accelerator import ciclo_aprendizado_rapido  # type: ignore[import-not-found]
             fl_res = ciclo_aprendizado_rapido()
             resumo_partes.append(f"FastLearn={fl_res['sm2_total_cards']}cards")
-        except Exception:
-            pass
+        except Exception as exc:
+            _log_falha_ciclo("fast_learning_accelerator", exc)
 
         # 12. Aprendizagem Autônoma Contínua (Curiosidade 16D + Auto-Avaliação + Consolidação Sináptica REM)
         try:
@@ -230,8 +238,8 @@ class ContinuousEvolver:
             resumo_partes.append(
                 f"AutoLearn=M{al_res['metacognitive_mastery_pct']}%/Sinapse{al_res['synaptic_consolidation']['after_health']}"
             )
-        except Exception:
-            pass
+        except Exception as exc:
+            _log_falha_ciclo("autonomous_learning_engine", exc)
 
         self.last_run_at = dt.datetime.now().strftime("%H:%M:%S")
         self.last_summary = " | ".join(resumo_partes) or "Ciclo concluído em Modo Eco."

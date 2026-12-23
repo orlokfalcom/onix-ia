@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""
+Suíte de Testes de Integração Ponta-a-Ponta da ONIX v5.0 (100% stdlib `unittest`).
+
+Execução:
+  python -m unittest discover -s tests -p "test_*.py" -v
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import threading
+import unittest
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ONIX_DIR = ROOT / "onix"
+SKILLS_DIR = ONIX_DIR / "skills"
+
+for p in (str(SKILLS_DIR), str(ONIX_DIR)):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+
+class TestOnixCoreIntegration(unittest.TestCase):
+    def test_neural_core_512_16d_invariants(self) -> None:
+        from interlaced_neural_core import executar_rede_100_camadas
+        with tempfile.TemporaryDirectory() as td:
+            res = executar_rede_100_camadas(
+                "analise física quântica, lógica formal e imaginação DMN 4D",
+                state_path=Path(td) / "st.json",
+            )
+            self.assertEqual(res["layers_traversed"], 512)
+            self.assertEqual(res["dimensions_count"], 16)
+            self.assertEqual(res["interlaced_synapses"], 262144)
+            self.assertEqual(res["tensor_16d_micro_synapses"], 25165824)
+            self.assertEqual(res["trainable_parameters_count"], 532211)
+            # Verifica correção do eixo W (deve estar normalizado <= 1.0)
+            self.assertLessEqual(res["tetradimensional_axes"]["axis_w_metacognitive_hyperplane"], 1.0)
+            self.assertIn("4(X) × 4(Y) × 4(Z) × 8(W) = 512", res["tesseract_4d_geometry"])
+
+    def test_autonomous_learning_and_plasticity(self) -> None:
+        from autonomous_learning_engine import self_test as auto_st
+        from curiosity_gap_explorer import self_test as cur_st
+        from metacognitive_self_evaluator import executar_auto_avaliacao_cognitiva
+        from synaptic_plasticity_engine import self_test as syn_st
+
+        self.assertTrue(cur_st())
+        self.assertTrue(syn_st())
+        self.assertTrue(auto_st())
+        with tempfile.TemporaryDirectory() as td:
+            ev = executar_auto_avaliacao_cognitiva(persistir=False, history_path=Path(td) / "h.json")
+            self.assertEqual(ev["axes_passed"], 6)
+            self.assertEqual(ev["cognitive_mastery_pct"], 100.0)
+
+    def test_semantic_router_mcp_and_lora(self) -> None:
+        from lora_finetune_pipeline import self_test as lora_st
+        from mcp_client_bridge import self_test as mcp_st
+        from semantic_intent_router import self_test as sem_st
+
+        self.assertTrue(sem_st())
+        self.assertTrue(mcp_st())
+        self.assertTrue(lora_st())
+
+    def test_logger_and_sync_vault(self) -> None:
+        from onix_logger import self_test as log_st
+        from sync_vault import self_test as sync_st
+
+        self.assertTrue(log_st())
+        self.assertTrue(sync_st())
+
+    def test_neural_map_and_isolated_demo(self) -> None:
+        from neural_map_visualizer import gerar_html_demo_autonomo, self_test as map_st
+
+        self.assertTrue(map_st())
+        demo = gerar_html_demo_autonomo()
+        self.assertNotIn("fetch(", demo)
+        self.assertNotIn("/api/", demo)
+        self.assertNotIn("d0_semantic_engine", demo)
+
+    def test_web_ui_security_headers_and_observability(self) -> None:
+        from web_ui import criar_servidor
+
+        srv = criar_servidor(
+            host="127.0.0.1",
+            port=0,
+            on_status=lambda: {"status": "ok"},
+            on_ask=lambda txt, _hist=None: {"reply": f"eco: {txt}"},
+            on_queue=lambda _txt: {"ok": True},
+            on_train=lambda: {"ok": True},
+            auth_mgr=None,
+            rate_limiter=None,
+            vpn_guard=None,
+        )
+        port = srv.server_address[1]
+        th = threading.Thread(target=srv.serve_forever, daemon=True)
+        th.start()
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/health", timeout=5) as resp:
+                self.assertEqual(resp.status, 200)
+                self.assertEqual(resp.headers.get("X-Content-Type-Options"), "nosniff")
+                self.assertEqual(resp.headers.get("X-Frame-Options"), "DENY")
+                self.assertIn("default-src 'self'", resp.headers.get("Content-Security-Policy", ""))
+                data = json.loads(resp.read().decode("utf-8"))
+                self.assertEqual(data["status"], "ok")
+
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/observability", timeout=5) as resp:
+                self.assertEqual(resp.status, 200)
+                obs = json.loads(resp.read().decode("utf-8"))
+                self.assertTrue(obs["ok"])
+                self.assertIn("synaptic_health", obs)
+                self.assertIn("errors_session", obs)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
+    def test_security_ast_zero_findings(self) -> None:
+        from threat_intel_defense import auditar_vulnerabilidades_codigo
+
+        rep = auditar_vulnerabilidades_codigo(SKILLS_DIR)
+        self.assertEqual(rep["findings_count"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

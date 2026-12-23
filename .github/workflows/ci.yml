@@ -1,0 +1,40 @@
+name: ONIX CI — Qualidade, Segurança & Integração
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compilar AST de todos os módulos Python
+        run: |
+          python3 -m py_compile onix/onix_autonomous.py onix/skills/*.py
+
+      - name: Auditoria de Segurança AST (safety_guard + threat_intel)
+        run: |
+          python3 onix/skills/safety_guard.py scan onix/skills
+          python3 -c "import sys; from pathlib import Path; sys.path.insert(0, 'onix/skills'); from threat_intel_defense import auditar_vulnerabilidades_codigo; r = auditar_vulnerabilidades_codigo(Path('onix/skills')); print(r); assert r['findings_count'] == 0"
+
+      - name: Auto-Diagnóstico AST & Estados JSON (auto_heal_evolve_engine)
+        run: |
+          python3 onix/skills/auto_heal_evolve_engine.py --heal
+
+      - name: Suíte de Testes de Integração ONIX
+        run: |
+          python3 -m unittest discover -s tests -p "test_*.py" -v

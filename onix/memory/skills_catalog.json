@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T07:50:04",
-  "count": 100,
+  "generated_at": "2026-12-23T08:12:19",
+  "count": 105,
   "mtime_signature": {
     "ai_cross_evolution.py": 1797973755913529800,
     "ai_mastery_engine.py": 1797973755914529300,
@@ -18,7 +18,7 @@
     "code_quality_audit.py": 1797973755920571800,
     "cognitive_growth_pillars.py": 1797973755921570700,
     "cognitive_router.py": 1797973755925575100,
-    "continuous_evolver.py": 1798022839120740900,
+    "continuous_evolver.py": 1798024031547071200,
     "creator_studio.py": 1797973755926567400,
     "curiosity_gap_explorer.py": 1798022821634820500,
     "cyber_shield.py": 1797973755927568100,
@@ -58,11 +58,13 @@
     "human_interaction_skills.py": 1797973755947555700,
     "human_precision_calibrator.py": 1797973755796778900,
     "hyper_6d_synthesizer.py": 1797973755949554800,
-    "interlaced_neural_core.py": 1798022660119451500,
+    "interlaced_neural_core.py": 1798024031015099400,
     "jarvis_core.py": 1797973755950555200,
     "knowledge_graph.py": 1797973755951560000,
     "llm_config.py": 1797973755800777700,
     "log_analyzer.py": 1797973755953552400,
+    "lora_finetune_pipeline.py": 1798024174564700000,
+    "mcp_client_bridge.py": 1798024270403611100,
     "mesh_cluster.py": 1797973755954552600,
     "metacognitive_self_evaluator.py": 1798022971638941400,
     "model_forge.py": 1797973755954552600,
@@ -72,12 +74,13 @@
     "moe_neural_router.py": 1797973755960548300,
     "multi_agent_orchestrator.py": 1797973755961548400,
     "multi_encyclopedia_trainer.py": 1797973755806773400,
-    "neural_map_visualizer.py": 1797974541883246600,
-    "neural_param_bank.py": 1798022659476514900,
-    "neural_pipeline.py": 1798022838888867900,
+    "neural_map_visualizer.py": 1798023189408975800,
+    "neural_param_bank.py": 1798024005582381900,
+    "neural_pipeline.py": 1798024207921583800,
     "neuroplasticity_hub.py": 1798022839414529100,
     "offline_brain.py": 1797973755965133500,
     "onix_hub.py": 1797973755966132600,
+    "onix_logger.py": 1798023952674601400,
     "online_ai_bridge.py": 1797973755966132600,
     "platform_compat.py": 1797973755967131400,
     "poe_multi_bot_orchestrator.py": 1797973755814768400,
@@ -86,19 +89,21 @@
     "quantum_entanglement_engine.py": 1797973755816768200,
     "reasoning_engine.py": 1797973755971129900,
     "safety_guard.py": 1797973755976127400,
+    "semantic_intent_router.py": 1798024173406915700,
     "semantic_memory.py": 1797973755976127400,
     "skill_registry.py": 1797973755977126400,
     "skill_sync_mesh.py": 1797973755977126400,
     "spec_pdf_generator.py": 1797973755820646000,
     "standalone_voice.py": 1797973755979125200,
     "synaptic_plasticity_engine.py": 1798022822121198400,
+    "sync_vault.py": 1798024269923811900,
     "tesseract_4d_simulator.py": 1797973755979125200,
     "tesseract_scenario_simulator.py": 1797973755980124900,
     "threat_intel_defense.py": 1797973755980124900,
     "token_manager.py": 1797973755981124200,
     "voice_biometrics.py": 1797973755981124200,
     "web_deep_researcher.py": 1797973755982124500,
-    "web_ui.py": 1797973755829640500,
+    "web_ui.py": 1798024096800998400,
     "wikipedia_learner.py": 1797973755984123600,
     "windows_ai_bridge.py": 1797973755984123600,
     "world_model_cognition.py": 1797973755985128800
@@ -878,7 +883,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T07:47:19"
+      "updated_at": "2026-12-23T08:07:11"
     },
     {
       "name": "creator_studio",
@@ -2622,7 +2627,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T07:44:20"
+      "updated_at": "2026-12-23T08:07:11"
     },
     {
       "name": "jarvis_core",
@@ -2871,6 +2876,83 @@
         }
       ],
       "updated_at": "2026-12-22T18:09:15"
+    },
+    {
+      "name": "lora_finetune_pipeline",
+      "path": "skills/lora_finetune_pipeline.py",
+      "summary": "ONIX Skill — Pipeline Real de Destilação & Fine-Tuning LoRA/GGUF (lora_finetune_pipeline.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "construir_pipeline_lora",
+          "params": [
+            "memory_dir",
+            "output_dataset",
+            "output_script",
+            "output_modelfile",
+            "base_model"
+          ],
+          "description": "Consolida datasets da ONIX em ChatML JSONL limpo e gera script LoRA + Modelfile."
+        },
+        {
+          "name": "responder_lora_se_aplicavel",
+          "params": [
+            "texto"
+          ],
+          "description": "Aciona a construção do dataset ChatML e pipeline LoRA/GGUF pelo chat."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida consolidação ChatML, deduplicação, filtro DLP e geração de script LoRA/Modelfile."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-23T08:09:34"
+    },
+    {
+      "name": "mcp_client_bridge",
+      "path": "skills/mcp_client_bridge.py",
+      "summary": "ONIX Skill — Cliente MCP (Model Context Protocol) Real JSON-RPC 2.0 (mcp_client_bridge.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "carregar_servidores_mcp",
+          "params": [
+            "config_path"
+          ],
+          "description": "Extrai a lista `mcp.servers` de `config.yaml` em Python puro (sem depender de PyYAML)."
+        },
+        {
+          "name": "status_mcp",
+          "params": [
+            "config_path"
+          ],
+          "description": "Retorna status do cliente MCP e servidores configurados em `config.yaml`."
+        },
+        {
+          "name": "responder_mcp_se_aplicavel",
+          "params": [
+            "texto"
+          ],
+          "description": "Responde consultas de status/descoberta de servidores MCP no chat."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Testa handshake MCP real (`initialize`, `tools/list`, `tools/call`) contra um servidor MCP stdio temporário."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-23T08:11:10"
     },
     {
       "name": "mesh_cluster",
@@ -3223,6 +3305,18 @@
           "description": "Gera página HTML5 Canvas HiDPI com rotação 4D/3D/16D dinâmica, simulador de estímulos e telemetria viva."
         },
         {
+          "name": "gerar_dados_demo_sanitizados",
+          "params": [],
+          "description": "Gera payload 100% sanitizado e desacoplado do ambiente local para demonstrações públicas,"
+        },
+        {
+          "name": "gerar_html_demo_autonomo",
+          "params": [
+            "dados"
+          ],
+          "description": "Gera um arquivo HTML5 único 100% AUTÔNOMO, OFFLINE e ISOLADO para apresentações:"
+        },
+        {
           "name": "abrir_janela_mapa_neural_tk",
           "params": [
             "parent"
@@ -3232,7 +3326,7 @@
         {
           "name": "self_test",
           "params": [],
-          "description": "Valida geração do mapa neural dinâmico 4D/16D rotativo (512 camadas • 262.144 sinapses) e HTML5 interativo."
+          "description": "Valida geração do mapa neural dinâmico 4D/16D rotativo e da versão demo autônoma isolada."
         },
         {
           "name": "main",
@@ -3240,7 +3334,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-22T18:22:21"
+      "updated_at": "2026-12-23T07:53:09"
     },
     {
       "name": "neural_param_bank",
@@ -3259,9 +3353,15 @@
           "name": "salvar_banco",
           "params": [
             "buf",
-            "bin_path"
+            "bin_path",
+            "forcar"
           ],
-          "description": "Persiste atomicamente o buffer float32 em disco."
+          "description": "Persiste atomicamente o buffer float32 em disco (suporta flush em lote via `forcar=False`)."
+        },
+        {
+          "name": "flush_todos_bancos",
+          "params": [],
+          "description": "Garante persistência em disco de quaisquer bancos com alterações pendentes em RAM."
         },
         {
           "name": "aplicar_projecao_bloco_60x60",
@@ -3271,7 +3371,7 @@
             "vec",
             "blend"
           ],
-          "description": "Aplica a matriz densa treinável 60×60 do macro-bloco (0..15) ao vetor 60D da camada hub."
+          "description": "Aplica a matriz densa treinável 96×96 do macro-bloco (0..15) ao vetor 96D (acelerado via NumPy se disponível)."
         },
         {
           "name": "atualizar_parametros_online",
@@ -3310,7 +3410,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T07:44:19"
+      "updated_at": "2026-12-23T08:06:45"
     },
     {
       "name": "neural_pipeline",
@@ -3348,7 +3448,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T07:47:18"
+      "updated_at": "2026-12-23T08:10:07"
     },
     {
       "name": "neuroplasticity_hub",
@@ -3482,6 +3582,60 @@
         }
       ],
       "updated_at": "2026-12-22T18:09:15"
+    },
+    {
+      "name": "onix_logger",
+      "path": "skills/onix_logger.py",
+      "summary": "ONIX Skill — Logger Estruturado Central & Telemetria de Erros (onix_logger.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "registrar_evento",
+          "params": [
+            "modulo",
+            "evento",
+            "nivel",
+            "detalhes",
+            "log_path"
+          ],
+          "description": "Registra um evento estruturado em JSONL de forma thread-safe."
+        },
+        {
+          "name": "log_exception",
+          "params": [
+            "modulo",
+            "contexto",
+            "exc",
+            "nivel",
+            "log_path"
+          ],
+          "description": "Registra exceção capturada de forma estruturada e incrementa contador de diagnóstico."
+        },
+        {
+          "name": "ler_ultimos_logs",
+          "params": [
+            "limite",
+            "log_path"
+          ],
+          "description": "Lê os últimos `limite` eventos estruturados do arquivo JSONL."
+        },
+        {
+          "name": "resumo_erros_sessao",
+          "params": [],
+          "description": "Retorna contagem de exceções capturadas na sessão atual para observabilidade."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida gravação rotativa, leitura JSONL e contagem de exceções em diretório temporário."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-23T08:05:52"
     },
     {
       "name": "online_ai_bridge",
@@ -3943,6 +4097,33 @@
       "updated_at": "2026-12-22T18:09:15"
     },
     {
+      "name": "semantic_intent_router",
+      "path": "skills/semantic_intent_router.py",
+      "summary": "ONIX Skill — Roteador Semântico Híbrido de Intenções (semantic_intent_router.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "rotear_intencao_semantica",
+          "params": [
+            "texto",
+            "limiar"
+          ],
+          "description": "Classifica semanticamente a intenção do usuário entre os subsistemas cognitivos."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida classificação semântica com sinônimos, sem acentos e erros de digitação."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-23T08:09:33"
+    },
+    {
       "name": "semantic_memory",
       "path": "skills/semantic_memory.py",
       "summary": "ONIX Skill — Memória Semântica e Episódica Híbrida (semantic_memory.py)",
@@ -4236,6 +4417,35 @@
       "updated_at": "2026-12-23T07:47:02"
     },
     {
+      "name": "sync_vault",
+      "path": "skills/sync_vault.py",
+      "summary": "ONIX Skill — Sincronizador Unificado de Cofre, Catálogo & Integridade FIM (sync_vault.py)",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "sincronizar_cofre_skills",
+          "params": [
+            "skills_dir",
+            "vault_dir",
+            "selar_fim",
+            "reindexar"
+          ],
+          "description": "Sincroniza `skills/*.py` -> `memory/vault/skills/`, reindexa catálogo e sela FIM SHA-256."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida sincronização incremental de arquivos Python para diretório vault temporário."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-23T08:11:09"
+    },
+    {
       "name": "tesseract_4d_simulator",
       "path": "skills/tesseract_4d_simulator.py",
       "summary": "ONIX Skill — Simulador de Cenários 4D (Tesseracto Espaço-Tempo W0..W3) (tesseract_4d_simulator.py)",
@@ -4506,7 +4716,7 @@
           "description": "Valida criação do servidor, /api/health, RBAC e bloqueio real HTTP contra VPN/Tor."
         }
       ],
-      "updated_at": "2026-12-22T18:09:15"
+      "updated_at": "2026-12-23T08:08:16"
     },
     {
       "name": "wikipedia_learner",

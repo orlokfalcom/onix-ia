@@ -1549,9 +1549,20 @@ def criar_servidor(
             self.send_header("Referrer-Policy", "no-referrer")
             self.send_header("X-XSS-Protection", "1; mode=block")
             self.send_header("Permissions-Policy", "geolocation=(), microphone=(self), camera=()")
+            self.send_header(
+                "Content-Security-Policy",
+                "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
+                "img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'",
+            )
 
         def _send_cors_headers(self) -> None:
-            self.send_header("Access-Control-Allow-Origin", "*")
+            origin = self.headers.get("Origin", "").strip()
+            if origin and (origin.startswith("http://127.0.0.1") or origin.startswith("http://localhost")):
+                self.send_header("Access-Control-Allow-Origin", origin)
+                self.send_header("Access-Control-Allow-Credentials", "true")
+                self.send_header("Vary", "Origin")
+            else:
+                self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
             self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Onix-Token, X-Onix-Mesh-Token")
             self._send_security_headers()
@@ -1567,10 +1578,12 @@ def criar_servidor(
             except (ConnectionAbortedError, ConnectionResetError, BrokenPipeError, OSError):
                 pass
 
-        def _send_json(self, payload: dict[str, Any], code: int = 200) -> None:
+        def _send_json(self, payload: dict[str, Any], code: int = 200, set_cookie: Optional[str] = None) -> None:
             body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
             self.send_response(code)
             self._send_cors_headers()
+            if set_cookie:
+                self.send_header("Set-Cookie", set_cookie)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
@@ -1686,10 +1699,19 @@ def criar_servidor(
                 return False
             return True
 
+        def _extrair_token_cookie(self) -> str:
+            raw_cookie = self.headers.get("Cookie", "")
+            for parte in raw_cookie.split(";"):
+                if "=" in parte:
+                    k, v = parte.split("=", 1)
+                    if k.strip() == "onix_session":
+                        return v.strip()
+            return ""
+
         def _usuario_atual(self) -> Optional[dict[str, Any]]:
             if auth_mgr is None:
                 return {"username": "admin", "role": "admin", "daily_token_limit": 100000, "tokens_used_today": 0}
-            token = self.headers.get("X-Onix-Token", "").strip()
+            token = self.headers.get("X-Onix-Token", "").strip() or self._extrair_token_cookie()
             return auth_mgr.validar_token(token) if token else None
 
         def _exigir_auth(self, somente_admin: bool = False) -> Optional[dict[str, Any]]:
@@ -1781,6 +1803,43 @@ def criar_servidor(
                     self._safe_write(body)
                 except Exception as exc:
                     self._send_json({"error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/observability":
+                usr = self._exigir_auth()
+                if not usr:
+                    return
+                obs: dict[str, Any] = {
+                    "ok": True,
+                    "service": "ONIX",
+                    "version": "5.0",
+                    "uptime_s": round(time.monotonic() - _SERVER_STARTED_AT, 1),
+                }
+                try:
+                    from skills.synaptic_plasticity_engine import diagnosticar_saude_sinaptica
+                except ImportError:
+                    try:
+                        from synaptic_plasticity_engine import diagnosticar_saude_sinaptica  # type: ignore[import-not-found]
+                    except Exception:
+                        diagnosticar_saude_sinaptica = None
+                if callable(diagnosticar_saude_sinaptica):
+                    try:
+                        obs["synaptic_health"] = diagnosticar_saude_sinaptica()
+                    except Exception as exc:
+                        obs["synaptic_health_error"] = str(exc)
+                try:
+                    from skills.onix_logger import ler_ultimos_logs, resumo_erros_sessao
+                except ImportError:
+                    try:
+                        from onix_logger import ler_ultimos_logs, resumo_erros_sessao  # type: ignore[import-not-found]
+                    except Exception:
+                        ler_ultimos_logs = None
+                        resumo_erros_sessao = None
+                if callable(resumo_erros_sessao):
+                    obs["errors_session"] = resumo_erros_sessao()
+                if callable(ler_ultimos_logs):
+                    obs["recent_logs"] = ler_ultimos_logs(limite=15)
+                self._send_json(obs)
                 return
 
             if rota == "/api/auth/me":
@@ -1969,7 +2028,9 @@ def criar_servidor(
                             pass
                     res["cell_ip"] = client_ip
                     res["cell_registered"] = True
-                    self._send_json(res, code=201)
+                    tok_new = str(res.get("token", ""))
+                    ck = f"onix_session={tok_new}; HttpOnly; SameSite=Strict; Path=/" if tok_new else None
+                    self._send_json(res, code=201, set_cookie=ck)
                 except Exception as exc:
                     self._send_json({"error": str(exc)}, code=400)
                 return
@@ -1992,14 +2053,19 @@ def criar_servidor(
                         pass
                 res["cell_ip"] = client_ip
                 res["cell_registered"] = True
-                self._send_json(res)
+                tok_login = str(res.get("token", ""))
+                ck_login = f"onix_session={tok_login}; HttpOnly; SameSite=Strict; Path=/" if tok_login else None
+                self._send_json(res, set_cookie=ck_login)
                 return
 
             if rota == "/api/auth/logout":
-                tok = self.headers.get("X-Onix-Token", "").strip()
+                tok = self.headers.get("X-Onix-Token", "").strip() or self._extrair_token_cookie()
                 if auth_mgr is not None and tok and hasattr(auth_mgr, "revogar_token"):
                     auth_mgr.revogar_token(tok)
-                self._send_json({"ok": True, "message": "Sessão encerrada."})
+                self._send_json(
+                    {"ok": True, "message": "Sessão encerrada."},
+                    set_cookie="onix_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0",
+                )
                 return
 
             if rota == "/api/auth/change-password":

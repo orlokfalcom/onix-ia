@@ -372,20 +372,56 @@ def _codificar_entrada_16d(texto: str) -> list[float]:
 
 
 def _atencao_cruzada_10x10(dim_slices: list[list[float]]) -> list[list[float]]:
-    """Atenção Scaled Dot-Product dinâmica entre todas as N dimensões (10×10)."""
+    """Atenção Scaled Dot-Product dinâmica entre todas as N dimensões (16×16) — otimizada sem alocações de gerador."""
     n = len(dim_slices)
+    if n == 0:
+        return []
     scale = 1.0 / math.sqrt(max(1, DIM_SLICE))
+    _exp = math.exp
+    # Matriz simétrica de logits (calcula apenas metade superior + diagonal)
+    logits_mat: list[list[float]] = [[0.0] * n for _ in range(n)]
+    if DIM_SLICE == 6:
+        for i in range(n):
+            q0, q1, q2, q3, q4, q5 = dim_slices[i]
+            row_i = logits_mat[i]
+            row_i[i] = (q0 * q0 + q1 * q1 + q2 * q2 + q3 * q3 + q4 * q4 + q5 * q5) * scale
+            for j in range(i + 1, n):
+                k0, k1, k2, k3, k4, k5 = dim_slices[j]
+                val = (q0 * k0 + q1 * k1 + q2 * k2 + q3 * k3 + q4 * k4 + q5 * k5) * scale
+                row_i[j] = val
+                logits_mat[j][i] = val
+    else:
+        for i in range(n):
+            qi = dim_slices[i]
+            row_i = logits_mat[i]
+            for j in range(i, n):
+                qj = dim_slices[j]
+                acc = 0.0
+                for k_d in range(DIM_SLICE):
+                    acc += qi[k_d] * qj[k_d]
+                val = acc * scale
+                row_i[j] = val
+                logits_mat[j][i] = val
+
     attn: list[list[float]] = []
     for i in range(n):
-        qi = dim_slices[i]
-        logits = [
-            sum(a * b for a, b in zip(qi, dim_slices[j])) * scale
-            for j in range(n)
-        ]
-        m = max(logits) if logits else 0.0
-        exps = [math.exp(max(-15.0, min(15.0, v - m))) for v in logits]
-        s = sum(exps) or 1.0
-        attn.append([e / s for e in exps])
+        row = logits_mat[i]
+        m = max(row)
+        exps: list[float] = [0.0] * n
+        s = 0.0
+        for j in range(n):
+            d = row[j] - m
+            if d < -15.0:
+                d = -15.0
+            elif d > 15.0:
+                d = 15.0
+            ev = _exp(d)
+            exps[j] = ev
+            s += ev
+        inv_s = 1.0 / (s or 1.0)
+        for j in range(n):
+            exps[j] *= inv_s
+        attn.append(exps)
     return attn
 
 
@@ -774,17 +810,24 @@ def executar_rede_100_camadas(
             pfit_gain = max(0.20, min(0.34, 0.22 + 0.08 * (mean_myel_in - 0.8)))
 
         # Pré-calcula fluxo cross-dimensional 16×16 usando matriz aprendida por camada + Atenção 16×16
+        cross_dim_vals: list[float] = [0.0] * num_dims
         if param_buf is not None and _bank_mod is not None:
             _wc_base = _bank_mod.OFF_W_CROSS + (i - 1) * (num_dims * num_dims)
-            cross_dim_vals = [
-                sum((0.55 * param_buf[_wc_base + k_d * num_dims + k] + 0.45 * attn_10x10[k_d][k]) * dim_means[k] for k in range(num_dims))
-                for k_d in range(num_dims)
-            ]
+            for k_d in range(num_dims):
+                att_row = attn_10x10[k_d]
+                wc_row = _wc_base + k_d * num_dims
+                acc_cd = 0.0
+                for k in range(num_dims):
+                    acc_cd += (0.55 * param_buf[wc_row + k] + 0.45 * att_row[k]) * dim_means[k]
+                cross_dim_vals[k_d] = acc_cd
         else:
-            cross_dim_vals = [
-                sum((0.55 * _CROSS_DIM_MIX[k_d][k] + 0.45 * attn_10x10[k_d][k]) * dim_means[k] for k in range(num_dims))
-                for k_d in range(num_dims)
-            ]
+            for k_d in range(num_dims):
+                att_row = attn_10x10[k_d]
+                mix_row = _CROSS_DIM_MIX[k_d]
+                acc_cd = 0.0
+                for k in range(num_dims):
+                    acc_cd += (0.55 * mix_row[k] + 0.45 * att_row[k]) * dim_means[k]
+                cross_dim_vals[k_d] = acc_cd
         # Pré-calcula broadcast Global Workspace Rich-Club se for hub
         gw_vec: Optional[list[float]] = None
         if eh_hub and hub_states:
@@ -1061,7 +1104,7 @@ def executar_rede_100_camadas(
                 pfit_tracts=PFIT_TRACTS,
                 deep_bridges=DEEP_MULTIDIM_BRIDGES,
             )
-            _bank_mod.salvar_banco(param_buf, param_bin_path)
+            _bank_mod.salvar_banco(param_buf, param_bin_path, forcar=(state_path != STATE_FILE))
 
     pfit_mean_myel = round(
         sum(float(pfit_myel.get(f"{s}->{d}", 1.0)) for s, d in PFIT_TRACTS) / max(1, len(PFIT_TRACTS)),

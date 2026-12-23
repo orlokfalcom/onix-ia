@@ -1,12 +1,13 @@
 # ==============================================================================
-# ONIX v2.0 — Configuração Avançada do OpenJarvis (Local-First / Omni-Agent)
+# ONIX v5.0 — Configuração Avançada Local-First / Cérebro 16D (512 Camadas)
 # ==============================================================================
 # ATENÇÃO: Este arquivo é protegido pelo protocolo de segurança da ONIX.
 # Nunca deletar ou sobrescrever sem backup.
 
 system:
   name: ONIX
-  version: "2.5.0"
+  version: "5.0.0"
+  architecture: "512L_16D_HyperTesseract_4x4x4x8"
   mode: local_first
   system_prompt_file: ./system_prompt.md
   workspace_dir: .
@@ -107,14 +108,35 @@ memory:
     top_k: 3
   skills_catalog: ./memory/skills_catalog.json
 
-# Extensibilidade MCP (Model Context Protocol) — adicione servidores conforme necessário
+# Extensibilidade MCP (Model Context Protocol) — cliente real em skills/mcp_client_bridge.py
 mcp:
   enabled: true
+  client_skill: ./skills/mcp_client_bridge.py
+  timeout_seconds: 15
   servers: []
   # Exemplo:
   # - name: git
   #   command: npx
   #   args: ["-y", "@modelcontextprotocol/server-git"]
+
+# Aprendizagem Autônoma Contínua, Observabilidade & Fine-Tuning LoRA/GGUF
+autonomous_learning:
+  enabled: true
+  engine_skill: ./skills/autonomous_learning_engine.py
+  curiosity_skill: ./skills/curiosity_gap_explorer.py
+  plasticity_skill: ./skills/synaptic_plasticity_engine.py
+  evaluator_skill: ./skills/metacognitive_self_evaluator.py
+  interval_seconds: 900
+
+observability:
+  enabled: true
+  logger_skill: ./skills/onix_logger.py
+  events_file: ./logs/onix_events.jsonl
+
+lora_finetune:
+  pipeline_skill: ./skills/lora_finetune_pipeline.py
+  base_model: "Qwen/Qwen2.5-3B-Instruct"
+  output_dataset: ./memory/onix_lora_dataset_chatml.jsonl
 
 # Prontidão Multimodal (Visão, Áudio STT/TTS totalmente locais quando instalados)
 multimodal:

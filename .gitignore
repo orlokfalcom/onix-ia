@@ -1,8 +1,27 @@
-# Arquivos sensíveis e binários grandes locais (nunca enviar para repositório público)
+# Arquivos sensíveis, segredos e ambiente local
 senha.md
+.env
+.env.*
+!.env.example
+
+# Artefatos de build, executáveis e caches Python
+__pycache__/
+*.py[cod]
+*.bak
+*.tmp.*
+dist/
+build/
+onix/build/
+onix/ONIX.exe
+onix/ONIX_standalone.exe
+onix.pyz
+*.spec.bak
+
+# Modelos grandes, bancos dinâmicos locais e binários legados
 onix/models/
 onix/memory/*.db
+onix/memory/*.db-wal
+onix/memory/*.db-shm
+onix/memory/neural_10d_params.bin
 onix/logs/
-onix/build/
 onix_android/.gradle/
-__pycache__/

@@ -484,6 +484,84 @@ def processar_neural(
                 }
                 _disparar_consolidacao(on_consolidar, res_al)
                 return res_al
+        except Exception as exc:
+            try:
+                from onix_logger import log_exception  # type: ignore[import-not-found]
+                log_exception("neural_pipeline", "autonomous_learning_hook", exc, nivel="DEBUG")
+            except Exception:
+                pass
+
+    if any(k in _low06 for k in ("mcp", "model context protocol", "servidores mcp", "ferramentas mcp")):
+        try:
+            from mcp_client_bridge import responder_mcp_se_aplicavel  # type: ignore[import-not-found]
+            _txt_mcp = responder_mcp_se_aplicavel(texto)
+            if _txt_mcp:
+                res_mcp = {
+                    "reply": _txt_mcp,
+                    "backend": "mcp_client_bridge",
+                    "model": "onix-mcp-jsonrpc-2.0",
+                    "layer": "L0.6_mcp_client",
+                    "confidence": "ALTA",
+                    "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+                }
+                _disparar_consolidacao(on_consolidar, res_mcp)
+                return res_mcp
+        except Exception as exc:
+            try:
+                from onix_logger import log_exception  # type: ignore[import-not-found]
+                log_exception("neural_pipeline", "mcp_client_hook", exc, nivel="DEBUG")
+            except Exception:
+                pass
+
+    if any(k in _low06 for k in ("lora", "qlora", "fine-tuning", "fine tuning", "dataset chatml", "gguf")):
+        try:
+            from lora_finetune_pipeline import responder_lora_se_aplicavel  # type: ignore[import-not-found]
+            _txt_lr = responder_lora_se_aplicavel(texto)
+            if _txt_lr:
+                res_lr = {
+                    "reply": _txt_lr,
+                    "backend": "lora_finetune_pipeline",
+                    "model": "onix-lora-gguf-builder",
+                    "layer": "L0.6_lora_finetune",
+                    "confidence": "ALTA",
+                    "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+                }
+                _disparar_consolidacao(on_consolidar, res_lr)
+                return res_lr
+        except Exception as exc:
+            try:
+                from onix_logger import log_exception  # type: ignore[import-not-found]
+                log_exception("neural_pipeline", "lora_finetune_hook", exc, nivel="DEBUG")
+            except Exception:
+                pass
+
+    # Camada 0.65: Roteamento Semântico Híbrido (sinônimos, variações e tolerância a digitação)
+    try:
+        import importlib
+        from semantic_intent_router import rotear_intencao_semantica  # type: ignore[import-not-found]
+        sem_route = rotear_intencao_semantica(texto, limiar=0.38)
+        if sem_route.get("matched") and sem_route.get("route"):
+            rt = sem_route["route"]
+            mod_r = importlib.import_module(str(rt["module"]))
+            fn_r = getattr(mod_r, str(rt["handler"]), None)
+            if callable(fn_r):
+                _txt_sem = fn_r(texto)
+                if _txt_sem:
+                    res_sem = {
+                        "reply": _txt_sem,
+                        "backend": rt["backend"],
+                        "model": rt["model"],
+                        "layer": rt["layer"],
+                        "semantic_route_score": sem_route["score"],
+                        "confidence": "ALTA",
+                        "latency_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+                    }
+                    _disparar_consolidacao(on_consolidar, res_sem)
+                    return res_sem
+    except Exception as exc:
+        try:
+            from onix_logger import log_exception  # type: ignore[import-not-found]
+            log_exception("neural_pipeline", "semantic_intent_router", exc, nivel="DEBUG")
         except Exception:
             pass
 
