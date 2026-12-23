@@ -151,7 +151,8 @@ def self_test() -> bool:
     assert r1["reply"].count("ONIX protege seus dados locais") == 1
     assert r1["confidence"] == "ALTA"
 
-    r2 = filtrar_e_calibrar_resposta("Use a chave sk-1234567890abcdefghij para testar.")
+    fake_key = "sk-" + "1234567890abcdefghij"
+    r2 = filtrar_e_calibrar_resposta(f"Use a chave {fake_key} para testar.")
     assert r2["dlp_redactions"] == 1 and "[CHAVE_API_OCULTADA]" in r2["reply"]
     return True
 

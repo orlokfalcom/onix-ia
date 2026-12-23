@@ -198,7 +198,8 @@ def canonizar_para_inspecao(texto: str) -> dict[str, Any]:
     for ch in _BIDI_CHARS:
         if ch in clean_zw:
             clean_zw = clean_zw.replace(ch, "")
-    no_sql_comments = _SQL_INLINE_COMMENT_RE.sub(" ", clean_zw)
+    no_sql_comments_space = _SQL_INLINE_COMMENT_RE.sub(" ", clean_zw)
+    no_sql_comments_joined = _SQL_INLINE_COMMENT_RE.sub("", clean_zw)
 
     # Inspeção segura de possíveis payloads Base64 embutidos
     b64_decoded_chunks: list[str] = []
@@ -217,7 +218,8 @@ def canonizar_para_inspecao(texto: str) -> dict[str, Any]:
 
     return {
         "canonical": clean_zw,
-        "deobfuscated": no_sql_comments,
+        "deobfuscated": no_sql_comments_space,
+        "deobfuscated_joined": no_sql_comments_joined,
         "has_bidi_trojan": has_bidi,
         "has_zero_width": has_zw,
         "b64_decoded": b64_decoded_chunks,
@@ -332,7 +334,7 @@ def analisar_ameacas_completas(
     if can["has_bidi_trojan"]:
         _add("TROJAN_SOURCE_BIDI_CVE2021_42574", "Host_SupplyChain_Persistence", "CRITICAL", "CVE-2021-42574")
 
-    amostras = [texto[:max_len], can["canonical"], can["deobfuscated"]]
+    amostras = [texto[:max_len], can["canonical"], can["deobfuscated"], can["deobfuscated_joined"]]
     for b64_txt in can["b64_decoded"]:
         amostras.append(b64_txt)
 
@@ -341,7 +343,7 @@ def analisar_ameacas_completas(
             if rid in vistos:
                 continue
             if rx.search(sample):
-                suffix_ref = f"{ref} [via Base64]" if idx_a >= 3 else ref
+                suffix_ref = f"{ref} [via Base64]" if idx_a >= 4 else ref
                 _add(rid, cat, sev, suffix_ref)
 
     return achados

@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-23T08:16:53",
+  "generated_at": "2026-12-23T08:18:01",
   "count": 106,
   "mtime_signature": {
     "ai_cross_evolution.py": 1797973755913529800,
     "ai_mastery_engine.py": 1797973755914529300,
     "ai_radar.py": 1797973755914529300,
-    "ai_reliability_guard.py": 1797973755915528800,
+    "ai_reliability_guard.py": 1798024657204906200,
     "auth_rbac.py": 1798024541998699500,
     "auto_data_connector.py": 1797973755761085200,
     "auto_heal_evolve_engine.py": 1797973755762084400,
     "auto_treino_2026_revisar.py": 1797973755917526900,
-    "autonomous_cyber_defense.py": 1798024541248370000,
+    "autonomous_cyber_defense.py": 1798024656447070800,
     "autonomous_engine.py": 1797973755918614900,
     "autonomous_learning_engine.py": 1798022822748975200,
     "bncc_math_analyzer.py": 1797973755919572500,
@@ -64,7 +64,7 @@
     "knowledge_graph.py": 1797973755951560000,
     "llm_config.py": 1797973755800777700,
     "log_analyzer.py": 1797973755953552400,
-    "lora_finetune_pipeline.py": 1798024174564700000,
+    "lora_finetune_pipeline.py": 1798024656767263500,
     "mcp_client_bridge.py": 1798024270403611100,
     "mesh_cluster.py": 1797973755954552600,
     "metacognitive_self_evaluator.py": 1798022971638941400,
@@ -311,7 +311,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-22T18:09:15"
+      "updated_at": "2026-12-23T08:17:37"
     },
     {
       "name": "auth_rbac",
@@ -555,7 +555,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T08:15:41"
+      "updated_at": "2026-12-23T08:17:36"
     },
     {
       "name": "autonomous_engine",
@@ -2998,7 +2998,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T08:09:34"
+      "updated_at": "2026-12-23T08:17:36"
     },
     {
       "name": "mcp_client_bridge",
