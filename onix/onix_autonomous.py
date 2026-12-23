@@ -927,6 +927,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--host", default="127.0.0.1", help="Endereço do painel web (padrão: 127.0.0.1; use 0.0.0.0 para rede local).")
     parser.add_argument("--port", type=int, default=8765, help="Porta do painel web (padrão: 8765).")
     parser.add_argument("--evolve-all", action="store_true", help="Executa pulso evolutivo completo (Neuroplasticidade 9/9 + Auditoria AST + Selagem FIM).")
+    parser.add_argument("--eco", action="store_true", help="Ativa modo Eco (baixa prioridade de CPU). Padrão: uso completo de recursos.")
     return parser.parse_args()
 
 
@@ -965,10 +966,19 @@ if __name__ == "__main__":
     # Ao abrir o executável standalone com duplo clique (sem flags), inicia diretamente em janela própria nativa
     if getattr(sys, "frozen", False) and len(sys.argv) == 1:
         args.desktop = True
-    # Ativa Modo Eco (baixa prioridade de CPU) para mínimo impacto no equipamento
+    # Por padrão, usa 100% dos recursos do sistema (CPU multi-core + prioridade normal/alta);
+    # ativa modo Eco apenas se solicitado via --eco ou ONIX_ECO_MODE=1.
     try:
         from skills.mesh_cluster import MeshCellNode, ativar_modo_eco
-        ativar_modo_eco()
+        if getattr(args, "eco", False) or os.environ.get("ONIX_ECO_MODE", "0") == "1":
+            ativar_modo_eco()
+        elif os.name == "nt":
+            try:
+                import ctypes as _ct
+                _h = _ct.windll.kernel32.GetCurrentProcess()
+                _ct.windll.kernel32.SetPriorityClass(_h, 0x00008000)  # ABOVE_NORMAL_PRIORITY_CLASS
+            except Exception:
+                pass
     except Exception:
         MeshCellNode = None  # type: ignore[assignment,misc]
 
@@ -1189,6 +1199,63 @@ if __name__ == "__main__":
             except Exception:
                 pass
 
+            # Pesquisa Online Autônoma Cache-First + Blueprint de Desenvolvimento + Aprendizagem Permanente
+            try:
+                from skills.online_autonomous_research_engine import (
+                    AutonomousKnowledgeHub,
+                    responder_pesquisa_online_se_aplicavel,
+                )
+                low_q = texto.strip().lower()
+                if low_q in {"topicos aprendidos", "tópicos aprendidos", "meus topicos", "listar topicos"}:
+                    tops = AutonomousKnowledgeHub().listar_topicos(limite=25)
+                    if not tops:
+                        resp_t = "Ainda não há assuntos pesquisados na memória permanente. Use 'pesquise sobre <assunto>' para começar."
+                    else:
+                        linhas_t = [f"Assuntos já aprendidos permanentemente ({len(tops)}) — resposta 100% local sem buscar de novo:"]
+                        for idx_t, t_item in enumerate(tops, start=1):
+                            linhas_t.append(
+                                f"{idx_t}. {t_item['topic']} [{t_item['domain']}] — {t_item['evidence_count']} evidências, "
+                                f"{t_item['cache_hits']} consultas locais, blueprint em {t_item['blueprint_dir']}"
+                            )
+                        resp_t = "\n".join(linhas_t)
+                    dur_t = time.perf_counter() - t0
+                    return {
+                        "reply": resp_t,
+                        "backend": "online_knowledge_hub",
+                        "model": "onix-knowledge-v6",
+                        "cell": "local",
+                        "latency_ms": round(dur_t * 1000.0, 1),
+                        "incognito": incognito,
+                        "tokens": {"input_tokens": max(1, len(texto) // 4), "output_tokens": max(1, len(resp_t) // 4), "tokens_per_sec": 0},
+                    }
+
+                res_online = responder_pesquisa_online_se_aplicavel(texto)
+                if res_online and res_online.get("ok"):
+                    resp_r = str(res_online["reply"])
+                    dur_r = time.perf_counter() - t0
+                    in_r = estimar_tokens(texto) if estimar_tokens else max(1, len(texto) // 4)
+                    out_r = estimar_tokens(resp_r) if estimar_tokens else max(1, len(resp_r) // 4)
+                    if not incognito and history_mgr is not None:
+                        try:
+                            history_mgr.registrar_mensagem(dono_atual, session_id, "user", texto, backend="user")
+                            history_mgr.registrar_mensagem(dono_atual, session_id, "assistant", resp_r, backend="online_knowledge_hub")
+                        except Exception:
+                            pass
+                    if auth_mgr is not None and user is not None:
+                        auth_mgr.verificar_e_consumir_cota(user["username"], in_r + out_r)
+                    return {
+                        "reply": resp_r,
+                        "backend": "online_knowledge_hub",
+                        "model": "onix-research-v6",
+                        "cell": "local",
+                        "latency_ms": round(dur_r * 1000.0, 1),
+                        "incognito": incognito,
+                        "research": res_online.get("research"),
+                        "tokens": {"input_tokens": in_r, "output_tokens": out_r, "tokens_per_sec": round(out_r / max(dur_r, 0.01), 2)},
+                    }
+            except Exception:
+                pass
+
             # Delegação automática para célula Mesh mais potente, se houver na rede
             if mesh_node is not None and not incognito:
                 melhor = mesh_node.escolher_melhor_celula()
@@ -1284,10 +1351,22 @@ if __name__ == "__main__":
             return f"Tarefa adicionada à fila com sucesso: {texto}"
 
         def _train() -> str:
-            if treinar_com_disco is None or detectar_raiz_disco is None:
-                return "Módulo de auto-treino indisponível."
-            raiz = args.train_root.resolve() if args.train_root else BASE_DIR.parent
-            rel = treinar_com_disco(raiz=raiz, max_files=600)
+            partes: list[str] = []
+            try:
+                from skills.auto_training_orchestrator_v6 import executar_auto_treinamento_adaptativo
+                at6 = executar_auto_treinamento_adaptativo(epochs=16)
+                gate_lbl = "PROMOVIDO" if at6["promoted"] else "ROLLBACK"
+                partes.append(
+                    f"Auto-Treinamento v6.0 [{gate_lbl}]: val={at6['val_acc_after']}%, "
+                    f"test={at6['test_acc_after']}%, hard_dims={at6['hard_dims']}, ckpt=#{at6['checkpoint_id']}."
+                )
+            except Exception as exc:
+                partes.append(f"Auto-Treinamento v6.0 indisponível: {exc}")
+            if treinar_com_disco is not None and detectar_raiz_disco is not None:
+                raiz = args.train_root.resolve() if args.train_root else BASE_DIR.parent
+                rel = treinar_com_disco(raiz=raiz, max_files=600)
+                partes.append(formatar_relatorio_humano(rel) if formatar_relatorio_humano else str(rel))
+            return "\n".join(partes)
             _cg, _ = _carregar_knowledge_graph()
             if _cg is not None:
                 _cg(raiz=BASE_DIR)

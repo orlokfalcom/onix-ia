@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T11:17:35",
+  "generated_at": "2026-12-23T11:26:08",
   "count": 118,
   "mtime_signature": {
     "a2a_agent_protocol.py": 1798032639601193400,
@@ -51,7 +51,7 @@
     "deep_researcher.py": 1797973755936561800,
     "deep_training_orchestrator.py": 1798022660885850900,
     "desktop_system_bridge.py": 1797973755937561100,
-    "desktop_window.py": 1798035082530829000,
+    "desktop_window.py": 1798035870038385200,
     "dev_engineering_skills.py": 1797973755939560700,
     "devsecops_auditor.py": 1797973755942559000,
     "disk_trainer.py": 1797973755943558200,
@@ -115,8 +115,8 @@
     "threat_intel_defense.py": 1797973755980124900,
     "token_manager.py": 1797973755981124200,
     "voice_biometrics.py": 1797973755981124200,
-    "web_deep_researcher.py": 1797973755982124500,
-    "web_ui.py": 1798035386057870700,
+    "web_deep_researcher.py": 1798035869045282700,
+    "web_ui.py": 1798035894633991900,
     "wikipedia_learner.py": 1797973755984123600,
     "windows_ai_bridge.py": 1797973755984123600,
     "world_model_cognition.py": 1797973755985128800
@@ -2231,7 +2231,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T11:11:22"
+      "updated_at": "2026-12-23T11:24:30"
     },
     {
       "name": "dev_engineering_skills",
@@ -5289,7 +5289,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-22T18:09:15"
+      "updated_at": "2026-12-23T11:24:29"
     },
     {
       "name": "web_ui",
@@ -5332,7 +5332,7 @@
           "description": "Valida criação do servidor, /api/health, RBAC e bloqueio real HTTP contra VPN/Tor."
         }
       ],
-      "updated_at": "2026-12-23T11:16:26"
+      "updated_at": "2026-12-23T11:24:54"
     },
     {
       "name": "wikipedia_learner",

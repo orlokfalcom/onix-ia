@@ -217,9 +217,89 @@ def abrir_janela_onix(
         cursor="hand2",
     ).pack(fill="x", pady=(8, 0))
 
-    # --- Área de Chat ---
+    # --- Área de Chat + Pesquisa Online Integrada ---
     chat_area = tk.Frame(body, bg="#0a0d14", padx=14, pady=12)
     chat_area.pack(fill="both", expand=True, side="right")
+
+    # Barra dedicada de Pesquisa Online Autônoma, Blueprints & Recursos Completos
+    research_bar = tk.Frame(chat_area, bg="#111827", padx=10, pady=8)
+    research_bar.pack(fill="x", pady=(0, 8))
+
+    tk.Label(
+        research_bar,
+        text="🌐 Pesquisa Online & Blueprints:",
+        fg="#38bdf8",
+        bg="#111827",
+        font=("Segoe UI", 9, "bold"),
+    ).pack(side="left", padx=(0, 8))
+
+    research_entry = tk.Entry(
+        research_bar,
+        bg="#0b101a",
+        fg="#eef2f7",
+        insertbackground="#38bdf8",
+        relief="flat",
+        font=("Segoe UI", 9),
+    )
+    research_entry.pack(side="left", fill="x", expand=True, ipady=4, padx=(0, 6))
+
+    force_refresh_var = tk.BooleanVar(value=False)
+    tk.Checkbutton(
+        research_bar,
+        text="Atualizar",
+        variable=force_refresh_var,
+        bg="#111827",
+        fg="#94a3b8",
+        selectcolor="#0b101a",
+        activebackground="#111827",
+        activeforeground="#eef2f7",
+        font=("Segoe UI", 8),
+    ).pack(side="left", padx=(0, 6))
+
+    btn_pesquisar_online = tk.Button(
+        research_bar,
+        text="🔎 Pesquisar & Aprender",
+        bg="#0284c7",
+        fg="#ffffff",
+        activebackground="#0369a1",
+        activeforeground="#ffffff",
+        relief="flat",
+        font=("Segoe UI", 9, "bold"),
+        padx=10,
+        pady=4,
+        cursor="hand2",
+    )
+    btn_pesquisar_online.pack(side="left", padx=(0, 6))
+
+    btn_topicos_aprendidos = tk.Button(
+        research_bar,
+        text="📚 Aprendidos",
+        bg="#1e293b",
+        fg="#e2e8f0",
+        activebackground="#334155",
+        activeforeground="#ffffff",
+        relief="flat",
+        font=("Segoe UI", 9),
+        padx=8,
+        pady=4,
+        cursor="hand2",
+    )
+    btn_topicos_aprendidos.pack(side="left", padx=(0, 6))
+
+    btn_abrir_blueprints = tk.Button(
+        research_bar,
+        text="📂 Blueprints",
+        bg="#1e293b",
+        fg="#a7f3d0",
+        activebackground="#334155",
+        activeforeground="#ffffff",
+        relief="flat",
+        font=("Segoe UI", 9),
+        padx=8,
+        pady=4,
+        cursor="hand2",
+    )
+    btn_abrir_blueprints.pack(side="left")
 
     chat_log = scrolledtext.ScrolledText(
         chat_area,
@@ -295,6 +375,94 @@ def abrir_janela_onix(
 
         threading.Thread(target=_proc, daemon=True).start()
 
+    def _executar_pesquisa_interativa(_ev: Any = None) -> None:
+        tema = research_entry.get().strip()
+        if not tema:
+            research_entry.focus_set()
+            return
+        forcar = bool(force_refresh_var.get())
+        research_entry.delete(0, "end")
+        btn_pesquisar_online.configure(state="disabled", text="⏳ Pesquisando...")
+        _append_chat("Você • Pesquisa", f"{tema}" + (" (forçar atualização online)" if forcar else " (Cache-First)"), "user")
+
+        def _w_res() -> None:
+            try:
+                try:
+                    from skills.online_autonomous_research_engine import pesquisar_aprender_e_estruturar
+                except ImportError:
+                    from online_autonomous_research_engine import pesquisar_aprender_e_estruturar  # type: ignore[import-not-found]
+                r = pesquisar_aprender_e_estruturar(tema, force_refresh=forcar)
+                if r.get("ok"):
+                    origem = (
+                        f"MEMÓRIA PERMANENTE LOCAL (0 buscas online • hit #{r.get('cache_hits', 1)} • {r['latency_ms']} ms)"
+                        if r.get("from_cache")
+                        else f"PESQUISA ONLINE NOVA ({len(r.get('sources_consulted', []))} fontes: {', '.join(r.get('sources_consulted', []))} • {r['latency_ms']} ms)"
+                    )
+                    bp = r.get("blueprint") or {}
+                    mods = "\n".join(f"  - {m['path']}: {m['responsibility']}" for m in bp.get("modules", [])[:5])
+                    techs = ", ".join(bp.get("detected_technologies", []))
+                    txt = (
+                        f"[{origem}]\n"
+                        f"Assunto: {r['topic']} | Domínio: {r['domain']} | Stack: {techs}\n\n"
+                        f"{r['summary'][:750]}\n\n"
+                        f"Estrutura de Desenvolvimento gerada em:\n{r['blueprint_dir']}\n"
+                        f"Módulos criados:\n{mods}"
+                    )
+                else:
+                    txt = f"Falha na pesquisa: {r.get('error', 'erro desconhecido')}"
+            except Exception as exc:
+                txt = f"Erro na pesquisa online: {exc}"
+            root.after(
+                0,
+                lambda: (
+                    btn_pesquisar_online.configure(state="normal", text="🔎 Pesquisar & Aprender"),
+                    _append_chat("ONIX • Pesquisa & Blueprint", txt, "onix"),
+                ),
+            )
+            if estado["voz"]:
+                falar_tts(f"Pesquisa concluída sobre {tema}.", async_mode=True)
+
+        threading.Thread(target=_w_res, daemon=True).start()
+
+    def _listar_topicos_interativo() -> None:
+        def _w_top() -> None:
+            try:
+                try:
+                    from skills.online_autonomous_research_engine import AutonomousKnowledgeHub
+                except ImportError:
+                    from online_autonomous_research_engine import AutonomousKnowledgeHub  # type: ignore[import-not-found]
+                tops = AutonomousKnowledgeHub().listar_topicos(limite=25)
+                if not tops:
+                    msg = "Nenhum assunto aprendido ainda. Digite um tema na barra de pesquisa acima para pesquisar online e gerar a estrutura de desenvolvimento."
+                else:
+                    linhas = [f"Assuntos aprendidos permanentemente ({len(tops)}) — 0 buscas online nas próximas consultas:"]
+                    for i, t in enumerate(tops, start=1):
+                        linhas.append(f"{i}. {t['topic']} [{t['domain']}] • {t['evidence_count']} evidências • {t['cache_hits']} acessos locais\n   Blueprint: {t['blueprint_dir']}")
+                    msg = "\n".join(linhas)
+            except Exception as exc:
+                msg = f"Erro ao listar tópicos: {exc}"
+            root.after(0, lambda: _append_chat("ONIX • Memória Permanente", msg, "onix"))
+
+        threading.Thread(target=_w_top, daemon=True).start()
+
+    def _abrir_pasta_blueprints() -> None:
+        try:
+            import os as _os
+            from pathlib import Path as _P
+            bp_dir = _P(__file__).resolve().parent.parent / "memory" / "knowledge_blueprints"
+            bp_dir.mkdir(parents=True, exist_ok=True)
+            if _os.name == "nt":
+                _os.startfile(str(bp_dir))
+            else:
+                _append_chat("ONIX", f"Blueprints salvos em: {bp_dir}", "onix")
+        except Exception as exc:
+            _append_chat("ONIX", f"Não foi possível abrir a pasta: {exc}", "onix")
+
+    research_entry.bind("<Return>", _executar_pesquisa_interativa)
+    btn_pesquisar_online.configure(command=_executar_pesquisa_interativa)
+    btn_topicos_aprendidos.configure(command=_listar_topicos_interativo)
+    btn_abrir_blueprints.configure(command=_abrir_pasta_blueprints)
+
     for rotulo, cmd_txt in (
         ("⚡ Pulso ONIX", "Pulso do sistema"),
         ("🕒 Hora Certa", "Que horas são?"),
@@ -341,6 +509,102 @@ def abrir_janela_onix(
 
     btn_modo.configure(command=_ciclar_modo)
     btn_modo.pack(side="left", padx=(0, 6))
+
+    estado["full_power"] = True
+    btn_power = tk.Button(
+        chips,
+        text="🚀 Recursos: 100%",
+        bg="#065f46",
+        fg="#ecfdf5",
+        activebackground="#047857",
+        activeforeground="#ffffff",
+        relief="flat",
+        padx=9,
+        pady=4,
+        cursor="hand2",
+    )
+
+    def _toggle_potencia() -> None:
+        import os as _os
+        estado["full_power"] = not estado["full_power"]
+        if estado["full_power"]:
+            btn_power.configure(text="🚀 Recursos: 100%", bg="#065f46", fg="#ecfdf5")
+            if _os.name == "nt":
+                try:
+                    import ctypes as _ct
+                    _ct.windll.kernel32.SetPriorityClass(_ct.windll.kernel32.GetCurrentProcess(), 0x00008000)
+                except Exception:
+                    pass
+            _append_chat("ONIX • Recursos", f"Modo Recursos Completos (100%) ativo: {_os.cpu_count() or 1} núcleos em paralelo e prioridade alta.", "onix")
+        else:
+            btn_power.configure(text="🌿 Recursos: Eco", bg="#1e293b", fg="#94a3b8")
+            if _os.name == "nt":
+                try:
+                    import ctypes as _ct
+                    _ct.windll.kernel32.SetPriorityClass(_ct.windll.kernel32.GetCurrentProcess(), 0x00004000)
+                except Exception:
+                    pass
+            _append_chat("ONIX • Recursos", "Modo Eco ativado (prioridade reduzida de CPU).", "onix")
+
+    btn_power.configure(command=_toggle_potencia)
+    btn_power.pack(side="left", padx=(0, 6))
+
+    btn_autotrain = tk.Button(
+        chips,
+        text="🧬 Auto-Treinar v6",
+        bg="#4c1d95",
+        fg="#f5f3ff",
+        activebackground="#5b21b6",
+        activeforeground="#ffffff",
+        relief="flat",
+        padx=9,
+        pady=4,
+        cursor="hand2",
+    )
+
+    def _executar_autotrain_desktop() -> None:
+        btn_autotrain.configure(state="disabled", text="⏳ Treinando...")
+
+        def _w_at() -> None:
+            try:
+                try:
+                    from skills.auto_training_orchestrator_v6 import executar_auto_treinamento_adaptativo
+                except ImportError:
+                    from auto_training_orchestrator_v6 import executar_auto_treinamento_adaptativo  # type: ignore[import-not-found]
+                r = executar_auto_treinamento_adaptativo(epochs=16)
+                gate = "PROMOVIDO" if r["promoted"] else "ROLLBACK"
+                msg = (
+                    f"Auto-Treinamento Adaptativo v6.0 [{gate}] ({r['latency_ms']} ms)\n"
+                    f"- Validação: {r['val_acc_before']}% -> {r['val_acc_after']}% | Teste Independente: {r['test_acc_after']}%\n"
+                    f"- Esquecimento: {r['forgetting_delta_pct']}% | Dimensões difíceis focadas: {', '.join(r['hard_dims'])}\n"
+                    f"- Checkpoint ativo: #{r['checkpoint_id']} (SHA-256: {r['weights_sha256']})"
+                )
+            except Exception as exc:
+                msg = f"Erro no Auto-Treinamento v6.0: {exc}"
+            root.after(0, lambda: (btn_autotrain.configure(state="normal", text="🧬 Auto-Treinar v6"), _append_chat("ONIX • Auto-Treino v6", msg, "onix")))
+
+        threading.Thread(target=_w_at, daemon=True).start()
+
+    btn_autotrain.configure(command=_executar_autotrain_desktop)
+    btn_autotrain.pack(side="left", padx=(0, 6))
+
+    def _abrir_web_interativo() -> None:
+        import webbrowser
+        webbrowser.open(web_url)
+
+    tk.Button(
+        chips,
+        text="🌍 Painel Web",
+        command=_abrir_web_interativo,
+        bg="#1e293b",
+        fg="#38bdf8",
+        activebackground="#334155",
+        activeforeground="#ffffff",
+        relief="flat",
+        padx=9,
+        pady=4,
+        cursor="hand2",
+    ).pack(side="left", padx=(0, 6))
 
     def _executar_escudo() -> None:
         def _w() -> None:
@@ -928,12 +1192,22 @@ def abrir_janela_onix(
             _, pwr = _detectar_placa_e_energia()
             bat_pct = pwr.get("battery_pct")
             bat = f" | Bateria: {bat_pct}%" if bat_pct is not None else ""
+            pot_lbl = "100% FULL" if estado.get("full_power", True) else "ECO"
+            n_topicos = 0
+            try:
+                try:
+                    from skills.online_autonomous_research_engine import AutonomousKnowledgeHub
+                except ImportError:
+                    from online_autonomous_research_engine import AutonomousKnowledgeHub  # type: ignore[import-not-found]
+                n_topicos = len(AutonomousKnowledgeHub().listar_topicos(limite=200))
+            except Exception:
+                pass
             status_bar.configure(
                 text=(
                     f"Modo: {ONIX_MODES[obter_modo_onix()]['label']}  |  "
-                    f"CPU: {_os.cpu_count() or 1} núcleos  |  "
-                    f"RAM: {mem.get('available_gb', 0)} GB livre / {mem.get('total_gb', 0)} GB ({mem.get('used_pct', 0)}% uso)"
-                    f"{bat}  |  Escudo: ATIVO  |  Mesh/Web: {web_url}"
+                    f"Potência: {pot_lbl} ({_os.cpu_count() or 1} núcleos)  |  "
+                    f"RAM: {mem.get('available_gb', 0)}/{mem.get('total_gb', 0)} GB ({mem.get('used_pct', 0)}%)  |  "
+                    f"Aprendidos: {n_topicos} tópicos{bat}  |  Escudo: ATIVO  |  Web: {web_url}"
                 )
             )
             # Monitor proativo (somente quando usuário já está logado, com cooldown de 5 min)

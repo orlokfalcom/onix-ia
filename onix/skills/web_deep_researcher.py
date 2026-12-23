@@ -28,6 +28,7 @@ import concurrent.futures
 import html as _html
 import ipaddress
 import json
+import os
 import re
 import socket
 import sys
@@ -350,7 +351,8 @@ def pesquisar_multi_fontes(
     fontes_ativas: list[str] = []
     vistos: set[str] = set()
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+    max_w = max(len(coletores), min(24, (os.cpu_count() or 4) * 2))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_w) as pool:
         futs = {pool.submit(fn): nome for nome, fn in coletores}
         for fut, nome in futs.items():
             try:
@@ -458,7 +460,7 @@ def pesquisar_profundo_online(
     extras: list[dict[str, str]] = []
     vistos = {(i.get("url") or i.get("title", "")).lower() for i in base.get("items", [])}
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(6, os.cpu_count() or 4)) as pool:
         futs = [
             pool.submit(_fonte_duckduckgo, subconsultas[0], 3, timeout_s),
             pool.submit(_fonte_openalex, subconsultas[1], 2, timeout_s),

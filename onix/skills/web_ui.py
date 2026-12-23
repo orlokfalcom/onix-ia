@@ -227,7 +227,7 @@ HTML_PAGE = """<!DOCTYPE html>
   .send:disabled { opacity: 0.55; cursor: not-allowed; }
 
   /* Admin */
-  #adminPane { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  #adminPane, #researchPane { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
   .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: 13px; padding: 16px; }
   .card h3 { margin: 0 0 12px; font-size: 1rem; color: #60a5fa; }
@@ -326,6 +326,7 @@ HTML_PAGE = """<!DOCTYPE html>
         <button class="icon-btn mobile-only" onclick="abrirSidebarMobile()" title="Menu">☰</button>
         <div class="tabs">
           <button id="tabChat" class="tab active" onclick="trocarAba('chat')">Conversa</button>
+          <button id="tabResearch" class="tab" onclick="trocarAba('research')">🌐 Pesquisa & Blueprints</button>
           <button id="tabAdmin" class="tab hidden" onclick="trocarAba('admin')">Painel Admin</button>
         </div>
       </div>
@@ -354,7 +355,9 @@ HTML_PAGE = """<!DOCTYPE html>
         <button id="btnCadVoz" class="chip" onclick="cadastrarMinhaVoz()">🧬 Cadastrar Voz</button>
         <button id="btnVerVoz" class="chip" onclick="verificarMinhaVoz()">🔍 Verificar Voz</button>
         <button id="btnIncogWeb" class="chip" onclick="alternarIncognitoWeb()">🕶️ Incógnito: OFF</button>
+        <button class="chip" onclick="trocarAba('research')">🌐 Pesquisar & Aprender</button>
         <button class="chip" onclick="window.open('/neural-map','_blank')">🧠 Mapa Neural</button>
+        <button class="chip" onclick="window.open('/product/guard','_blank')">🛡️ Sovereign Guard</button>
       </div>
 
       <div id="attachBar" class="attach-bar hidden"></div>
@@ -365,6 +368,35 @@ HTML_PAGE = """<!DOCTYPE html>
         <textarea id="input" rows="1" placeholder="Pergunte qualquer coisa à ONIX... (Enter envia • Shift+Enter quebra linha)"></textarea>
         <button id="btnMic" class="icon-btn" style="height:46px" onclick="falarComMicrofone()" title="Falar por voz (pt-BR)">🎙️</button>
         <button id="btnSend" class="send" onclick="enviar()">Enviar</button>
+      </div>
+    </section>
+
+    <!-- ABA PESQUISA ONLINE AUTÔNOMA & BLUEPRINTS -->
+    <section id="researchPane" class="hidden">
+      <div class="card">
+        <h3>🌐 Pesquisa Online Autônoma, Estrutura de Desenvolvimento & Memória Permanente</h3>
+        <p style="font-size:0.86rem;color:var(--muted);margin-top:0">
+          A ONIX consulta primeiro sua memória permanente local (SQLite FTS5). Se o assunto for novo, pesquisa em paralelo em até 10 fontes abertas com anti-SSRF/anti-Injection, cria sua própria estrutura de desenvolvimento (módulos, contratos, roadmap e riscos) e aprende para nunca precisar buscar novamente.
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <input id="researchTopicInput" style="flex:1;min-width:240px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text)" placeholder="Digite qualquer assunto técnico, científico ou arquitetural (ex.: Arquitetura Zero Trust, Computação Quântica...)" onkeydown="if(event.key==='Enter'){executarPesquisaWeb();}" />
+          <label style="display:flex;align-items:center;gap:6px;font-size:0.84rem;color:var(--muted)">
+            <input id="researchForceRefresh" type="checkbox" style="width:auto" /> Forçar busca online
+          </label>
+          <button id="btnRunResearch" class="btn" onclick="executarPesquisaWeb()">🔎 Pesquisar, Estruturar & Aprender</button>
+        </div>
+        <div id="researchBadge" style="font-size:0.82rem;margin-bottom:8px;color:var(--muted)">Pronto para pesquisar usando todos os recursos do sistema.</div>
+        <div id="researchResultBox" class="outbox" style="white-space:pre-wrap;min-height:140px">Nenhuma pesquisa executada nesta sessão ainda.</div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+          <h3 style="margin:0">📚 Conhecimento Permanente Já Aprendido (0 buscas online)</h3>
+          <button class="btn ghost small" onclick="carregarTopicosAprendidos()">🔄 Atualizar Lista</button>
+        </div>
+        <div id="learnedTopicsList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px">
+          <div style="color:var(--muted);font-size:0.85rem">Carregando tópicos aprendidos...</div>
+        </div>
       </div>
     </section>
 
@@ -410,6 +442,7 @@ HTML_PAGE = """<!DOCTYPE html>
           <h3>⚙️ Controles Autônomos & Diagnóstico</h3>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
             <button class="btn ghost" onclick="carregarDiagnostico()">🩺 Diagnóstico</button>
+            <button class="btn ghost" onclick="executarAutoTreinoV6Web()">🧬 Auto-Treinar v6 (Promotion Gate)</button>
             <button class="btn ghost" onclick="acaoAdmin('/api/train','Auto-treinando no disco...')">📚 Auto-Treinar Disco</button>
             <button class="btn ghost" onclick="acaoAdmin('/api/forge','Forjando modelos próprios...')">🔨 Forjar Modelos</button>
             <button class="btn ghost" onclick="acaoAdmin('/api/shield','Executando Escudo Cibernético...')">🛡️ Escudo Cibernético</button>
@@ -607,13 +640,94 @@ function iniciarSessaoUI(user) {
 
 function trocarAba(aba) {
   document.getElementById('chatPane').classList.toggle('hidden', aba !== 'chat');
+  document.getElementById('researchPane').classList.toggle('hidden', aba !== 'research');
   document.getElementById('adminPane').classList.toggle('hidden', aba !== 'admin');
   document.getElementById('tabChat').classList.toggle('active', aba === 'chat');
+  document.getElementById('tabResearch').classList.toggle('active', aba === 'research');
   document.getElementById('tabAdmin').classList.toggle('active', aba === 'admin');
   fecharSidebarMobile();
+  if (aba === 'research') {
+    carregarTopicosAprendidos();
+  }
   if (aba === 'admin') {
     carregarUsuarios();
     carregarConfigLLM();
+  }
+}
+
+async function executarPesquisaWeb(temaDireto) {
+  const inp = document.getElementById('researchTopicInput');
+  const topic = (temaDireto || (inp ? inp.value : '') || '').trim();
+  if (!topic) return;
+  const force = !temaDireto && Boolean(document.getElementById('researchForceRefresh')?.checked);
+  const btn = document.getElementById('btnRunResearch');
+  const badge = document.getElementById('researchBadge');
+  const box = document.getElementById('researchResultBox');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Pesquisando & Estruturando...'; }
+  if (badge) badge.textContent = 'Consultando memória permanente local e fontes online (multi-core)...';
+  try {
+    const r = await api('/api/v1/knowledge/research', {
+      method: 'POST',
+      body: JSON.stringify({ topic, force_refresh: force })
+    });
+    if (r.ok) {
+      const modo = r.from_cache
+        ? `⚡ MEMÓRIA PERMANENTE LOCAL (0 buscas online • hit #${r.cache_hits || 1} • ${r.latency_ms} ms)`
+        : `🌐 PESQUISA ONLINE NOVA (${(r.sources_consulted || []).length} fontes: ${(r.sources_consulted || []).join(', ')} • ${r.latency_ms} ms • aprendido permanentemente)`;
+      if (badge) badge.textContent = modo;
+      const bp = r.blueprint || {};
+      const mods = (bp.modules || []).map(m => `  • ${m.path} — ${m.responsibility}\n    Contratos: ${(m.contracts || []).join(', ')}`).join('\n');
+      const road = (bp.roadmap || []).map(p => `  • ${p.phase}: ${(p.deliverables || []).join('; ')}`).join('\n');
+      if (box) {
+        box.textContent =
+          `ASSUNTO: ${r.topic} | DOMÍNIO: ${r.domain} | STACK: ${(bp.detected_technologies || []).join(', ')}\n` +
+          `BLUEPRINT EM DISCO: ${r.blueprint_dir}\n\n` +
+          `SÍNTESE CONSOLIDADA:\n${r.summary}\n\n` +
+          `ESTRUTURA DE DESENVOLVIMENTO GERADA PELA ONIX:\n${mods}\n\n` +
+          `ROADMAP INCREMENTAL:\n${road}`;
+      }
+      carregarTopicosAprendidos();
+    } else {
+      if (badge) badge.textContent = 'Falha na pesquisa.';
+      if (box) box.textContent = r.error || 'Erro desconhecido.';
+    }
+  } catch (e) {
+    if (badge) badge.textContent = 'Erro de comunicação.';
+    if (box) box.textContent = String(e);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '🔎 Pesquisar, Estruturar & Aprender'; }
+  }
+}
+
+async function carregarTopicosAprendidos() {
+  const cont = document.getElementById('learnedTopicsList');
+  if (!cont) return;
+  try {
+    const r = await api('/api/v1/knowledge/topics');
+    const tops = r.topics || [];
+    if (!tops.length) {
+      cont.innerHTML = '<div style="color:var(--muted);font-size:0.85rem">Nenhum assunto aprendido ainda. Faça sua primeira pesquisa acima!</div>';
+      return;
+    }
+    cont.innerHTML = tops.map(t => (
+      `<div style="border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--bg);cursor:pointer" onclick="executarPesquisaWeb(${JSON.stringify(t.topic).replace(/"/g,'&quot;')})">` +
+      `<div style="font-weight:700;font-size:0.9rem">${escapeHtml(t.topic)}</div>` +
+      `<div style="font-size:0.78rem;color:var(--muted);margin-top:4px">${escapeHtml(t.domain)} • ${t.evidence_count} evidências • ${t.cache_hits} acessos locais</div>` +
+      `</div>`
+    )).join('');
+  } catch (e) {
+    cont.innerHTML = `<div style="color:var(--danger);font-size:0.84rem">Erro ao carregar tópicos: ${escapeHtml(String(e))}</div>`;
+  }
+}
+
+async function executarAutoTreinoV6Web() {
+  const out = document.getElementById('adminOut');
+  if (out) out.textContent = 'Executando Auto-Treinamento Adaptativo v6.0 (Hard-Example Mining + Cosine Annealing + Promotion Gate)...';
+  try {
+    const r = await api('/api/v1/auto-train', { method: 'POST', body: JSON.stringify({ epochs: 16 }) });
+    if (out) out.textContent = JSON.stringify(r, null, 2);
+  } catch (e) {
+    if (out) out.textContent = 'Erro no Auto-Treino v6.0: ' + String(e);
   }
 }
 

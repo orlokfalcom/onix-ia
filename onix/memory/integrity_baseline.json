@@ -1,8 +1,8 @@
 {
-  "sealed_at": "2026-12-23T11:17:36",
+  "sealed_at": "2026-12-23T11:26:09",
   "files_protected": 122,
   "hashes": {
-    "onix_autonomous.py": "2fbe5952465cd20b7efff75bf87d49c2e628bdb73284ef920181af230a6c3617",
+    "onix_autonomous.py": "39865bce4f8b0132a0cf695267c7b98fdebdab11c07c2d8aa78161ca2a54d3bf",
     "config.yaml": "4303c305c06636ca7e0494c679be85ef16c86b841e97cfef34aecb95f36c73be",
     "system_prompt.md": "3577aacc8c5a590c45318bb9787da885a9d0a1ba509cb01d06e2f916a27d8560",
     "skills/__init__.py": "54add95d6b9d0aa53397e773a3a5e1490bfdf169b531ae2f012bebe8a16a5725",
@@ -55,7 +55,7 @@
     "skills/deep_researcher.py": "6b12a3bd67946aefccfbd8dc8f106347c0002c5490039183fd9beb2ac34e865d",
     "skills/deep_training_orchestrator.py": "fbc5617cf85113c6c13c291d72bcbd4a270e9c95fdd8e14b63355a321943dab1",
     "skills/desktop_system_bridge.py": "27f009f6c79f9e6ef533b766c9b71724df8e56387803d73b8f093ca9b88557e9",
-    "skills/desktop_window.py": "7e1c6851cb36ca529590dc23f7684f9f06fd4ec475c6eb4c4210477454794215",
+    "skills/desktop_window.py": "06507ba2ba2dddb254926f6a1542b29be83f7b680aee0773f75e00635a80adb7",
     "skills/dev_engineering_skills.py": "a61ee37ae8173c504cef7d60d127e7a6b4454847014ea9e0faf1474d3a895a27",
     "skills/devsecops_auditor.py": "dc8c10c227587a8ed9bc1a1455bc350f9b8794a36eabf670d423a9781e165d79",
     "skills/disk_trainer.py": "e60f19f26fe1021dfc8fc8bf450313327f72a62edd2b6880cdac0dff5ec27c15",
@@ -119,8 +119,8 @@
     "skills/threat_intel_defense.py": "d7f3bff1911d98f396855a7aa43bf78902e80a08c79b019af44edc9224abd827",
     "skills/token_manager.py": "bf74d30b8c3d00674a1364f369508a2e47b0d6aa6ce4754b4e30ba115e83efae",
     "skills/voice_biometrics.py": "ac8c9f49a3f31b95ccd8a14b2d4771822e6d67536c78cb8c844f10eb8aedae7e",
-    "skills/web_deep_researcher.py": "b5da863a45608c8c7ead902493aa48e2613683f8dd83e616cc071083c6d75d1d",
-    "skills/web_ui.py": "94917a0af5bd5b4e5eec87a09340f1677845ee9f889cd7a49bd85ca744d8ba9d",
+    "skills/web_deep_researcher.py": "de666a1ec529e1106fef89d660af6d3de6862595a89f8d9910b5da6d4348eae6",
+    "skills/web_ui.py": "2dba2711dbbe438279def6abe028f769737ba63a4601ebee64230099301d84db",
     "skills/wikipedia_learner.py": "1b5f16ccd85c5fce8e6dcf6643696d8a17aa744dca0bf7555d6ef288ebe47d2d",
     "skills/windows_ai_bridge.py": "0050ebc4e01b12841ade9acfa85fa607c4bfaec7338b597803446d1631c4e78b",
     "skills/world_model_cognition.py": "4e5138b61bbdc078991249c2ea89e24b7ea35bb1c61604a41e2dddd7fbdfaa12"
