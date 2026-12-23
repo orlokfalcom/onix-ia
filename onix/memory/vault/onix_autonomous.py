@@ -175,7 +175,7 @@ def _carregar_web_ui() -> Any:
 # Constantes e configurações padrão
 # ==============================================================================
 
-ONIX_VERSION = "5.0"
+ONIX_VERSION = "6.0.0"
 DEFAULT_CONFIG = BASE_DIR / "config.yaml"
 SYSTEM_PROMPT_FILE = BASE_DIR / "system_prompt.md"
 MEMORY_DIR = BASE_DIR / "memory"

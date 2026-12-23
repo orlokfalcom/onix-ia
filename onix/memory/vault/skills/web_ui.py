@@ -60,7 +60,7 @@ HTML_PAGE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ONIX v5.0 — Assistente de IA</title>
+<title>ONIX v6.0 — Assistente de IA</title>
 <link rel="manifest" href="/manifest.json" />
 <style>
   :root {
@@ -248,7 +248,7 @@ HTML_PAGE = """<!DOCTYPE html>
     <div class="login-logo">
       <div class="logo-dot">O</div>
       <div>
-        <h1>ONIX v5.0</h1>
+        <h1>ONIX v6.0</h1>
       </div>
     </div>
     <p>Sua assistente de IA local-first pronta para o dia a dia. Entre ou crie sua conta gratuita com e-mail exclusivo.</p>
@@ -276,7 +276,7 @@ HTML_PAGE = """<!DOCTYPE html>
   <div id="mobileBackdrop" class="backdrop" onclick="fecharSidebarMobile()"></div>
   <aside id="sidebar">
     <div class="brand">
-      <span>ONIX <small style="font-size:0.7rem;color:var(--muted)">v5.0</small></span>
+      <span>ONIX <small style="font-size:0.7rem;color:var(--muted)">v6.0</small></span>
       <span id="roleBadge" class="badge user">USER</span>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;color:var(--muted)">
@@ -707,7 +707,7 @@ function renderWelcomeHero() {
   hero.className = 'welcome-hero';
   hero.innerHTML =
     `<h2>Olá${nome ? ', ' + escapeHtml(nome) : ''}! Como posso ajudar?</h2>` +
-    `<p>Sou a ONIX v5.0 — pergunte, cole um erro, anexe um arquivo ou escolha um atalho abaixo.</p>` +
+    `<p>Sou a ONIX v6.0 — pergunte, cole um erro, anexe um arquivo ou escolha um atalho abaixo.</p>` +
     `<div class="starter-grid">` +
       `<div class="starter-card" onclick="usarSugestao('Crie uma função em Python para validar CPF')"><strong>💻 Gerar Código</strong><span>Função Python completa, tipada e pronta para uso</span></div>` +
       `<div class="starter-card" onclick="usarSugestao('Explique o que é inteligência artificial de forma simples')"><strong>📚 Explicar Conceito</strong><span>Respostas claras e diretas sobre qualquer tema</span></div>` +
@@ -1746,7 +1746,7 @@ def criar_servidor(
                     {
                         "status": "ok",
                         "service": "ONIX",
-                        "version": "5.0",
+                        "version": "6.0.0",
                         "uptime_s": round(time.monotonic() - _SERVER_STARTED_AT, 1),
                     }
                 )
@@ -1779,7 +1779,7 @@ def criar_servidor(
 
             if rota == "/manifest.json":
                 manifest = {
-                    "name": "ONIX v5.0 — Assistente de IA",
+                    "name": "ONIX v6.0 — Assistente de IA",
                     "short_name": "ONIX",
                     "start_url": "/",
                     "display": "standalone",
@@ -1860,7 +1860,7 @@ def criar_servidor(
                 self._send_json({
                     "ok": True,
                     "service": "ONIX",
-                    "version": "5.0+6.0-upgrades",
+                    "version": "6.0.0",
                     "uptime_s": round(time.monotonic() - _SERVER_STARTED_AT, 1),
                     "engines": {
                         "neural": {"status": "operational", "gradcheck_supported": True, "adam_checkpoint_resume": True},
@@ -1879,7 +1879,7 @@ def criar_servidor(
                 obs: dict[str, Any] = {
                     "ok": True,
                     "service": "ONIX",
-                    "version": "5.0",
+                    "version": "6.0.0",
                     "uptime_s": round(time.monotonic() - _SERVER_STARTED_AT, 1),
                 }
                 try:
@@ -2038,7 +2038,7 @@ def criar_servidor(
                 if not self._exigir_auth(somente_admin=True):
                     return
                 diag: dict[str, Any] = {
-                    "version": "5.0",
+                    "version": "6.0.0",
                     "uptime_s": round(time.monotonic() - _SERVER_STARTED_AT, 1),
                     "python": sys.version.split()[0],
                 }
@@ -2624,7 +2624,7 @@ def self_test() -> bool:
         with urllib.request.urlopen(f"http://127.0.0.1:{porta}/api/health", timeout=3) as resp_h:
             assert resp_h.status == 200
             dh = json.loads(resp_h.read().decode("utf-8"))
-            assert dh["status"] == "ok" and dh["version"] == "5.0"
+            assert dh["status"] == "ok" and dh["version"] == "6.0.0"
 
         # 2. Acesso direto permitido
         with urllib.request.urlopen(f"http://127.0.0.1:{porta}/manifest.json", timeout=3) as resp:

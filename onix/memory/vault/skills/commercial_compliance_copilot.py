@@ -261,7 +261,7 @@ def auditar_documento_soberano(
 
     return {
         "ok": True,
-        "product": "ONIX Sovereign Guard v5.0",
+        "product": "ONIX Sovereign Guard v6.0",
         "audit_id": audit_id,
         "doc_name": doc_name,
         "tenant": tenant,

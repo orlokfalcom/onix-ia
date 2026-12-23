@@ -1,12 +1,12 @@
 # ==============================================================================
-# ONIX v5.0 — Configuração Avançada Local-First / Cérebro 16D (512 Camadas)
+# ONIX v6.0 — Configuração Avançada Local-First / Cérebro 16D (512 Camadas)
 # ==============================================================================
 # ATENÇÃO: Este arquivo é protegido pelo protocolo de segurança da ONIX.
 # Nunca deletar ou sobrescrever sem backup.
 
 system:
   name: ONIX
-  version: "5.0.0"
+  version: "6.0.0"
   architecture: "512L_16D_HyperTesseract_4x4x4x8"
   mode: local_first
   system_prompt_file: ./system_prompt.md

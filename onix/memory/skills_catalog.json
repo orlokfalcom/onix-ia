@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-23T10:27:38",
+  "generated_at": "2026-12-23T10:31:04",
   "count": 115,
   "mtime_signature": {
-    "a2a_agent_protocol.py": 1798025328490089800,
+    "a2a_agent_protocol.py": 1798032639601193400,
     "ai_cross_evolution.py": 1797973755913529800,
     "ai_mastery_engine.py": 1797973755914529300,
     "ai_radar.py": 1797973755914529300,
@@ -23,7 +23,7 @@
     "cognitive_growth_pillars.py": 1797973755921570700,
     "cognitive_metrics_spec.py": 1798026251747849300,
     "cognitive_router.py": 1797973755925575100,
-    "commercial_compliance_copilot.py": 1798028798270565400,
+    "commercial_compliance_copilot.py": 1798032617720275200,
     "continuous_evolver.py": 1798024031547071200,
     "creator_studio.py": 1797973755926567400,
     "curiosity_gap_explorer.py": 1798022821634820500,
@@ -65,14 +65,14 @@
     "human_precision_calibrator.py": 1797973755796778900,
     "hyper_6d_synthesizer.py": 1797973755949554800,
     "interlaced_neural_core.py": 1798024031015099400,
-    "investor_dataroom_builder.py": 1798028942147888700,
+    "investor_dataroom_builder.py": 1798032620861105900,
     "investor_proof_benchmark.py": 1798032424409053700,
     "ip_license_auditor.py": 1798028824126100400,
     "jarvis_core.py": 1797973755950555200,
     "knowledge_graph.py": 1797973755951560000,
     "llm_config.py": 1797973755800777700,
     "log_analyzer.py": 1797973755953552400,
-    "lora_finetune_pipeline.py": 1798024985851153300,
+    "lora_finetune_pipeline.py": 1798032640100255100,
     "mcp_client_bridge.py": 1798024270403611100,
     "mesh_cluster.py": 1797973755954552600,
     "metacognitive_self_evaluator.py": 1798022971638941400,
@@ -83,7 +83,7 @@
     "moe_neural_router.py": 1797973755960548300,
     "multi_agent_orchestrator.py": 1797973755961548400,
     "multi_encyclopedia_trainer.py": 1797973755806773400,
-    "neural_map_visualizer.py": 1798027031131181800,
+    "neural_map_visualizer.py": 1798032618989426600,
     "neural_param_bank.py": 1798024005582381900,
     "neural_pipeline.py": 1798025090306809300,
     "neuroplasticity_hub.py": 1798024921469003900,
@@ -113,7 +113,7 @@
     "token_manager.py": 1797973755981124200,
     "voice_biometrics.py": 1797973755981124200,
     "web_deep_researcher.py": 1797973755982124500,
-    "web_ui.py": 1798032424041204900,
+    "web_ui.py": 1798032639181763200,
     "wikipedia_learner.py": 1797973755984123600,
     "windows_ai_bridge.py": 1797973755984123600,
     "world_model_cognition.py": 1797973755985128800
@@ -130,7 +130,7 @@
           "params": [
             "base_url"
           ],
-          "description": "Gera o Agent Card JSON padrão A2A (`.well-known/agent.json`) da ONIX v5.0."
+          "description": "Gera o Agent Card JSON padrão A2A (`.well-known/agent.json`) da ONIX v6.0."
         },
         {
           "name": "validar_agent_card",
@@ -157,7 +157,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T08:28:48"
+      "updated_at": "2026-12-23T10:30:39"
     },
     {
       "name": "ai_cross_evolution",
@@ -1146,7 +1146,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T09:26:38"
+      "updated_at": "2026-12-23T10:30:17"
     },
     {
       "name": "continuous_evolver",
@@ -2943,7 +2943,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T09:29:02"
+      "updated_at": "2026-12-23T10:30:20"
     },
     {
       "name": "investor_proof_benchmark",
@@ -3288,7 +3288,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T08:23:05"
+      "updated_at": "2026-12-23T10:30:40"
     },
     {
       "name": "mcp_client_bridge",
@@ -3717,7 +3717,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T08:57:11"
+      "updated_at": "2026-12-23T10:30:18"
     },
     {
       "name": "neural_param_bank",
@@ -5181,7 +5181,7 @@
           "description": "Valida criação do servidor, /api/health, RBAC e bloqueio real HTTP contra VPN/Tor."
         }
       ],
-      "updated_at": "2026-12-23T10:27:04"
+      "updated_at": "2026-12-23T10:30:39"
     },
     {
       "name": "wikipedia_learner",

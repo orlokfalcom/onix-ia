@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "timestamp": "2026-12-23T13:28:15.834395+00:00",
+  "timestamp": "2026-12-23T13:31:14.852596+00:00",
   "attack_vectors_blocked": 16,
   "attack_vectors_total": 16,
   "detection_rate_pct": 100.0,
@@ -164,5 +164,5 @@
       ]
     }
   ],
-  "latency_ms": 1369.54
+  "latency_ms": 1517.33
 }

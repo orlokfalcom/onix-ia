@@ -136,7 +136,7 @@ def gerar_dados_mapa_neural() -> dict[str, Any]:
 
     return {
         "version": (
-            f"ONIX v5.0 • Cérebro Humano {dims_count}D + Hiper-Tesseracto 4D "
+            f"ONIX v6.0 • Cérebro Humano {dims_count}D + Hiper-Tesseracto 4D "
             f"({total_layers} Camadas • 4×4×4×8 • {topo['total_synapses']:,} Sinapses • "
             f"{tensor_micro:,} Micro-Sinapses {dims_count}D • P-FIT 48)"
         ).replace(",", "."),
@@ -3454,7 +3454,7 @@ def gerar_dados_demo_sanitizados() -> dict[str, Any]:
 
     return {
         "version": (
-            "ONIX v5.0 • Demonstração Autônoma Isolada — Cérebro 16D + Hiper-Tesseracto 4D "
+            "ONIX v6.0 • Demonstração Autônoma Isolada — Cérebro 16D + Hiper-Tesseracto 4D "
             "(512 Camadas • 4×4×4×8 • 262.144 Sinapses • 25.165.824 Micro-Sinapses 16D)"
         ),
         "demo_mode": True,
