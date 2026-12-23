@@ -1925,6 +1925,17 @@ def criar_servidor(
                     self._send_json({"error": str(exc)}, code=500)
                 return
 
+            if rota == "/api/v1/knowledge/topics":
+                try:
+                    try:
+                        from skills.online_autonomous_research_engine import AutonomousKnowledgeHub
+                    except ImportError:
+                        from online_autonomous_research_engine import AutonomousKnowledgeHub  # type: ignore[import-not-found]
+                    self._send_json({"ok": True, "topics": AutonomousKnowledgeHub().listar_topicos(limite=50)})
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
             if rota == "/api/neural/map":
                 try:
                     try:
@@ -2407,6 +2418,25 @@ def criar_servidor(
                     except ImportError:
                         from auto_training_orchestrator_v6 import executar_auto_treinamento_adaptativo  # type: ignore[import-not-found]
                     self._send_json(executar_auto_treinamento_adaptativo(epochs=ep_req))
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/v1/knowledge/research":
+                usr = self._exigir_auth()
+                if not usr:
+                    return
+                topic_q = str(dados.get("topic") or dados.get("query") or "").strip()
+                if not topic_q:
+                    self._send_json({"error": "Campo 'topic' obrigatório."}, code=400)
+                    return
+                force_ref = bool(dados.get("force_refresh", False))
+                try:
+                    try:
+                        from skills.online_autonomous_research_engine import pesquisar_aprender_e_estruturar
+                    except ImportError:
+                        from online_autonomous_research_engine import pesquisar_aprender_e_estruturar  # type: ignore[import-not-found]
+                    self._send_json(pesquisar_aprender_e_estruturar(topic_q, force_refresh=force_ref))
                 except Exception as exc:
                     self._send_json({"error": str(exc)}, code=500)
                 return

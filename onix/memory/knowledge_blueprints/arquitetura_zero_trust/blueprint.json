@@ -1,0 +1,157 @@
+{
+  "schema_version": "onix.dev_blueprint.v1",
+  "topic": "Arquitetura Zero Trust",
+  "slug": "arquitetura_zero_trust",
+  "domain": "ai_ml",
+  "cognitive_dimension": "evolucao_quantica",
+  "detected_technologies": [
+    "react"
+  ],
+  "sources_used": [
+    "GitHub",
+    "OpenAlex",
+    "Wikipedia (PT)"
+  ],
+  "evidence_count": 6,
+  "executive_summary": "Pesquisa online multi-fontes sobre: Arquitetura Zero Trust Fontes com resultados (3): GitHub, OpenAlex, Wikipedia Síntese (Arquitetura de confiança zero — Wikipedia (PT)): A Arquitetura de confiança zero é uma estratégia de projeto e implementação de sistemas de TI baseada no princípio de que nenhum usuário ou dispositivo deve ser confiado por padrão — mesmo quando conectado a uma rede privilegiada, como uma LAN corporativa, ou já autenticado anteriormente. Essa abordagem também é designada como segurança sem perímetro ou, anteriormente, desperimetrização. Fonte: https://pt.wikipedia.org/wiki/Arquitetura_de_confian%C3%A7a_zero Artigos Científicos & Acadêmicos: 1. [OpenAlex] Arquitetura Zero Trust para seguranca de APIs — Artigo acadêmico (2025, 0 citações). 2. [OpenAlex] Implementação da Arquitetura Zero Trust: uma Revisão Sistemática de Literatura — Artigo acadêmico (2023, 3 citações). (https://doi.org/10.5281/zenodo.8032942) 3. [OpenAlex] Estudo comparativo de soluções IAM para arquitetura Zero Trust sobre microsserviços — Artigo acadêmico (2024, 0 citações). (https://doi.org/10.26512/2024.01.d.48501) Engenharia, Código & Comunidade: 1. [GitHub] WallisonWS/awesome-secure-infrastructure (1★) — Guia de arquitetura Zero Trust, Cheat Sheets de comandos CLI (FortiGate, Aruba, pfSense, AD) e automacao de backup. (https://github.com/WallisonWS/awesome-secure-infrastructure) 2. [GitH",
+  "architecture_layers": [
+    "contracts",
+    "core",
+    "storage",
+    "adapters",
+    "security",
+    "tests"
+  ],
+  "modules": [
+    {
+      "name": "arquitetura_zero_trust_core",
+      "path": "src/arquitetura_zero_trust/core/engine.py",
+      "responsibility": "Núcleo de domínio e regras fundamentais de Arquitetura Zero Trust.",
+      "contracts": [
+        "InputSchema",
+        "ExecutionResult",
+        "InvariantValidator"
+      ]
+    },
+    {
+      "name": "arquitetura_zero_trust_knowledge_store",
+      "path": "src/arquitetura_zero_trust/storage/repository.py",
+      "responsibility": "Persistência versionada, cache local, proveniência e recuperação semântica.",
+      "contracts": [
+        "save_artifact()",
+        "query_local()",
+        "verify_integrity_sha256()"
+      ]
+    },
+    {
+      "name": "arquitetura_zero_trust_adapters",
+      "path": "src/arquitetura_zero_trust/adapters/providers.py",
+      "responsibility": "Adaptadores substituíveis integrando stack detectada (react).",
+      "contracts": [
+        "ProviderInterface",
+        "TimeoutGuard",
+        "FallbackPolicy"
+      ]
+    },
+    {
+      "name": "arquitetura_zero_trust_security_guard",
+      "path": "src/arquitetura_zero_trust/security/policy.py",
+      "responsibility": "Validação de entrada, sanitização Zero-Trust, limites de recurso e auditoria.",
+      "contracts": [
+        "validate_input()",
+        "sanitize_external()",
+        "audit_event()"
+      ]
+    },
+    {
+      "name": "arquitetura_zero_trust_verification",
+      "path": "tests/test_arquitetura_zero_trust.py",
+      "responsibility": "Testes unitários, integração, regressão e benchmarks reproduzíveis.",
+      "contracts": [
+        "test_core_invariants()",
+        "test_persistence_roundtrip()",
+        "test_security_boundaries()"
+      ]
+    }
+  ],
+  "roadmap": [
+    {
+      "phase": "Fase 1 — Fundação & Contratos",
+      "deliverables": [
+        "Modelos de dados",
+        "Repositório local persistente",
+        "Validação de entrada"
+      ]
+    },
+    {
+      "phase": "Fase 2 — Núcleo Especialista",
+      "deliverables": [
+        "Implementação do motor arquitetura_zero_trust_core",
+        "Testes unitários determinísticos"
+      ]
+    },
+    {
+      "phase": "Fase 3 — Integração & Segurança",
+      "deliverables": [
+        "Adaptadores substituíveis",
+        "Controles Zero-Trust",
+        "Testes de integração"
+      ]
+    },
+    {
+      "phase": "Fase 4 — Observabilidade & Produção",
+      "deliverables": [
+        "Métricas de latência/erro",
+        "Checkpoints/Backup",
+        "Runbook operacional"
+      ]
+    }
+  ],
+  "risks_and_mitigations": [
+    {
+      "risk": "Dependência externa ou indisponibilidade de rede",
+      "mitigation": "Arquitetura Cache-First com armazenamento local persistente e fallback offline."
+    },
+    {
+      "risk": "Dados externos contaminados (Prompt Injection / SSRF)",
+      "mitigation": "Sanitização Zero-Trust obrigatória e validação de URLs públicas."
+    },
+    {
+      "risk": "Regressão funcional ou deriva de qualidade",
+      "mitigation": "Promotion Gate com testes automatizados e rollback versionado."
+    }
+  ],
+  "references": [
+    {
+      "source": "Wikipedia (PT)",
+      "title": "Arquitetura de confiança zero",
+      "url": "https://pt.wikipedia.org/wiki/Arquitetura_de_confian%C3%A7a_zero"
+    },
+    {
+      "source": "OpenAlex",
+      "title": "Arquitetura Zero Trust para seguranca de APIs",
+      "url": ""
+    },
+    {
+      "source": "OpenAlex",
+      "title": "Implementação da Arquitetura Zero Trust: uma Revisão Sistemática de Literatura",
+      "url": "https://doi.org/10.5281/zenodo.8032942"
+    },
+    {
+      "source": "OpenAlex",
+      "title": "Estudo comparativo de soluções IAM para arquitetura Zero Trust sobre microsserviços",
+      "url": "https://doi.org/10.26512/2024.01.d.48501"
+    },
+    {
+      "source": "GitHub",
+      "title": "WallisonWS/awesome-secure-infrastructure (1★)",
+      "url": "https://github.com/WallisonWS/awesome-secure-infrastructure"
+    },
+    {
+      "source": "GitHub",
+      "title": "renzo4l/globaldesk (1★)",
+      "url": "https://github.com/renzo4l/globaldesk"
+    }
+  ],
+  "generated_at": "2026-12-23T14:17:32.239578+00:00"
+}
