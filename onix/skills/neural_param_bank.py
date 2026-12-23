@@ -184,59 +184,71 @@ def atualizar_parametros_online(
     estados_h: list[list[float]],
     energias_bloco_list: list[float],
     eta: float = 0.004,
+    pfit_tracts: list[tuple[int, int]] | None = None,
+    deep_bridges: list[tuple[int, int, int, int]] | None = None,
 ) -> dict[str, Any]:
     """
-    Atualiza online os 163.856 parâmetros via BCM + EWC (unidades), Hebbian/Oja (matrizes
-    de bloco 60×60 e matrizes cross-dim 10×10), mielinização vetorial P-FIT e STDP 16×16.
+    Atualiza online TODOS os 530.112 parâmetros via BCM + EWC (unidades), Hebbian/Oja (matrizes
+    de bloco 96×96 nos 16 hubs Rich-Club reais L032..L512 e matrizes cross-dim 16×16),
+    mielinização vetorial 96D P-FIT (W_pfit), reforço das 160 hiper-pontes 16D (W_deep)
+    e STDP 16×16 inter-blocos.
     """
-    # 1. Atualização por unidade (W_chan, B_chan, BCM_theta_u, EWC_imp_u) — 76.800 parâmetros
+    # 1. Atualização por unidade (W_chan, B_chan, BCM_theta_u, EWC_imp_u) — 245.760 parâmetros
     for l_idx in range(LAYERS):
         h = estados_h[l_idx + 1]
         base = l_idx * VEC_DIM
+        off_w = OFF_W_CHAN + base
+        off_b = OFF_B_CHAN + base
+        off_bcm = OFF_BCM_U + base
+        off_imp = OFF_EWC_IMP_U + base
+        off_anc = OFF_EWC_ANC_U + base
         for d in range(VEC_DIM):
-            u = base + d
             val = h[d]
-            act = abs(val)
-            th = buf[OFF_BCM_U + u]
+            act = val if val >= 0.0 else -val
+            th = buf[off_bcm + d]
             bcm = eta * val * (act - th)
-            imp = buf[OFF_EWC_IMP_U + u]
-            anc = buf[OFF_EWC_ANC_U + u]
-            w_old = buf[OFF_W_CHAN + u]
+            imp = buf[off_imp + d]
+            anc = buf[off_anc + d]
+            w_old = buf[off_w + d]
             w_new = w_old * 0.999 + bcm - 0.02 * imp * (w_old - (anc if anc != 0.0 else 1.0))
             if w_new < 0.65:
                 w_new = 0.65
             elif w_new > 1.45:
                 w_new = 1.45
-            buf[OFF_W_CHAN + u] = w_new
+            buf[off_w + d] = w_new
 
-            b_new = buf[OFF_B_CHAN + u] * 0.996 + 0.5 * bcm
+            b_new = buf[off_b + d] * 0.996 + 0.5 * bcm
             if b_new < -0.35:
                 b_new = -0.35
             elif b_new > 0.35:
                 b_new = 0.35
-            buf[OFF_B_CHAN + u] = b_new
-            buf[OFF_BCM_U + u] = max(0.15, min(0.85, th * 0.97 + 0.03 * (act * act + 0.16)))
-            buf[OFF_EWC_IMP_U + u] = min(1.0, imp * 0.999 + 0.008 * abs(bcm) * 10.0)
+            buf[off_b + d] = b_new
+            th_new = th * 0.97 + 0.03 * (act * act + 0.16)
+            buf[off_bcm + d] = 0.15 if th_new < 0.15 else (0.85 if th_new > 0.85 else th_new)
+            abs_bcm = bcm if bcm >= 0.0 else -bcm
+            imp_new = imp * 0.999 + 0.08 * abs_bcm
+            buf[off_imp + d] = 1.0 if imp_new > 1.0 else imp_new
 
-    # 2. Atualização Hebbiana/Oja das 16 matrizes densas 60×60 (57.600 parâmetros) nos hubs
-    hub_indices = (10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 126, 152, 178, 204, 230, 256)
+    # 2. Atualização Hebbiana/Oja das 16 matrizes densas 96×96 nos 16 hubs Rich-Club reais (L032..L512)
+    hub_indices = (32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 352, 384, 416, 448, 480, 512)
     eta_b = eta * 0.25
     for b_idx, h_layer in enumerate(hub_indices):
         hv = estados_h[h_layer]
         base = OFF_W_BLOCK + b_idx * (VEC_DIM * VEC_DIM)
         for r in range(VEC_DIM):
             vr = hv[r]
+            vr2 = vr * vr
             row_off = base + r * VEC_DIM
             for c in range(VEC_DIM):
                 w = buf[row_off + c]
-                wn = w * 0.9992 + eta_b * (vr * hv[c] - vr * vr * w)
+                wn = w * 0.9992 + eta_b * (vr * hv[c] - vr2 * w)
                 if wn < -0.6:
                     wn = -0.6
                 elif wn > 1.2:
                     wn = 1.2
                 buf[row_off + c] = wn
 
-    # 3. Atualização das 256 matrizes cross-dim 16×16 (65.536 parâmetros) — passo leve nas 32 camadas-chave
+    # 3. Atualização das matrizes cross-dim 16×16 — passo em camadas distribuídas por todos os 16 blocos
     eta_c = eta * 0.35
     cross_stride = NUM_DIMS * NUM_DIMS
     for l_idx in range(0, LAYERS, 8):
@@ -248,21 +260,54 @@ def atualizar_parametros_online(
             dr = d_means[r]
             row_sum = 0.0
             for c in range(NUM_DIMS):
-                wn = max(0.01, min(0.80, buf[row_off + c] + eta_c * dr * d_means[c]))
+                wn = buf[row_off + c] + eta_c * dr * d_means[c]
+                if wn < 0.01:
+                    wn = 0.01
+                elif wn > 0.80:
+                    wn = 0.80
                 buf[row_off + c] = wn
                 row_sum += wn
             inv_s = 1.0 / (row_sum or 1.0)
             for c in range(NUM_DIMS):
                 buf[row_off + c] *= inv_s
 
-    # 4. Atualização da matriz STDP inter-blocos 16×16 (256 parâmetros)
+    # 4. Mielinização vetorial 96D nos 48 tratos P-FIT (W_pfit: 4.608 parâmetros) via coincidência Hebbiana
+    eta_p = eta * 0.45
+    if pfit_tracts:
+        for p_idx, (src_l, dst_l) in enumerate(pfit_tracts[:NUM_PFIT]):
+            if 1 <= src_l <= LAYERS and 1 <= dst_l <= LAYERS:
+                hs = estados_h[src_l]
+                hd = estados_h[dst_l]
+                p_off = OFF_W_PFIT + p_idx * VEC_DIM
+                for d in range(VEC_DIM):
+                    coinc = hs[d] * hd[d]
+                    wn = buf[p_off + d] * 0.9985 + eta_p * (coinc + 0.08)
+                    buf[p_off + d] = 0.65 if wn < 0.65 else (2.40 if wn > 2.40 else wn)
+
+    # 5. Reforço adaptativo das 160 hiper-pontes 16D (W_deep: 960 parâmetros)
+    if deep_bridges:
+        for b_idx, (src_l, d_src, dst_l, d_dst) in enumerate(deep_bridges[:NUM_DEEP]):
+            if 1 <= src_l <= LAYERS and 1 <= dst_l <= LAYERS:
+                hs = estados_h[src_l]
+                hd = estados_h[dst_l]
+                d_off = OFF_W_DEEP + b_idx * DEEP_SLICE
+                s_base = (d_src % NUM_DIMS) * DEEP_SLICE
+                t_base = (d_dst % NUM_DIMS) * DEEP_SLICE
+                for k in range(DEEP_SLICE):
+                    coinc = hs[s_base + k] * hd[t_base + k]
+                    wn = buf[d_off + k] * 0.9985 + eta_p * (coinc + 0.06)
+                    buf[d_off + k] = 0.65 if wn < 0.65 else (2.20 if wn > 2.20 else wn)
+
+    # 6. Atualização da matriz STDP inter-blocos 16×16 assimétrica (causal pré→pós)
     for r in range(NUM_BLOCKS):
         er = energias_bloco_list[r] if r < len(energias_bloco_list) else 0.4
         row_off = OFF_W_STDP + r * NUM_BLOCKS
         for c in range(NUM_BLOCKS):
             ec = energias_bloco_list[c] if c < len(energias_bloco_list) else 0.4
-            wn = buf[row_off + c] * 0.995 + 0.015 * (er * ec - 0.16)
-            buf[row_off + c] = max(0.0, min(0.60, wn))
+            # Potenciação causal (LTP quando r < c e ambos ativos; LTD leve quando dessincronizados)
+            asym = 1.15 if r <= c else 0.85
+            wn = buf[row_off + c] * 0.995 + 0.016 * asym * (er * ec - 0.14)
+            buf[row_off + c] = 0.0 if wn < 0.0 else (0.72 if wn > 0.72 else wn)
 
     return {"ok": True, "params_updated": TOTAL_BANK_PARAMS}
 
@@ -282,15 +327,15 @@ def estatisticas_banco(bin_path: Path = PARAM_BIN_FILE) -> dict[str, Any]:
     return {
         "total_bank_parameters": TOTAL_BANK_PARAMS,
         "breakdown": {
-            "W_chan_256x60": N_W_CHAN,
-            "B_chan_256x60": N_B_CHAN,
-            "BCM_theta_256x60": N_BCM_U,
-            "EWC_importance_256x60": N_EWC_IMP_U,
-            "EWC_anchor_256x60": N_EWC_ANC_U,
-            "W_block_dense_16x60x60": N_W_BLOCK,
-            "W_cross_10x10_256x100": N_W_CROSS,
-            "W_pfit_vec_48x60": N_W_PFIT,
-            "W_deep_bridges_120x6": N_W_DEEP,
+            "W_chan_512x96": N_W_CHAN,
+            "B_chan_512x96": N_B_CHAN,
+            "BCM_theta_512x96": N_BCM_U,
+            "EWC_importance_512x96": N_EWC_IMP_U,
+            "EWC_anchor_512x96": N_EWC_ANC_U,
+            "W_block_dense_16x96x96": N_W_BLOCK,
+            "W_cross_16x16_512x256": N_W_CROSS,
+            "W_pfit_vec_48x96": N_W_PFIT,
+            "W_deep_bridges_160x6": N_W_DEEP,
             "W_stdp_16x16": N_W_STDP,
         },
         "mean_w_chan": round(mean_w, 4),

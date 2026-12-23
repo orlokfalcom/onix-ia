@@ -103,8 +103,8 @@ Para **todo** objetivo recebido (do usuário ou autogerado a partir de `memory/q
 5. **Honestidade operacional:** nunca invente saídas de testes ou execuções; relate apenas resultados reais verificados.
 
 ## Conhecimento Destilado do Disco Local
-- Raiz analisada: E:\documentos\GitHub\onix-ia\onix
-- Arquivos indexados: 2971 (24787 chunks)
+- Raiz analisada: D:\Nova pasta\GitHub\onix-ia\onix
+- Arquivos indexados: 236 (3273 chunks)
 - Distribuição de materiais: {".py": 80, ".json": 18, ".md": 15, ".yaml": 2, ".toml": 1, ".bat": 1, ".sh": 1, ".html": 1, ".txt": 1}
-- Termos-chave do domínio: name, description, params, onix, skills, updated_at, summary, path, self_test, functions, has_self_test, skill, main, valida, texto
+- Termos-chave do domínio: reason, from_idx, to_idx, text, wiki_super10d, wiki_cortex, huggingface, image, wiki_exec, name, source, summary, pipeline, tags, url
 """

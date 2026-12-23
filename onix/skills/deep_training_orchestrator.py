@@ -174,13 +174,13 @@ def executar_treinamento_profundo(
         after_10d = rep_10d.get("after_training", {})
         motores["motor_09_connectoma_256_replay_6d"] = {
             "ok": bool(rep_10d.get("ok")),
-            "d0_d9_engines_trained": rep_10d.get("engines_healthy", 10),
-            "d0_d5_engines_trained": min(6, int(rep_10d.get("engines_healthy", 10))),
+            "d0_d9_engines_trained": rep_10d.get("engines_healthy", 16),
+            "d0_d5_engines_trained": min(6, int(rep_10d.get("engines_healthy", 16))),
             "training_passes": rep_10d.get("training_passes_executed", 0),
             "adaptive_boosted": rep_10d.get("adaptive_boosted_dimensions", []),
-            "layers": 256,
-            "synapses": 65536,
-            "tensor_10d_micro_synapses": after_10d.get("tensor_10d_micro_synapses", 3932160),
+            "layers": 512,
+            "synapses": 262144,
+            "tensor_10d_micro_synapses": after_10d.get("tensor_10d_micro_synapses", 25165824),
             "mean_10d_energy": rep_10d.get("mean_10d_energy", 0.0),
             "pfit_integration_score": after_10d.get("pfit_integration_score", 0.0),
             "cross_dimensional_synergy": after_10d.get("cross_dimensional_synergy", 0.0),
