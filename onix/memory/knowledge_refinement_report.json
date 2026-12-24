@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "timestamp_utc": "2026-12-24T16:53:00.220160+00:00",
+  "before_summary": {
+    "databases_count": 17,
+    "total_sqlite_records": 5499
+  },
+  "after_summary": {
+    "databases_count": 17,
+    "total_sqlite_records": 5503,
+    "all_sqlite_integrity_ok": true
+  },
+  "knowledge_hub_refinement": {
+    "topics_before": 2,
+    "topics_reclassified": 1,
+    "core_topics_enriched": 6,
+    "topics_after": 8
+  },
+  "semantic_memory_dedup": {
+    "before": 50,
+    "after": 16,
+    "removed": 34
+  },
+  "jsonl_dedup_removed_total": 48,
+  "dbs_optimized": 17,
+  "neural_consolidation": {
+    "executed": true,
+    "run_id": "at6_f2956c4432",
+    "promoted": true,
+    "val_acc_after": 81.25,
+    "test_acc_after": 87.5,
+    "forgetting_delta_pct": 0.0,
+    "checkpoint_id": 11
+  },
+  "latency_ms": 2220.75
+}

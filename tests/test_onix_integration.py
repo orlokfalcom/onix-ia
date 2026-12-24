@@ -263,6 +263,11 @@ class TestOnixCoreIntegration(unittest.TestCase):
         self.assertEqual(r.get("backend"), "universal_project_generator")
         self.assertIn("index.html", r.get("reply", ""))
 
+    def test_knowledge_refinement_engine(self) -> None:
+        from knowledge_refinement_engine import self_test as kre_st
+
+        self.assertTrue(kre_st())
+
     def test_security_ast_zero_findings(self) -> None:
         from autonomous_cyber_defense import auditar_codigo_profundo, self_test as acd_st
         from auth_rbac import self_test as rbac_st

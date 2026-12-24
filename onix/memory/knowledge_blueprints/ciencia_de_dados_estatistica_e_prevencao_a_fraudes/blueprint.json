@@ -1,0 +1,133 @@
+{
+  "schema_version": "onix.dev_blueprint.v1",
+  "topic": "Ciencia de Dados Estatistica e Prevencao a Fraudes",
+  "slug": "ciencia_de_dados_estatistica_e_prevencao_a_fraudes",
+  "domain": "general_knowledge",
+  "cognitive_dimension": "semantica",
+  "detected_technologies": [
+    "python",
+    "sql",
+    "postgresql",
+    "sqlite"
+  ],
+  "sources_used": [
+    "ONIX Data & Risk Lab"
+  ],
+  "evidence_count": 1,
+  "executive_summary": "Ciência de dados confiável combina limpeza de dados, estatística descritiva e inferencial, detecção de anomalias (Z-Score, IQR, isolamento), validação estrita em 3 splits (treino, validação, teste independente) e motores antifraude explicáveis combinando regras determinísticas com scoring comportamental.",
+  "architecture_layers": [
+    "contracts",
+    "core",
+    "storage",
+    "adapters",
+    "security",
+    "tests"
+  ],
+  "modules": [
+    {
+      "name": "ciencia_de_dados_estatistica_e_prevencao_a_fraudes_core",
+      "path": "src/ciencia_de_dados_estatistica_e_prevencao_a_fraudes/core/engine.py",
+      "responsibility": "Núcleo de domínio e regras fundamentais de Ciencia de Dados Estatistica e Prevencao a Fraudes.",
+      "contracts": [
+        "InputSchema",
+        "ExecutionResult",
+        "InvariantValidator"
+      ]
+    },
+    {
+      "name": "ciencia_de_dados_estatistica_e_prevencao_a_fraudes_knowledge_store",
+      "path": "src/ciencia_de_dados_estatistica_e_prevencao_a_fraudes/storage/repository.py",
+      "responsibility": "Persistência versionada, cache local, proveniência e recuperação semântica.",
+      "contracts": [
+        "save_artifact()",
+        "query_local()",
+        "verify_integrity_sha256()"
+      ]
+    },
+    {
+      "name": "ciencia_de_dados_estatistica_e_prevencao_a_fraudes_adapters",
+      "path": "src/ciencia_de_dados_estatistica_e_prevencao_a_fraudes/adapters/providers.py",
+      "responsibility": "Adaptadores substituíveis integrando stack detectada (python, sql, postgresql, sqlite).",
+      "contracts": [
+        "ProviderInterface",
+        "TimeoutGuard",
+        "FallbackPolicy"
+      ]
+    },
+    {
+      "name": "ciencia_de_dados_estatistica_e_prevencao_a_fraudes_security_guard",
+      "path": "src/ciencia_de_dados_estatistica_e_prevencao_a_fraudes/security/policy.py",
+      "responsibility": "Validação de entrada, sanitização Zero-Trust, limites de recurso e auditoria.",
+      "contracts": [
+        "validate_input()",
+        "sanitize_external()",
+        "audit_event()"
+      ]
+    },
+    {
+      "name": "ciencia_de_dados_estatistica_e_prevencao_a_fraudes_verification",
+      "path": "tests/test_ciencia_de_dados_estatistica_e_prevencao_a_fraudes.py",
+      "responsibility": "Testes unitários, integração, regressão e benchmarks reproduzíveis.",
+      "contracts": [
+        "test_core_invariants()",
+        "test_persistence_roundtrip()",
+        "test_security_boundaries()"
+      ]
+    }
+  ],
+  "roadmap": [
+    {
+      "phase": "Fase 1 — Fundação & Contratos",
+      "deliverables": [
+        "Modelos de dados",
+        "Repositório local persistente",
+        "Validação de entrada"
+      ]
+    },
+    {
+      "phase": "Fase 2 — Núcleo Especialista",
+      "deliverables": [
+        "Implementação do motor ciencia_de_dados_estatistica_e_prevencao_a_fraudes_core",
+        "Testes unitários determinísticos"
+      ]
+    },
+    {
+      "phase": "Fase 3 — Integração & Segurança",
+      "deliverables": [
+        "Adaptadores substituíveis",
+        "Controles Zero-Trust",
+        "Testes de integração"
+      ]
+    },
+    {
+      "phase": "Fase 4 — Observabilidade & Produção",
+      "deliverables": [
+        "Métricas de latência/erro",
+        "Checkpoints/Backup",
+        "Runbook operacional"
+      ]
+    }
+  ],
+  "risks_and_mitigations": [
+    {
+      "risk": "Dependência externa ou indisponibilidade de rede",
+      "mitigation": "Arquitetura Cache-First com armazenamento local persistente e fallback offline."
+    },
+    {
+      "risk": "Dados externos contaminados (Prompt Injection / SSRF)",
+      "mitigation": "Sanitização Zero-Trust obrigatória e validação de URLs públicas."
+    },
+    {
+      "risk": "Regressão funcional ou deriva de qualidade",
+      "mitigation": "Promotion Gate com testes automatizados e rollback versionado."
+    }
+  ],
+  "references": [
+    {
+      "source": "ONIX Data & Risk Lab",
+      "title": "Analytics, ETL e Antifraude Explicável",
+      "url": ""
+    }
+  ],
+  "generated_at": "2026-12-24T16:52:59.014950+00:00"
+}

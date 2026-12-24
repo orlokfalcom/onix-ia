@@ -5,7 +5,7 @@
 - **Tecnologias detectadas:** `python, sqlite, rest`
 - **Fontes pesquisadas (0):** base local
 - **Evidências consolidadas:** `0`
-- **Gerado em:** `2026-12-23T16:25:52.690037+00:00`
+- **Gerado em:** `2026-12-24T16:52:58.733463+00:00`
 
 ## 1. Síntese Consolidada do Conhecimento
 Não consegui acessar resultados online para 'como cirar um site basico' no momento (verifique a conexão com a internet).

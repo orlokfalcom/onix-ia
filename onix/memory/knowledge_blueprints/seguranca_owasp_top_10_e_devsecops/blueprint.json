@@ -1,0 +1,130 @@
+{
+  "schema_version": "onix.dev_blueprint.v1",
+  "topic": "Seguranca OWASP Top 10 e DevSecOps",
+  "slug": "seguranca_owasp_top_10_e_devsecops",
+  "domain": "security",
+  "cognitive_dimension": "ciber_imunidade",
+  "detected_technologies": [
+    "tls"
+  ],
+  "sources_used": [
+    "ONIX Security Engineering"
+  ],
+  "evidence_count": 1,
+  "executive_summary": "Segurança por concepção aplica controle de acesso RBAC/ABAC, hash forte (Argon2id/PBKDF2), proteção contra SQL Injection (consultas parametrizadas), XSS (escape rigoroso), CSRF, SSRF (bloqueio de IPs privados), gestão de segredos sem credenciais hardcoded, auditoria AST e conformidade com LGPD.",
+  "architecture_layers": [
+    "contracts",
+    "core",
+    "storage",
+    "adapters",
+    "security",
+    "tests"
+  ],
+  "modules": [
+    {
+      "name": "seguranca_owasp_top_10_e_devsecops_core",
+      "path": "src/seguranca_owasp_top_10_e_devsecops/core/engine.py",
+      "responsibility": "Núcleo de domínio e regras fundamentais de Seguranca OWASP Top 10 e DevSecOps.",
+      "contracts": [
+        "InputSchema",
+        "ExecutionResult",
+        "InvariantValidator"
+      ]
+    },
+    {
+      "name": "seguranca_owasp_top_10_e_devsecops_knowledge_store",
+      "path": "src/seguranca_owasp_top_10_e_devsecops/storage/repository.py",
+      "responsibility": "Persistência versionada, cache local, proveniência e recuperação semântica.",
+      "contracts": [
+        "save_artifact()",
+        "query_local()",
+        "verify_integrity_sha256()"
+      ]
+    },
+    {
+      "name": "seguranca_owasp_top_10_e_devsecops_adapters",
+      "path": "src/seguranca_owasp_top_10_e_devsecops/adapters/providers.py",
+      "responsibility": "Adaptadores substituíveis integrando stack detectada (tls).",
+      "contracts": [
+        "ProviderInterface",
+        "TimeoutGuard",
+        "FallbackPolicy"
+      ]
+    },
+    {
+      "name": "seguranca_owasp_top_10_e_devsecops_security_guard",
+      "path": "src/seguranca_owasp_top_10_e_devsecops/security/policy.py",
+      "responsibility": "Validação de entrada, sanitização Zero-Trust, limites de recurso e auditoria.",
+      "contracts": [
+        "validate_input()",
+        "sanitize_external()",
+        "audit_event()"
+      ]
+    },
+    {
+      "name": "seguranca_owasp_top_10_e_devsecops_verification",
+      "path": "tests/test_seguranca_owasp_top_10_e_devsecops.py",
+      "responsibility": "Testes unitários, integração, regressão e benchmarks reproduzíveis.",
+      "contracts": [
+        "test_core_invariants()",
+        "test_persistence_roundtrip()",
+        "test_security_boundaries()"
+      ]
+    }
+  ],
+  "roadmap": [
+    {
+      "phase": "Fase 1 — Fundação & Contratos",
+      "deliverables": [
+        "Modelos de dados",
+        "Repositório local persistente",
+        "Validação de entrada"
+      ]
+    },
+    {
+      "phase": "Fase 2 — Núcleo Especialista",
+      "deliverables": [
+        "Implementação do motor seguranca_owasp_top_10_e_devsecops_core",
+        "Testes unitários determinísticos"
+      ]
+    },
+    {
+      "phase": "Fase 3 — Integração & Segurança",
+      "deliverables": [
+        "Adaptadores substituíveis",
+        "Controles Zero-Trust",
+        "Testes de integração"
+      ]
+    },
+    {
+      "phase": "Fase 4 — Observabilidade & Produção",
+      "deliverables": [
+        "Métricas de latência/erro",
+        "Checkpoints/Backup",
+        "Runbook operacional"
+      ]
+    }
+  ],
+  "risks_and_mitigations": [
+    {
+      "risk": "Dependência externa ou indisponibilidade de rede",
+      "mitigation": "Arquitetura Cache-First com armazenamento local persistente e fallback offline."
+    },
+    {
+      "risk": "Dados externos contaminados (Prompt Injection / SSRF)",
+      "mitigation": "Sanitização Zero-Trust obrigatória e validação de URLs públicas."
+    },
+    {
+      "risk": "Regressão funcional ou deriva de qualidade",
+      "mitigation": "Promotion Gate com testes automatizados e rollback versionado."
+    }
+  ],
+  "references": [
+    {
+      "source": "ONIX Security Engineering",
+      "title": "OWASP Top 10 & Zero Trust",
+      "url": ""
+    }
+  ],
+  "generated_at": "2026-12-24T16:52:58.956651+00:00"
+}

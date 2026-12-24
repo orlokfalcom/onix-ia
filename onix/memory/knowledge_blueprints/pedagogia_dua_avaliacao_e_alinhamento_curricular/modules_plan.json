@@ -1,0 +1,88 @@
+{
+  "topic": "Pedagogia DUA Avaliacao e Alinhamento Curricular",
+  "modules": [
+    {
+      "name": "pedagogia_dua_avaliacao_e_alinhamento_curricular_core",
+      "path": "src/pedagogia_dua_avaliacao_e_alinhamento_curricular/core/engine.py",
+      "responsibility": "Núcleo de domínio e regras fundamentais de Pedagogia DUA Avaliacao e Alinhamento Curricular.",
+      "contracts": [
+        "InputSchema",
+        "ExecutionResult",
+        "InvariantValidator"
+      ]
+    },
+    {
+      "name": "pedagogia_dua_avaliacao_e_alinhamento_curricular_knowledge_store",
+      "path": "src/pedagogia_dua_avaliacao_e_alinhamento_curricular/storage/repository.py",
+      "responsibility": "Persistência versionada, cache local, proveniência e recuperação semântica.",
+      "contracts": [
+        "save_artifact()",
+        "query_local()",
+        "verify_integrity_sha256()"
+      ]
+    },
+    {
+      "name": "pedagogia_dua_avaliacao_e_alinhamento_curricular_adapters",
+      "path": "src/pedagogia_dua_avaliacao_e_alinhamento_curricular/adapters/providers.py",
+      "responsibility": "Adaptadores substituíveis integrando stack detectada (python, sqlite, rest).",
+      "contracts": [
+        "ProviderInterface",
+        "TimeoutGuard",
+        "FallbackPolicy"
+      ]
+    },
+    {
+      "name": "pedagogia_dua_avaliacao_e_alinhamento_curricular_security_guard",
+      "path": "src/pedagogia_dua_avaliacao_e_alinhamento_curricular/security/policy.py",
+      "responsibility": "Validação de entrada, sanitização Zero-Trust, limites de recurso e auditoria.",
+      "contracts": [
+        "validate_input()",
+        "sanitize_external()",
+        "audit_event()"
+      ]
+    },
+    {
+      "name": "pedagogia_dua_avaliacao_e_alinhamento_curricular_verification",
+      "path": "tests/test_pedagogia_dua_avaliacao_e_alinhamento_curricular.py",
+      "responsibility": "Testes unitários, integração, regressão e benchmarks reproduzíveis.",
+      "contracts": [
+        "test_core_invariants()",
+        "test_persistence_roundtrip()",
+        "test_security_boundaries()"
+      ]
+    }
+  ],
+  "roadmap": [
+    {
+      "phase": "Fase 1 — Fundação & Contratos",
+      "deliverables": [
+        "Modelos de dados",
+        "Repositório local persistente",
+        "Validação de entrada"
+      ]
+    },
+    {
+      "phase": "Fase 2 — Núcleo Especialista",
+      "deliverables": [
+        "Implementação do motor pedagogia_dua_avaliacao_e_alinhamento_curricular_core",
+        "Testes unitários determinísticos"
+      ]
+    },
+    {
+      "phase": "Fase 3 — Integração & Segurança",
+      "deliverables": [
+        "Adaptadores substituíveis",
+        "Controles Zero-Trust",
+        "Testes de integração"
+      ]
+    },
+    {
+      "phase": "Fase 4 — Observabilidade & Produção",
+      "deliverables": [
+        "Métricas de latência/erro",
+        "Checkpoints/Backup",
+        "Runbook operacional"
+      ]
+    }
+  ]
+}

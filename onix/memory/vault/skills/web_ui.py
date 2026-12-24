@@ -2148,6 +2148,17 @@ def criar_servidor(
                     self._send_json({"error": str(exc)}, code=500)
                 return
 
+            if rota == "/api/v1/knowledge/audit":
+                try:
+                    try:
+                        from skills.knowledge_refinement_engine import auditar_conhecimento_armazenado
+                    except ImportError:
+                        from knowledge_refinement_engine import auditar_conhecimento_armazenado  # type: ignore[import-not-found]
+                    self._send_json(auditar_conhecimento_armazenado())
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
             if rota == "/api/v1/models/catalog":
                 try:
                     try:
@@ -2756,6 +2767,20 @@ def criar_servidor(
                     except ImportError:
                         from online_autonomous_research_engine import pesquisar_aprender_e_estruturar  # type: ignore[import-not-found]
                     self._send_json(pesquisar_aprender_e_estruturar(topic_q, force_refresh=force_ref))
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/v1/knowledge/refine":
+                usr = self._exigir_auth(somente_admin=True)
+                if not usr:
+                    return
+                try:
+                    try:
+                        from skills.knowledge_refinement_engine import aprimorar_todo_conhecimento
+                    except ImportError:
+                        from knowledge_refinement_engine import aprimorar_todo_conhecimento  # type: ignore[import-not-found]
+                    self._send_json(aprimorar_todo_conhecimento())
                 except Exception as exc:
                     self._send_json({"error": str(exc)}, code=500)
                 return

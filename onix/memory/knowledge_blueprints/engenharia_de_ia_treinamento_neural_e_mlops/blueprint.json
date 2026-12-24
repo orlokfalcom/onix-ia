@@ -1,0 +1,133 @@
+{
+  "schema_version": "onix.dev_blueprint.v1",
+  "topic": "Engenharia de IA Treinamento Neural e MLOps",
+  "slug": "engenharia_de_ia_treinamento_neural_e_mlops",
+  "domain": "ai_ml",
+  "cognitive_dimension": "evolucao_quantica",
+  "detected_technologies": [
+    "python",
+    "sqlite",
+    "pytorch",
+    "pgvector"
+  ],
+  "sources_used": [
+    "ONIX AI Research"
+  ],
+  "evidence_count": 1,
+  "executive_summary": "Sistemas de IA verificáveis exigem gradientes validados numericamente, regularização contra esquecimento catastrófico (EWC + Replay), Cosine Annealing, Early Stopping, Promotion Gate com rollback automático, roteamento híbrido multi-modelo com circuit breaker e destilação sanitizada de conhecimento.",
+  "architecture_layers": [
+    "contracts",
+    "core",
+    "storage",
+    "adapters",
+    "security",
+    "tests"
+  ],
+  "modules": [
+    {
+      "name": "engenharia_de_ia_treinamento_neural_e_mlops_core",
+      "path": "src/engenharia_de_ia_treinamento_neural_e_mlops/core/engine.py",
+      "responsibility": "Núcleo de domínio e regras fundamentais de Engenharia de IA Treinamento Neural e MLOps.",
+      "contracts": [
+        "InputSchema",
+        "ExecutionResult",
+        "InvariantValidator"
+      ]
+    },
+    {
+      "name": "engenharia_de_ia_treinamento_neural_e_mlops_knowledge_store",
+      "path": "src/engenharia_de_ia_treinamento_neural_e_mlops/storage/repository.py",
+      "responsibility": "Persistência versionada, cache local, proveniência e recuperação semântica.",
+      "contracts": [
+        "save_artifact()",
+        "query_local()",
+        "verify_integrity_sha256()"
+      ]
+    },
+    {
+      "name": "engenharia_de_ia_treinamento_neural_e_mlops_adapters",
+      "path": "src/engenharia_de_ia_treinamento_neural_e_mlops/adapters/providers.py",
+      "responsibility": "Adaptadores substituíveis integrando stack detectada (python, sqlite, pytorch, pgvector).",
+      "contracts": [
+        "ProviderInterface",
+        "TimeoutGuard",
+        "FallbackPolicy"
+      ]
+    },
+    {
+      "name": "engenharia_de_ia_treinamento_neural_e_mlops_security_guard",
+      "path": "src/engenharia_de_ia_treinamento_neural_e_mlops/security/policy.py",
+      "responsibility": "Validação de entrada, sanitização Zero-Trust, limites de recurso e auditoria.",
+      "contracts": [
+        "validate_input()",
+        "sanitize_external()",
+        "audit_event()"
+      ]
+    },
+    {
+      "name": "engenharia_de_ia_treinamento_neural_e_mlops_verification",
+      "path": "tests/test_engenharia_de_ia_treinamento_neural_e_mlops.py",
+      "responsibility": "Testes unitários, integração, regressão e benchmarks reproduzíveis.",
+      "contracts": [
+        "test_core_invariants()",
+        "test_persistence_roundtrip()",
+        "test_security_boundaries()"
+      ]
+    }
+  ],
+  "roadmap": [
+    {
+      "phase": "Fase 1 — Fundação & Contratos",
+      "deliverables": [
+        "Modelos de dados",
+        "Repositório local persistente",
+        "Validação de entrada"
+      ]
+    },
+    {
+      "phase": "Fase 2 — Núcleo Especialista",
+      "deliverables": [
+        "Implementação do motor engenharia_de_ia_treinamento_neural_e_mlops_core",
+        "Testes unitários determinísticos"
+      ]
+    },
+    {
+      "phase": "Fase 3 — Integração & Segurança",
+      "deliverables": [
+        "Adaptadores substituíveis",
+        "Controles Zero-Trust",
+        "Testes de integração"
+      ]
+    },
+    {
+      "phase": "Fase 4 — Observabilidade & Produção",
+      "deliverables": [
+        "Métricas de latência/erro",
+        "Checkpoints/Backup",
+        "Runbook operacional"
+      ]
+    }
+  ],
+  "risks_and_mitigations": [
+    {
+      "risk": "Dependência externa ou indisponibilidade de rede",
+      "mitigation": "Arquitetura Cache-First com armazenamento local persistente e fallback offline."
+    },
+    {
+      "risk": "Dados externos contaminados (Prompt Injection / SSRF)",
+      "mitigation": "Sanitização Zero-Trust obrigatória e validação de URLs públicas."
+    },
+    {
+      "risk": "Regressão funcional ou deriva de qualidade",
+      "mitigation": "Promotion Gate com testes automatizados e rollback versionado."
+    }
+  ],
+  "references": [
+    {
+      "source": "ONIX AI Research",
+      "title": "Backpropagation, EWC, MLOps e Destilação",
+      "url": ""
+    }
+  ],
+  "generated_at": "2026-12-24T16:52:59.124696+00:00"
+}

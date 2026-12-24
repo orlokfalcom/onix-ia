@@ -1,11 +1,11 @@
 # Estrutura de Desenvolvimento ONIX v6.0 — Arquitetura Zero Trust
 
 - **Slug:** `arquitetura_zero_trust`
-- **Domínio:** `ai_ml` (`evolucao_quantica`)
+- **Domínio:** `security` (`ciber_imunidade`)
 - **Tecnologias detectadas:** `react`
 - **Fontes pesquisadas (3):** GitHub, OpenAlex, Wikipedia (PT)
 - **Evidências consolidadas:** `6`
-- **Gerado em:** `2026-12-23T14:17:32.239578+00:00`
+- **Gerado em:** `2026-12-24T16:52:58.766692+00:00`
 
 ## 1. Síntese Consolidada do Conhecimento
 Pesquisa online multi-fontes sobre: Arquitetura Zero Trust Fontes com resultados (3): GitHub, OpenAlex, Wikipedia Síntese (Arquitetura de confiança zero — Wikipedia (PT)): A Arquitetura de confiança zero é uma estratégia de projeto e implementação de sistemas de TI baseada no princípio de que nenhum usuário ou dispositivo deve ser confiado por padrão — mesmo quando conectado a uma rede privilegiada, como uma LAN corporativa, ou já autenticado anteriormente. Essa abordagem também é designada como segurança sem perímetro ou, anteriormente, desperimetrização. Fonte: https://pt.wikipedia.org/wiki/Arquitetura_de_confian%C3%A7a_zero Artigos Científicos & Acadêmicos: 1. [OpenAlex] Arquitetura Zero Trust para seguranca de APIs — Artigo acadêmico (2025, 0 citações). 2. [OpenAlex] Implementação da Arquitetura Zero Trust: uma Revisão Sistemática de Literatura — Artigo acadêmico (2023, 3 citações). (https://doi.org/10.5281/zenodo.8032942) 3. [OpenAlex] Estudo comparativo de soluções IAM para arquitetura Zero Trust sobre microsserviços — Artigo acadêmico (2024, 0 citações). (https://doi.org/10.26512/2024.01.d.48501) Engenharia, Código & Comunidade: 1. [GitHub] WallisonWS/awesome-secure-infrastructure (1★) — Guia de arquitetura Zero Trust, Cheat Sheets de comandos CLI (FortiGate, Aruba, pfSense, AD) e automacao de backup. (https://github.com/WallisonWS/awesome-secure-infrastructure) 2. [GitH

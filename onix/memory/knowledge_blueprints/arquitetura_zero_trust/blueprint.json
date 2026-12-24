@@ -2,8 +2,8 @@
   "schema_version": "onix.dev_blueprint.v1",
   "topic": "Arquitetura Zero Trust",
   "slug": "arquitetura_zero_trust",
-  "domain": "ai_ml",
-  "cognitive_dimension": "evolucao_quantica",
+  "domain": "security",
+  "cognitive_dimension": "ciber_imunidade",
   "detected_technologies": [
     "react"
   ],
@@ -153,5 +153,5 @@
       "url": "https://github.com/renzo4l/globaldesk"
     }
   ],
-  "generated_at": "2026-12-23T14:17:32.239578+00:00"
+  "generated_at": "2026-12-24T16:52:58.766692+00:00"
 }

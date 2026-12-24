@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T13:08:52",
-  "count": 120,
+  "generated_at": "2026-12-24T13:53:07",
+  "count": 121,
   "mtime_signature": {
     "a2a_agent_protocol.py": 1798032639601193400,
     "ai_cross_evolution.py": 1797973755913529800,
@@ -72,6 +72,7 @@
     "ip_license_auditor.py": 1798028824126100400,
     "jarvis_core.py": 1797973755950555200,
     "knowledge_graph.py": 1797973755951560000,
+    "knowledge_refinement_engine.py": 1798129741953515500,
     "llm_config.py": 1797973755800777700,
     "log_analyzer.py": 1797973755953552400,
     "lora_finetune_pipeline.py": 1798032640100255100,
@@ -118,7 +119,7 @@
     "universal_project_generator.py": 1798044155581378100,
     "voice_biometrics.py": 1797973755981124200,
     "web_deep_researcher.py": 1798035869045282700,
-    "web_ui.py": 1798128450342397400,
+    "web_ui.py": 1798129742657049600,
     "wikipedia_learner.py": 1797973755984123600,
     "windows_ai_bridge.py": 1797973755984123600,
     "world_model_cognition.py": 1797973755985128800
@@ -3253,6 +3254,37 @@
       "updated_at": "2026-12-22T18:09:15"
     },
     {
+      "name": "knowledge_refinement_engine",
+      "path": "skills/knowledge_refinement_engine.py",
+      "summary": "ONIX v6.0 — Motor de Curadoria, Refinamento & Enriquecimento de Todo o Conhecimento Armazenado",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "auditar_conhecimento_armazenado",
+          "params": [
+            "memory_dir"
+          ],
+          "description": "Inventaria todos os bancos SQLite e arquivos JSONL de conhecimento em `memory_dir`."
+        },
+        {
+          "name": "aprimorar_todo_conhecimento",
+          "params": [],
+          "description": "Executa o pipeline completo de curadoria, deduplicação, reclassificação, enriquecimento e otimização."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida deduplicação JSONL/SQLite, reclassificação de domínio e enriquecimento em diretório isolado."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-24T13:29:01"
+    },
+    {
       "name": "llm_config",
       "path": "skills/llm_config.py",
       "summary": "ONIX Skill — Configuração Dinâmica de Provedores LLM & Motor de IA (llm_config.py)",
@@ -5453,7 +5485,7 @@
           "description": "Valida criação do servidor, /api/health, RBAC e bloqueio real HTTP contra VPN/Tor."
         }
       ],
-      "updated_at": "2026-12-24T13:07:30"
+      "updated_at": "2026-12-24T13:29:02"
     },
     {
       "name": "wikipedia_learner",
