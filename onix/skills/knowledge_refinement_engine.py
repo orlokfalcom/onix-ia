@@ -87,7 +87,7 @@ CORE_ENRICHMENT_TOPICS: list[dict[str, Any]] = [
             "automatizado, preflight gates e planos de rollback testados."
         ),
         "items": [
-            {"source": "ONIX SRE Operations", "title": "Observabilidade e Alta Disponibilidade", "snippet": "Docker, Kubernetes, Nginx, Prometheus, GitHub Actions, backup online SQLite/PostgreSQL e graceful shutdown.", "url": ""},
+            {"source": "ONIX SRE Operations", "title": "Observabilidade e Alta Disponibilidade", "snippet": "Docker, Kubernetes, Nginx, Prometheus, GitHub Actions, backup online SQLite/PostgreSQL e encerramento gracioso.", "url": ""},
         ],
     },
     {

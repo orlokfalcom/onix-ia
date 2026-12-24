@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T13:53:07",
+  "generated_at": "2026-12-24T13:54:47",
   "count": 121,
   "mtime_signature": {
     "a2a_agent_protocol.py": 1798032639601193400,
@@ -72,7 +72,7 @@
     "ip_license_auditor.py": 1798028824126100400,
     "jarvis_core.py": 1797973755950555200,
     "knowledge_graph.py": 1797973755951560000,
-    "knowledge_refinement_engine.py": 1798129741953515500,
+    "knowledge_refinement_engine.py": 1798131220261791800,
     "llm_config.py": 1797973755800777700,
     "log_analyzer.py": 1797973755953552400,
     "lora_finetune_pipeline.py": 1798032640100255100,
@@ -3282,7 +3282,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-24T13:29:01"
+      "updated_at": "2026-12-24T13:53:40"
     },
     {
       "name": "llm_config",

@@ -1,6 +1,6 @@
 {
-  "sealed_at": "2026-12-24T13:08:53",
-  "files_protected": 124,
+  "sealed_at": "2026-12-24T13:54:48",
+  "files_protected": 125,
   "hashes": {
     "onix_autonomous.py": "61ad92266d70b47cd63264ac521d008aa13e58dc1163a2b1c71d7513c2490612",
     "config.yaml": "4303c305c06636ca7e0494c679be85ef16c86b841e97cfef34aecb95f36c73be",
@@ -76,6 +76,7 @@
     "skills/ip_license_auditor.py": "31c465296bfadaeacf1cd1b8dcef18ea22cbcc6c2326eed7fe6d6f7740450c91",
     "skills/jarvis_core.py": "0d7f6d766641d8f4ebde1afffec428ed646c1fc8e64d7ce9da736133d120df45",
     "skills/knowledge_graph.py": "10b4e0412fca7c53881a6cedc4aaf6bbf972134183b0cd83ac333326ca688f96",
+    "skills/knowledge_refinement_engine.py": "b8271b9685dc5725dff37902dab7c8a237d0d6a140b9cafeadcbba5b154e15e6",
     "skills/llm_config.py": "3955152d7d73ce78690a42b53ff376a4e93269c4d9e2a16d4f0700441f53f866",
     "skills/log_analyzer.py": "7a7d28e2d914d550d98689aff45388c08e57483f7b103c4e3f65c93d6c04a693",
     "skills/lora_finetune_pipeline.py": "7cc9ec818fea1906809874faf72cf1d16145c0b1a68fc3a0092f1f6897faecf0",
@@ -122,7 +123,7 @@
     "skills/universal_project_generator.py": "b35d5bb4b2854edef3005101d5762094784dded3451f120eb2cd21ce85a4eee1",
     "skills/voice_biometrics.py": "ac8c9f49a3f31b95ccd8a14b2d4771822e6d67536c78cb8c844f10eb8aedae7e",
     "skills/web_deep_researcher.py": "de666a1ec529e1106fef89d660af6d3de6862595a89f8d9910b5da6d4348eae6",
-    "skills/web_ui.py": "b3521484a0b6434f84eb9a394575a9744aa050340de922d7d5167323f077dc46",
+    "skills/web_ui.py": "19af338a1c18e4c7886cafb32a84f7e9b735784ab837c2b4619fd2a484b06d4d",
     "skills/wikipedia_learner.py": "1b5f16ccd85c5fce8e6dcf6643696d8a17aa744dca0bf7555d6ef288ebe47d2d",
     "skills/windows_ai_bridge.py": "0050ebc4e01b12841ade9acfa85fa607c4bfaec7338b597803446d1631c4e78b",
     "skills/world_model_cognition.py": "4e5138b61bbdc078991249c2ea89e24b7ea35bb1c61604a41e2dddd7fbdfaa12"
