@@ -299,9 +299,6 @@ def create_report():
         ["Nome da Solução", "Sistema de Gestão de Franquias, Cardápio Multicanal e Operações 'Raízes do Nordeste'"],
         ["Repositório do Código-Fonte", "https://github.com/orlokfalcom/raizes-do-nordeste"],
         ["Branch de Validação", "main (Integrado, Testado e Homologado)"],
-        ["Stack Tecnológica Principal", "Node.js (v22/v26 LTS, ES Modules), Express.js 4, SQLite3 (WAL Mode), Supertest, Helmet, Bcryptjs, Rate-Limiter-Flexible"],
-        ["Resultado da Bateria de Testes", "35 Testes Automatizados Executados — 35 Aprovados (0 Falhas / 100% Sucesso)"],
-        ["Conformidade Legal / Segurança", "Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018) e OWASP Top 10"]
         ["Stack Tecnológica Principal", "Node.js (v22/v26 LTS, ES Modules), Express.js 4, SQLite3 (WAL Mode) / PostgreSQL, Supertest, Helmet, Bcryptjs (12 rounds), Rate-Limiter-Flexible"],
         ["Resultado da Bateria de Testes", "35 Testes Automatizados Executados (5 Suítes) - 35 Aprovados (0 Falhas / 100% Sucesso)"],
         ["Conformidade Legal / Segurança", "Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018) e OWASP Top 10"]
@@ -880,10 +877,6 @@ def create_report():
     t_lgpd = doc.add_table(rows=1, cols=4)
     lgpd_headers = ["Dado Pessoal", "Finalidade do Tratamento", "Base Legal (LGPD)", "Mecanismo de Segurança Aplicado"]
     lgpd_rows = [
-        ["Nome do Cliente", "Identificação do consumidor na emissão e entrega do pedido.", "Execução de Contrato (Art. 7º, V)", "Armazenamento em banco relacional com controle de acesso."],
-        ["E-mail", "Identificador único de login e envio de notificações de pedido.", "Consentimento (Art. 7º, I)", "Constraint UNIQUE no SQLite e sanitização contra injeção SQL."],
-        ["Senha de Acesso", "Autenticação e controle de privilégios de acesso ao sistema.", "Segurança da Informação (Art. 46)", "Hash criptográfico unidirecional via bcryptjs com 10 salt rounds."],
-        ["Endereço IP", "Mitigação de ataques cibernéticos e limitação de taxa (DoS).", "Legítimo Interesse (Art. 7º, IX)", "Armazenamento efêmero em memória pelo RateLimiter (15 minutos)."]
         ["Nome do Cliente", "Identificação do consumidor na emissão e entrega do pedido.", "Execução de Contrato (Art. 7º, V)", "Armazenamento em banco relacional com controle de acesso e sanitização anti-XSS."],
         ["E-mail", "Identificador único de login e vinculação de pedidos.", "Consentimento (Art. 7º, I)", "Constraint UNIQUE no SQLite e consultas SQL parametrizadas."],
         ["Senha de Acesso", "Autenticação e controle de privilégios de acesso ao sistema.", "Segurança da Informação (Art. 46)", "Hash criptográfico unidirecional via bcryptjs com 12 salt rounds."],

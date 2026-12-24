@@ -130,13 +130,20 @@ def sanitizar_texto_externo(texto: str) -> tuple[str, int]:
 
 
 def classificar_dominio(assunto: str, texto_fontes: str) -> tuple[str, str]:
-    """Classifica o domínio técnico/científico e a dimensão cognitiva correspondente."""
-    blob = _normalizar(f"{assunto} {texto_fontes[:1500]}")
+    """Classifica o domínio técnico/científico usando word boundaries (peso 3x no assunto)."""
+    blob_assunto = _normalizar(assunto)
+    blob_fontes = _normalizar(texto_fontes[:1500])
     melhor_dom = "general_knowledge"
     melhor_dim = "semantica"
     melhor_score = 0
     for dom, kws, dim_key in _DOMAIN_RULES:
-        sc = sum(1 for kw in kws if kw in blob)
+        sc = 0
+        for kw in kws:
+            pat = rf"\b{re.escape(kw)}\b"
+            if re.search(pat, blob_assunto):
+                sc += 3
+            elif re.search(pat, blob_fontes):
+                sc += 1
         if sc > melhor_score:
             melhor_score = sc
             melhor_dom = dom

@@ -553,6 +553,7 @@ def executar_com_alternancia_e_destilacao(
     telemetry_db: Path = DEFAULT_TELEMETRY_DB,
     distill_jsonl: Path = DEFAULT_DISTILL_JSONL,
     executor_fn: Optional[Callable[[dict[str, Any], str], tuple[bool, str]]] = None,
+    permitir_pesquisa_fallback: bool = True,
 ) -> dict[str, Any]:
     """
     Executa a solicitação alternando automaticamente entre os modelos da cadeia
@@ -584,13 +585,14 @@ def executar_com_alternancia_e_destilacao(
                 return False, str(exc)
 
         # Fallback soberano garantido: Motores Próprios do ONIX (Pesquisa Cache-First + Raciocínio 10 Etapas + MLP)
-        try:
-            from online_autonomous_research_engine import responder_pesquisa_online_se_aplicavel  # type: ignore[import-not-found]
-            r_on = responder_pesquisa_online_se_aplicavel(prompt)
-            if r_on and r_on.get("reply"):
-                return True, str(r_on["reply"])
-        except Exception:
-            pass
+        if permitir_pesquisa_fallback:
+            try:
+                from online_autonomous_research_engine import responder_pesquisa_online_se_aplicavel  # type: ignore[import-not-found]
+                r_on = responder_pesquisa_online_se_aplicavel(prompt)
+                if r_on and r_on.get("reply"):
+                    return True, str(r_on["reply"])
+            except Exception:
+                pass
         try:
             from reasoning_engine import executar_raciocinio_estruturado_10_etapas  # type: ignore[import-not-found]
             r10 = executar_raciocinio_estruturado_10_etapas(prompt)
@@ -852,6 +854,7 @@ def executar_pipeline_cognitivo_completo(
         telemetry_db=telemetry_db,
         distill_jsonl=distill_jsonl,
         executor_fn=executor_fn,
+        permitir_pesquisa_fallback=False,
     )
     motores_ativados.append(f"hybrid_model:{exec_res.get('selected_model', 'onix/neural-v6')}")
 

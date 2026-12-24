@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import re
 from typing import Any
 
 
@@ -132,7 +133,11 @@ class UniversalDomainRegistry:
         low = (texto or "").lower()
         scored: list[tuple[int, DomainDefinition]] = []
         for dom in self._domains.values():
-            hits = sum(1 for kw in dom.keywords if kw in low)
+            hits = sum(
+                1
+                for kw in dom.keywords
+                if (bool(re.search(rf"\b{re.escape(kw)}\b", low)) if len(kw) <= 4 else (kw in low))
+            )
             if hits > 0:
                 scored.append((hits, dom))
         scored.sort(key=lambda pair: pair[0], reverse=True)
@@ -159,7 +164,7 @@ def selecionar_linguagem_ideal(requisito: str) -> dict[str, Any]:
         (("ia", "machine learning", "dados", "etl", "automacao", "api", "fraude"), "Python", "Ecossistema líder em IA, Ciência de Dados, Automação e prototipagem rápida segura."),
     ]
     for kws, lang, just in regras:
-        if any(kw in low for kw in kws):
+        if any((re.search(rf"\b{re.escape(kw)}\b", low) if len(kw) <= 4 else (kw in low)) for kw in kws):
             return {"language": lang, "justification": just, "metadata": LANGUAGES_CATALOG[lang], "languages_supported_total": len(LANGUAGES_CATALOG)}
     return {
         "language": "Python",

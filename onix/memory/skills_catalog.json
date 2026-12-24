@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T14:15:10",
+  "generated_at": "2026-12-24T13:08:52",
   "count": 120,
   "mtime_signature": {
     "a2a_agent_protocol.py": 1798032639601193400,
@@ -64,7 +64,7 @@
     "healthcheck.py": 1797973755947555700,
     "human_interaction_skills.py": 1797973755947555700,
     "human_precision_calibrator.py": 1797973755796778900,
-    "hybrid_model_orchestrator.py": 1798043490501172100,
+    "hybrid_model_orchestrator.py": 1798128454514398200,
     "hyper_6d_synthesizer.py": 1797973755949554800,
     "interlaced_neural_core.py": 1798024031015099400,
     "investor_dataroom_builder.py": 1798033029415730000,
@@ -93,11 +93,11 @@
     "onix_hub.py": 1797973755966132600,
     "onix_logger.py": 1798023952674601400,
     "online_ai_bridge.py": 1797973755966132600,
-    "online_autonomous_research_engine.py": 1798035360509635200,
+    "online_autonomous_research_engine.py": 1798128451069051700,
     "persistent_checkpoint_store.py": 1798032248358501000,
     "platform_compat.py": 1797973755967131400,
     "poe_multi_bot_orchestrator.py": 1797973755814768400,
-    "production_readiness_engine.py": 1798033674600910200,
+    "production_readiness_engine.py": 1798128452501864000,
     "project_enhancer.py": 1797973755970131200,
     "prompt_optimizer.py": 1797973755970131200,
     "quantum_entanglement_engine.py": 1797973755816768200,
@@ -118,7 +118,7 @@
     "universal_project_generator.py": 1798044155581378100,
     "voice_biometrics.py": 1797973755981124200,
     "web_deep_researcher.py": 1798035869045282700,
-    "web_ui.py": 1798046031327137700,
+    "web_ui.py": 1798128450342397400,
     "wikipedia_learner.py": 1797973755984123600,
     "windows_ai_bridge.py": 1797973755984123600,
     "world_model_cognition.py": 1797973755985128800
@@ -2929,7 +2929,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T13:31:30"
+      "updated_at": "2026-12-24T13:07:34"
     },
     {
       "name": "hyper_6d_synthesizer",
@@ -4244,7 +4244,7 @@
             "assunto",
             "texto_fontes"
           ],
-          "description": "Classifica o domínio técnico/científico e a dimensão cognitiva correspondente."
+          "description": "Classifica o domínio técnico/científico usando word boundaries (peso 3x no assunto)."
         },
         {
           "name": "construir_estrutura_desenvolvimento",
@@ -4280,7 +4280,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T11:16:00"
+      "updated_at": "2026-12-24T13:07:31"
     },
     {
       "name": "persistent_checkpoint_store",
@@ -4507,7 +4507,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T10:47:54"
+      "updated_at": "2026-12-24T13:07:32"
     },
     {
       "name": "project_enhancer",
@@ -5453,7 +5453,7 @@
           "description": "Valida criação do servidor, /api/health, RBAC e bloqueio real HTTP contra VPN/Tor."
         }
       ],
-      "updated_at": "2026-12-23T14:13:51"
+      "updated_at": "2026-12-24T13:07:30"
     },
     {
       "name": "wikipedia_learner",

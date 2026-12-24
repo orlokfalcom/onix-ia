@@ -30,6 +30,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Callable, Optional
 
+_ONIX_ROOT_DIR = str(Path(__file__).resolve().parent.parent)
+if _ONIX_ROOT_DIR not in sys.path:
+    sys.path.insert(0, _ONIX_ROOT_DIR)
+
 _SERVER_STARTED_AT = time.monotonic()
 _METRICS_LOCK = threading.Lock()
 _HTTP_METRICS: dict[str, int] = {

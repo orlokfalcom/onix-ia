@@ -356,6 +356,7 @@ def executar_smoke_test_producao() -> dict[str, Any]:
             urllib.request.urlopen(req_waf, timeout=5)
         except urllib.error.HTTPError as he:
             waf_blocked = he.code == 403
+            he.close()
         results["waf_sqli_403"] = waf_blocked
     finally:
         stop_event.set()

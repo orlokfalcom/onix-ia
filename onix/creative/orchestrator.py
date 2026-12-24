@@ -193,7 +193,11 @@ def gerar_html_creative_studio() -> str:
 <script>
 async function run(){{
   const out=document.getElementById('out'); out.textContent='Executando 15 etapas do ONIX Creative Engine...';
-  const r=await fetch('/api/v1/creative/produce',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{prompt:document.getElementById('pr').value}})}});
-  out.textContent=JSON.stringify(await r.json(),null,2);
+  const hdrs={{'Content-Type':'application/json'}};
+  const tok=localStorage.getItem('onix_token')||'';
+  if(tok) hdrs['X-Onix-Token']=tok;
+  const r=await fetch('/api/v1/creative/produce',{{method:'POST',credentials:'same-origin',headers:hdrs,body:JSON.stringify({{prompt:document.getElementById('pr').value}})}});
+  const d=await r.json();
+  out.textContent=r.status===401?'Faça login no painel principal (/) antes de produzir artefatos.':JSON.stringify(d,null,2);
 }}
 </script></body></html>"""

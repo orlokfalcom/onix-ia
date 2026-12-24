@@ -192,16 +192,21 @@ def gerar_html_educa_studio() -> str:
 async function gerar() {{
   const out = document.getElementById('out');
   out.textContent = 'Executando 8 etapas com os 15 agentes do ONIX EDUCA...';
+  const hdrs = {{ 'Content-Type': 'application/json' }};
+  const tok = localStorage.getItem('onix_token') || '';
+  if (tok) hdrs['X-Onix-Token'] = tok;
   const r = await fetch('/api/v1/educa/produce', {{
     method: 'POST',
-    headers: {{ 'Content-Type': 'application/json' }},
+    credentials: 'same-origin',
+    headers: hdrs,
     body: JSON.stringify({{
       topic: document.getElementById('topic').value,
       level: document.getElementById('level').value,
       area: document.getElementById('area').value
     }})
   }});
-  out.textContent = JSON.stringify(await r.json(), null, 2);
+  const data = await r.json();
+  out.textContent = r.status === 401 ? 'Faça login no painel principal (/) antes de produzir materiais.' : JSON.stringify(data, null, 2);
 }}
 </script>
 </body>
