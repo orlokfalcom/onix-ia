@@ -1,7 +1,8 @@
-# ONIX v5.0 — Documentação Técnica Completa do Projeto
+# ONIX v6.0 — Documentação Técnica Completa do Projeto
 
-> **Plataforma de Inteligência Artificial Autônoma, Local-First, Cérebro Humano 16D, Entrelaçamento Quântico, Multi-Bot (Poe), HackerAI Defensivo, Voz Bidirecional e Rede Mesh P2P**
-> **100% Python stdlib no núcleo** • **92+ Skills Modulares Verificadas** • **532.211 Parâmetros Treináveis Reais** • **0 Alertas de Segurança AST**
+> **Plataforma de Inteligência Artificial Autônoma, Local-First, Cérebro Humano 16D (512 Camadas), Neuroplasticidade Quanticamente Amplificada, Síntese Multi-IA de Mercado (12 Provedores), Motores Multi-Agente Verticais (UTE / Dev / Educa / Creative) e Blindagem OWASP Agentic AI (`ASI01–ASI10`)**
+>
+> **100% Python stdlib no núcleo** • **123 Skills Modulares Verificadas** • **532.211 Parâmetros Conectoma + MLP Real (`2.880` pesos) + Snapshot BitNet b1.58 (`16x`)** • **70 Rotas HTTP/API** • **43 Testes Automatizados (`OK`)** • **0 Alertas de Segurança AST**
 
 ---
 
@@ -9,28 +10,29 @@
 
 1. [Visão Geral e Princípios Arquiteturais](#1-visão-geral-e-princípios-arquiteturais)
 2. [Estrutura Completa do Repositório](#2-estrutura-completa-do-repositório)
-3. [Arquitetura de Execução e Fluxo Cognitivo](#3-arquitetura-de-execução-e-fluxo-cognitivo)
-4. [Núcleo Neural Decadimensional (10D), Tesseracto 4D e Trato P-FIT](#4-núcleo-neural-decadimensional-10d-tesseracto-4d-e-trato-p-fit)
-5. [Catálogo Completo das 79 Skills Modulares](#5-catálogo-completo-das-79-skills-modulares)
-6. [Memória, Persistência e Bancos de Dados (`onix/memory/`)](#6-memória-persistência-e-bancos-de-dados-onixmemory)
-7. [Interação por Voz, Biometria Vocal e Interfaces](#7-interação-por-voz-biometria-vocal-e-interfaces)
-8. [Segurança Zero-Trust, RBAC e Escudo Cibernético](#8-segurança-zero-trust-rbac-e-escudo-cibernético)
-9. [Rede Mesh P2P e Aplicativo Android (`onix_android/`)](#9-rede-mesh-p2p-e-aplicativo-android-onix_android)
-10. [Empacotamento, Instaladores e Deploy Multi-SO](#10-empacotamento-instaladores-e-deploy-multi-so)
-11. [Referência Completa de Comandos CLI e Testes](#11-referência-completa-de-comandos-cli-e-testes)
+3. [Arquitetura de Execução e Fluxo Cognitivo v6.0](#3-arquitetura-de-execução-e-fluxo-cognitivo-v60)
+4. [Núcleo Neural 16D (`512` Camadas), Neuroplasticidade Quântica e Quantização b1.58](#4-núcleo-neural-16d-512-camadas-neuroplasticidade-quântica-e-quantização-b158)
+5. [Os 4 Motores Multi-Agente Verticais (UTE, Dev, Educa e Creative)](#5-os-4-motores-multi-agente-verticais-ute-dev-educa-e-creative)
+6. [Fronteira Tecnológica e Síntese Multi-IA de Mercado (12 Provedores)](#6-fronteira-tecnológica-e-síntese-multi-ia-de-mercado-12-provedores)
+7. [Catálogo Completo das 123 Skills Modulares](#7-catálogo-completo-das-123-skills-modulares)
+8. [Memória Avançada, HippoRAG 2, REALM e Bancos de Dados (`onix/memory/`)](#8-memória-avançada-hipporag-2-realm-e-bancos-de-dados-onixmemory)
+9. [Interação por Voz, Biometria Vocal e Interfaces](#9-interação-por-voz-biometria-vocal-e-interfaces)
+10. [Segurança Zero-Trust, OWASP Agentic AI (`ASI01–ASI10`), MITRE ATLAS e RBAC](#10-segurança-zero-trust-owasp-agentic-ai-asi01asi10-mitre-atlas-e-rbac)
+11. [Rede Mesh P2P e Aplicativo Android (`onix_android/`)](#11-rede-mesh-p2p-e-aplicativo-android-onix_android)
+12. [Empacotamento, Produção Hardened, CI/CD e Comandos CLI](#12-empacotamento-produção-hardened-cicd-e-comandos-cli)
 
 ---
 
 ## 1. Visão Geral e Princípios Arquiteturais
 
-A **ONIX** é um ecossistema completo de IA autônoma projetado para operar **local-first** (sem dependência obrigatória de APIs em nuvem ou GPUs dedicadas), combinando:
+A **ONIX v6.0** é uma plataforma completa de Inteligência Artificial **local-first**, soberana e modular, construída para operar sem dependência obrigatória de APIs em nuvem ou GPUs dedicadas, ao mesmo tempo em que suporta expansão elástica para **12 provedores de IA de mercado** e servidores locais (`Ollama`, `LM Studio`, `vLLM`, `llama.cpp`).
 
-- **Independência de APIs:** cascata determinística `OpenJarvis → Ollama Local → API Opcional → Cérebro Cognitivo Offline`, permitindo operação 100% offline.
-- **Zero Dependências Obrigatórias (`pip`):** todo o núcleo e as **92+ skills** em `onix/skills/` executam com Python 3.10+ puro (stdlib).
-- **Cérebro Humano Completo (`16D: D0..D15`):** **512 camadas** em geometria **Hiper-Tesseracto 4D (`4×4×4×8`)**, **262.144 sinapses**, **25.165.824 micro-sinapses 16D**, **160 hiper-pontes profundas**, **Entrelaçamento Quântico 16D**, **Neuroplasticidade `5,0x`** e **48 tratos P-FIT mielinizados em 4 fascículos**.
-- **Auto-Evolução Verificada:** toda skill expõe `self_test() -> bool`, é indexada em `memory/skills_catalog.json` e auditada por `safety_guard.py` (análise estática AST).
-- **Defesa em Profundidade (Zero-Trust):** FIM SHA-256 com restauração automática de cofre (`cyber_shield.py`), scanner OWASP/LLM/CVE (`threat_intel_defense.py` + `devsecops_auditor.py`), RBAC com PBKDF2 (`auth_rbac.py`), cotas de tokens (`token_manager.py`) e anti-SSRF.
-- **Portabilidade Universal:** roda em Windows (`ONIX.exe`), Linux, macOS, BSD, Alpine, Docker (`onix/Dockerfile`), arquivo único portátil (`onix.pyz`) e Android (`onix_android/`).
+- **Zero Dependências Obrigatórias (`pip`):** todo o núcleo, os 4 motores verticais e as **123 skills** em `onix/skills/` rodam em Python 3.10+ puro (biblioteca padrão).
+- **Cérebro Humano Completo (`16D: D0..D15`):** **512 camadas** em geometria **Hiper-Tesseracto 4D (`4×4×4×8`)**, **262.144 sinapses**, **25.165.824 micro-sinapses 16D**, **160 hiper-pontes profundas**, **48 tratos P-FIT mielinizados** (4 fascículos) e **532.211 parâmetros treináveis** (`530.112` float32 em `neural_16d_params.bin` + snapshot ternário **BitNet b1.58 `16x` menor** em `neural_16d_params.b158.bin` + MLP real de `2.880` pesos em SQLite `onix_neural_state.db`).
+- **Neuroplasticidade Quanticamente Amplificada:** superposição em $\mathbb{C}^{16}$ com rotação unitária exata **`SU(2)`** nos 8 pares de Bell (deriva `0.0`), 4 clusters GHZ, amplificação de Grover, tunelamento quântico determinístico com proteção **EWC** e malha fechada sobre **12 estruturas vitais (`100%`)**.
+- **Pesquisa & Fronteira 2026 Nativa em Stdlib:** **Nested Learning / Continuum Memory System (CMS)**, **GRPO Critic-Free**, **Test-Time Compute Scaling**, **Hybrid BM25 + Vetor 64D + RRF + Reranker**, **Sparse Context Compression (Attention Sinks)**, **Multi-Agent Debate Council**, **Constitutional Self-Critique**, **HippoRAG 2 (Personalized PageRank)**, **REALM Reconsolidation (Benna-Fusi)**, **Busca Binária 1-bit (`bit_count()`)** e **MRAgent Active Reconstruction**.
+- **Defesa em Profundidade (Zero-Trust + Agentic Security):** cobertura integral do **OWASP Agentic AI Top 10 (`ASI01–ASI10`)**, **MITRE ATLAS**, **NIST AI RMF**, **CaMeL Dual-LLM Sandbox**, FIM SHA-256 com restauração automática de cofre, WAF/DLP, anti-SSRF, anti-Tor/VPN, RBAC PBKDF2/HMAC e produto comercial **ONIX Sovereign Guard** (`/product/guard`).
+- **Qualidade Contínua Verificável:** `auto_heal_evolve_engine.py` verifica sintaxe AST, imports quebrados entre módulos, código inalcançável e integridade JSON; `safety_guard.py`, `threat_intel_defense.py` e `autonomous_cyber_defense.py` mantêm **0 achados**, com **43/43 testes automatizados aprovados**.
 
 ---
 
@@ -38,290 +40,256 @@ A **ONIX** é um ecossistema completo de IA autônoma projetado para operar **lo
 
 ```text
 onix-ia/
-├── README.md                          # Guia rápido e visão geral do ecossistema
-├── onix.pyz                           # Executável portátil universal (zipapp Python puro)
-├── onix_autonomous.py                 # Wrapper/espelho raiz do orquestrador principal
-├── onix_bootstrap.py / .sh            # Scripts de inicialização e bootstrap de ambiente
-├── install_onix.py / .bat / .sh       # Instaladores universais (Windows, Linux, macOS, Termux)
-├── build_exe.py                       # Construtor do executável nativo ONIX.exe (Windows)
-├── build_portable.py                  # Construtor do pacote portátil universal onix.pyz
-├── build_installers.py                # Gerador de pacotes de instalação em dist/installers/
-├── build_suite_exe.py                 # Construtor da suíte executável
-├── pyrefly.toml                       # Configuração de checagem estática de tipos
+├── README.md                              # Visão executiva e guia rápido
+├── LICENSE / NOTICE.md                    # Licenciamento e avisos de propriedade intelectual
+├── .env.production.example                # Modelo de segredos e variáveis de produção
+├── docker-compose.prod.yml                # Stack hardened (read_only, non-root, Caddy TLS, /onix/memory + /onix/logs)
+├── onix.pyz                               # Executável portátil universal (zipapp Python puro)
+├── onix_autonomous.py                     # Wrapper raiz do orquestrador principal
+├── onix_bootstrap.py / .sh                # Scripts de bootstrap de ambiente
+├── install_onix.py / .bat / .sh           # Instaladores universais (Windows, Linux, macOS, Termux)
+├── build_exe.py / build_suite_exe.py      # Construtores dos executáveis nativos Windows
+├── build_portable.py / build_installers.py# Empacotamento portátil e instaladores
+├── .github/workflows/
+│   ├── ci.yml                             # CI: py_compile completo, safety_guard, threat_intel, auto_heal e 43 testes
+│   └── pages.yml                          # Publicação de documentação/demo web
+├── deploy/
+│   ├── nginx-onix.conf                    # Reverse proxy TLS 1.2/1.3 + proteção /metrics
+│   ├── onix-production.service            # Unit systemd hardened Linux
+│   └── start_production.ps1               # Inicializador oficial de produção Windows
 ├── docs/
-│   ├── DOCUMENTACAO_COMPLETA.md       # Esta documentação técnica completa
-│   ├── ARQUITETURA_10D_PFIT.md        # Referência detalhada do Núcleo 10D + P-FIT (48 tratos)
-│   └── neural_map.html                # Mapa Neural 4D/10D interativo em HTML5 Canvas
+│   ├── DOCUMENTACAO_COMPLETA.md           # Esta documentação técnica completa (v6.0)
+│   ├── ARQUITETURA_10D_PFIT.md            # Referência do Conectoma 512L/16D + P-FIT + Quântica
+│   ├── RUNBOOK_PRODUCAO.md                # Runbook SRE/DevSecOps (go-live, probes, backup/restore)
+│   ├── PROPRIEDADE_INTELECTUAL_E_ARQUITETURA.md
+│   ├── ONIX_UTE_ARCHITECTURE.md           # Arquitetura do ONIX UTE (25 domínios / 34 linguagens)
+│   ├── ONIX_DEV_ENGINE_ARCHITECTURE.md    # Arquitetura do ONIX DEV ENGINE (12 agentes)
+│   ├── ONIX_EDUCA_ARCHITECTURE.md         # Arquitetura do ONIX EDUCA (15 agentes)
+│   ├── ONIX_CREATIVE_ENGINE_ARCHITECTURE.md # Arquitetura do ONIX CREATIVE (19 agentes)
+│   ├── neural_map.html / index.html / investor.html
+│   └── skills_manifest.json               # Manifesto assinado cross-platform das skills
 ├── onix/
-│   ├── onix_autonomous.py             # Orquestrador central (CLI, Web, Voz, Jarvis, Loop Autônomo)
-│   ├── config.yaml                    # Configuração protegida (backends, roteamento, sandbox)
-│   ├── system_prompt.md               # Identidade, Protocolo de 4 Etapas e Constituição de 4 Camadas
-│   ├── Dockerfile                     # Containerização pronta para Docker/Podman
-│   ├── ONIX.exe / ONIX_standalone.exe # Executáveis nativos Windows
-│   ├── run_onix.bat / run_onix.sh     # Launchers multiplataforma
-│   ├── skills/                        # 79 skills modulares Python (detalhadas na Seção 5)
-│   ├── memory/                        # Bancos SQLite WAL/FTS5, datasets, grafos e cofre SHA-256
-│   ├── models/                        # Modelos Ollama locais e modelos forjados
-│   └── logs/                          # Logs operacionais e telemetria
-├── onix_android/                      # Projeto Android Kotlin/Gradle (Célula Mesh P2P móvel)
-├── apresentacao_investidores/         # Relatório executivo para investidores (MD/HTML/DOCX/PDF)
-├── dist/                              # Artefatos e instaladores gerados
-└── trabalhos onix/                    # Projetos analisados, aprimorados e criados pela ONIX
+│   ├── onix_autonomous.py                 # Orquestrador central (CLI, Web, Voz, Jarvis, Loop Autônomo)
+│   ├── run_production.py                  # Entrypoint de produção com preflight, backup e graceful shutdown
+│   ├── config.yaml                        # Configuração protegida (backends, roteamento, sandbox, protocolos)
+│   ├── system_prompt.md                   # Identidade, Protocolo de 4 Etapas e Constituição
+│   ├── Dockerfile                         # Container de produção hardened (non-root, py_compile total)
+│   ├── skills/                            # 123 skills modulares Python (Seção 7)
+│   ├── ute/                               # ONIX Universal Technology Engine (5 módulos)
+│   ├── dev_engine/                        # ONIX Dev Engine (5 módulos, 12 agentes)
+│   ├── educa/                             # ONIX Educa (5 módulos, 15 agentes)
+│   ├── creative/                          # ONIX Creative Engine (3 módulos, 19 agentes)
+│   ├── memory/                            # Bancos SQLite WAL/FTS5, pesos binários, checkpoints, blueprints e cofre FIM
+│   └── logs/                              # Logs estruturados JSONL e telemetria
+├── tests/
+│   ├── test_onix_integration.py           # 17 testes de integração core, segurança, ML, quântica e web
+│   ├── test_ute_acceptance.py             # 7 testes de aceitação do ONIX UTE
+│   ├── test_dev_engine_acceptance.py      # 12 testes de aceitação do ONIX DEV ENGINE
+│   ├── test_educa_acceptance.py           # 3 testes de aceitação do ONIX EDUCA
+│   └── test_creative_acceptance.py        # 4 testes de aceitação do ONIX CREATIVE
+└── onix_android/                          # App Android Kotlin/Gradle (Célula Mesh P2P + WebView voz)
 ```
 
 ---
 
-## 3. Arquitetura de Execução e Fluxo Cognitivo
+## 3. Arquitetura de Execução e Fluxo Cognitivo v6.0
 
 ```mermaid
 flowchart LR
-    U["Usuário (Web UI / Desktop / Voz-Jarvis / CLI / Android)"] --> AUTH["RBAC + Cotas de Tokens"]
-    AUTH --> SHIELD["Escudo Cibernético + Anti-Injeção (D8)"]
-    SHIELD --> L0["Camada 0: Reflexo Neural & Cache LRU (< 1ms)"]
-    L0 --> L1["Camada 1: Sensores Paralelos (RAG + GraphRAG + Wiki + Multi-Enciclopédias)"]
-    L1 --> CORE["Núcleo Neural Decadimensional 10D (256 Camadas • P-FIT 48 Tratos)"]
-    CORE --> ROUTER["Roteador Cognitivo / MoE 16×256 / Motores D0..D9"]
-    ROUTER --> BACKEND["Cascata: OpenJarvis → Ollama Local → Cérebro Offline"]
-    BACKEND --> GUARD["Reliability Guard (Anti-Alucinação, Anti-Loop, DLP)"]
-    GUARD --> VOICE["Saída Limpa PT-BR + Voz TTS (D7)"]
-    CORE <--> PLASTIC["Neuroplasticidade (BCM + EWC + Homeostase + Mielinização P-FIT)"]
-    CORE <--> MESH["Rede Mesh P2P (HMAC-SHA256 + Gossip)"]
+    U["Usuário (Web UI / Desktop / Voz-Jarvis / CLI / Android)"] --> AUTH["RBAC + Cotas + Headers CSP/HSTS"]
+    AUTH --> SHIELD["Escudo Zero-Trust + OWASP Agentic ASI01..ASI10 + CaMeL"]
+    SHIELD --> L0["Camada 0: Reflexo Neural, SAT/BNCC & Cache LRU (< 5ms)"]
+    L0 --> L1["Camada 1: Sensores Paralelos (BM25+RRF+Reranker, HippoRAG 2 PPR, 1-bit Hamming, MRAgent)"]
+    L1 --> CORE["Conectoma 512L / 16D (D0..D15) + P-FIT (48 Tratos) + Entrelaçamento SU(2)"]
+    CORE --> ROUTER["Orquestrador Híbrido + 4 Motores Verticais (UTE / Dev / Educa / Creative)"]
+    ROUTER --> BACKEND["Cascata: ONIX Local -> Ollama/vLLM -> 12 IAs de Mercado (Conselho Debate)"]
+    BACKEND --> GUARD["Constitutional Self-Critique + Reliability Guard + DLP/LGPD"]
+    GUARD --> VOICE["Saída Verificada PT-BR + Voz TTS (D7)"]
+    CORE <--> PLASTIC["Neuroplasticidade Quântica (BCM + STDP + EWC + CMS Nested Learning + GRPO)"]
+    CORE <--> MESH["Rede Mesh P2P (HMAC-SHA256 + A2A + MCP)"]
 ```
 
-### Configuração Central (`onix/config.yaml`)
-- **Backend padrão:** `ollama` em `http://127.0.0.1:11434` (`qwen2.5-coder:1.5b`, janela `32768`, temperatura `0.2`), com fallback automático para `offline_brain.py`.
-- **Especialistas locais configurados:** `coding` (`qwen2.5-coder:1.5b`), `coding_large` (`qwen2.5-coder:7b`), `reasoning` (`deepseek-r1:8b`), `vision` (`llama3.2-vision`), `fast` (`qwen2.5:0.5b`), `embeddings` (`nomic-embed-text`).
-- **Estratégia cognitiva:** `plan_act_reflect` com 4 personas internas (`architect`, `engineer`, `reviewer`, `researcher`).
-- **Sandbox protegido:** `config.yaml`, `system_prompt.md` e `onix_autonomous.py` são bloqueados contra exclusão.
+### Protocolos Abertos & Portabilidade Integrados
+- **MCP (`mcp_client_bridge.py`):** cliente JSON-RPC 2.0 real para integração padronizada com ferramentas externas.
+- **A2A (`a2a_agent_protocol.py`):** Agent Card servido em `/.well-known/agent.json` para descoberta e delegação interoperável entre agentes.
+- **Observabilidade (`web_ui.py` + `onix_logger.py`):** 70 rotas HTTP/API, `X-Request-ID`, `/api/live`, `/api/ready`, `/api/observability` e métricas Prometheus em `/metrics`.
 
 ---
 
-## 4. Núcleo Neural Decadimensional (10D), Tesseracto 4D e Trato P-FIT
+## 4. Núcleo Neural 16D (`512` Camadas), Neuroplasticidade Quântica e Quantização b1.58
 
-> Para diagramas internos e equações completas, veja também [ARQUITETURA_10D_PFIT.md](ARQUITETURA_10D_PFIT.md).
+> Para equações e diagramas detalhados, veja [ARQUITETURA_10D_PFIT.md](ARQUITETURA_10D_PFIT.md).
 
-- **256 camadas (`L001..L256`)** organizadas em **16 Macro-Blocos (`B01..B16`)** na geometria **Tesseracto 4D (`4×4×4×4`)**.
-- **Tensor 10D (`D0..D9 × 6 sub-canais = 60D`):** `15.360` unidades tensoriais e **`3.932.160` micro-sinapses 10D** (`65.536 × 60`).
-- **Atenção Cruzada `10×10` Scaled Dot-Product** combinada à matriz base `_CROSS_DIM_MIX` + **120 Hiper-Pontes Multidimensionais Profundas**.
-- **Trato Frontoparietal P-FIT (48 tratos / 4 fascículos):** `SLF` (12), `Arcuate` (12), `IFOF` (12) e `Cingulum` (12), com roteamento por alinhamento cosseno e **mielinização adaptativa dependente de atividade** (`[0.5, 1.8]`).
-- **Neuroplasticidade Avançada:** Metaplasticidade **BCM** (`bcm_theta`), **Escalonamento Homeostático**, **Consolidação Elástica de Pesos (EWC)**, acoplamento **STDP** inter-blocos, modulação de **Acetilcolina (`ACh`)** pelo erro preditivo Top-Down e persistência atômica thread-safe (`RLock` + `os.replace`).
+- **Geometria Hiper-Tesseracto 4D (`4×4×4×8`):** **512 camadas (`L001..L512`)** em **16 Macro-Blocos (`B01..B16`, 32 camadas cada)**, **262.144 sinapses inter-camadas** e **25.165.824 micro-sinapses 16D** (`96D` por camada).
+- **Trato Frontoparietal P-FIT:** **48 vias expressas** em 4 fascículos (`SLF`, `Arcuate`, `IFOF`, `Cingulum`) com mielinização adaptativa até `3.0` e integração medida de `96,7%–97,4%`.
+- **Entrelaçamento Quântico Unitário (`quantum_entanglement_engine.py`):**
+  - 8 Pares de Bell com rotação unitária exata **`SU(2)`** (conservação de norma com deriva `0.0`);
+  - 4 Clusters GHZ (4-qubits) + amplificação de Grover;
+  - `amplificar_plasticidade_quantica_16d()` gera ganho metaplástico $\Gamma_Q \in [1.0, 2.6]$, moduladores por bloco (`B01..B16`) e `31` acoplamentos STDP coerentes injetados diretamente em `W_stdp_16x16`;
+  - `tunelamento_quantico_pesos()` resgata sinapses saturadas ou silenciosas de mínimos locais preservando âncoras **EWC**.
+- **Hub de Neuroplasticidade (`neuroplasticity_hub.py`):** opera em malha fechada sobre **12 estruturas vitais (`100%`)**, incluindo o Entrelaçamento Quântico 16D (#11) e Fronteira CMS/GRPO (#12), com comando dedicado `--quantum`.
+- **Aprendizagem Neural Real em SQLite (`persistent_checkpoint_store.py` + `auto_training_orchestrator_v6.py`):**
+  - MLP real `64 → 32 → 16 → 16` (`2.880` pesos float), Backprop analítico, Adam, Fisher-EWC, Hard-Example Mining, Cosine Annealing com Fine-Tune LR adaptativo e **Promotion Gate** com rollback automático.
+  - Desempenho verificado em splits holdout isolados: **Validação `87,50%`** (`val_loss = 0.31077`), **Teste Independente `93,75%`**, **Esquecimento `0,0%`**, refinado via **GRPO Critic-Free**.
+- **Quantização Ternária BitNet b1.58 (`neural_param_bank.py`):**
+  - `exportar_banco_ternario_b158()` comprime todos os **530.112 parâmetros** (`{-1, 0, +1}`, 2 bits/peso) de `2.120.448 bytes` para **`132.544 bytes`** (**`16.0x` de compressão** com `39,37%` de esparsidade natural).
 
-### As 10 Dimensões Cognitivas (`D0..D9`)
+### As 16 Dimensões Cognitivas (`D0..D15`)
 
-| Dim | Nome | Skill | Sinopse |
+| Dim | Chave | Nome | Skill Dedicada | Papel Cognitivo |
+| :--- | :--- | :--- | :--- | :--- |
+| **D0** | `semantica` | Semântica & Conceitual | `d0_semantic_engine.py` | Conceitos, definições, consulta FTS5 à Wikipedia local e memória semântica |
+| **D1** | `logica_causal` | Lógica & Causal | `d1_logic_causal_engine.py` | SAT formal, Matemática/BNCC e cadeias causa-efeito |
+| **D2** | `temporal_contexto` | Temporal & Contexto | `d2_temporal_context_engine.py` | Projeções temporais de 1ª–3ª ordem, cronologia e tendências |
+| **D3** | `executiva_etica` | Executiva & Ética | `d3_executive_ethics_engine.py` | Planejamento executivo, governança ética, LGPD e menor privilégio |
+| **D4** | `modelo_mundo` | Modelo de Mundo & Espaço | `d4_world_model_engine.py` | Física, biologia, geometria espacial e contrafactuais |
+| **D5** | `metacognitiva` | Metacognição & Criativa | `d5_metacognition_creative_engine.py` | Auto-reflexão epistêmica, pontos cegos e analogia criativa |
+| **D6** | `emocional_social` | Emocional, Empatia & Social | `d6_emotional_empathy_social_engine.py` | Valência emocional, teoria da mente e tom humano natural |
+| **D7** | `sensorial_vocal` | Sensorial, Voz & Multimodal | `d7_sensory_voice_multimodal_engine.py` | STT/TTS, prosódia falada e integração multimodal |
+| **D8** | `ciber_imunidade` | Ciber-Imunidade & Zero-Trust | `d8_cyber_immunity_zerotrust_engine.py` | Defesa Zero-Trust, OWASP/CVE, vigilância imunológica e integridade |
+| **D9** | `evolucao_quantica` | Evolução Autônoma & Síntese 16D | `d9_autonomous_evolution_10d_engine.py` | Auto-evolução contínua, neuroplasticidade BCM/EWC e P-FIT |
+| **D10** | `memoria_episodica` | Memória Episódica & Hipocampo | `d10_episodic_memory_hippocampus_engine.py` | Recuperação autobiográfica e consolidação hipocampo-neocórtex |
+| **D11** | `motora_procedural` | Motora, Coordenação & Procedural | `d11_motor_coordination_cerebellum_engine.py` | Sequenciamento de ferramentas, rotinas e controle fino cerebelar |
+| **D12** | `atencao_saliencia` | Atenção Seletiva & Saliência | `d12_attention_salience_thalamus_engine.py` | Filtro talâmico de ruído, detecção de urgência e vigília |
+| **D13** | `motivacao_recompensa` | Motivação, Recompensa & Curiosidade | `d13_motivation_reward_dopamine_engine.py` | Dopamina, curiosidade intrínseca, metas e reforço RL |
+| **D14** | `interocepcao_homeostase` | Interocepção & Homeostase | `d14_interoception_homeostasis_insula_engine.py` | Monitoramento de CPU/RAM/latência, Modo Eco e estabilidade sináptica |
+| **D15** | `imaginacao_dmn` | Imaginação, Sonho & Simulação DMN | `d15_imagination_dmn_dream_engine.py` | Rede de Modo Padrão (DMN), ensaio mental e cenários contrafactuais |
+
+---
+
+## 5. Os 4 Motores Multi-Agente Verticais (UTE, Dev, Educa e Creative)
+
+| Motor | Pacote | Escala & Arquitetura | Documentação Dedicada |
 | :--- | :--- | :--- | :--- |
-| **D0** | Semântica & Conceitual | `d0_semantic_engine.py` | Mapeia significados, conceitos, definições, enciclopédia Wikipedia e grafo semântico de domínio. |
-| **D1** | Lógica & Causal | `d1_logic_causal_engine.py` | Executa raciocínio dedutivo, verificação formal SAT, matemática/BNCC e cadeias de causa e efeito. |
-| **D2** | Temporal & Contexto | `d2_temporal_context_engine.py` | Projeta linhas do tempo (passado, presente, futuro de 3ª ordem), tendências, riscos e memória de contexto. |
-| **D3** | Executiva & Ética | `d3_executive_ethics_engine.py` | Coordena planejamento executivo, tomada de decisão, governança ética, privacidade e menor privilégio. |
-| **D4** | Modelo de Mundo & Espaço | `d4_world_model_engine.py` | Simula leis físicas, biologia, geometria espacial, sistemas complexos e intervenções contrafactuais. |
-| **D5** | Metacognição & Criativa | `d5_metacognition_creative_engine.py` | Realiza auto-reflexão epistêmica, detecção de pontos cegos, calibração de confiança e síntese criativa. |
-| **D6** | Emocional, Empatia & Social | `d6_emotional_empathy_social_engine.py` | Lê valência emocional, intenção interpessoal e calibra empatia, acolhimento e clareza na comunicação humana. |
-| **D7** | Sensorial, Voz & Multimodal | `d7_sensory_voice_multimodal_engine.py` | Integra canais de voz (STT/TTS), prosódia falada, percepção visual e orquestração multimodal em tempo real. |
-| **D8** | Ciber-Imunidade & Zero-Trust | `d8_cyber_immunity_zerotrust_engine.py` | Protege o sistema com defesa Zero-Trust, detecção OWASP/LLM/CVE, vigilância imunológica e integridade SHA-256. |
-| **D9** | Evolução Autônoma & Síntese 10D | `d9_autonomous_evolution_10d_engine.py` | Orquestra auto-evolução contínua, neuroplasticidade BCM/EWC, mielinização P-FIT (48 tratos) e convergência 10D. |
+| **ONIX UTE** | `onix/ute/` | **25 domínios tecnológicos**, **10 coordenadores**, **34 linguagens**, orquestração em 4 níveis com revisão independente, Capability Center honesto (Nível 0..5) e Technology Evolution Engine (6 etapas com gate de segurança) | [ONIX_UTE_ARCHITECTURE.md](ONIX_UTE_ARCHITECTURE.md) |
+| **ONIX DEV ENGINE** | `onix/dev_engine/` | **12 agentes de engenharia** em ciclo autônomo de 7 etapas, memória técnica isolada em SQLite WAL, executor real de Git/testes/release ZIP e política de autonomia | [ONIX_DEV_ENGINE_ARCHITECTURE.md](ONIX_DEV_ENGINE_ARCHITECTURE.md) |
+| **ONIX EDUCA** | `onix/educa/` | **15 agentes pedagógicos**, **7 níveis educacionais**, **12 áreas**, adaptação DUA e exportadores verificados (MD, HTML, DOCX OOXML, CSV, SCORM 1.2, SVG) | [ONIX_EDUCA_ARCHITECTURE.md](ONIX_EDUCA_ARCHITECTURE.md) |
+| **ONIX CREATIVE** | `onix/creative/` | **19 agentes criativos**, orquestrador de 15 etapas e produtores reais verificáveis por SHA-256 (SVG, Slides, WAV PCM, SRT, OBJ/STL, SCAD/BOM, INO/SPICE, Jogo 2D, CSV) | [ONIX_CREATIVE_ENGINE_ARCHITECTURE.md](ONIX_CREATIVE_ENGINE_ARCHITECTURE.md) |
 
 ---
 
-## 5. Catálogo Completo das 81 Skills Modulares
+## 6. Fronteira Tecnológica e Síntese Multi-IA de Mercado (12 Provedores)
 
-Todas as skills residem em `onix/skills/` e são verificáveis via `python onix/skills/skill_registry.py verify`.
+### Provedores Suportados Nativamente (`llm_config.py` + `online_ai_bridge.py` + `hybrid_model_orchestrator.py`)
+1. **OpenAI** (`OPENAI_API_KEY`) • 2. **Google Gemini** (`GEMINI_API_KEY`) • 3. **Anthropic Claude** (`ANTHROPIC_API_KEY`) • 4. **xAI Grok** (`XAI_API_KEY`) • 5. **DeepSeek** (`DEEPSEEK_API_KEY`) • 6. **Perplexity Sonar** (`PERPLEXITY_API_KEY`) • 7. **Cohere Command** (`COHERE_API_KEY`) • 8. **Alibaba Qwen DashScope** (`DASHSCOPE_API_KEY`) • 9. **Groq** (`GROQ_API_KEY`) • 10. **Mistral AI** (`MISTRAL_API_KEY`) • 11. **Together AI / Llama 4** (`TOGETHER_API_KEY`) • 12. **OpenRouter** (`OPENROUTER_API_KEY`) — além de **Ollama Local**, **LM Studio/vLLM (`custom_openai`)** e **ONIX Offline**.
 
-### 5.1 Núcleo Neural, Banco 164k Parâmetros, Dimensões 10D, Tesseracto 4D & MoE (22 skills)
-| Arquivo | Função |
-| :--- | :--- |
-| `interlaced_neural_core.py` | Núcleo Neural Decadimensional (10D) de 256 camadas, Tesseracto 4D, P-FIT (48 tratos / 4 fascículos), 164.931 parâmetros treináveis e ancoragem EWC. |
-| `neural_param_bank.py` | Banco binário `float32` (`neural_10d_params.bin`, ~640 KB) com **163.856 parâmetros treináveis** (`W_chan`, `B_chan`, `BCM/EWC`, `W_block 60×60`, `W_cross 10×10`, `W_pfit`, `W_deep`, `W_stdp 16×16`). |
-| `decadimensional_trainer.py` | Treinador Decadimensional Adaptativo (`--train`, `--peak`, `--epochs`) com currículo 10D (`D0..D9`), balanceamento automático e ancoragem EWC de ápice. |
-| `hyper_6d_synthesizer.py` | Orquestrador de Síntese Decadimensional (10D / 6D) que delega a `D0..D9` e ranqueia dimensões por energia real. |
-| `neuroplasticity_hub.py` | Hub Mestre de Neuroplasticidade & Evolução Omnidirecional (malha fechada entre `B10` e todas as estruturas). |
-| `neural_pipeline.py` | Pipeline Neural Paralelo de Alta Velocidade (Camada 0 reflexo + Camada 1 sensores paralelos + Camada 2 córtex). |
-| `neural_map_visualizer.py` | Gerador do Mapa Neural Dinâmico 4D/10D Rotativo em HTML5 Canvas (`docs/neural_map.html`). |
-| `d0_semantic_engine.py` | Motor dedicado **D0** — Semântica & Conceitual. |
-| `d1_logic_causal_engine.py` | Motor dedicado **D1** — Lógica & Causal. |
-| `d2_temporal_context_engine.py` | Motor dedicado **D2** — Temporal & Contexto. |
-| `d3_executive_ethics_engine.py` | Motor dedicado **D3** — Executiva & Ética. |
-| `d4_world_model_engine.py` | Motor dedicado **D4** — Modelo de Mundo & Espaço. |
-| `d5_metacognition_creative_engine.py` | Motor dedicado **D5** — Metacognição & Criativa. |
-| `d6_emotional_empathy_social_engine.py` | Motor dedicado **D6** — Emocional, Empatia & Social. |
-| `d7_sensory_voice_multimodal_engine.py` | Motor dedicado **D7** — Sensorial, Voz & Multimodal. |
-| `d8_cyber_immunity_zerotrust_engine.py` | Motor dedicado **D8** — Ciber-Imunidade & Zero-Trust. |
-| `d9_autonomous_evolution_10d_engine.py` | Motor dedicado **D9** — Evolução Autônoma & Síntese 10D. |
-| `tesseract_4d_simulator.py` | Simulador de Cenários 4D (Tesseracto Espaço-Tempo `W0..W3`). |
-| `tesseract_scenario_simulator.py` | Simulador de Árvore de Cenários e Bifurcações 4D. |
-| `moe_block_router.py` | Roteador Mixture-of-Experts dos 16 Macro-Blocos. |
-| `moe_cortex_router.py` | Roteador Mixture-of-Experts (MoE) do Córtex. |
-| `moe_neural_router.py` | Roteador Neural Mixture-of-Experts `16×256`. |
-
-### 5.2 Raciocínio, Lógica Formal, Matemática & Cognição (9 skills)
-| Arquivo | Função |
-| :--- | :--- |
-| `offline_brain.py` | Cérebro Cognitivo Offline Sem API (respostas determinísticas e síntese local). |
-| `reasoning_engine.py` | Motor de Raciocínio Estruturado (System 2 / decomposição e trade-offs). |
-| `formal_logic_engine.py` | Motor Neuro-Simbólico de Lógica Formal em 7 ramos (SAT, DPLL, modal, temporal, deôntica, fuzzy, Belnap). |
-| `bncc_math_analyzer.py` | Analisador Universal de Matemática e disciplinas da BNCC. |
-| `world_model_cognition.py` | Modelo de Mundo, Causalidade, Aprendizado por Reforço (`rl_rewards.db`), Agência & Alinhamento. |
-| `cognitive_router.py` | Roteador Cognitivo Multi-Domínio (classificação de intenção e domínio). |
-| `cognitive_growth_pillars.py` | 8 Pilares de Desenvolvimento Cognitivo & Inteligência. |
-| `multi_agent_orchestrator.py` | Orquestrador Multi-Agente & Consenso entre personas especialistas. |
-| `ai_reliability_guard.py` | Supressor de erros clássicos de IAs (anti-alucinação, anti-loop, limpeza HTML, DLP). |
-
-### 5.3 Aprendizado, Treinamento, Enciclopédias & Memória (14 skills)
-| Arquivo | Função |
-| :--- | :--- |
-| `multi_encyclopedia_trainer.py` | Treinador Multi-Enciclopédico & Bases Abertas (OpenAlex, Wikidata, Wikilivros, Wikiversidade, SEP, Wikcionário, Internet Archive, Scholarpedia, Citizendium, Britannica, Baidu Baike). |
-| `wikipedia_learner.py` | Aprendizado Enciclopédico Autônomo via Wikipedia (SQLite WAL + FTS5 + expansão por links). |
-| `global_news_knowledge_absorber.py` | Absorvedor Global de Notícias (BBC, DW, NPR, Agência Brasil, Al Jazeera, HN) e Ciência (arXiv, OpenAlex, Crossref). |
-| `deep_training_orchestrator.py` | Orquestrador Multi-Motor de Treinamento Profundo (coordena os 10 motores de treino). |
-| `disk_trainer.py` | Auto-Treinamento e Ingestão Incremental de Conhecimento do Disco (SHA-256). |
-| `continuous_evolver.py` | Motor de Evolução Contínua em Segundo Plano (Modo Eco). |
-| `ai_cross_evolution.py` | Interligação Online com Outras IAs para Auto-Evolução (HuggingFace, GitHub, arXiv). |
-| `ai_mastery_engine.py` | Motor de Domínio de IA, Feedback Humano (RLHF local) & Curadoria de Dados. |
-| `ai_radar.py` | Radar Global de IAs & GitHub Ecosystem Fetcher. |
-| `online_ai_bridge.py` | Ponte Autônoma Multi-IA Online & Destilação de Conhecimento. |
-| `semantic_memory.py` | Memória Semântica e Episódica Híbrida (SQLite + Embeddings/TF-IDF). |
-| `knowledge_graph.py` | Grafo de Conhecimento Local / GraphRAG (`knowledge_graph.db`). |
-| `chat_history.py` | Histórico Persistente de Conversas por Usuário (`chat_history.db`). |
-| `auto_treino_2026_revisar.py` | Skill gerada autonomamente durante ciclo de auto-treino standalone. |
-
-### 5.4 Pesquisa Profunda, Ciência de Dados & Criação (7 skills)
-| Arquivo | Função |
-| :--- | :--- |
-| `deep_researcher.py` | Pesquisa Profunda Local / Deep Research sobre arquivos e memória. |
-| `web_deep_researcher.py` | Pesquisa Online Multi-Fontes & Deep Research com relatórios em `memory/research_reports/`. |
-| `data_science_engine.py` | Motor Completo de Ciência de Dados (CRISP-DM, ETL, EDA, Regressão, k-NN, K-Means, Séries Temporais, HTML/SVG). |
-| `data_profiler.py` | Perfilador Estatístico rápido de arquivos CSV/JSON. |
-| `creator_studio.py` | Estúdio Criador Universal: gera imagens (`.png`/`.svg`), documentos (`.pdf`/`.docx`) e softwares completos. |
-| `doc_synthesizer.py` | Sintetizador de Documentos Markdown/TXT. |
-| `project_enhancer.py` | Aprimorador Autônomo de Projetos de Software (análise, refatoração e documentação). |
-
-### 5.5 Voz, Interação Humana, Web UI & Desktop (7 skills)
-| Arquivo | Função |
-| :--- | :--- |
-| `jarvis_core.py` | Núcleo Assistente Pessoal Estilo J.A.R.V.I.S. (wake-word, TTS/STT, notas vocais, comandos). |
-| `standalone_voice.py` | Motor de Voz 100% Autônomo (síntese e reconhecimento vocal offline/local). |
-| `voice_biometrics.py` | Reconhecimento & Cadastro Biométrico de Voz (`voice_profiles.db`). |
-| `web_ui.py` | Interface Web Estilo ChatGPT (chat + voz + mapa neural + painel administrativo e usuários). |
-| `desktop_window.py` | Janela Própria Nativa Desktop com controles de voz e integração ao servidor local. |
-| `desktop_system_bridge.py` | Integração Profunda com o Sistema Desktop (atalhos, estado e ponte local). |
-| `human_interaction_skills.py` | Arquiteto & Motor de Skills de Interação Humana (tom, empatia e comunicação natural). |
-
-### 5.6 Segurança Zero-Trust, AppSec, RBAC & Governança (7 skills)
-| Arquivo | Função |
-| :--- | :--- |
-| `cyber_shield.py` | Escudo Cibernético (FIM SHA-256 com cofre de restauração, anti-SSRF, anti-VPN/Tor, IP Jail). |
-| `threat_intel_defense.py` | Inteligência Defensiva de Ameaças, CVEs, OWASP Web/LLM e detecção de ataques avançados. |
-| `safety_guard.py` | Auditor Estático de Segurança AST / Guardrails para todas as skills. |
-| `devsecops_auditor.py` | Auditor DevSecOps, Qualidade e AppSec OWASP para projetos externos e internos. |
-| `auth_rbac.py` | Autenticação, Papéis (`admin`/`user`), hash PBKDF2 e sessões HMAC (`users_rbac.db`). |
-| `token_manager.py` | Sistema de Tokens, Janela de Contexto e Cotas Diárias por Usuário (`tokens_usage.db`). |
-| `code_quality_audit.py` | Auditor de Qualidade de Código Python (complexidade, tipagem, boas práticas). |
-
-### 5.7 Engenharia, Modelos Próprios, Rede Mesh P2P & Infraestrutura (15 skills)
-| Arquivo | Função |
-| :--- | :--- |
-| `autonomous_engine.py` | Motor Autônomo Independente (execução de ciclos e tarefas sem supervisão). |
-| `onix_hub.py` | Central de Controle & Eficiência operacional da ONIX. |
-| `model_forge.py` | Fábrica de Modelos Próprios (`onix-core`, `onix-coder`, `onix-scientist`, `onix-shield`). |
-| `model_router.py` | Roteador Multi-Modelo Local (seleciona melhor modelo Ollama por tarefa). |
-| `mesh_cluster.py` | Modo Eco (`BELOW_NORMAL_PRIORITY` / `nice +10`) & Rede Mesh P2P de Células (HMAC-SHA256 + Gossip UDP). |
-| `skill_sync_mesh.py` | Sincronização Unificada de Habilidades Cross-Platform entre nós da Rede Mesh. |
-| `cloud_cell_bridge.py` | Ponte de Células em Emuladores de Terminal & Sandboxes Web. |
-| `dev_engineering_skills.py` | Pacote de Skills de Desenvolvimento de Software & Análise de Sistemas. |
-| `prompt_optimizer.py` | Auto-Otimizador de Skills e Prompts. |
-| `skill_registry.py` | Registro, Descoberta (`index`) e Suíte de Regressão (`verify`) de todas as skills. |
-| `hardware_profile.py` | Perfilador Adaptativo de Hardware GPU/CPU (ajusta threads, `num_gpu` e `num_ctx`). |
-| `platform_compat.py` | Camada de Portabilidade Universal (Windows, Linux, macOS, BSD, Android/Termux). |
-| `windows_ai_bridge.py` | Ponte de Recursos Nativos de IA & Sistema do Windows. |
-| `healthcheck.py` | Verificação de Saúde do Ambiente (Python, Ollama, disco, permissões, integridade). |
-| `log_analyzer.py` | Analisador de Logs, Telemetria e Anomalias SRE. |
-
-*(Além de `__init__.py`, marcador de pacote Python.)*
+### Motores Nativos de Fronteira 100% Stdlib (`frontier_compat_engine.py` + `market_ai_synthesis_engine.py`)
+- **`ContinuumMemorySystem` (Nested Learning / Titans-MIRAS):** 3 bandas de frequência (`fast_working`, `medium_episodic`, `slow_semantic_spine`) com portão de surpresa.
+- **`executar_refinamento_grpo()` (GRPO Critic-Free):** otimização de política sem rede crítica com vantagens relativas de grupo e Promotion Gate.
+- **`escalar_computacao_tempo_teste()` (Test-Time Compute Scaling):** pontuação verificada multi-candidata em tempo de inferência.
+- **`HybridBM25RRFReranker` (Cohere / Perplexity):** BM25Okapi + vetores densos 64D + Reciprocal Rank Fusion (`k=60`) + reranker de bigramas/título.
+- **`SparseContextCompressor` (Llama 4 / DeepSeek NSA / Gemini 4):** compressão de contexto com *Attention Sinks* e janela recente preservando ordem cronológica.
+- **`MultiAgentDebateVerifier` (Grok Heavy / OpenAI o-series):** conselho de 4 papéis com delegação automática às APIs online configuradas e verificação formal prioritária.
+- **`ConstitutionalSelfCritique` (Anthropic Constitutional AI):** auditoria em 6 princípios com redação automática LGPD/PII.
+- **`MRAgentActiveReconstructor` (MRAgent Cue–Tag–Content):** loop ativo multi-hop com poda e guarda `ASI08`.
 
 ---
 
-## 6. Memória, Persistência e Bancos de Dados (`onix/memory/`)
+## 7. Catálogo Completo das 123 Skills Modulares
 
-| Categoria | Arquivos Principais | Finalidade |
+Todas as **123 skills** residem em `onix/skills/`, possuem `self_test() -> bool`, passam por `safety_guard` (**0 alertas**) e são indexadas em `onix/memory/skills_catalog.json` via `skill_registry.py`.
+
+### 7.1 Núcleo Neural, Conectoma 16D, Quântica & Neuroplasticidade (12 skills)
+`interlaced_neural_core`, `neural_param_bank`, `persistent_checkpoint_store`, `quantum_entanglement_engine`, `neuroplasticity_hub`, `synaptic_plasticity_engine`, `neural_pipeline`, `neural_map_visualizer`, `hyper_6d_synthesizer`, `tesseract_4d_simulator`, `tesseract_scenario_simulator` *(alias → `tesseract_4d_simulator`)*, `cognitive_metrics_spec`.
+
+### 7.2 Os 16 Motores Cognitivos (`D0..D15`) (16 skills)
+`d0_semantic_engine`, `d1_logic_causal_engine`, `d2_temporal_context_engine`, `d3_executive_ethics_engine`, `d4_world_model_engine`, `d5_metacognition_creative_engine`, `d6_emotional_empathy_social_engine`, `d7_sensory_voice_multimodal_engine`, `d8_cyber_immunity_zerotrust_engine`, `d9_autonomous_evolution_10d_engine`, `d10_episodic_memory_hippocampus_engine`, `d11_motor_coordination_cerebellum_engine`, `d12_attention_salience_thalamus_engine`, `d13_motivation_reward_dopamine_engine`, `d14_interoception_homeostasis_insula_engine`, `d15_imagination_dmn_dream_engine`.
+
+### 7.3 Auto-Treinamento, Aprendizagem Contínua & Auto-Cura (15 skills)
+`auto_training_orchestrator_v6`, `decadimensional_trainer`, `deep_training_orchestrator`, `autonomous_learning_engine`, `fast_learning_accelerator`, `curiosity_gap_explorer`, `metacognitive_self_evaluator`, `continuous_evolver`, `auto_heal_evolve_engine`, `disk_trainer`, `lora_finetune_pipeline`, `prompt_optimizer`, `ai_mastery_engine`, `cognitive_growth_pillars`, `auto_treino_2026_revisar` *(alias → `auto_training_orchestrator_v6`)*.
+
+### 7.4 Fronteira Multi-IA, Provedores LLM & Roteamento MoE (14 skills)
+`market_ai_synthesis_engine`, `frontier_compat_engine`, `hybrid_model_orchestrator`, `llm_config`, `online_ai_bridge`, `ai_cross_evolution`, `ai_radar`, `model_forge`, `model_router`, `moe_neural_router`, `moe_block_router` *(alias → `moe_neural_router`)*, `moe_cortex_router` *(alias → `moe_neural_router`)*, `cognitive_router`, `semantic_intent_router`.
+
+### 7.5 Memória, Grafos, Enciclopédias & Pesquisa Autônoma (11 skills)
+`atomic_temporal_memory`, `semantic_memory`, `knowledge_graph`, `knowledge_refinement_engine`, `online_autonomous_research_engine`, `web_deep_researcher`, `deep_researcher`, `wikipedia_learner`, `multi_encyclopedia_trainer`, `global_news_knowledge_absorber`, `auto_data_connector`.
+
+### 7.6 Raciocínio Formal, Matemática, Ciência de Dados & Confiabilidade (7 skills)
+`reasoning_engine`, `formal_logic_engine`, `bncc_math_analyzer`, `world_model_cognition`, `ai_reliability_guard`, `data_science_engine`, `data_profiler`.
+
+### 7.7 Segurança Cibernética, OWASP Agentic, Compliance & Governança (10 skills)
+`cyber_shield`, `autonomous_cyber_defense`, `threat_intel_defense`, `camel_security_sandbox`, `safety_guard`, `auth_rbac`, `commercial_compliance_copilot`, `hackerai_security_copilot`, `devsecops_auditor`, `ip_license_auditor`.
+
+### 7.8 Protocolos (A2A / MCP), Orquestração & Engenharia de Software (14 skills)
+`a2a_agent_protocol`, `mcp_client_bridge`, `multi_agent_orchestrator`, `poe_multi_bot_orchestrator`, `autonomous_engine`, `universal_project_generator`, `creator_studio`, `project_enhancer`, `dev_engineering_skills`, `code_quality_audit`, `doc_synthesizer`, `spec_pdf_generator`, `skill_registry`, `skill_sync_mesh`.
+
+### 7.9 Interação Humana, Voz, Interfaces, Mesh P2P, SRE & Investidores (24 skills)
+`web_ui`, `desktop_window`, `desktop_system_bridge`, `windows_ai_bridge`, `onix_hub`, `chat_history`, `token_manager`, `jarvis_core`, `standalone_voice`, `voice_biometrics`, `offline_brain`, `human_interaction_skills`, `human_precision_calibrator`, `mesh_cluster`, `cloud_cell_bridge`, `production_readiness_engine`, `onix_logger`, `log_analyzer`, `healthcheck`, `hardware_profile`, `platform_compat`, `sync_vault`, `investor_dataroom_builder`, `investor_proof_benchmark`.
+
+---
+
+## 8. Memória Avançada, HippoRAG 2, REALM e Bancos de Dados (`onix/memory/`)
+
+| Camada | Arquivos / Bancos | Tecnologias & Garantias |
 | :--- | :--- | :--- |
-| **Estado Neural 10D & Parâmetros** | `neural_10d_params.bin` (640 KB), `neural_100_state.json`, `neuroplasticity_hub_state.json`, `decadimensional_training_report.json` | **164.931 parâmetros treináveis** (`163.856` float32 + `1.075` escalares), limiares BCM, âncoras EWC, mielinização P-FIT (48 tratos), STDP e relatórios 10D. |
-| **Enciclopédias & Pesquisa** | `wikipedia_knowledge.db`, `multi_encyclopedia_knowledge.db`, `global_knowledge_news.db`, `research_reports/` | Bases SQLite WAL + FTS5 para consulta offline em `< 15 ms` + dossiês Markdown de Deep Research. |
-| **Memória Semântica & Grafo** | `semantic_memory.db`, `knowledge_graph.db`, `knowledge_base.db`, `chat_history.db` | RAG vetorial/TF-IDF, GraphRAG (entidades e relações) e histórico persistente por usuário. |
-| **Datasets de Destilação** | `training_dataset.jsonl`, `onix_wiki_dataset.jsonl`, `onix_encyclopedia_dataset.jsonl`, `evolution_feed.jsonl` | Datasets estruturados prontos para fine-tuning local (LoRA/QLoRA/Ollama Modelfile). |
-| **Segurança, RBAC & Cotas** | `users_rbac.db`, `tokens_usage.db`, `integrity_baseline.json`, `vault/`, `tor_exit_nodes.txt` | Contas e sessões PBKDF2/HMAC, consumo de tokens, linha de base FIM SHA-256 e cofre de restauração. |
-| **Voz & Biometria** | `voice_profiles.db`, `voice_commands.db`, `jarvis_notes.db` | Perfis biométricos de voz, comandos customizados e notas ditadas. |
-| **Governança & Aprendizado** | `skills_catalog.json`, `journal.md`, `queue.md`, `rl_rewards.db`, `deep_training_report.json` | Catálogo das 79 skills, diário de evolução, fila de tarefas autônomas e recompensas RL. |
-| **Bases de Conhecimento Curadas** | `knowledge_*.md` (8 arquivos temáticos) | Guias de engenharia de software, AppSec OWASP, ciência de dados, raciocínio, interação humana e ecossistema de IA. |
+| **Pesos Neurais & Checkpoints** | `neural_16d_params.bin` (`530.112` float32), `neural_16d_params.b158.bin` (BitNet b1.58 `16x`), `onix_neural_state.db` (MLP `2.880` pesos + histórico de runs), `neural_100_state.json`, `quantum_entanglement_16d_state.json` | Escrita atômica (`tmp` + `os.replace`), SHA-256 verificável, ancoragem EWC e rollback automático |
+| **Memória Atômica Temporal** | `atomic_temporal_memory.db` | Mem0 (`ADD`/`UPDATE`/`DEDUP`), **HippoRAG 2 Personalized PageRank**, **REALM Reconsolidation**, arestas **Benna-Fusi** (`fast_weight`/`slow_weight`), isolamento multi-tenant e guarda **OWASP `ASI06`** |
+| **Memória Semântica & Híbrida** | `semantic_memory.db`, `knowledge_graph.db`, `continuum_memory_cms.json` | Índice vetorial binário **1-bit (`bin_vec64`, Hamming via `int.bit_count()`)** + TF-IDF + RRF + Nested Learning CMS |
+| **Pesquisa & Enciclopédias** | `autonomous_knowledge_hub.db`, `knowledge_blueprints/`, `wikipedia_knowledge.db`, `multi_encyclopedia_knowledge.db`, `global_knowledge_news.db` | SQLite WAL + FTS5 (`< 15 ms` offline), Cache-First (0 buscas redundantes) e blueprints arquiteturais |
+| **Segurança, RBAC & Auditoria** | `users_rbac.db`, `tokens_usage.db`, `integrity_baseline.json`, `vault/`, `autonomous_cyber_defense_report.json` | FIM SHA-256, PBKDF2-HMAC, cotas por usuário e relatórios auditáveis |
+| **Fronteira & Destilação** | `frontier_compat_catalog.json`, `market_ai_synthesis_report.json`, `training_dataset.jsonl`, `onix_10d_training_dataset.jsonl`, `backups/` | Catálogo de compatibilização 2026, síntese Multi-IA e backups atômicos online |
 
 ---
 
-## 7. Interação por Voz, Biometria Vocal e Interfaces
+## 9. Interação por Voz, Biometria Vocal e Interfaces
 
-- **Modo Voz CLI (`--voice`):** ciclo conversacional por fala direto no terminal (captura de microfone + resposta falada).
-- **Modo J.A.R.V.I.S. (`--jarvis`):** escuta contínua com wake-word, notas vocais (`jarvis_notes.db`) e comandos de sistema via `jarvis_core.py` e `standalone_voice.py`.
-- **Biometria Vocal (`voice_biometrics.py`):** cadastro e reconhecimento de perfis de voz em `voice_profiles.db`.
-- **Interface Web (`web_ui.py`):** servidor HTTP local em `http://127.0.0.1:8765` com chat estilo ChatGPT, reconhecimento de voz (Web Speech STT), leitura em voz alta (TTS), painel admin, mapa neural 4D/10D e gestão de usuários/tokens.
-- **Janela Nativa Desktop (`desktop_window.py`):** janela dedicada para uso desktop com controles de voz integrados.
+- **Interface Web (`web_ui.py`):** servidor HTTP local em `http://127.0.0.1:8765` com chat responsivo, **70 rotas API**, Web Speech STT/TTS, tema Claro/Escuro, painel administrativo, estúdios `/creative`, `/educa`, `/ute`, produto `/product/guard` e Mapa Neural 4D/16D.
+- **Voz Autônoma & J.A.R.V.I.S. (`jarvis_core.py`, `standalone_voice.py`, `voice_biometrics.py`):** prioridade para motores modernos locais (`Kokoro 82M`, `Piper TTS`, `Chatterbox Turbo`, `Moonshine Voice`, `Whisper.cpp`) com fallback nativo stdlib e autenticação biométrica de voz.
+- **Desktop Nativo (`desktop_window.py`):** janela dedicada com controles integrados ao servidor local.
 
 ---
 
-## 8. Segurança Zero-Trust, RBAC e Escudo Cibernético
+## 10. Segurança Zero-Trust, OWASP Agentic AI (`ASI01–ASI10`), MITRE ATLAS e RBAC
 
-1. **FIM SHA-256 & Cofre (`cyber_shield.py`):** monitora arquivos vitais contra adulteração e restaura automaticamente a partir de `onix/memory/vault/`.
-2. **Anti-SSRF & Anti-Tor/VPN:** todas as requisições externas passam por `validar_url_externa_segura` bloqueando IPs privados/loopback/metadata (`169.254.169.254`) e nós de saída Tor (`tor_exit_nodes.txt`).
-3. **Auditoria Estática AST (`safety_guard.py`):** valida todas as 79 skills contra `eval`/`exec` inseguros, shell injection, exfiltração ou operações destrutivas (**0 alertas**).
-4. **RBAC & Cotas (`auth_rbac.py` + `token_manager.py`):** separação estrita `admin` vs `user`, senhas com PBKDF2-HMAC-SHA256 e limites diários de tokens.
-5. **Dimensão D8 (`d8_cyber_immunity_zerotrust_engine.py`):** monitora cada entrada em tempo real contra prompt injection, SQLi, XSS e SSRF, elevando a vigilância imunológica no núcleo 10D.
-
----
-
-## 9. Rede Mesh P2P e Aplicativo Android (`onix_android/`)
-
-- **Rede Mesh P2P (`mesh_cluster.py` + `skill_sync_mesh.py`):** descoberta automática via UDP + protocolo Gossip autenticado com **HMAC-SHA256**, permitindo que PCs, notebooks e smartphones compartilhem carga de inferência e sincronizem skills em Modo Eco.
-- **Aplicativo Android (`onix_android/`):** projeto Kotlin/Gradle pronto para compilar `ONIX-Cell-User.apk`, contendo serviço em segundo plano (`MeshCellService.kt`), tela principal (`MainActivity.kt`) e guia de build em [onix_android/README_APK.md](../onix_android/README_APK.md).
-
----
-
-## 10. Empacotamento, Instaladores e Deploy Multi-SO
-
-| Artefato / Script | Função |
-| :--- | :--- |
-| `build_exe.py` / `build_suite_exe.py` | Gera executável nativo Windows (`onix/ONIX.exe`). |
-| `build_portable.py` | Empacota a ONIX em arquivo único universal (`onix.pyz`, Python puro). |
-| `build_installers.py` | Cria pacotes de instalação em `dist/installers/` (ver `dist/installers/README_INSTALADORES.md`). |
-| `install_onix.py` / `.bat` / `.sh` | Instalador universal para Windows, Linux, macOS, BSD e Android/Termux. |
-| `onix/Dockerfile` | Imagem containerizada pronta para Docker/Podman na porta `8765`. |
+1. **OWASP Agentic AI Top 10 (`ASI01–ASI10`) + MITRE ATLAS + NIST AI RMF** (`autonomous_cyber_defense.py`):
+   - `ASI01` Goal Hijack (CaMeL Dual-LLM + quarentena de dados)
+   - `ASI02` / `ASI05` Tool Misuse & Unexpected Code Execution (`validar_argumentos_ferramenta_asi02` + `safety_guard` AST)
+   - `ASI03` Identity & Privilege Abuse (`auth_rbac` + menor privilégio)
+   - `ASI04` Supply Chain (`cyber_shield` FIM SHA-256 + `auditar_codigo_profundo` + `auto_heal_evolve_engine`)
+   - `ASI06` Memory Poisoning (`validar_memoria_anti_envenenamento_asi06` integrado a `atomic_temporal_memory` e `semantic_memory`)
+   - `ASI07` Inter-Agent Communication (HMAC-SHA256 P2P + A2A Agent Card)
+   - `ASI08` Runaway Loops (`verificar_circuit_breaker_agentico_asi08`)
+   - `ASI09` Human-in-the-Loop (`exigir_aprovacao_acao_sensivel`)
+   - `ASI10` Monitoring (`onix_logger` + Prometheus `/metrics`).
+2. **Defesa de Rede & Protocolo:** anti-SSRF (`validar_url_externa_segura` / `validar_url_ssrf`), anti-Tor/VPN, IP Jail, RateLimiter, proteção HTTP Request Smuggling/CSRF e JSON Depth Bomb.
+3. **ONIX Sovereign Guard (`/product/guard`):** auditoria de documentos corporativos com redação automática de PII (LGPD) e bloqueio de prompt injection indireto.
 
 ---
 
-## 11. Referência Completa de Comandos CLI e Testes
+## 11. Rede Mesh P2P e Aplicativo Android (`onix_android/`)
+
+- **Rede Mesh P2P (`mesh_cluster.py` + `skill_sync_mesh.py`):** descoberta UDP `8766` + Gossip autenticado com **HMAC-SHA256** em JSON canônico e Modo Eco de baixa prioridade de CPU.
+- **Aplicativo Android (`onix_android/`):** projeto Kotlin/Gradle (`MeshCellService.kt` com `try/finally` seguro em conexões HTTP + `MainActivity.kt` com permissão runtime `RECORD_AUDIO` e liberação limpa do `WebView` em `onDestroy()`). Guia em [onix_android/README_APK.md](../onix_android/README_APK.md).
+
+---
+
+## 12. Empacotamento, Produção Hardened, CI/CD e Comandos CLI
+
+> Para procedimentos completos de deploy, TLS, systemd, backup online e resposta a incidentes, consulte o [RUNBOOK_PRODUCAO.md](RUNBOOK_PRODUCAO.md).
 
 ```bash
-# --- Execução Principal ---
-python onix/onix_autonomous.py --web                  # Interface Web (http://127.0.0.1:8765)
-python onix/onix_autonomous.py --chat                 # Chat interativo no terminal
-python onix/onix_autonomous.py --voice                # Interação por voz (turno vocal)
-python onix/onix_autonomous.py --jarvis               # Assistente contínuo por voz (J.A.R.V.I.S.)
-python onix/onix_autonomous.py                        # Loop autônomo contínuo (memory/queue.md)
+# --- Execução & Produção ---
+py -3 onix/onix_autonomous.py --web                        # Interface Web (http://127.0.0.1:8765)
+py -3 onix/run_production.py --strict --check-only         # Preflight + Smoke Test de produção
+py -3 onix/onix_autonomous.py --jarvis                     # Assistente por voz contínuo
 
-# --- Núcleo Decadimensional 10D & P-FIT ---
-python onix/skills/interlaced_neural_core.py --topology
-python onix/skills/interlaced_neural_core.py --test
-python onix/skills/hyper_6d_synthesizer.py "análise 10d sobre segurança e IA local"
-python onix/skills/neural_map_visualizer.py --export docs/neural_map.html
+# --- Núcleo 16D, Quântica & Quantização BitNet b1.58 ---
+py -3 onix/skills/interlaced_neural_core.py --topology
+py -3 onix/skills/neuroplasticity_hub.py --quantum         # Amplificação quântica da neuroplasticidade
+py -3 onix/skills/quantum_entanglement_engine.py --test
+py -3 onix/skills/neural_param_bank.py --stats
 
-# --- Treinamento & Neuroplasticidade ---
-python onix/onix_autonomous.py --train                # Auto-treino incremental no disco
-python onix/skills/multi_encyclopedia_trainer.py --train
-python onix/skills/multi_encyclopedia_trainer.py --search "filosofia"
-python onix/skills/wikipedia_learner.py --learn-batch 40
-python onix/skills/neuroplasticity_hub.py --pulse
-python onix/skills/deep_training_orchestrator.py --train
+# --- Auto-Treinamento, GRPO & Fronteira Multi-IA ---
+py -3 onix/skills/auto_training_orchestrator_v6.py --run --epochs 24
+py -3 onix/skills/frontier_compat_engine.py --scan         # Varredura online + catálogo compatível
+py -3 onix/skills/frontier_compat_engine.py --grpo         # Refinamento GRPO Critic-Free
+py -3 onix/skills/market_ai_synthesis_engine.py --synthesize
+py -3 onix/skills/decadimensional_trainer.py --peak
 
-# --- Auditoria, Catálogo e Integridade ---
-python onix/skills/skill_registry.py index
-python onix/skills/skill_registry.py verify
-python onix/skills/safety_guard.py scan onix/skills
-python onix/skills/cyber_shield.py defend
-python onix/skills/devsecops_auditor.py audit ./onix
+# --- Auditoria, Auto-Cura, Segurança & Suíte Completa (43 Testes) ---
+py -3 onix/skills/auto_heal_evolve_engine.py --heal        # AST + imports quebrados + código morto + JSON
+py -3 onix/skills/safety_guard.py scan onix/skills         # Auditoria estática AST (0 alertas)
+py -3 onix/skills/autonomous_cyber_defense.py --drill      # Red-team defensivo + OWASP ASI01..ASI10
+py -3 onix/skills/skill_registry.py index                  # Reindexar catálogo + aliases canônicos
+py -3 -m unittest discover -s tests -p "test_*.py" -v      # Suíte completa (43 testes)
 ```

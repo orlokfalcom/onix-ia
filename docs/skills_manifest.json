@@ -2,12 +2,17 @@
   "system": "ONIX",
   "version": "2.5",
   "platform": "Windows/AMD64",
-  "host": "DESKTOP-SBVEBT1",
-  "updated_at": "2026-12-03T10:10:10",
-  "python_skills_count": 94,
+  "host": "DESKTOP-C9KI08O",
+  "updated_at": "2026-12-31T13:23:54",
+  "python_skills_count": 123,
   "atomic_skills_count": 39,
-  "total_capabilities": 133,
+  "total_capabilities": 162,
   "python_skills": [
+    {
+      "name": "a2a_agent_protocol",
+      "file": "a2a_agent_protocol.py",
+      "sha256": "5d3521a505944fc8"
+    },
     {
       "name": "ai_cross_evolution",
       "file": "ai_cross_evolution.py",
@@ -26,22 +31,32 @@
     {
       "name": "ai_reliability_guard",
       "file": "ai_reliability_guard.py",
-      "sha256": "1bb830ad59eb1926"
+      "sha256": "c0bfaa0741fd24da"
+    },
+    {
+      "name": "atomic_temporal_memory",
+      "file": "atomic_temporal_memory.py",
+      "sha256": "267aa748a3faa309"
     },
     {
       "name": "auth_rbac",
       "file": "auth_rbac.py",
-      "sha256": "03d2a6ae88911824"
+      "sha256": "f59a3cb5894587da"
     },
     {
       "name": "auto_data_connector",
       "file": "auto_data_connector.py",
-      "sha256": "659428a016d82e6e"
+      "sha256": "a4cdaf3dbb7a5c1d"
     },
     {
       "name": "auto_heal_evolve_engine",
       "file": "auto_heal_evolve_engine.py",
-      "sha256": "92c5c00f376ab3cb"
+      "sha256": "a4506554a07a7190"
+    },
+    {
+      "name": "auto_training_orchestrator_v6",
+      "file": "auto_training_orchestrator_v6.py",
+      "sha256": "1b42ba7639b253ec"
     },
     {
       "name": "auto_treino_2026_revisar",
@@ -49,9 +64,19 @@
       "sha256": "600fedb1c10c2c52"
     },
     {
+      "name": "autonomous_cyber_defense",
+      "file": "autonomous_cyber_defense.py",
+      "sha256": "2f08c9d19d220aaa"
+    },
+    {
       "name": "autonomous_engine",
       "file": "autonomous_engine.py",
-      "sha256": "9f34960e727a6609"
+      "sha256": "18150b2d67cfb0a0"
+    },
+    {
+      "name": "autonomous_learning_engine",
+      "file": "autonomous_learning_engine.py",
+      "sha256": "c340dfd4fa535683"
     },
     {
       "name": "bncc_math_analyzer",
@@ -59,9 +84,14 @@
       "sha256": "629788c2c9b26be1"
     },
     {
+      "name": "camel_security_sandbox",
+      "file": "camel_security_sandbox.py",
+      "sha256": "4912af28000ddfe0"
+    },
+    {
       "name": "chat_history",
       "file": "chat_history.py",
-      "sha256": "ba09575a701dc8fa"
+      "sha256": "443b96d02a42f61e"
     },
     {
       "name": "cloud_cell_bridge",
@@ -79,14 +109,24 @@
       "sha256": "e10aacc174184855"
     },
     {
+      "name": "cognitive_metrics_spec",
+      "file": "cognitive_metrics_spec.py",
+      "sha256": "63f1e409583f4159"
+    },
+    {
       "name": "cognitive_router",
       "file": "cognitive_router.py",
       "sha256": "bcf1a66078fa627c"
     },
     {
+      "name": "commercial_compliance_copilot",
+      "file": "commercial_compliance_copilot.py",
+      "sha256": "3c7db263d2437289"
+    },
+    {
       "name": "continuous_evolver",
       "file": "continuous_evolver.py",
-      "sha256": "5b84fc977bf34e95"
+      "sha256": "50ffa5383ac907e8"
     },
     {
       "name": "creator_studio",
@@ -94,49 +134,54 @@
       "sha256": "d3710e8431b4f943"
     },
     {
+      "name": "curiosity_gap_explorer",
+      "file": "curiosity_gap_explorer.py",
+      "sha256": "a3014c8769c18b7d"
+    },
+    {
       "name": "cyber_shield",
       "file": "cyber_shield.py",
-      "sha256": "26c25da525f1e160"
+      "sha256": "c176a10611d303c1"
     },
     {
       "name": "d0_semantic_engine",
       "file": "d0_semantic_engine.py",
-      "sha256": "0d26d1eed23eca12"
+      "sha256": "c46a2e7d3d56be06"
     },
     {
       "name": "d10_episodic_memory_hippocampus_engine",
       "file": "d10_episodic_memory_hippocampus_engine.py",
-      "sha256": "3b9a80ff340a5e4e"
+      "sha256": "eeb9f24746e53193"
     },
     {
       "name": "d11_motor_coordination_cerebellum_engine",
       "file": "d11_motor_coordination_cerebellum_engine.py",
-      "sha256": "63ca7d0bd0856e0f"
+      "sha256": "22f0b32ab5767f12"
     },
     {
       "name": "d12_attention_salience_thalamus_engine",
       "file": "d12_attention_salience_thalamus_engine.py",
-      "sha256": "ebb38f96ac8cf7b5"
+      "sha256": "311a246d12e312a1"
     },
     {
       "name": "d13_motivation_reward_dopamine_engine",
       "file": "d13_motivation_reward_dopamine_engine.py",
-      "sha256": "e089a899e7e9ef88"
+      "sha256": "631780e0aecc77e7"
     },
     {
       "name": "d14_interoception_homeostasis_insula_engine",
       "file": "d14_interoception_homeostasis_insula_engine.py",
-      "sha256": "4635a56cbf993300"
+      "sha256": "a9f49af54e928142"
     },
     {
       "name": "d15_imagination_dmn_dream_engine",
       "file": "d15_imagination_dmn_dream_engine.py",
-      "sha256": "557b6322e8fb5c36"
+      "sha256": "567d038c38c1a04a"
     },
     {
       "name": "d1_logic_causal_engine",
       "file": "d1_logic_causal_engine.py",
-      "sha256": "6297336208591f35"
+      "sha256": "cbf5d669579b06b9"
     },
     {
       "name": "d2_temporal_context_engine",
@@ -161,22 +206,22 @@
     {
       "name": "d6_emotional_empathy_social_engine",
       "file": "d6_emotional_empathy_social_engine.py",
-      "sha256": "fad8b8322d1d9f53"
+      "sha256": "ad4e508e8176c187"
     },
     {
       "name": "d7_sensory_voice_multimodal_engine",
       "file": "d7_sensory_voice_multimodal_engine.py",
-      "sha256": "0f12c7c0703911ae"
+      "sha256": "f2128587cba564f2"
     },
     {
       "name": "d8_cyber_immunity_zerotrust_engine",
       "file": "d8_cyber_immunity_zerotrust_engine.py",
-      "sha256": "ae3259475c20535d"
+      "sha256": "fa920bde8bef86d3"
     },
     {
       "name": "d9_autonomous_evolution_10d_engine",
       "file": "d9_autonomous_evolution_10d_engine.py",
-      "sha256": "3a8094c37f6c7c39"
+      "sha256": "19004882138b44a6"
     },
     {
       "name": "data_profiler",
@@ -191,7 +236,7 @@
     {
       "name": "decadimensional_trainer",
       "file": "decadimensional_trainer.py",
-      "sha256": "be992bfc10ebc819"
+      "sha256": "9900837db4fcd753"
     },
     {
       "name": "deep_researcher",
@@ -201,7 +246,7 @@
     {
       "name": "deep_training_orchestrator",
       "file": "deep_training_orchestrator.py",
-      "sha256": "72e1cd47f04b02b8"
+      "sha256": "fbc5617cf85113c6"
     },
     {
       "name": "desktop_system_bridge",
@@ -211,7 +256,7 @@
     {
       "name": "desktop_window",
       "file": "desktop_window.py",
-      "sha256": "cc14c182fe232dc6"
+      "sha256": "ef7ccb02cfb0649c"
     },
     {
       "name": "dev_engineering_skills",
@@ -226,7 +271,7 @@
     {
       "name": "disk_trainer",
       "file": "disk_trainer.py",
-      "sha256": "680e08891703a60c"
+      "sha256": "e60f19f26fe1021d"
     },
     {
       "name": "doc_synthesizer",
@@ -236,22 +281,27 @@
     {
       "name": "fast_learning_accelerator",
       "file": "fast_learning_accelerator.py",
-      "sha256": "33222684ccbbbd15"
+      "sha256": "91048b810e62c612"
     },
     {
       "name": "formal_logic_engine",
       "file": "formal_logic_engine.py",
-      "sha256": "2859ce051343e284"
+      "sha256": "7e4d2de095c9fc21"
+    },
+    {
+      "name": "frontier_compat_engine",
+      "file": "frontier_compat_engine.py",
+      "sha256": "1e43ff8e091e2045"
     },
     {
       "name": "global_news_knowledge_absorber",
       "file": "global_news_knowledge_absorber.py",
-      "sha256": "d575ba5e53a1f283"
+      "sha256": "5a1beaa84c3fd324"
     },
     {
       "name": "hackerai_security_copilot",
       "file": "hackerai_security_copilot.py",
-      "sha256": "8643554ae2fac2d7"
+      "sha256": "e5a57e6f7aa4513b"
     },
     {
       "name": "hardware_profile",
@@ -271,7 +321,12 @@
     {
       "name": "human_precision_calibrator",
       "file": "human_precision_calibrator.py",
-      "sha256": "039744ff71d524e3"
+      "sha256": "1853c87ffdffa59d"
+    },
+    {
+      "name": "hybrid_model_orchestrator",
+      "file": "hybrid_model_orchestrator.py",
+      "sha256": "20414a488d0a952c"
     },
     {
       "name": "hyper_6d_synthesizer",
@@ -281,7 +336,22 @@
     {
       "name": "interlaced_neural_core",
       "file": "interlaced_neural_core.py",
-      "sha256": "8d39995de573d0de"
+      "sha256": "406e719af3c6ce01"
+    },
+    {
+      "name": "investor_dataroom_builder",
+      "file": "investor_dataroom_builder.py",
+      "sha256": "a9a0793a2beaba21"
+    },
+    {
+      "name": "investor_proof_benchmark",
+      "file": "investor_proof_benchmark.py",
+      "sha256": "d8fdf20d7c97c01e"
+    },
+    {
+      "name": "ip_license_auditor",
+      "file": "ip_license_auditor.py",
+      "sha256": "31c465296bfadaea"
     },
     {
       "name": "jarvis_core",
@@ -294,14 +364,44 @@
       "sha256": "10b4e0412fca7c53"
     },
     {
+      "name": "knowledge_refinement_engine",
+      "file": "knowledge_refinement_engine.py",
+      "sha256": "b8271b9685dc5725"
+    },
+    {
+      "name": "llm_config",
+      "file": "llm_config.py",
+      "sha256": "9d7032cc3c4db7ae"
+    },
+    {
       "name": "log_analyzer",
       "file": "log_analyzer.py",
       "sha256": "7a7d28e2d914d550"
     },
     {
+      "name": "lora_finetune_pipeline",
+      "file": "lora_finetune_pipeline.py",
+      "sha256": "7cc9ec818fea1906"
+    },
+    {
+      "name": "market_ai_synthesis_engine",
+      "file": "market_ai_synthesis_engine.py",
+      "sha256": "f94e409fc53ba860"
+    },
+    {
+      "name": "mcp_client_bridge",
+      "file": "mcp_client_bridge.py",
+      "sha256": "c677b521a9ed085b"
+    },
+    {
       "name": "mesh_cluster",
       "file": "mesh_cluster.py",
       "sha256": "dadd282ea3edf294"
+    },
+    {
+      "name": "metacognitive_self_evaluator",
+      "file": "metacognitive_self_evaluator.py",
+      "sha256": "77a585736b9d069e"
     },
     {
       "name": "model_forge",
@@ -311,7 +411,7 @@
     {
       "name": "model_router",
       "file": "model_router.py",
-      "sha256": "d44d7a6258705f61"
+      "sha256": "232da9fdebd77380"
     },
     {
       "name": "moe_block_router",
@@ -336,32 +436,32 @@
     {
       "name": "multi_encyclopedia_trainer",
       "file": "multi_encyclopedia_trainer.py",
-      "sha256": "d64c294c0166fe37"
+      "sha256": "e56936af9f2be8f0"
     },
     {
       "name": "neural_map_visualizer",
       "file": "neural_map_visualizer.py",
-      "sha256": "5f25cc21833581b8"
+      "sha256": "9a5d4de7b18f0ce2"
     },
     {
       "name": "neural_param_bank",
       "file": "neural_param_bank.py",
-      "sha256": "8b6f06ec287e6ce6"
+      "sha256": "933115e3d4e9b257"
     },
     {
       "name": "neural_pipeline",
       "file": "neural_pipeline.py",
-      "sha256": "76bda7012d8f9c09"
+      "sha256": "4cc4dac16f4abc11"
     },
     {
       "name": "neuroplasticity_hub",
       "file": "neuroplasticity_hub.py",
-      "sha256": "d66777d756b44a2f"
+      "sha256": "22a05a06aa56a0b2"
     },
     {
       "name": "offline_brain",
       "file": "offline_brain.py",
-      "sha256": "8d6feb0ce8396c8a"
+      "sha256": "b772f9830f37d5e2"
     },
     {
       "name": "onix_hub",
@@ -369,9 +469,24 @@
       "sha256": "427bbac97029d8a6"
     },
     {
+      "name": "onix_logger",
+      "file": "onix_logger.py",
+      "sha256": "210ae73639046203"
+    },
+    {
       "name": "online_ai_bridge",
       "file": "online_ai_bridge.py",
-      "sha256": "f627b30f82c98fc4"
+      "sha256": "d87380969ae8fa73"
+    },
+    {
+      "name": "online_autonomous_research_engine",
+      "file": "online_autonomous_research_engine.py",
+      "sha256": "3631d05bc3ab7ed4"
+    },
+    {
+      "name": "persistent_checkpoint_store",
+      "file": "persistent_checkpoint_store.py",
+      "sha256": "0000917dfde8f101"
     },
     {
       "name": "platform_compat",
@@ -381,7 +496,12 @@
     {
       "name": "poe_multi_bot_orchestrator",
       "file": "poe_multi_bot_orchestrator.py",
-      "sha256": "885fa1c1cafb19c3"
+      "sha256": "043ffb84a6a9dc11"
+    },
+    {
+      "name": "production_readiness_engine",
+      "file": "production_readiness_engine.py",
+      "sha256": "33f317cac4bf3775"
     },
     {
       "name": "project_enhancer",
@@ -396,12 +516,12 @@
     {
       "name": "quantum_entanglement_engine",
       "file": "quantum_entanglement_engine.py",
-      "sha256": "c96912aeced8d7f1"
+      "sha256": "108454b56dbaf626"
     },
     {
       "name": "reasoning_engine",
       "file": "reasoning_engine.py",
-      "sha256": "df155cf35f606818"
+      "sha256": "41b272ce656a14ba"
     },
     {
       "name": "safety_guard",
@@ -409,14 +529,19 @@
       "sha256": "bfe73cc6350e8203"
     },
     {
+      "name": "semantic_intent_router",
+      "file": "semantic_intent_router.py",
+      "sha256": "4264cdede5fe7fdc"
+    },
+    {
       "name": "semantic_memory",
       "file": "semantic_memory.py",
-      "sha256": "f6141a6239211e4f"
+      "sha256": "163547be7c1afda9"
     },
     {
       "name": "skill_registry",
       "file": "skill_registry.py",
-      "sha256": "f595c3d97d41c849"
+      "sha256": "edbeac6d2d4410a1"
     },
     {
       "name": "skill_sync_mesh",
@@ -424,9 +549,24 @@
       "sha256": "7231fe240caf3cd6"
     },
     {
+      "name": "spec_pdf_generator",
+      "file": "spec_pdf_generator.py",
+      "sha256": "076cf70624e131b6"
+    },
+    {
       "name": "standalone_voice",
       "file": "standalone_voice.py",
-      "sha256": "8584819cfac58e88"
+      "sha256": "fe1409914289a717"
+    },
+    {
+      "name": "synaptic_plasticity_engine",
+      "file": "synaptic_plasticity_engine.py",
+      "sha256": "f8a3082cc19440b1"
+    },
+    {
+      "name": "sync_vault",
+      "file": "sync_vault.py",
+      "sha256": "da37a3c0692e6185"
     },
     {
       "name": "tesseract_4d_simulator",
@@ -449,6 +589,11 @@
       "sha256": "bf74d30b8c3d0067"
     },
     {
+      "name": "universal_project_generator",
+      "file": "universal_project_generator.py",
+      "sha256": "b35d5bb4b2854ede"
+    },
+    {
       "name": "voice_biometrics",
       "file": "voice_biometrics.py",
       "sha256": "ac8c9f49a3f31b95"
@@ -456,12 +601,12 @@
     {
       "name": "web_deep_researcher",
       "file": "web_deep_researcher.py",
-      "sha256": "b5da863a45608c8c"
+      "sha256": "de666a1ec529e110"
     },
     {
       "name": "web_ui",
       "file": "web_ui.py",
-      "sha256": "21049064870425f2"
+      "sha256": "9408727631e1dce5"
     },
     {
       "name": "wikipedia_learner",

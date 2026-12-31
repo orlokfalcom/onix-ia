@@ -13,10 +13,12 @@ Guia operacional oficial (SRE / DevSecOps) para implantar, monitorar, fazer back
    ```powershell
    py -3 onix\run_production.py --strict --check-only
    ```
-3. Confirme integridade do cofre FIM e zero alertas de segurança:
+3. Confirme integridade do cofre FIM, zero imports quebrados, postura OWASP Agentic AI (`ASI01–ASI10`) e todos os 43 testes:
    ```powershell
    py -3 onix\skills\sync_vault.py
+   py -3 onix\skills\auto_heal_evolve_engine.py --heal
    py -3 onix\skills\safety_guard.py scan onix\skills
+   py -3 onix\skills\autonomous_cyber_defense.py --test
    py -3 -m unittest discover -s tests -p "test_*.py" -v
    ```
 
@@ -32,7 +34,7 @@ docker compose -f docker-compose.prod.yml up -d --build
 # Modo com HTTPS automático via Caddy
 docker compose -f docker-compose.prod.yml --profile tls up -d --build
 ```
-Controles ativos no container: `non-root` (`onix`), `read_only: true`, `cap_drop: [ALL]`, `no-new-privileges:true`, limites CPU/RAM e `HEALTHCHECK` em `/api/ready`.
+Controles ativos no container: `non-root` (`onix`), `read_only: true` (com volumes graváveis dedicados `onix_memory_data:/onix/memory` e `onix_logs_data:/onix/logs`), `cap_drop: [ALL]`, `no-new-privileges:true`, limites CPU/RAM e `HEALTHCHECK` em `/api/ready`.
 
 ### B) Linux Nativo (`systemd` + Nginx TLS)
 1. Instale o repositório em `/opt/onix-ia` com usuário dedicado `onix` e `.env` com permissão `chmod 600`.
