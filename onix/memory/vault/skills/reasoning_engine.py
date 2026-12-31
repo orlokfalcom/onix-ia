@@ -450,11 +450,20 @@ def executar_raciocinio_estruturado_10_etapas(
     if contradicoes:
         conf = max(0.25, conf - 0.25)
 
+    reranked_evs: list[dict[str, Any]] = []
+    if len(evs) >= 2:
+        try:
+            from market_ai_synthesis_engine import HybridBM25RRFReranker  # type: ignore[import-not-found]
+            docs_ev = [{"title": f"ev_{i + 1}", "text": e} for i, e in enumerate(evs)]
+            reranked_evs = HybridBM25RRFReranker(docs_ev).buscar(texto, top_k=min(5, len(evs)))
+        except Exception:
+            reranked_evs = []
+
     etapas = [
         {"step": 1, "stage": "interpret", "summary": f"Complexidade={plano['complexity']}"},
         {"step": 2, "stage": "constraints", "summary": f"Modo={modo}, falácias={len(plano['fallacies'])}"},
         {"step": 3, "stage": "context", "summary": f"{len(evs)} evidência(s) fornecida(s)"},
-        {"step": 4, "stage": "memory_check", "summary": "Evidências indexadas para checagem"},
+        {"step": 4, "stage": "memory_check", "summary": f"Evidências indexadas e ranqueadas (Hybrid BM25+RRF={len(reranked_evs)})"},
         {"step": 5, "stage": "route_skills", "summary": f"Skills={plano['active_skills']}"},
         {"step": 6, "stage": "plan", "summary": "Solvers determinísticos + checagem de contradições"},
         {"step": 7, "stage": "execute", "summary": f"{len(verificacoes)} verificação(ões) executada(s)"},
@@ -467,6 +476,7 @@ def executar_raciocinio_estruturado_10_etapas(
         "complexity": plano["complexity"],
         "verifications": verificacoes,
         "contradictions_detected": contradicoes,
+        "reranked_evidence": reranked_evs,
         "limitations": limitacoes,
         "fallacies": plano["fallacies"],
         "confidence": round(conf, 4),

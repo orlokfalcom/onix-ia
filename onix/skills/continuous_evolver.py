@@ -208,13 +208,17 @@ class ContinuousEvolver:
         except Exception:
             pass
 
-        # 8. Pulso Mestre de Neuroplasticidade Omnidirecional (B10 interligando todas as 10 estruturas)
+        # 8. Pulso Mestre de Neuroplasticidade Quântica Omnidirecional (B10 + SU(2)/GHZ/Grover + 12 estruturas)
         try:
             from neuroplasticity_hub import executar_ciclo_neuroplasticidade_total  # type: ignore[import-not-found]
             np_res = executar_ciclo_neuroplasticidade_total(incluir_online=False, exportar_mapa=False)
             resumo_partes.append(
                 f"Neuroplasticidade={np_res['structures_healthy']}/{np_res['structures_linked']} ({np_res['integration_pct']}%)"
             )
+            if self.cycles % 6 == 0:
+                from neural_param_bank import exportar_banco_ternario_b158  # type: ignore[import-not-found]
+                b158 = exportar_banco_ternario_b158()
+                resumo_partes.append(f"BitNet1.58={b158['compression_ratio']}x")
         except Exception:
             pass
 

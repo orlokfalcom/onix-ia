@@ -313,23 +313,27 @@ def absorver_conhecimento_global(
 
     agora = datetime.now(timezone.utc).isoformat()
     inseridos = 0
-    with _conectar_db(db_path) as conn:
-        for it in coletados:
-            u_hash = hashlib.sha256(f"{it['url']}|{it['title']}".encode("utf-8")).hexdigest()
-            try:
-                cur = conn.execute(
-                    """
-                    INSERT OR IGNORE INTO global_items
-                    (url_hash, title, summary, source, region, category, lang, url, published_at, collected_at)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    (u_hash, it["title"], it["summary"], it["source"], it["region"], it["category"], it["lang"], it["url"], it["published_at"], agora),
-                )
-                if cur.rowcount > 0:
-                    inseridos += 1
-            except sqlite3.Error:
-                continue
-        total_db = conn.execute("SELECT COUNT(*) FROM global_items").fetchone()[0]
+    conn = _conectar_db(db_path)
+    try:
+        with conn:
+            for it in coletados:
+                u_hash = hashlib.sha256(f"{it['url']}|{it['title']}".encode("utf-8")).hexdigest()
+                try:
+                    cur = conn.execute(
+                        """
+                        INSERT OR IGNORE INTO global_items
+                        (url_hash, title, summary, source, region, category, lang, url, published_at, collected_at)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        """,
+                        (u_hash, it["title"], it["summary"], it["source"], it["region"], it["category"], it["lang"], it["url"], it["published_at"], agora),
+                    )
+                    if cur.rowcount > 0:
+                        inseridos += 1
+                except sqlite3.Error:
+                    continue
+            total_db = conn.execute("SELECT COUNT(*) FROM global_items").fetchone()[0]
+    finally:
+        conn.close()
 
     # Reforça Memória Semântica + Connectoma 256 camadas + Neuroplasticidade
     if coletados:

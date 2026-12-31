@@ -1,30 +1,30 @@
 {
   "ok": true,
   "mode": "quantum_amplified_neuroplasticity_16d",
-  "timestamp": "2026-12-31T14:36:21.230234+00:00",
-  "before_health_score": 98.94,
-  "after_health_score": 99.17,
-  "health_delta": 0.23,
+  "timestamp": "2026-12-31T16:28:24.793425+00:00",
+  "before_health_score": 80.47,
+  "after_health_score": 99.06,
+  "health_delta": 18.59,
   "quantum_amplification": {
-    "quantum_plasticity_gain": 2.0757,
+    "quantum_plasticity_gain": 2.0754,
     "entanglement_entropy": 0.9993,
     "phase_coherence": 0.9999,
-    "mean_bell_coherence": 0.996,
-    "quantum_reasoning_gain": 1.2597,
+    "mean_bell_coherence": 0.9972,
+    "quantum_reasoning_gain": 1.257,
     "su2_unitarity_drift_max": 0.0,
     "bell_ghz_couplings_injected": 31
   },
   "quantum_tunneling": {
-    "tunneled_saturated": 11,
-    "tunneled_silent": 7,
-    "total_tunneled": 18
+    "tunneled_saturated": 91,
+    "tunneled_silent": 57,
+    "total_tunneled": 148
   },
   "pruning_homeostasis": {
     "ok": true,
-    "pruned_saturated_layers": 3,
-    "awakened_silent_layers": 0,
-    "rebalanced_bank_units": 16199,
-    "post_mean_bias": 0.2482
+    "pruned_saturated_layers": 91,
+    "awakened_silent_layers": 17,
+    "rebalanced_bank_units": 26222,
+    "post_mean_bias": 0.2408
   },
   "ltp_stdp_upgrade": {
     "ok": true,
@@ -47,22 +47,22 @@
   },
   "post_diagnostics": {
     "ok": true,
-    "synaptic_health_score": 99.17,
+    "synaptic_health_score": 99.06,
     "total_layers": 512,
     "saturated_layers": 0,
     "silent_layers": 0,
-    "mean_hebbian_bias": 0.2482,
-    "std_hebbian_bias": 0.2694,
-    "mean_bcm_theta": 0.3073,
+    "mean_hebbian_bias": 0.2408,
+    "std_hebbian_bias": 0.3193,
+    "mean_bcm_theta": 0.3212,
     "mean_ewc_importance": 1.0,
-    "hemispheric_balance": 0.9623,
+    "hemispheric_balance": 0.9571,
     "pfit_mean_myelination": 3.0,
     "bank_metrics": {
       "total_params": 530112,
-      "mean_w_chan": 1.0524,
-      "mean_w_pfit": 2.0727,
-      "mean_w_deep": 1.6993,
-      "mean_w_stdp": 0.1061
+      "mean_w_chan": 1.0975,
+      "mean_w_pfit": 2.2576,
+      "mean_w_deep": 1.815,
+      "mean_w_stdp": 0.1602
     },
     "block_couplings_count": 54,
     "wiki_rem_bridges_count": 64,
@@ -70,5 +70,5 @@
       "Conectoma em homeostase ótima: manter ciclos autônomos de consolidação REM."
     ]
   },
-  "latency_ms": 170.51
+  "latency_ms": 149.26
 }

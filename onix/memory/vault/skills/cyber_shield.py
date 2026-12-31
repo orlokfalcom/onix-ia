@@ -611,6 +611,38 @@ def formatar_escudo_humano(rep: dict[str, Any]) -> str:
     return "\n".join(linhas)
 
 
+def validar_url_externa_segura(url: str) -> bool:
+    """
+    Valida URL externa contra SSRF (bloqueia esquemas inválidos, localhost, loopback,
+    IPs privados RFC1918, link-local e metadata de nuvem 169.254.169.254).
+    """
+    raw = (url or "").strip()
+    if not raw:
+        return False
+    try:
+        try:
+            from skills.autonomous_cyber_defense import validar_url_ssrf
+        except ImportError:
+            from autonomous_cyber_defense import validar_url_ssrf  # type: ignore[import-not-found]
+        return bool(validar_url_ssrf(raw, allow_localhost=False).get("allowed", False))
+    except Exception:
+        pass
+    import urllib.parse
+    parsed = urllib.parse.urlparse(raw)
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+        return False
+    host = parsed.hostname.lower().strip(".")
+    if host in {"localhost", "localhost.localdomain", "metadata.google.internal"} or host.endswith(".local"):
+        return False
+    try:
+        ip_obj = ipaddress.ip_address(host)
+        if ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local or ip_obj.is_reserved or ip_obj.is_multicast:
+            return False
+    except ValueError:
+        pass
+    return True
+
+
 def self_test() -> bool:
     """Valida selagem FIM, detecção de malware, quarentena, IP Jail e bloqueio VPN/Tor."""
     with tempfile.TemporaryDirectory() as tmp:
@@ -649,13 +681,17 @@ def self_test() -> bool:
     assert any(a["threat"] == "SQL_INJECTION" for a in inspecionar_texto_ameacas("SELECT * FROM users UNION SELECT 1,2"))
     assert any(a["threat"] == "PATH_TRAVERSAL" for a in inspecionar_texto_ameacas("../../etc/passwd"))
 
-    # Testa RateLimiter + IP Jail
+    # Testa RateLimiter + IP Jail + Validação anti-SSRF
     rl = RateLimiter(max_requests=2, window_s=60.0, max_strikes=2, ban_seconds=60.0)
     assert rl.permitir("10.0.0.5") is True
     assert rl.permitir("10.0.0.5") is True
     assert rl.permitir("10.0.0.5") is False
     assert rl.permitir("10.0.0.5") is False
     assert rl.esta_banido("10.0.0.5") is True
+    assert validar_url_externa_segura("https://example.org/feed.xml") is True
+    assert validar_url_externa_segura("http://127.0.0.1:8765/admin") is False
+    assert validar_url_externa_segura("http://169.254.169.254/latest/meta-data/") is False
+    assert validar_url_externa_segura("file:///etc/passwd") is False
     return True
 
 

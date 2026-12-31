@@ -1028,22 +1028,29 @@ def executar_rede_100_camadas(
     blocos_ord = sorted(energias_bloco.items(), key=lambda kv: kv[1], reverse=True)
     top_blocos = [b for b, _ in blocos_ord[:3]]
 
-    # --- FASE 4: Neuroplasticidade Avançada Multiplicada (BCM + STDP + Homeostase + EWC + Mielinização P-FIT + DA/ACh/NE Dinâmicos) ---
+    # --- FASE 4: Neuroplasticidade Avançada Quanticamente Amplificada (BCM + STDP + Homeostase + EWC + P-FIT + SU(2)/Grover) ---
+    q_phase_coh = float(quantum_metrics.get("phase_coherence", 0.0))
+    q_ent_s = float(quantum_metrics.get("entanglement_entropy", 0.0))
+    q_bell_coh = float(quantum_metrics.get("mean_bell_coherence", 0.0))
+    quantum_plasticity_multiplier = round(
+        max(1.0, min(1.85, 1.0 + 0.38 * q_phase_coh * q_ent_s + 0.14 * q_bell_coh)),
+        4,
+    )
     if atualizar_plasticidade:
         da_prev = float(neuro_mod.get("dopamine", 0.85))
         ach_prev = float(neuro_mod.get("acetylcholine", 0.80))
         ne_prev = float(neuro_mod.get("norepinephrine", 0.75))
-        # Neuromodulação dinâmica real:
-        # - Dopamina (DA): reforçada por integração P-FIT + sinergia 16D + novidade (curiosidade)
-        # - Acetilcolina (ACh): modulada pelo erro preditivo (atenção/aprendizado fino)
-        # - Noradrenalina (NE): modulada por saliência/urgência e divergência interdimensional
+        # Neuromodulação dinâmica real acoplada à coerência de fase quântica:
+        # - Dopamina (DA): reforçada por integração P-FIT + sinergia 16D + coerência de Bell
+        # - Acetilcolina (ACh): modulada pelo erro preditivo + coerência de fase quântica
+        # - Noradrenalina (NE): modulada por saliência/urgência, divergência interdimensional e entropia quântica
         dim_vals_list = list(dim_energies.values())
         dim_spread = (max(dim_vals_list) - min(dim_vals_list)) if dim_vals_list else 0.25
-        da = round(max(0.25, min(0.98, da_prev * 0.88 + 0.12 * min(1.0, 0.55 * pfit_integration_score + 0.45 * sinergia_nd + 0.12))), 4)
-        ach = round(max(0.18, min(0.96, ach_prev * 0.82 + 0.18 * min(1.0, erro_preditivo_medio * 1.45 + 0.28))), 4)
-        ne = round(max(0.25, min(0.96, ne_prev * 0.86 + 0.14 * min(1.0, 0.55 + dim_spread * 0.85 + (0.20 if sinais.get("threats") else 0.0)))), 4)
+        da = round(max(0.25, min(0.98, da_prev * 0.88 + 0.12 * min(1.0, 0.50 * pfit_integration_score + 0.38 * sinergia_nd + 0.12 * q_bell_coh + 0.10))), 4)
+        ach = round(max(0.18, min(0.96, ach_prev * 0.82 + 0.18 * min(1.0, erro_preditivo_medio * 1.40 + 0.22 + 0.12 * q_phase_coh))), 4)
+        ne = round(max(0.25, min(0.96, ne_prev * 0.86 + 0.14 * min(1.0, 0.52 + dim_spread * 0.80 + 0.08 * q_ent_s + (0.20 if sinais.get("threats") else 0.0)))), 4)
         p_gain = max(0.5, min(6.0, float(estado.get("plasticity_gain", 3.5))))
-        eta_eff = 0.018 * p_gain * (0.7 + 0.6 * da) * (0.8 + 0.4 * ach) * (0.85 + 0.30 * ne)
+        eta_eff = 0.018 * p_gain * quantum_plasticity_multiplier * (0.7 + 0.6 * da) * (0.8 + 0.4 * ach) * (0.85 + 0.30 * ne)
         myel_cap = 3.0 if p_gain >= 2.0 else 2.2
 
         for i in range(TOTAL_LAYERS):
@@ -1070,13 +1077,16 @@ def executar_rede_100_camadas(
             shift = (mean_bias - (0.24 if mean_bias > 0 else -0.24)) * 0.5
             bias_list = [round(max(-0.85, min(0.85, b - shift)), 4) for b in bias_list]
 
-        # Mielinização adaptativa dependente de atividade nos 48 tratos P-FIT
+        # Mielinização adaptativa dependente de atividade + coerência quântica nos 48 tratos P-FIT
+        q_myel_boost = 0.012 * q_bell_coh * q_phase_coh
         for tr_key, coh_p in pfit_tract_coherences.items():
             m_old = float(pfit_myel.get(tr_key, 1.0))
-            m_new = max(0.5, min(myel_cap, m_old * 0.995 + 0.045 * (coh_p - 0.42)))
+            m_new = max(0.5, min(myel_cap, m_old * 0.995 + 0.045 * (coh_p - 0.42) + q_myel_boost))
             pfit_myel[tr_key] = round(m_new, 4)
 
         estado["plasticity_gain"] = round(p_gain, 3)
+        estado["last_quantum_metrics"] = dict(quantum_metrics)
+        estado["last_quantum_plasticity_multiplier"] = quantum_plasticity_multiplier
 
         estado["total_passes"] = int(estado.get("total_passes", 0)) + 1
         estado["hebbian_bias"] = bias_list
@@ -1141,6 +1151,7 @@ def executar_rede_100_camadas(
         "secondary_dimension": dim_secundaria,
         "cross_dimensional_synergy": sinergia_nd,
         "quantum_entanglement": quantum_metrics,
+        "quantum_plasticity_multiplier": quantum_plasticity_multiplier,
         "macro_blocks_energy": energias_bloco,
         "top_active_blocks": top_blocos,
         "mean_activation": round(sum(energias_camada) / TOTAL_LAYERS, 4),

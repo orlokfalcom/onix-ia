@@ -86,6 +86,36 @@ PROVIDERS_CATALOG: dict[str, dict[str, str]] = {
         "base_url": "https://api.mistral.com/v1",
         "env_key": "MISTRAL_API_KEY",
     },
+    "xai": {
+        "label": "xAI (Grok)",
+        "default_model": "grok-3-mini",
+        "base_url": "https://api.x.ai/v1",
+        "env_key": "XAI_API_KEY",
+    },
+    "perplexity": {
+        "label": "Perplexity (Sonar Search AI)",
+        "default_model": "sonar",
+        "base_url": "https://api.perplexity.ai",
+        "env_key": "PERPLEXITY_API_KEY",
+    },
+    "cohere": {
+        "label": "Cohere (Command / Rerank)",
+        "default_model": "command-a-03-2025",
+        "base_url": "https://api.cohere.ai/compatibility/v1",
+        "env_key": "COHERE_API_KEY",
+    },
+    "qwen_dashscope": {
+        "label": "Alibaba Qwen (DashScope)",
+        "default_model": "qwen-plus",
+        "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+        "env_key": "DASHSCOPE_API_KEY",
+    },
+    "together": {
+        "label": "Together AI (Llama 4 / Open-Weights)",
+        "default_model": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+        "base_url": "https://api.together.xyz/v1",
+        "env_key": "TOGETHER_API_KEY",
+    },
     "custom_openai": {
         "label": "Servidor OpenAI-Compatível (LM Studio / vLLM / llama.cpp)",
         "default_model": "local-model",
@@ -229,8 +259,12 @@ def resolver_provedor_ativo(cfg: Optional[dict[str, Any]] = None) -> dict[str, A
         ready = bool(key) or prov == "custom_openai"
         return {"provider": prov, "model": model, "base_url": base_url, "api_key": key, "ready": ready}
 
-    # Modo auto: verifica se há alguma API key configurada no ambiente
-    for cand in ("groq", "gemini", "openai", "deepseek", "anthropic", "openrouter", "mistral"):
+    # Modo auto: verifica se há alguma API key configurada no ambiente (todas as principais IAs do mercado)
+    for cand in (
+        "groq", "gemini", "openai", "deepseek", "anthropic",
+        "xai", "perplexity", "cohere", "qwen_dashscope", "together",
+        "openrouter", "mistral",
+    ):
         key = obter_chave_efetiva(cand, c)
         if key:
             meta = PROVIDERS_CATALOG[cand]
@@ -258,7 +292,11 @@ def obter_config_publica(path: Path = SETTINGS_FILE) -> dict[str, Any]:
     chave_atual = str(cfg.get("api_key", "")).strip()
     env_detectados = {
         k: bool(obter_chave_efetiva(k, cfg))
-        for k in ("openai", "gemini", "anthropic", "groq", "deepseek", "openrouter", "mistral")
+        for k in (
+            "openai", "gemini", "anthropic", "groq", "deepseek",
+            "xai", "perplexity", "cohere", "qwen_dashscope", "together",
+            "openrouter", "mistral",
+        )
     }
     return {
         "provider": cfg["provider"],

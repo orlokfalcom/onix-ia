@@ -55,21 +55,21 @@ NUM_PFIT = 48
 NUM_DEEP = 160
 DEEP_SLICE = 6
 
-N_W_CHAN = LAYERS * VEC_DIM                   # 24.576
-N_B_CHAN = LAYERS * VEC_DIM                   # 24.576
-N_BCM_U = LAYERS * VEC_DIM                    # 24.576
-N_EWC_IMP_U = LAYERS * VEC_DIM                # 24.576
-N_EWC_ANC_U = LAYERS * VEC_DIM                # 24.576
+N_W_CHAN = LAYERS * VEC_DIM                   # 49.152
+N_B_CHAN = LAYERS * VEC_DIM                   # 49.152
+N_BCM_U = LAYERS * VEC_DIM                    # 49.152
+N_EWC_IMP_U = LAYERS * VEC_DIM                # 49.152
+N_EWC_ANC_U = LAYERS * VEC_DIM                # 49.152
 N_W_BLOCK = NUM_BLOCKS * VEC_DIM * VEC_DIM    # 147.456
-N_W_CROSS = LAYERS * NUM_DIMS * NUM_DIMS      # 65.536
-N_W_PFIT = NUM_PFIT * VEC_DIM                 #  4.608
-N_W_DEEP = NUM_DEEP * DEEP_SLICE              #    960
-N_W_STDP = NUM_BLOCKS * NUM_BLOCKS            #    256
+N_W_CROSS = LAYERS * NUM_DIMS * NUM_DIMS      # 131.072
+N_W_PFIT = NUM_PFIT * VEC_DIM                 #   4.608
+N_W_DEEP = NUM_DEEP * DEEP_SLICE              #     960
+N_W_STDP = NUM_BLOCKS * NUM_BLOCKS            #     256
 
 TOTAL_BANK_PARAMS = (
     N_W_CHAN + N_B_CHAN + N_BCM_U + N_EWC_IMP_U + N_EWC_ANC_U
     + N_W_BLOCK + N_W_CROSS + N_W_PFIT + N_W_DEEP + N_W_STDP
-)  # 341.696
+)  # 530.112
 
 # Offsets exatos no buffer contínuo float32
 OFF_W_CHAN = 0
@@ -87,7 +87,30 @@ _BANK_LOCK = threading.RLock()
 _BANK_CACHE: dict[str, array.array] = {}
 _BANK_DIRTY_COUNT: dict[str, int] = {}
 _BANK_PATHS: dict[str, Path] = {}
+_MAX_CACHED_BANKS = 8
 FLUSH_EVERY_N_WRITES = 4
+
+
+def _evict_stale_cache_entries() -> None:
+    """Remove entradas de diretórios temporários já removidos para evitar vazamento de RAM."""
+    if len(_BANK_CACHE) <= _MAX_CACHED_BANKS:
+        return
+    prod_key = str(PARAM_BIN_FILE.resolve())
+    for k in list(_BANK_CACHE.keys()):
+        if k == prod_key:
+            continue
+        p = _BANK_PATHS.get(k)
+        if p is None or not p.parent.is_dir():
+            _BANK_CACHE.pop(k, None)
+            _BANK_DIRTY_COUNT.pop(k, None)
+            _BANK_PATHS.pop(k, None)
+    while len(_BANK_CACHE) > _MAX_CACHED_BANKS:
+        victim = next((k for k in _BANK_CACHE if k != prod_key), None)
+        if victim is None:
+            break
+        _BANK_CACHE.pop(victim, None)
+        _BANK_DIRTY_COUNT.pop(victim, None)
+        _BANK_PATHS.pop(victim, None)
 
 
 def _inicializar_buffer() -> array.array:
@@ -137,12 +160,13 @@ def _inicializar_buffer() -> array.array:
 
 
 def carregar_banco(bin_path: Path = PARAM_BIN_FILE) -> array.array:
-    """Carrega o buffer float32 de 163.856 parâmetros (com cache em RAM)."""
+    """Carrega o buffer float32 de 530.112 parâmetros (com cache em RAM limitado)."""
     key = str(bin_path.resolve())
     with _BANK_LOCK:
         cached = _BANK_CACHE.get(key)
         if cached is not None and len(cached) == TOTAL_BANK_PARAMS:
             return cached
+        _evict_stale_cache_entries()
         if bin_path.is_file():
             try:
                 raw = bin_path.read_bytes()
@@ -152,11 +176,13 @@ def carregar_banco(bin_path: Path = PARAM_BIN_FILE) -> array.array:
                         buf = array.array("f")
                         buf.frombytes(raw[12:])
                         _BANK_CACHE[key] = buf
+                        _BANK_PATHS[key] = bin_path
                         return buf
             except Exception:
                 pass
         buf = _inicializar_buffer()
         _BANK_CACHE[key] = buf
+        _BANK_PATHS[key] = bin_path
         return buf
 
 
@@ -183,12 +209,17 @@ def salvar_banco(buf: array.array, bin_path: Path = PARAM_BIN_FILE, forcar: bool
 
 
 def flush_todos_bancos() -> int:
-    """Garante persistência em disco de quaisquer bancos com alterações pendentes em RAM."""
+    """Garante persistência em disco de bancos válidos com alterações pendentes em RAM."""
     flushed = 0
     with _BANK_LOCK:
         for key, cnt in list(_BANK_DIRTY_COUNT.items()):
             if cnt > 0 and key in _BANK_CACHE and key in _BANK_PATHS:
-                salvar_banco(_BANK_CACHE[key], _BANK_PATHS[key], forcar=True)
+                target_path = _BANK_PATHS[key]
+                # Não recria diretórios temporários já descartados ao encerrar processo
+                if target_path != PARAM_BIN_FILE and not target_path.parent.is_dir():
+                    _BANK_DIRTY_COUNT[key] = 0
+                    continue
+                salvar_banco(_BANK_CACHE[key], target_path, forcar=True)
                 flushed += 1
     return flushed
 
@@ -350,11 +381,98 @@ def atualizar_parametros_online(
 
 
 def ancorar_ewc_banco(buf: array.array) -> dict[str, Any]:
-    """Ancora todos os 15.360 ganhos `W_chan` em `EWC_anc_u` para fixar o ápice."""
+    """Ancora todos os 49.152 ganhos `W_chan` em `EWC_anc_u` para fixar o ápice."""
     for u in range(N_W_CHAN):
         buf[OFF_EWC_ANC_U + u] = buf[OFF_W_CHAN + u]
         buf[OFF_EWC_IMP_U + u] = min(1.0, max(0.30, buf[OFF_EWC_IMP_U + u] * 1.15 + 0.12))
     return {"ok": True, "anchored_unit_params": N_W_CHAN, "total_bank_params": TOTAL_BANK_PARAMS}
+
+
+# ==============================================================================
+# P3 — Quantização Ternária BitNet b1.58 ({-1, 0, +1}, 2 bits/peso = 16x menor que FP32)
+# ==============================================================================
+
+TERNARY_MAGIC = b"ONX158T1"
+
+
+def quantizar_ternario_b158(valores: Any) -> dict[str, Any]:
+    """
+    Quantização Ternária estilo BitNet b1.58 (absmean scaling):
+      - Calcula γ = mean(|w|);
+      - Projeta cada peso para q ∈ {-1, 0, +1} via round(clip(w / (γ + ε), -1, 1));
+      - Empacota 4 pesos ternários por byte (2 bits/peso -> redução de 16x frente a FP32).
+    """
+    n = len(valores)
+    if n == 0:
+        return {"ok": True, "count": 0, "gamma": 0.0, "packed_bytes": b"", "compression_ratio": 1.0, "rmse": 0.0}
+    abs_sum = sum(abs(float(v)) for v in valores)
+    gamma = (abs_sum / float(n)) or 1e-6
+    inv_g = 1.0 / gamma
+    # Codificação 2 bits: -1 -> 0, 0 -> 1, +1 -> 2
+    packed = bytearray((n + 3) // 4)
+    sq_err = 0.0
+    nz_count = 0
+    for idx in range(n):
+        v = float(valores[idx])
+        scaled = v * inv_g
+        if scaled >= 0.5:
+            q, code = 1, 2
+            nz_count += 1
+        elif scaled <= -0.5:
+            q, code = -1, 0
+            nz_count += 1
+        else:
+            q, code = 0, 1
+        packed[idx >> 2] |= code << ((idx & 3) * 2)
+        diff = v - (q * gamma)
+        sq_err += diff * diff
+    rmse = math.sqrt(sq_err / float(n))
+    fp32_bytes = n * 4
+    return {
+        "ok": True,
+        "count": n,
+        "gamma": round(gamma, 6),
+        "packed_bytes": bytes(packed),
+        "fp32_bytes": fp32_bytes,
+        "ternary_bytes": len(packed),
+        "compression_ratio": round(fp32_bytes / max(1, len(packed)), 2),
+        "sparsity_zero_pct": round(((n - nz_count) / float(n)) * 100.0, 2),
+        "rmse": round(rmse, 6),
+    }
+
+
+def desquantizar_ternario_b158(packed_bytes: bytes, count: int, gamma: float) -> list[float]:
+    """Reconstrói aproximação float a partir de pesos ternários empacotados (BitNet b1.58)."""
+    out: list[float] = [0.0] * count
+    decode = (-gamma, 0.0, gamma, 0.0)
+    for idx in range(count):
+        code = (packed_bytes[idx >> 2] >> ((idx & 3) * 2)) & 0x03
+        out[idx] = decode[code]
+    return out
+
+
+def exportar_banco_ternario_b158(
+    bin_path: Path = PARAM_BIN_FILE,
+    out_path: Optional[Path] = None,
+) -> dict[str, Any]:
+    """Exporta snapshot ultracompacto BitNet b1.58 (16x menor que FP32) do banco neural."""
+    buf = carregar_banco(bin_path)
+    q = quantizar_ternario_b158(buf)
+    target = out_path if out_path is not None else bin_path.with_suffix(".b158.bin")
+    payload = TERNARY_MAGIC + struct.pack("<If", q["count"], float(q["gamma"])) + q["packed_bytes"]
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(payload)
+    return {
+        "ok": True,
+        "output_file": str(target),
+        "params_quantized": q["count"],
+        "gamma": q["gamma"],
+        "fp32_bytes": q["fp32_bytes"],
+        "ternary_file_bytes": len(payload),
+        "compression_ratio": round(q["fp32_bytes"] / max(1, len(payload)), 2),
+        "sparsity_zero_pct": q["sparsity_zero_pct"],
+        "rmse": q["rmse"],
+    }
 
 
 def estatisticas_banco(bin_path: Path = PARAM_BIN_FILE) -> dict[str, Any]:
@@ -396,6 +514,11 @@ def self_test() -> bool:
         _BANK_CACHE.pop(str(p.resolve()), None)
         buf2 = carregar_banco(p)
         assert len(buf2) == 530112 and abs(buf2[0] - buf[0]) < 1e-6
+        # Valida P3: Quantização Ternária BitNet b1.58 (16x menor que FP32)
+        q_sample = quantizar_ternario_b158([1.0, -0.9, 0.05, 0.85, -1.1, 0.0, 0.95, -0.8])
+        assert q_sample["compression_ratio"] == 16.0
+        rec = desquantizar_ternario_b158(q_sample["packed_bytes"], 8, q_sample["gamma"])
+        assert len(rec) == 8 and rec[0] > 0 and rec[1] < 0 and rec[2] == 0.0
     return True
 
 

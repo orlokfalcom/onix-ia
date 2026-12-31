@@ -1410,11 +1410,13 @@ if __name__ == "__main__":
                 raiz = args.train_root.resolve() if args.train_root else BASE_DIR.parent
                 rel = treinar_com_disco(raiz=raiz, max_files=600)
                 partes.append(formatar_relatorio_humano(rel) if formatar_relatorio_humano else str(rel))
-            return "\n".join(partes)
             _cg, _ = _carregar_knowledge_graph()
             if _cg is not None:
-                _cg(raiz=BASE_DIR)
-            return formatar_relatorio_humano(rel) if formatar_relatorio_humano else json.dumps(rel, ensure_ascii=False)
+                try:
+                    _cg(raiz=BASE_DIR)
+                except Exception:
+                    pass
+            return "\n".join(partes)
 
         def _forge() -> str:
             try:

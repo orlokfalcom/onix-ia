@@ -370,6 +370,138 @@ def executar_consolidacao_sono_rem(
     return relatorio
 
 
+def executar_amplificacao_quantica_sinaptica(
+    state_path: Optional[Path] = None,
+    param_bin_path: Optional[Path] = None,
+    rodadas_quanticas: int = 3,
+    persistir_relatorio: bool = True,
+) -> dict[str, Any]:
+    """
+    Amplificação Quântica da Neuroplasticidade Sináptica (SU(2) Bell + GHZ + Grover + Tunelamento):
+      1. Diagnóstico pré-amplificação do connectoma 512L/16D;
+      2. Calcula amplificação quântica 16D (8 pares de Bell + 4 clusters GHZ + Grover);
+      3. Aplica Tunelamento Quântico Determinístico nos vieses saturados/silenciosos com guarda EWC;
+      4. Injeta acoplamentos STDP entrelaçados (Bell + GHZ) em `block_couplings` e `W_stdp_16x16`;
+      5. Aplica poda homeostática, LTP/STDP, mielinização P-FIT coerente e ancoragem EWC.
+    """
+    t0 = time.perf_counter()
+    from interlaced_neural_core import FLOW_DIMENSIONS, PFIT_TRACTS, STATE_FILE, TOTAL_LAYERS, _carregar_estado, _salvar_estado, consolidar_apice_ewc  # type: ignore[import-not-found]
+    import neural_param_bank as npb  # type: ignore[import-not-found]
+    from quantum_entanglement_engine import (  # type: ignore[import-not-found]
+        QUANTUM_STATE_FILE,
+        amplificar_plasticidade_quantica_16d,
+        tunelamento_quantico_pesos,
+    )
+
+    st_file = state_path if state_path is not None else STATE_FILE
+    q_state_file = QUANTUM_STATE_FILE if state_path is None else st_file.with_suffix(".quantum.json")
+    antes = diagnosticar_saude_sinaptica(state_path=st_file, param_bin_path=param_bin_path)
+
+    st = _carregar_estado(st_file)
+    dim_map = st.get("last_dimension_energies", {}) if isinstance(st.get("last_dimension_energies"), dict) else {}
+    e_vec = [float(dim_map.get(str(d["key"]), 0.78)) for d in FLOW_DIMENSIONS[:16]]
+    while len(e_vec) < 16:
+        e_vec.append(0.78)
+
+    # 1. Amplificação quântica em C^16 (SU(2) Bell + GHZ + Grover)
+    q_amp = amplificar_plasticidade_quantica_16d(
+        e_vec,
+        intensidade_grover=0.34,
+        rodadas=rodadas_quanticas,
+        persistir=True,
+        state_path=q_state_file,
+    )
+
+    # 2. Tunelamento quântico determinístico nos vieses Hebbianos (resgata camadas saturadas/dormentes com EWC)
+    bias = [float(x) for x in (st.get("hebbian_bias") or [0.0] * TOTAL_LAYERS)[:TOTAL_LAYERS]]
+    ewc_imp = [float(x) for x in (st.get("ewc_importance") or [0.15] * TOTAL_LAYERS)[:TOTAL_LAYERS]]
+    ewc_anc = [float(x) for x in (st.get("ewc_anchor") or [0.0] * TOTAL_LAYERS)[:TOTAL_LAYERS]]
+    while len(bias) < TOTAL_LAYERS:
+        bias.append(0.0)
+    tun_res = tunelamento_quantico_pesos(bias, ewc_imp, ewc_anc, tunneling_strength=0.14)
+    st["hebbian_bias"] = tun_res["weights"]
+
+    # 3. Injeta acoplamentos STDP entrelaçados Bell + GHZ nos 16 macro-blocos
+    couplings = dict(st.get("block_couplings", {}) or {})
+    q_stdp_map = q_amp.get("bell_ghz_stdp_couplings", {})
+    for pair_key, q_delta in q_stdp_map.items():
+        couplings[pair_key] = round(min(0.72, max(float(couplings.get(pair_key, 0.0)), float(q_delta)) + 0.02), 4)
+    st["block_couplings"] = couplings
+
+    # 4. Mielinização P-FIT coerente com Bell + calibração de ganho plástico quântico e neuromoduladores
+    pfit_m = dict(st.get("pfit_myelination", {}) or {})
+    bell_coh = float(q_amp.get("mean_bell_coherence", 0.9))
+    for s, d in PFIT_TRACTS:
+        tk = f"{s}->{d}"
+        pfit_m[tk] = round(min(3.0, float(pfit_m.get(tk, 1.5)) + 0.06 * bell_coh), 4)
+    st["pfit_myelination"] = pfit_m
+    q_gain = float(q_amp.get("quantum_plasticity_gain", 1.5))
+    st["plasticity_gain"] = round(min(5.8, max(5.0, 3.2 * q_gain)), 2)
+    st["neuromodulators"] = dict(q_amp.get("quantum_neuromodulator_targets", st.get("neuromodulators", {})))
+    st["quantum_plasticity_gain"] = q_gain
+    _salvar_estado(st, st_file)
+
+    # 5. Injeta acoplamentos Bell/GHZ diretamente na matriz W_stdp_16x16 do banco float32
+    bin_target = param_bin_path if param_bin_path is not None else (
+        npb.PARAM_BIN_FILE if st_file == STATE_FILE else st_file.with_suffix(".params.bin")
+    )
+    buf = npb.carregar_banco(bin_target)
+    for pair_key, q_delta in q_stdp_map.items():
+        if "->" in pair_key:
+            sb, db = pair_key.split("->", 1)
+            if sb.startswith("B") and db.startswith("B"):
+                r_i, c_i = int(sb[1:]) - 1, int(db[1:]) - 1
+                if 0 <= r_i < 16 and 0 <= c_i < 16:
+                    pos = npb.OFF_W_STDP + r_i * 16 + c_i
+                    buf[pos] = min(0.75, buf[pos] + float(q_delta) * 0.45)
+    npb.salvar_banco(buf, bin_target)
+
+    # 6. Poda homeostática + LTP/STDP + Consolidação EWC
+    poda = executar_poda_homeostatica(state_path=st_file, param_bin_path=param_bin_path)
+    ltp = potenciar_sinapses_ltp_stdp(
+        state_path=st_file,
+        param_bin_path=param_bin_path,
+        ganho_plastico_alvo=min(5.5, max(5.2, float(st["plasticity_gain"]))),
+    )
+    ewc = consolidar_apice_ewc(state_path=st_file)
+    depois = diagnosticar_saude_sinaptica(state_path=st_file, param_bin_path=param_bin_path)
+
+    relatorio = {
+        "ok": True,
+        "mode": "quantum_amplified_neuroplasticity_16d",
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "before_health_score": antes["synaptic_health_score"],
+        "after_health_score": depois["synaptic_health_score"],
+        "health_delta": round(depois["synaptic_health_score"] - antes["synaptic_health_score"], 2),
+        "quantum_amplification": {
+            "quantum_plasticity_gain": q_amp["quantum_plasticity_gain"],
+            "entanglement_entropy": q_amp["entanglement_entropy"],
+            "phase_coherence": q_amp["phase_coherence"],
+            "mean_bell_coherence": q_amp["mean_bell_coherence"],
+            "quantum_reasoning_gain": q_amp["quantum_reasoning_gain"],
+            "su2_unitarity_drift_max": q_amp["su2_unitarity_drift_max"],
+            "bell_ghz_couplings_injected": len(q_stdp_map),
+        },
+        "quantum_tunneling": {
+            "tunneled_saturated": tun_res["tunneled_saturated"],
+            "tunneled_silent": tun_res["tunneled_silent"],
+            "total_tunneled": tun_res["total_tunneled"],
+        },
+        "pruning_homeostasis": poda,
+        "ltp_stdp_upgrade": ltp,
+        "ewc_anchoring": ewc,
+        "post_diagnostics": depois,
+        "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+    }
+    if persistir_relatorio and state_path is None:
+        try:
+            PLASTICITY_REPORT_FILE.parent.mkdir(parents=True, exist_ok=True)
+            PLASTICITY_REPORT_FILE.write_text(json.dumps(relatorio, ensure_ascii=False, indent=2), encoding="utf-8")
+        except OSError:
+            pass
+    return relatorio
+
+
 def _extrair_tokens_situacao(texto: str) -> list[str]:
     import re
     import unicodedata
@@ -589,6 +721,18 @@ def self_test() -> bool:
             persistir=True,
         )
         assert a2["ok"] is True and a2["is_novel_situation"] is False and a2["schemas_known_total"] == 1
+
+        # Testa amplificação quântica sináptica (SU(2) Bell + GHZ + Tunelamento + EWC)
+        q_rep = executar_amplificacao_quantica_sinaptica(
+            state_path=st_f,
+            param_bin_path=bin_f,
+            rodadas_quanticas=2,
+            persistir_relatorio=False,
+        )
+        assert q_rep["ok"] is True
+        assert q_rep["after_health_score"] >= 70.0
+        assert q_rep["quantum_amplification"]["quantum_plasticity_gain"] >= 1.5
+        assert q_rep["quantum_amplification"]["su2_unitarity_drift_max"] < 1e-10
     return True
 
 

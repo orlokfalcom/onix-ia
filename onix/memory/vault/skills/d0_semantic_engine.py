@@ -32,8 +32,8 @@ def processar_d0_semantica(texto: str, top_k: int = 3) -> dict[str, Any]:
 
     wiki_titulos: list[str] = []
     try:
-        from wikipedia_learner import buscar_wikipedia_local  # type: ignore[import-not-found]
-        hits = buscar_wikipedia_local(texto, limite=top_k)
+        from wikipedia_learner import consultar_enciclopedia  # type: ignore[import-not-found]
+        hits = consultar_enciclopedia(texto, top_k=top_k)
         wiki_titulos = [str(h.get("title", "")) for h in hits if h.get("title")]
     except Exception:
         pass

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:23:54",
+  "generated_at": "2026-12-31T13:28:30",
   "count": 123,
   "canonical_aliases": {
     "moe_block_router": "moe_neural_router",
@@ -17,7 +17,7 @@
     "auth_rbac.py": 1798024541998699500,
     "auto_data_connector.py": 1797973755761085200,
     "auto_heal_evolve_engine.py": 1798731921927514300,
-    "auto_training_orchestrator_v6.py": 1798727806088783100,
+    "auto_training_orchestrator_v6.py": 1798734473895194200,
     "auto_treino_2026_revisar.py": 1797973755917526900,
     "autonomous_cyber_defense.py": 1798733538557801300,
     "autonomous_engine.py": 1797973755918614900,
@@ -31,7 +31,7 @@
     "cognitive_metrics_spec.py": 1798026251747849300,
     "cognitive_router.py": 1797973755925575100,
     "commercial_compliance_copilot.py": 1798035082132523100,
-    "continuous_evolver.py": 1798729572667686300,
+    "continuous_evolver.py": 1798734424779869500,
     "creator_studio.py": 1797973755926567400,
     "curiosity_gap_explorer.py": 1798022821634820500,
     "cyber_shield.py": 1798731768562294400,
@@ -96,7 +96,7 @@
     "multi_encyclopedia_trainer.py": 1797973755806773400,
     "neural_map_visualizer.py": 1798032875716179000,
     "neural_param_bank.py": 1798733581477524900,
-    "neural_pipeline.py": 1798043489498000100,
+    "neural_pipeline.py": 1798734424062134700,
     "neuroplasticity_hub.py": 1798727690963885700,
     "offline_brain.py": 1797973755965133500,
     "onix_hub.py": 1797973755966132600,
@@ -110,7 +110,7 @@
     "project_enhancer.py": 1797973755970131200,
     "prompt_optimizer.py": 1797973755970131200,
     "quantum_entanglement_engine.py": 1798727651671528000,
-    "reasoning_engine.py": 1798032319371955100,
+    "reasoning_engine.py": 1798734424395556400,
     "safety_guard.py": 1797973755976127400,
     "semantic_intent_router.py": 1798024173406915700,
     "semantic_memory.py": 1798733580778418800,
@@ -127,7 +127,7 @@
     "universal_project_generator.py": 1798044155581378100,
     "voice_biometrics.py": 1797973755981124200,
     "web_deep_researcher.py": 1798035869045282700,
-    "web_ui.py": 1798732487558145800,
+    "web_ui.py": 1798734425115070400,
     "wikipedia_learner.py": 1797973755984123600,
     "windows_ai_bridge.py": 1797973755984123600,
     "world_model_cognition.py": 1797973755985128800
@@ -575,7 +575,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-31T11:36:46"
+      "updated_at": "2026-12-31T13:27:53"
     },
     {
       "name": "auto_treino_2026_revisar",
@@ -1254,7 +1254,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-31T12:06:12"
+      "updated_at": "2026-12-31T13:27:04"
     },
     {
       "name": "creator_studio",
@@ -4118,7 +4118,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T13:31:29"
+      "updated_at": "2026-12-31T13:27:04"
     },
     {
       "name": "neuroplasticity_hub",
@@ -4924,7 +4924,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T10:25:19"
+      "updated_at": "2026-12-31T13:27:04"
     },
     {
       "name": "safety_guard",
@@ -5692,7 +5692,7 @@
           "description": "Valida criação do servidor, /api/health, RBAC e bloqueio real HTTP contra VPN/Tor."
         }
       ],
-      "updated_at": "2026-12-31T12:54:47"
+      "updated_at": "2026-12-31T13:27:05"
     },
     {
       "name": "wikipedia_learner",

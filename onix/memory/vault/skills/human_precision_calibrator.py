@@ -62,8 +62,8 @@ def construir_diretiva_humana_e_precisao(prompt: str) -> dict[str, Any]:
     skill_ids: list[str] = []
 
     try:
-        from human_interaction_skills import selecionar_skills_humanas  # type: ignore[import-not-found]
-        matched = selecionar_skills_humanas(txt, top_k=2)
+        from human_interaction_skills import selecionar_skills_interacao  # type: ignore[import-not-found]
+        matched = selecionar_skills_interacao(txt, max_skills=2)
         for sk in matched:
             skill_ids.append(str(sk.get("id", "")))
             diretivas.append(f"[{sk.get('name', 'Skill')}]: {sk.get('directive', '')}")

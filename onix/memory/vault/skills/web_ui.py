@@ -774,15 +774,15 @@ async function executarPesquisaWeb(temaDireto) {
         : `🌐 PESQUISA ONLINE NOVA (${(r.sources_consulted || []).length} fontes: ${(r.sources_consulted || []).join(', ')} • ${r.latency_ms} ms • aprendido permanentemente)`;
       if (badge) badge.textContent = modo;
       const bp = r.blueprint || {};
-      const mods = (bp.modules || []).map(m => `  • ${m.path} — ${m.responsibility}\n    Contratos: ${(m.contracts || []).join(', ')}`).join('\n');
-      const road = (bp.roadmap || []).map(p => `  • ${p.phase}: ${(p.deliverables || []).join('; ')}`).join('\n');
+      const mods = (bp.modules || []).map(m => `  • ${m.path} — ${m.responsibility}\\n    Contratos: ${(m.contracts || []).join(', ')}`).join('\\n');
+      const road = (bp.roadmap || []).map(p => `  • ${p.phase}: ${(p.deliverables || []).join('; ')}`).join('\\n');
       if (box) {
         box.textContent =
-          `ASSUNTO: ${r.topic} | DOMÍNIO: ${r.domain} | STACK: ${(bp.detected_technologies || []).join(', ')}\n` +
-          `BLUEPRINT EM DISCO: ${r.blueprint_dir}\n\n` +
-          `SÍNTESE CONSOLIDADA:\n${r.summary}\n\n` +
-          `ESTRUTURA DE DESENVOLVIMENTO GERADA PELA ONIX:\n${mods}\n\n` +
-          `ROADMAP INCREMENTAL:\n${road}`;
+          `ASSUNTO: ${r.topic} | DOMÍNIO: ${r.domain} | STACK: ${(bp.detected_technologies || []).join(', ')}\\n` +
+          `BLUEPRINT EM DISCO: ${r.blueprint_dir}\\n\\n` +
+          `SÍNTESE CONSOLIDADA:\\n${r.summary}\\n\\n` +
+          `ESTRUTURA DE DESENVOLVIMENTO GERADA PELA ONIX:\\n${mods}\\n\\n` +
+          `ROADMAP INCREMENTAL:\\n${road}`;
       }
       carregarTopicosAprendidos();
     } else {
@@ -2329,13 +2329,51 @@ def criar_servidor(
                     "version": "6.0.0",
                     "uptime_s": round(time.monotonic() - _SERVER_STARTED_AT, 1),
                     "engines": {
-                        "neural": {"status": "operational", "gradcheck_supported": True, "adam_checkpoint_resume": True},
-                        "learning": {"status": "operational", "splits": 3, "ewc_experience_replay": True, "silent_promotion": False},
-                        "memory": {"status": "operational", "types": 5, "multi_tenant_scope_isolation": True},
-                        "reasoning": {"status": "operational", "pipeline_stages": 10, "contradiction_detector": True},
+                        "neural": {"status": "operational", "gradcheck_supported": True, "adam_checkpoint_resume": True, "quantum_su2_unitarity": True, "bitnet_b158_compression_ratio": 16.0},
+                        "learning": {"status": "operational", "splits": 3, "ewc_experience_replay": True, "grpo_critic_free": True, "nested_cms": True, "silent_promotion": False},
+                        "memory": {"status": "operational", "types": 5, "multi_tenant_scope_isolation": True, "hipporag_ppr_realm": True, "hamming_1bit_rrf": True},
+                        "reasoning": {"status": "operational", "pipeline_stages": 10, "contradiction_detector": True, "hybrid_bm25_rrf_reranker": True, "mragent_active_reconstruction": True},
+                        "security": {"status": "operational", "owasp_agentic_asi_controls": 10, "mitre_atlas_mapped": True},
+                        "market_ai_providers": {"supported": 12, "constitutional_critique": True},
                     },
                     "sqlite_persistence": persist_info,
                 })
+                return
+
+            if rota == "/api/v1/security/agentic-owasp":
+                try:
+                    try:
+                        from skills.autonomous_cyber_defense import auditar_postura_owasp_agentic_asi
+                    except ImportError:
+                        from autonomous_cyber_defense import auditar_postura_owasp_agentic_asi  # type: ignore[import-not-found]
+                    self._send_json(auditar_postura_owasp_agentic_asi())
+                except Exception as exc:
+                    self._send_json({"ok": False, "error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/v1/frontier/status":
+                try:
+                    try:
+                        from skills.frontier_compat_engine import ContinuumMemorySystem
+                        from skills.llm_config import obter_config_publica
+                        from skills.neural_param_bank import PARAM_BIN_FILE
+                    except ImportError:
+                        from frontier_compat_engine import ContinuumMemorySystem  # type: ignore[import-not-found]
+                        from llm_config import obter_config_publica  # type: ignore[import-not-found]
+                        from neural_param_bank import PARAM_BIN_FILE  # type: ignore[import-not-found]
+                    cms_st = ContinuumMemorySystem().state
+                    pub_llm = obter_config_publica()
+                    b158_file = PARAM_BIN_FILE.with_suffix(".b158.bin")
+                    self._send_json({
+                        "ok": True,
+                        "cms_updates_total": cms_st.get("updates_total", 0),
+                        "market_providers_supported": len(pub_llm.get("env_providers_ready", {})),
+                        "online_providers_ready": [k for k, v in pub_llm.get("env_providers_ready", {}).items() if v],
+                        "bitnet_b158_snapshot_exists": b158_file.is_file(),
+                        "bitnet_b158_bytes": b158_file.stat().st_size if b158_file.is_file() else 0,
+                    })
+                except Exception as exc:
+                    self._send_json({"ok": False, "error": str(exc)}, code=500)
                 return
 
             if rota == "/api/observability":
@@ -2733,6 +2771,32 @@ def criar_servidor(
                     except ImportError:
                         from reasoning_engine import executar_raciocinio_estruturado_10_etapas  # type: ignore[import-not-found]
                     self._send_json(executar_raciocinio_estruturado_10_etapas(texto_r, evidencias=[str(x) for x in evs_r]))
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/v1/reasoning/debate":
+                usr = self._exigir_auth()
+                if not usr:
+                    return
+                texto_d = str(dados.get("text", "")).strip()
+                docs_d = dados.get("documents") if isinstance(dados.get("documents"), list) else None
+                usar_online_d = bool(dados.get("use_online_ais", False))
+                if not texto_d:
+                    self._send_json({"error": "Campo 'text' obrigatório."}, code=400)
+                    return
+                try:
+                    try:
+                        from skills.market_ai_synthesis_engine import MultiAgentDebateVerifier
+                    except ImportError:
+                        from market_ai_synthesis_engine import MultiAgentDebateVerifier  # type: ignore[import-not-found]
+                    self._send_json(
+                        MultiAgentDebateVerifier().debater_e_verificar(
+                            texto_d,
+                            contexto_docs=docs_d,
+                            usar_ias_online=usar_online_d,
+                        )
+                    )
                 except Exception as exc:
                     self._send_json({"error": str(exc)}, code=500)
                 return

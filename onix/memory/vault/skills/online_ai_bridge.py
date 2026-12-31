@@ -75,6 +75,31 @@ OPENAI_COMPAT_PROVIDERS: dict[str, dict[str, str]] = {
         "url": "https://api.mistral.ai/v1/chat/completions",
         "model": "mistral-small-latest",
     },
+    "xai": {
+        "env": "XAI_API_KEY",
+        "url": "https://api.x.ai/v1/chat/completions",
+        "model": "grok-3-mini",
+    },
+    "perplexity": {
+        "env": "PERPLEXITY_API_KEY",
+        "url": "https://api.perplexity.ai/chat/completions",
+        "model": "sonar",
+    },
+    "cohere": {
+        "env": "COHERE_API_KEY",
+        "url": "https://api.cohere.ai/compatibility/v1/chat/completions",
+        "model": "command-a-03-2025",
+    },
+    "qwen_dashscope": {
+        "env": "DASHSCOPE_API_KEY",
+        "url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions",
+        "model": "qwen-plus",
+    },
+    "together": {
+        "env": "TOGETHER_API_KEY",
+        "url": "https://api.together.xyz/v1/chat/completions",
+        "model": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+    },
 }
 
 

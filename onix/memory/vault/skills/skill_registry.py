@@ -29,6 +29,21 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SKILLS_DIR = BASE_DIR / "skills"
 CATALOG_PATH = BASE_DIR / "memory" / "skills_catalog.json"
 
+# P5 — Consolidação arquitetural sem quebra de retrocompatibilidade:
+# mapeia skills legadas/sobrepostas para sua skill canônica preferencial.
+CANONICAL_SKILL_ALIASES: dict[str, str] = {
+    "moe_block_router": "moe_neural_router",
+    "moe_cortex_router": "moe_neural_router",
+    "tesseract_scenario_simulator": "tesseract_4d_simulator",
+    "auto_treino_2026_revisar": "auto_training_orchestrator_v6",
+}
+
+
+def resolver_skill_canonica(nome: str) -> str:
+    """Retorna o nome da skill canônica consolidada (ou o próprio nome se já for canônica)."""
+    k = (nome or "").strip().removesuffix(".py")
+    return CANONICAL_SKILL_ALIASES.get(k, k)
+
 
 def inspecionar_arquivo_skill(caminho: Path) -> dict[str, Any]:
     """Analisa uma skill Python via AST e retorna metadados no formato de ferramenta."""
@@ -110,6 +125,7 @@ def indexar_skills(
     catalogo = {
         "generated_at": dt.datetime.now().isoformat(timespec="seconds"),
         "count": len(itens),
+        "canonical_aliases": dict(CANONICAL_SKILL_ALIASES),
         "mtime_signature": assinatura,
         "skills": itens,
     }

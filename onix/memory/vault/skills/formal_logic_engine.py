@@ -338,10 +338,24 @@ def selecionar_ramo_logico(texto: str) -> dict[str, Any]:
 
 def tentar_resolver_logica_formal(texto: str) -> Optional[dict[str, Any]]:
     """Hook rápido para a Camada 0.5 do `neural_pipeline`: resolve fórmulas SAT/proposicionais exatas."""
-    m = re.search(r"(?:sat|tautologia|verifique\s+l[óo]gica|prova\s+l[óo]gica)\s*[:\-]\s*(.+)$", texto.strip(), flags=re.IGNORECASE)
-    if not m:
+    raw = (texto or "").strip()
+    m = re.search(
+        r"(?:sat|tautologia(?:\s+l[óo]gica)?|verifique\s+l[óo]gica|prova\s+l[óo]gica)\s*[:\-]\s*(.+)$",
+        raw,
+        flags=re.IGNORECASE,
+    )
+    formula = m.group(1).strip() if m else ""
+    if not formula:
+        m2 = re.search(
+            r"(?:sat|tautologia(?:\s+l[óo]gica)?|verifique\s+l[óo]gica|prova\s+l[óo]gica)\s+([(~A-Za-z][A-Za-z0-9_\s\(\)~&|\^<>\-!]+)$",
+            raw,
+            flags=re.IGNORECASE,
+        )
+        if m2 and any(op in m2.group(1) for op in ("->", "<->", "&", "|", "~", "^")):
+            formula = m2.group(1).strip().rstrip("?.!;")
+    if not formula:
         return None
-    res = resolver_sat_proposicional(m.group(1).strip())
+    res = resolver_sat_proposicional(formula)
     if not res.get("ok"):
         return None
     modelo_txt = f"\nExemplo de valoração verdadeira: {res['example_model']}" if res.get("example_model") else ""

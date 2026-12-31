@@ -117,7 +117,34 @@ class TestOnixCoreIntegration(unittest.TestCase):
                 v1s = json.loads(resp.read().decode("utf-8"))
                 self.assertTrue(v1s["ok"])
                 self.assertTrue(v1s["engines"]["neural"]["gradcheck_supported"])
+                self.assertTrue(v1s["engines"]["neural"]["quantum_su2_unitarity"])
+                self.assertEqual(v1s["engines"]["security"]["owasp_agentic_asi_controls"], 10)
+                self.assertEqual(v1s["engines"]["market_ai_providers"]["supported"], 12)
                 self.assertEqual(v1s["engines"]["reasoning"]["pipeline_stages"], 10)
+
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/v1/security/agentic-owasp", timeout=5) as resp:
+                self.assertEqual(resp.status, 200)
+                asi_r = json.loads(resp.read().decode("utf-8"))
+                self.assertTrue(asi_r["ok"])
+                self.assertEqual(asi_r["controls_active"], 10)
+
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/v1/frontier/status", timeout=5) as resp:
+                self.assertEqual(resp.status, 200)
+                fr_r = json.loads(resp.read().decode("utf-8"))
+                self.assertTrue(fr_r["ok"])
+                self.assertGreaterEqual(fr_r["market_providers_supported"], 12)
+
+            req_debate = urllib.request.Request(
+                f"http://127.0.0.1:{port}/api/v1/reasoning/debate",
+                data=json.dumps({"text": "verifique tautologia ((A -> B) & A) -> B", "use_online_ais": False}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req_debate, timeout=5) as resp:
+                self.assertEqual(resp.status, 200)
+                dr = json.loads(resp.read().decode("utf-8"))
+                self.assertTrue(dr["ok"])
+                self.assertEqual(dr["winner_role"], "verificador_formal_exato")
 
             req_verify = urllib.request.Request(
                 f"http://127.0.0.1:{port}/api/v1/reasoning/verify",

@@ -199,7 +199,7 @@ def _executar_camada_sensorial(texto: str) -> dict[str, Any]:
     def _n_semantica() -> list[dict[str, Any]]:
         try:
             from semantic_memory import SemanticMemory  # type: ignore[import-not-found]
-            return SemanticMemory(use_ollama=False).buscar(texto, top_k=2)
+            return SemanticMemory(use_ollama=False).buscar_hibrido_binario_rrf(texto, top_k=2)
         except Exception:
             return []
 
@@ -1006,12 +1006,23 @@ def processar_neural(
     except Exception:
         pass
 
+    constitutional_score = 100.0
+    try:
+        from market_ai_synthesis_engine import ConstitutionalSelfCritique  # type: ignore[import-not-found]
+        c_aud = ConstitutionalSelfCritique().auditar_e_refinar(resposta)
+        if c_aud.get("pii_redacted_count", 0) > 0:
+            resposta = str(c_aud["refined_text"])
+        constitutional_score = float(c_aud.get("constitutional_score", 100.0))
+    except Exception:
+        pass
+
     resultado = {
         "reply": resposta,
         "backend": backend_usado,
         "model": modelo_usado,
         "confidence": confianca,
         "precision_score": precision_score,
+        "constitutional_score": constitutional_score,
         "human_calibrated": human_calibrated,
         "layer": "L2_cortex",
         "rag_sources": len(trechos_ctx),
@@ -1076,6 +1087,16 @@ def _disparar_consolidacao(
                 except Exception:
                     pass
         resp_txt = str(res.get("reply", "")).strip()
+        if pergunta_orig and len(pergunta_orig.strip()) >= 12:
+            try:
+                from frontier_compat_engine import ContinuumMemorySystem  # type: ignore[import-not-found]
+                ContinuumMemorySystem().absorver_experiencia(
+                    f"{pergunta_orig[:160]} -> {resp_txt[:200]}",
+                    recompensa=1.0,
+                    persistir=True,
+                )
+            except Exception:
+                pass
         if pergunta_orig and len(resp_txt) >= 90 and res.get("backend") in {"ollama_neural", "neural_codegen"}:
             try:
                 from semantic_memory import SemanticMemory  # type: ignore[import-not-found]

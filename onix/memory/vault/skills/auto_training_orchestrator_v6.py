@@ -58,21 +58,40 @@ from persistent_checkpoint_store import (  # type: ignore[import-not-found]
 # Exemplos complementares rotulados (sem sobreposição com validação ou teste independente)
 CURRICULUM_AUGMENTATION_POOL: list[tuple[str, int]] = [
     ("significado lexico de termo tecnico e definicao enciclopedica clara", 0),
+    ("vocabulario linguistico conceito gramatical e interpretacao textual", 0),
     ("prova dedutiva formal de implicacao logica e resolucao de equacao", 1),
+    ("silogismo aritmetico inferencia matematica e verificacao booleana", 1),
     ("previsao temporal de segunda ordem e linha historica de eventos", 2),
+    ("evolucao cronologica de ciclos passados e cenarios prospectivos", 2),
+    ("projecao cronologica de mudancas futuras e tendencias de longo prazo", 2),
     ("conformidade etica lgpd governanca corporativa e privacidade de dados", 3),
+    ("politica organizacional de responsabilidade transparencia e diretriz", 3),
     ("mecanica classica gravidade termodinamica energia e sistema biologico", 4),
+    ("fenomenos naturais de fisica celeste ecossistema materia e espaco", 4),
+    ("dinamica gravitacional energia cinetica biosfera e fenomenos espaciais", 4),
     ("revisao metacognitiva de hipoteses pontos cegos e analogia estrutural", 5),
+    ("reflexao filosofica sobre vieses cognitivos e sintese criativa", 5),
     ("escuta empatica acolhimento emocional e teoria da mente social", 6),
+    ("compreender sentimentos humanos relacoes afetivas e apoio genuino", 6),
     ("transcricao de audio voz microfone prosodia e percepcao multimodal", 7),
+    ("fala sintetica reconhecimento vocal sinais sonoros e visao integrada", 7),
     ("deteccao de intrusao firewall zero trust bloqueio de exploit e malware", 8),
+    ("mitigacao de vulnerabilidades ataque cibernetico cve defesa e escudo", 8),
+    ("contencao imediata contra invasao ransomware virus e ameaça zero trust", 8),
     ("plasticidade sinaptica conectoma 16d tesseracto e consolidacao ewc", 9),
+    ("evolucao quantica neural amplificacao de sinapses e mielinizacao", 9),
     ("recuperacao de episodio passado no hipocampo e memoria autobiografica", 10),
+    ("lembrancas vividas contexto historico pessoal e recordacao episodica", 10),
     ("plano procedural executavel passo a passo com ajuste motor fino", 11),
+    ("automacao de rotina tecnica precisa coordenacao motora e execucao", 11),
     ("priorizacao imediata de alerta critico de alta saliencia no sinal", 12),
+    ("foco seletivo atencional filtragem de ruido e vigilia imediata", 12),
     ("curiosidade intrinseca exploratoria recompensa dopaminergica e meta", 13),
+    ("motivacao ativa para aprender desafios objetivos e exploracao", 13),
     ("regulacao homeostatica equilibrio termico interocepcao e estabilidade", 14),
+    ("balanco sistemico interno monitoramento vital e autorregulacao", 14),
     ("simulacao mental contrafactual criativa na rede de modo padrao dmn", 15),
+    ("devaneio imaginativo cenarios hipoteticos e ensaio mental criativo", 15),
 ]
 
 
@@ -293,7 +312,7 @@ def executar_auto_treinamento_adaptativo(
     # Ancora EWC antes do ciclo incremental
     net.anchor_ewc()
 
-    # 3. Loop de treinamento com Cosine Annealing + Early Stopping + Best-Weight Snapshot
+    # 3. Loop de treinamento com Cosine Annealing + Fine-Tune LR Adaptativo + Early Stopping
     best_snap = _snapshot_net(net)
     best_val_loss = float(before_val["loss"])
     best_val_acc = float(before_val["accuracy"])
@@ -302,9 +321,13 @@ def executar_auto_treinamento_adaptativo(
     epochs_executed = 0
     epoch_trace: list[dict[str, Any]] = []
 
+    # Se o modelo já parte de um checkpoint bem convergido (>=70% holdout), reduz LR para fine-tuning fino
+    eff_lr_max = min(lr_max, 0.055) if (restored.get("ok") and before_val["accuracy"] >= 70.0) else lr_max
+    eff_lr_min = min(lr_min, eff_lr_max * 0.25)
+
     n_epochs = max(1, min(60, int(epochs)))
     for ep in range(n_epochs):
-        lr_now = cosine_annealing_lr(ep, n_epochs, lr_max=lr_max, lr_min=lr_min)
+        lr_now = cosine_annealing_lr(ep, n_epochs, lr_max=eff_lr_max, lr_min=eff_lr_min)
         tr_ep = net.train_epoch(curriculum, lr=lr_now, l2_lambda=0.0006, ewc_lambda=ewc_lambda)
         val_ep = net.evaluate(VALIDATION_DATASET)
         epochs_executed = ep + 1
