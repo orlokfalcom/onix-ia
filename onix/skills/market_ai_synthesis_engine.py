@@ -546,6 +546,76 @@ class MultiAgentDebateVerifier:
 
 
 # ==============================================================================
+# 4b. MRAgentActiveReconstructor (P4 — Loop Ativo Cue-Tag-Content com ASI08 Guard)
+# ==============================================================================
+
+class MRAgentActiveReconstructor:
+    """
+    Reconstrução Ativa estilo MRAgent (Cue -> Tag -> Content):
+    substitui o pipeline rígido retrieve-then-reason por até 3 rodadas podadas
+    que expandem pistas (cues) a partir das evidências recuperadas, protegidas
+    pelo circuit breaker OWASP ASI08.
+    """
+
+    def reconstruir(
+        self,
+        consulta: str,
+        documentos: list[dict[str, Any]],
+        max_rodadas: int = 3,
+        top_k: int = 3,
+    ) -> dict[str, Any]:
+        t0 = time.perf_counter()
+        from autonomous_cyber_defense import verificar_circuit_breaker_agentico_asi08  # type: ignore[import-not-found]
+        retriever = HybridBM25RRFReranker(documentos)
+        active_query = consulta
+        collected: dict[int, dict[str, Any]] = {}
+        cues_discovered: list[str] = []
+        rounds_run = 0
+
+        for step in range(1, max(1, min(4, int(max_rodadas))) + 1):
+            cb = verificar_circuit_breaker_agentico_asi08(
+                step_count=step,
+                elapsed_s=time.perf_counter() - t0,
+                tool_calls=step,
+                max_steps=4,
+            )
+            if cb["tripped"]:
+                break
+            rounds_run = step
+            hits = retriever.buscar(active_query, top_k=top_k)
+            new_cues: list[str] = []
+            for h in hits:
+                idx = int(h["index"])
+                if idx not in collected or h["rerank_score"] > collected[idx]["rerank_score"]:
+                    collected[idx] = h
+                # Extrai tags/pistas novas dos documentos de maior score para o próximo salto
+                if h["rerank_score"] >= 0.35:
+                    for tok in _tokenize(h["title"] + " " + h["text"])[:8]:
+                        if tok not in _tokenize(active_query) and tok not in cues_discovered:
+                            new_cues.append(tok)
+                            cues_discovered.append(tok)
+            if not new_cues:
+                break
+            active_query = f"{consulta} {' '.join(new_cues[:4])}"
+
+        ranked = sorted(collected.values(), key=lambda x: x["rerank_score"], reverse=True)[: max(1, top_k)]
+        compressed = SparseContextCompressor().comprimir(
+            " ".join(f"{r['title']}: {r['text']}" for r in ranked),
+            consulta,
+            max_tokens=120,
+        )
+        return {
+            "ok": True,
+            "algorithm": "MRAgent_CueTagContent_ActiveReconstruction",
+            "rounds_executed": rounds_run,
+            "cues_expanded": cues_discovered[:10],
+            "reconstructed_docs": ranked,
+            "compressed_context": compressed["compressed_text"],
+            "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+        }
+
+
+# ==============================================================================
 # 5. MarketAICascadePlanner (DeepSeek / Qwen / Mistral Cost-Aware MoE Cascade)
 # ==============================================================================
 
@@ -714,6 +784,16 @@ def self_test() -> bool:
             "O cliente possui CPF 123.456.789-00 registrado no contrato empresarial."
         )
         assert aud["pii_redacted_count"] == 1 and "[REDIGIDO_LGPD]" in aud["refined_text"]
+
+        # Testa P4: MRAgent Active Reconstruction (multi-hop Cue-Tag-Content)
+        mr_docs = [
+            {"title": "Projeto Saturno", "text": "O Projeto Saturno utiliza o protocolo HippoRAG para memória episódica."},
+            {"title": "Protocolo HippoRAG", "text": "HippoRAG executa Personalized PageRank com arestas Benna-Fusi rápidas e lentas."},
+            {"title": "Receita de Café", "text": "Água quente filtrada em pó torrado médio."},
+        ]
+        mr = MRAgentActiveReconstructor().reconstruir("qual algoritmo de grafo o Projeto Saturno usa indiretamente", mr_docs, max_rodadas=3, top_k=2)
+        assert mr["ok"] is True and mr["rounds_executed"] >= 2
+        assert any("HippoRAG" in d["title"] for d in mr["reconstructed_docs"])
     return True
 
 

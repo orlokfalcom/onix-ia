@@ -381,11 +381,98 @@ def atualizar_parametros_online(
 
 
 def ancorar_ewc_banco(buf: array.array) -> dict[str, Any]:
-    """Ancora todos os 15.360 ganhos `W_chan` em `EWC_anc_u` para fixar o ápice."""
+    """Ancora todos os 49.152 ganhos `W_chan` em `EWC_anc_u` para fixar o ápice."""
     for u in range(N_W_CHAN):
         buf[OFF_EWC_ANC_U + u] = buf[OFF_W_CHAN + u]
         buf[OFF_EWC_IMP_U + u] = min(1.0, max(0.30, buf[OFF_EWC_IMP_U + u] * 1.15 + 0.12))
     return {"ok": True, "anchored_unit_params": N_W_CHAN, "total_bank_params": TOTAL_BANK_PARAMS}
+
+
+# ==============================================================================
+# P3 — Quantização Ternária BitNet b1.58 ({-1, 0, +1}, 2 bits/peso = 16x menor que FP32)
+# ==============================================================================
+
+TERNARY_MAGIC = b"ONX158T1"
+
+
+def quantizar_ternario_b158(valores: Any) -> dict[str, Any]:
+    """
+    Quantização Ternária estilo BitNet b1.58 (absmean scaling):
+      - Calcula γ = mean(|w|);
+      - Projeta cada peso para q ∈ {-1, 0, +1} via round(clip(w / (γ + ε), -1, 1));
+      - Empacota 4 pesos ternários por byte (2 bits/peso -> redução de 16x frente a FP32).
+    """
+    n = len(valores)
+    if n == 0:
+        return {"ok": True, "count": 0, "gamma": 0.0, "packed_bytes": b"", "compression_ratio": 1.0, "rmse": 0.0}
+    abs_sum = sum(abs(float(v)) for v in valores)
+    gamma = (abs_sum / float(n)) or 1e-6
+    inv_g = 1.0 / gamma
+    # Codificação 2 bits: -1 -> 0, 0 -> 1, +1 -> 2
+    packed = bytearray((n + 3) // 4)
+    sq_err = 0.0
+    nz_count = 0
+    for idx in range(n):
+        v = float(valores[idx])
+        scaled = v * inv_g
+        if scaled >= 0.5:
+            q, code = 1, 2
+            nz_count += 1
+        elif scaled <= -0.5:
+            q, code = -1, 0
+            nz_count += 1
+        else:
+            q, code = 0, 1
+        packed[idx >> 2] |= code << ((idx & 3) * 2)
+        diff = v - (q * gamma)
+        sq_err += diff * diff
+    rmse = math.sqrt(sq_err / float(n))
+    fp32_bytes = n * 4
+    return {
+        "ok": True,
+        "count": n,
+        "gamma": round(gamma, 6),
+        "packed_bytes": bytes(packed),
+        "fp32_bytes": fp32_bytes,
+        "ternary_bytes": len(packed),
+        "compression_ratio": round(fp32_bytes / max(1, len(packed)), 2),
+        "sparsity_zero_pct": round(((n - nz_count) / float(n)) * 100.0, 2),
+        "rmse": round(rmse, 6),
+    }
+
+
+def desquantizar_ternario_b158(packed_bytes: bytes, count: int, gamma: float) -> list[float]:
+    """Reconstrói aproximação float a partir de pesos ternários empacotados (BitNet b1.58)."""
+    out: list[float] = [0.0] * count
+    decode = (-gamma, 0.0, gamma, 0.0)
+    for idx in range(count):
+        code = (packed_bytes[idx >> 2] >> ((idx & 3) * 2)) & 0x03
+        out[idx] = decode[code]
+    return out
+
+
+def exportar_banco_ternario_b158(
+    bin_path: Path = PARAM_BIN_FILE,
+    out_path: Optional[Path] = None,
+) -> dict[str, Any]:
+    """Exporta snapshot ultracompacto BitNet b1.58 (16x menor que FP32) do banco neural."""
+    buf = carregar_banco(bin_path)
+    q = quantizar_ternario_b158(buf)
+    target = out_path if out_path is not None else bin_path.with_suffix(".b158.bin")
+    payload = TERNARY_MAGIC + struct.pack("<If", q["count"], float(q["gamma"])) + q["packed_bytes"]
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(payload)
+    return {
+        "ok": True,
+        "output_file": str(target),
+        "params_quantized": q["count"],
+        "gamma": q["gamma"],
+        "fp32_bytes": q["fp32_bytes"],
+        "ternary_file_bytes": len(payload),
+        "compression_ratio": round(q["fp32_bytes"] / max(1, len(payload)), 2),
+        "sparsity_zero_pct": q["sparsity_zero_pct"],
+        "rmse": q["rmse"],
+    }
 
 
 def estatisticas_banco(bin_path: Path = PARAM_BIN_FILE) -> dict[str, Any]:
@@ -427,6 +514,11 @@ def self_test() -> bool:
         _BANK_CACHE.pop(str(p.resolve()), None)
         buf2 = carregar_banco(p)
         assert len(buf2) == 530112 and abs(buf2[0] - buf[0]) < 1e-6
+        # Valida P3: Quantização Ternária BitNet b1.58 (16x menor que FP32)
+        q_sample = quantizar_ternario_b158([1.0, -0.9, 0.05, 0.85, -1.1, 0.0, 0.95, -0.8])
+        assert q_sample["compression_ratio"] == 16.0
+        rec = desquantizar_ternario_b158(q_sample["packed_bytes"], 8, q_sample["gamma"])
+        assert len(rec) == 8 and rec[0] > 0 and rec[1] < 0 and rec[2] == 0.0
     return True
 
 

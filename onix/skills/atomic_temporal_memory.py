@@ -85,6 +85,9 @@ class AtomicTemporalMemory:
                 ("memory_type", "TEXT NOT NULL DEFAULT 'semantic'"),
                 ("verification_status", "TEXT NOT NULL DEFAULT 'stored'"),
                 ("provenance", "TEXT NOT NULL DEFAULT 'system'"),
+                ("fast_weight", "REAL NOT NULL DEFAULT 0.55"),
+                ("slow_weight", "REAL NOT NULL DEFAULT 0.45"),
+                ("reconsolidation_count", "INTEGER NOT NULL DEFAULT 0"),
             ):
                 if col not in cols:
                     conn.execute(f"ALTER TABLE atomic_facts ADD COLUMN {col} {ddl}")
@@ -106,8 +109,16 @@ class AtomicTemporalMemory:
         versionamento temporal (`valid_from`/`valid_to`), sanitização anti-Prompt-Injection e
         classificação epistêmica (`stored` vs `verified`) com isolamento por `scope`/organização.
         """
-        # Sanitização anti-injection antes de persistir memória
+        # Sanitização anti-injection e proteção OWASP ASI06 antes de persistir memória
         sanitized_flag = False
+        try:
+            from autonomous_cyber_defense import validar_memoria_anti_envenenamento_asi06  # type: ignore[import-not-found]
+            asi06 = validar_memoria_anti_envenenamento_asi06(objeto, origem=f"memory:{provenance}")
+            if not asi06["allowed"] or asi06["dlp_redacted"] > 0:
+                objeto = asi06["sanitized_content"] or "[CONTEUDO_QUARENTENA_ASI06]"
+                sanitized_flag = True
+        except Exception:
+            pass
         try:
             from camel_security_sandbox import extrair_dados_em_quarentena  # type: ignore[import-not-found]
             env_obj = extrair_dados_em_quarentena(objeto, origem=f"memory:{provenance}")
@@ -288,6 +299,156 @@ class AtomicTemporalMemory:
             "working_memory": core,
         }
 
+    def consultar_hipporag_ppr(
+        self,
+        entidade_semente: str,
+        *,
+        damping: float = 0.85,
+        iterations: int = 12,
+        top_k: int = 8,
+        scope: str = "global",
+    ) -> dict[str, Any]:
+        """
+        HippoRAG 2 (Personalized PageRank multi-hop) sobre arestas Benna-Fusi (fast_weight/slow_weight):
+        propaga relevância associativa a partir da entidade-semente por múltiplos saltos no grafo
+        ativo, ranqueando entidades e fatos relacionados sem perder o contexto episódico original.
+        """
+        seed = (entidade_semente or "").strip().lower()
+        if not seed:
+            return {"ok": False, "seed": seed, "nodes": [], "facts": []}
+
+        with self._conn() as conn:
+            rows = conn.execute(
+                """
+                SELECT fact_id, subject, predicate, object, confidence, fast_weight, slow_weight, access_count
+                FROM atomic_facts WHERE scope = ? AND valid_to IS NULL
+                """,
+                (scope.lower(),),
+            ).fetchall()
+
+        if not rows:
+            return {"ok": True, "seed": entidade_semente, "nodes": [], "facts": []}
+
+        adj: dict[str, list[tuple[str, float, str]]] = {}
+        nodes_set: set[str] = set()
+        fact_map: dict[str, dict[str, Any]] = {}
+        display_name: dict[str, str] = {}
+
+        for fid, s, p, o, conf, fw, sw, acc in rows:
+            sk, ok_n = s.strip().lower(), o.strip().lower()
+            display_name.setdefault(sk, s.strip())
+            display_name.setdefault(ok_n, o.strip())
+            nodes_set.add(sk)
+            nodes_set.add(ok_n)
+            # Peso composto Benna-Fusi (45% variável rápida + 55% variável lenta consolidada)
+            w_edge = max(0.05, float(conf) * (0.45 * float(fw) + 0.55 * float(sw)))
+            adj.setdefault(sk, []).append((ok_n, w_edge, fid))
+            adj.setdefault(ok_n, []).append((sk, w_edge * 0.85, fid))
+            fact_map[fid] = {
+                "fact_id": fid,
+                "subject": s,
+                "predicate": p,
+                "object": o,
+                "confidence": round(float(conf), 3),
+                "fast_weight": round(float(fw), 3),
+                "slow_weight": round(float(sw), 3),
+                "access_count": int(acc),
+            }
+
+        # Encontra nós-semente por casamento exato ou substring
+        seed_nodes = [n for n in nodes_set if n == seed or seed in n]
+        if not seed_nodes:
+            return {"ok": True, "seed": entidade_semente, "nodes": [], "facts": []}
+
+        n_seed = float(len(seed_nodes))
+        teleport = {n: (1.0 / n_seed if n in seed_nodes else 0.0) for n in nodes_set}
+        scores = dict(teleport)
+        d_val = max(0.5, min(0.95, float(damping)))
+
+        for _ in range(max(2, min(30, int(iterations)))):
+            nxt = {n: (1.0 - d_val) * teleport[n] for n in nodes_set}
+            for u, sc_u in scores.items():
+                if sc_u <= 1e-12:
+                    continue
+                nbrs = adj.get(u)
+                if not nbrs:
+                    for sn in seed_nodes:
+                        nxt[sn] += d_val * sc_u / n_seed
+                    continue
+                total_w = sum(w for _, w, _ in nbrs) or 1.0
+                for v, w, _fid in nbrs:
+                    nxt[v] += d_val * sc_u * (w / total_w)
+            scores = nxt
+
+        ranked_nodes = sorted(
+            ({"entity": display_name.get(n, n), "ppr_score": round(sc, 5)} for n, sc in scores.items()),
+            key=lambda item: item["ppr_score"],
+            reverse=True,
+        )[: max(1, top_k)]
+
+        ranked_facts: list[dict[str, Any]] = []
+        for fid, f_info in fact_map.items():
+            sk = f_info["subject"].strip().lower()
+            ok_n = f_info["object"].strip().lower()
+            f_sc = round(0.5 * (scores.get(sk, 0.0) + scores.get(ok_n, 0.0)), 5)
+            ranked_facts.append({**f_info, "ppr_score": f_sc})
+        ranked_facts.sort(key=lambda item: item["ppr_score"], reverse=True)
+
+        return {
+            "ok": True,
+            "algorithm": "HippoRAG2_PPR_BennaFusi",
+            "seed": entidade_semente,
+            "nodes": ranked_nodes,
+            "facts": ranked_facts[: max(1, top_k)],
+        }
+
+    def reconsolidar_apos_recuperacao(
+        self,
+        fact_ids: list[str],
+        *,
+        utilidade: float = 1.0,
+        scope: str = "global",
+    ) -> dict[str, Any]:
+        """
+        REALM (Retrieval-Driven Memory Reconsolidation — arXiv:2609.16053) + Benna-Fusi:
+        Após uma recuperação, fortalece `fast_weight` e transfere gradualmente a consolidação
+        para `slow_weight` sem sobrescrever o conteúdo bruto original (evita consolidation degeneracy).
+        """
+        now = _now_iso()
+        util = max(-1.0, min(1.0, float(utilidade)))
+        updated = 0
+        with self._conn() as conn:
+            for fid in fact_ids:
+                row = conn.execute(
+                    "SELECT fast_weight, slow_weight, confidence, access_count, reconsolidation_count "
+                    "FROM atomic_facts WHERE fact_id = ? AND scope = ? AND valid_to IS NULL",
+                    (fid, scope.lower()),
+                ).fetchone()
+                if not row:
+                    continue
+                fw, sw, conf, acc, rcnt = float(row[0]), float(row[1]), float(row[2]), int(row[3]), int(row[4])
+                # Dinâmica Benna-Fusi: variável rápida responde ao feedback; lenta consolida a partir da rápida
+                new_fw = max(0.05, min(1.0, fw * 0.80 + (0.20 if util >= 0 else -0.15) * abs(util) + (0.12 if util > 0 else 0.0)))
+                new_sw = max(0.05, min(1.0, sw * 0.92 + 0.08 * new_fw))
+                new_conf = max(0.10, min(1.0, conf + (0.02 if util > 0 else -0.05)))
+                conn.execute(
+                    """
+                    UPDATE atomic_facts
+                    SET fast_weight = ?, slow_weight = ?, confidence = ?,
+                        access_count = ?, reconsolidation_count = ?, updated_at = ?
+                    WHERE fact_id = ? AND scope = ?
+                    """,
+                    (round(new_fw, 4), round(new_sw, 4), round(new_conf, 4), acc + 1, rcnt + 1, now, fid, scope.lower()),
+                )
+                updated += 1
+            conn.commit()
+        return {
+            "ok": True,
+            "algorithm": "REALM_BennaFusi_Reconsolidation",
+            "facts_reconsolidated": updated,
+            "utility_signal": util,
+        }
+
 
 def self_test() -> bool:
     """Valida Mem0 (ADD/DEDUP/UPDATE), HippoRAG multi-hop temporal e paginação Letta."""
@@ -324,6 +485,13 @@ def self_test() -> bool:
         assert mem.verificar_fato_atomico(r_org_a["fact_id"], scope="org_beta")["ok"] is False
         assert mem.verificar_fato_atomico(r_org_a["fact_id"], scope="org_alpha")["ok"] is True
         assert mem.consultar_grafo_temporal("Contrato_Sigiloso", scope="org_beta")["facts_count"] == 0
+
+        # Valida P2: HippoRAG 2 Personalized PageRank + REALM Benna-Fusi Reconsolidation
+        ppr = mem.consultar_hipporag_ppr("ONIX", top_k=5)
+        assert ppr["ok"] is True and len(ppr["facts"]) >= 2
+        assert any(n["entity"] == "512" for n in ppr["nodes"])
+        rec = mem.reconsolidar_apos_recuperacao([ppr["facts"][0]["fact_id"]], utilidade=1.0)
+        assert rec["ok"] is True and rec["facts_reconsolidated"] == 1
     return True
 
 

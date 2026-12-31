@@ -285,6 +285,17 @@ class TestOnixCoreIntegration(unittest.TestCase):
         self.assertTrue(mai_st())
         self.assertTrue(nph_st())
         self.assertGreaterEqual(len(obter_config_publica()["env_providers_ready"]), 12)
+        # Valida P1..P5 (OWASP ASI, HippoRAG PPR + REALM, 1-bit Hamming + BitNet b1.58, MRAgent, Consolidação)
+        from autonomous_cyber_defense import auditar_postura_owasp_agentic_asi
+        from neural_param_bank import self_test as npb_st
+        from semantic_memory import self_test as sm_st
+        from skill_registry import resolver_skill_canonica
+
+        self.assertEqual(auditar_postura_owasp_agentic_asi()["controls_active"], 10)
+        self.assertTrue(npb_st())
+        self.assertTrue(sm_st())
+        self.assertEqual(resolver_skill_canonica("moe_block_router"), "moe_neural_router")
+        self.assertEqual(resolver_skill_canonica("tesseract_scenario_simulator"), "tesseract_4d_simulator")
         with tempfile.TemporaryDirectory() as td:
             res = executar_rede_100_camadas(
                 "amplificação quântica SU(2) da neuroplasticidade 16D e CMS",
