@@ -1,76 +1,90 @@
 # ONIX v6.0 — Plataforma de Inteligência Artificial Autônoma, Local-First e Corporativa
 
-> **Soberania total de dados • Custo marginal previsível • Operação local sem dependência obrigatória de nuvem • Arquitetura híbrida flexível • Pronta para uso final em Desktop, Web, Mobile e Enterprise**
+> **Soberania total de dados • Custo marginal previsível • Operação local-first sem dependência obrigatória de nuvem • Arquitetura híbrida elástica com 12 provedores de IA • Segurança Zero-Trust (OWASP Agentic AI) • Pronta para Desktop, Web, Mobile e Produção Enterprise**
 
 ---
 
 ## Visão Geral
 
-A **ONIX** é uma plataforma de Inteligência Artificial **local-first** projetada para resolver os três maiores gargalos da adoção real de IA em empresas e no dia a dia:
+A **ONIX v6.0** é uma plataforma completa de Inteligência Artificial **local-first** projetada para resolver os três maiores gargalos da adoção real de IA em empresas e no dia a dia:
 
-1. **Custo recorrente e imprevisível em nuvem:** elimina a dependência obrigatória de APIs pagas por token e o *vendor lock-in*, operando localmente em hardware convencional (com ou sem GPU dedicada).
-2. **Privacidade, conformidade e soberania de dados:** mantém dados sensíveis, documentos internos e código-fonte sob controle exclusivo do cliente — preparada para requisitos rígidos como **LGPD**, **GDPR** e ambientes corporativos regulados.
-3. **Prontidão imediata para o usuário final:** entrega uma experiência completa e intuitiva desde o primeiro acesso — sem exigir infraestrutura complexa ou equipes especializadas para começar a operar.
+1. **Custo recorrente e imprevisível em nuvem:** elimina a dependência obrigatória de APIs pagas por token e o *vendor lock-in*, operando localmente em hardware convencional (CPU ou GPU) com zero dependências externas obrigatórias no núcleo.
+2. **Privacidade, conformidade e soberania de dados:** mantém documentos internos, código-fonte e memória corporativa sob controle exclusivo do cliente — preparada para **LGPD**, **GDPR**, auditoria contínua e ambientes regulados.
+3. **Prontidão imediata para uso final e produção:** entrega interface conversacional moderna, voz bidirecional, estúdios especializados integrados, monitoramento SRE e implantação containerizada hardened desde o primeiro acesso.
 
 ---
 
 ## Por que ONIX? (Proposta de Valor)
 
-| Desafio do Mercado | Como a ONIX Resolve |
+| Desafio do Mercado | Como a ONIX v6.0 Resolve |
 |---|---|
 | **OpEx crescente em APIs de terceiros** | Execução local-first com latência ultrabaixa e custo previsível, reduzindo drasticamente o custo por usuário ativo. |
-| **Risco de vazamento de propriedade intelectual** | Processamento local, modo incógnito real, controle de acesso por perfis (RBAC) e governança integrada. |
-| **Dependência de um único fornecedor (*Lock-in*)** | Arquitetura híbrida elástica: opera 100% offline/local e permite conectar opcionalmente motores locais ou em nuvem sob demanda. |
-| **Complexidade de implantação** | Distribuição leve e multiplataforma (Windows, Linux, macOS, contêineres e dispositivos móveis), sem dependências externas obrigatórias. |
+| **Risco de vazamento de propriedade intelectual** | Processamento local, modo incógnito real, redação automática de PII/LGPD, controle de acesso (RBAC) e governança integrada. |
+| **Dependência de um único fornecedor (*Lock-in*)** | Arquitetura híbrida elástica: opera 100% offline/local e conecta-se opcionalmente a **12 provedores de IA de mercado** (OpenAI, Google Gemini, Anthropic Claude, xAI Grok, DeepSeek, Perplexity, Cohere, Qwen, Groq, Mistral, Together AI e OpenRouter) ou servidores locais (Ollama, LM Studio, vLLM). |
+| **Segurança de agentes autônomos** | Defesa em profundidade alinhada ao **OWASP Top 10 for Agentic AI (`ASI01–ASI10`)**, **MITRE ATLAS** e **NIST AI RMF**, com auditoria estática, proteção anti-SSRF, quarentena de dados não confiáveis e integridade verificada por SHA-256. |
+| **Complexidade de implantação** | Distribuição leve e multiplataforma (Windows, Linux, macOS, Docker hardened, arquivo único portátil e Android), com preflight automatizado e backup online atômico. |
 
 ---
 
-## Capacidades Prontas para Uso Final
+## Capacidades e Módulos Prontos para Uso Final
 
-- **Experiência Conversacional Moderna:** interface web responsiva (desktop e mobile) com tema Claro/Escuro, renderização estruturada para textos e código, histórico persistente pesquisável, exportação de conversas e envio de arquivos para análise direta.
-- **Interação Multimodal e por Voz:** suporte bidirecional a entrada e saída por voz, além de aplicativo desktop nativo e modo assistente contínuo.
-- **Governança, Usuários e Monetização Integrada:** autenticação segura com sessões persistentes, separação entre perfis administrativos e de usuário final, controle granular de cotas diárias por conta e painel de diagnóstico operacional.
-- **Privacidade e Segurança por Padrão:** proteção de acesso, modo privado sem retenção em histórico, monitoramento de integridade e auditoria automatizada de segurança.
-- **Escalabilidade Distribuída:** arquitetura preparada para implantação individual, em rede privada corporativa, em contêineres ou de forma colaborativa entre dispositivos autorizados.
+- **Experiência Conversacional & Multimodal:** interface web responsiva (Claro/Escuro), renderização estruturada de texto e código, histórico persistente pesquisável, análise de arquivos e entrada/saída por voz bidirecional (incluindo aplicativo desktop nativo e modo assistente contínuo).
+- **Ecossistema Integrado de Estúdios Especializados:**
+  - **ONIX Dev Engine:** engenharia de software autônoma ponta a ponta (arquitetura, código, testes, debug, Git e empacotamento).
+  - **ONIX UTE (Universal Technology Engine):** cobertura multi-domínio e multi-linguagem com centro de capacidades auditável e gate de evolução tecnológica.
+  - **ONIX Educa:** criação pedagógica adaptativa com exportação em múltiplos formatos (Markdown, HTML, DOCX, CSV, SCORM 1.2 e SVG).
+  - **ONIX Creative Engine:** estúdio criativo multi-formato (SVG, apresentações, áudio WAV, legendas, 3D/CAD e protótipos).
+  - **ONIX Sovereign Guard (`/product/guard`):** copiloto de conformidade documental com redação LGPD e bloqueio de injeção de prompt indireta.
+- **Interoperabilidade Aberta & Escalabilidade Distribuída:** suporte nativo aos padrões abertos **MCP** (Model Context Protocol) e **A2A** (`/.well-known/agent.json`), além de operação individual, corporativa em contêineres ou colaborativa via rede Mesh P2P autenticada (incluindo aplicativo Android).
+- **Governança, Observabilidade & Prontidão SRE:** autenticação multiusuário (RBAC), cotas diárias por conta, probes `/api/health`, `/api/live` e `/api/ready`, métricas Prometheus em `/metrics` e backup online atômico com verificação SHA-256.
 
 ---
 
 ## Mercados-Alvo e Casos de Uso
 
-- **Empresas e Equipes Corporativas (B2B / On-Premise):** copiloto interno privado para produtividade, análise de documentos, atendimento e engenharia de software sem expor ativos estratégicos na nuvem pública.
-- **Setores Regulados:** jurídico, financeiro, saúde, indústria e setor público que exigem soberania de dados e previsibilidade operacional.
-- **Edge AI & Operação Resiliente:** ambientes com conectividade restrita, operações em campo ou infraestrutura local já existente (aproveitamento de parque de hardware instalado).
-- **Licenciamento White-Label & SaaS Privado:** base pronta para planos com controle de cotas, gestão multiusuário e customização por vertical de negócio.
+- **Empresas e Equipes Corporativas (B2B / On-Premise):** copiloto privado para engenharia de software, análise documental, atendimento, educação corporativa e produtividade sem expor dados estratégicos na nuvem pública.
+- **Setores Regulados:** jurídico, financeiro, saúde, indústria e setor público que exigem soberania de dados, trilha de auditoria e previsibilidade operacional.
+- **Edge AI & Operação Resiliente:** ambientes com conectividade restrita, operações em campo ou aproveitamento de parque de hardware existente sem GPUs dedicadas.
+- **Licenciamento White-Label & SaaS Privado:** base pronta para planos com controle granular de cotas, isolamento multiusuário e customização por vertical de negócio.
 
 ---
 
 ## Diferenciais Competitivos (Visão Executiva)
 
-- **Núcleo Proprietário (*Proprietary Core*):** motor cognitivo próprio desenvolvido internamente para operar com altíssima eficiência em CPU/hardware comum, com evolução contínua e arquitetura modular.
-- **Zero Dependência Obrigatória de Terceiros:** independência tecnológica real — a plataforma continua operacional mesmo sem acesso a APIs externas.
-- **Time-to-Market Acelerado:** produto funcional em estágio pronto para demonstração comercial, pilotos corporativos e expansão multiplataforma.
+- **Núcleo Proprietário (*Proprietary Core*):** motor cognitivo próprio de altíssima eficiência em CPU/hardware comum, com adaptação contínua, recuperação híbrida de alta precisão e arquitetura modular verificada por testes automatizados.
+- **Zero Dependência Obrigatória de Terceiros:** independência tecnológica real — a plataforma permanece plenamente operacional offline, podendo acionar motores externos sob demanda com failover automático.
+- **Produção Hardened Pronta para Escala:** container non-root `read_only`, proxy TLS (Nginx/Caddy), CI automatizado e suíte completa de verificação ponta a ponta.
 
-> **Nota de Propriedade Intelectual:** Por razões estratégicas e de proteção de propriedade intelectual, detalhes da arquitetura interna, algoritmos proprietários, topologia cognitiva, métricas internas e roadmap técnico não são divulgados publicamente neste repositório.
+> **Nota de Propriedade Intelectual:** Por razões estratégicas e de proteção de propriedade intelectual, detalhes internos de algoritmos proprietários e parametrizações confidenciais estão sujeitos a licenciamento específico (consulte [LICENSE](LICENSE) e [NOTICE.md](NOTICE.md)).
 
 ---
 
-## Demonstração Rápida
+## Execução Rápida & Produção
 
 | Ambiente | Como Executar |
 |---|---|
 | **Windows (Aplicativo)** | Execute `onix/ONIX.exe` |
-| **Interface Web (Desktop e Mobile)** | `python onix/onix_autonomous.py --web` (abre em `http://127.0.0.1:8765`) |
-| **Modo Voz / Assistente** | `python onix/onix_autonomous.py --jarvis` |
-| **Contêiner (Docker / Podman)** | `docker build -t onix ./onix && docker run --rm -p 8765:8765 onix --web --host 0.0.0.0` |
-| **Instalador Multiplataforma** | `install_onix.bat` (Windows) • `./install_onix.sh` (Linux/macOS) • `python install_onix.py` |
+| **Interface Web (Desktop e Mobile)** | `py -3 onix/onix_autonomous.py --web` (abre em `http://127.0.0.1:8765`) |
+| **Modo Voz / Assistente** | `py -3 onix/onix_autonomous.py --jarvis` |
+| **Produção Windows (Preflight Strict)** | `.\deploy\start_production.ps1 -Strict` ou `py -3 onix/run_production.py --strict` |
+| **Docker Compose Hardened (Produção)** | `docker compose -f docker-compose.prod.yml up -d --build` *(adicione `--profile tls` para HTTPS via Caddy)* |
+| **Instalador Multiplataforma** | `install_onix.bat` (Windows) • `./install_onix.sh` (Linux/macOS) • `py -3 install_onix.py` |
 
-*(Verificação de disponibilidade de serviço: `GET /api/health`.)*
+*(Probes de disponibilidade e observabilidade: `GET /api/health`, `GET /api/live`, `GET /api/ready` e `GET /metrics`.)*
+
+---
+
+## Documentação & Operação
+
+- **Documentação Técnica Completa:** [docs/DOCUMENTACAO_COMPLETA.md](docs/DOCUMENTACAO_COMPLETA.md)
+- **Runbook de Produção (SRE / DevSecOps):** [docs/RUNBOOK_PRODUCAO.md](docs/RUNBOOK_PRODUCAO.md)
+- **Licença & Propriedade Intelectual:** [LICENSE](LICENSE) • [NOTICE.md](NOTICE.md)
 
 ---
 
 ## Relações com Investidores & Due Diligence
 
-Materiais executivos adicionais podem ser solicitados diretamente pela equipe fundadora. Para agendar uma demonstração ao vivo, acessar o *data room* técnico ou receber a documentação completa de arquitetura e métricas sob **NDA (Acordo de Confidencialidade)**, entre em contato com os responsáveis pelo projeto.
+Materiais executivos adicionais podem ser solicitados diretamente pela equipe fundadora. Para agendar uma demonstração ao vivo, acessar o *data room* técnico ou receber documentação detalhada sob **NDA (Acordo de Confidencialidade)**, entre em contato com os responsáveis pelo projeto.
 
 ---
 
