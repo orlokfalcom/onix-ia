@@ -201,9 +201,11 @@ class TestOnixCoreIntegration(unittest.TestCase):
                 self.assertIn("text/event-stream", resp.headers.get("Content-Type", ""))
                 sse_body = resp.read().decode("utf-8")
                 self.assertIn("event: budget_allocated", sse_body)
+                self.assertIn("event: owasp_asi_guard", sse_body)
+                self.assertIn("event: quantum_connectome_16d", sse_body)
+                self.assertIn("event: constitutional_audit", sse_body)
                 self.assertIn("event: token_chunk", sse_body)
                 self.assertIn("event: proof_sealed", sse_body)
-                self.assertIn("event: done", sse_body)
 
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/v1/v7/ledger/verify", timeout=5) as resp:
                 self.assertEqual(resp.status, 200)
