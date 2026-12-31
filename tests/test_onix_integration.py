@@ -268,6 +268,23 @@ class TestOnixCoreIntegration(unittest.TestCase):
 
         self.assertTrue(kre_st())
 
+    def test_frontier_compat_and_quantum_neuroplasticity(self) -> None:
+        from frontier_compat_engine import self_test as fce_st
+        from interlaced_neural_core import executar_rede_100_camadas
+        from neuroplasticity_hub import self_test as nph_st
+        from quantum_entanglement_engine import self_test as qe_st
+
+        self.assertTrue(qe_st())
+        self.assertTrue(fce_st())
+        self.assertTrue(nph_st())
+        with tempfile.TemporaryDirectory() as td:
+            res = executar_rede_100_camadas(
+                "amplificação quântica SU(2) da neuroplasticidade 16D e CMS",
+                state_path=Path(td) / "qnp.json",
+            )
+            self.assertGreaterEqual(res["quantum_plasticity_multiplier"], 1.0)
+            self.assertLessEqual(res["quantum_plasticity_multiplier"], 1.85)
+
     def test_security_ast_zero_findings(self) -> None:
         from autonomous_cyber_defense import auditar_codigo_profundo, self_test as acd_st
         from auth_rbac import self_test as rbac_st

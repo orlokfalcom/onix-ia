@@ -62,6 +62,7 @@ _EVENTO_PARA_BLOCOS: dict[str, list[str]] = {
     "synaptic_rem_consolidation": ["B05", "B06", "B09", "B10", "B12", "B16"],
     "situational_adaptation_triggered": ["B01", "B04", "B06", "B09", "B10", "B12", "B16"],
     "omnidirectional_16d_plasticity": ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B09", "B10", "B11", "B12", "B13", "B14", "B15", "B16"],
+    "quantum_neuroplasticity_amplified": ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B09", "B10", "B11", "B12", "B13", "B14", "B15", "B16"],
 }
 
 
@@ -253,6 +254,36 @@ def executar_ciclo_neuroplasticidade_total(
     except Exception as exc:
         ligacoes["conhecimento_global_noticias"] = {"ok": False, "error": str(exc)}
 
+    # 11. Entrelaçamento Quântico 16D (SU(2) Bell + GHZ + Grover + Metaplasticidade Quântica)
+    try:
+        from quantum_entanglement_engine import amplificar_plasticidade_quantica_16d  # type: ignore[import-not-found]
+        q_amp = amplificar_plasticidade_quantica_16d([0.84] * 16, rodadas=2, persistir=False)
+        ligacoes["entrelacamento_quantico_16d"] = {
+            "ok": bool(q_amp.get("ok")),
+            "quantum_plasticity_gain": q_amp.get("quantum_plasticity_gain", 1.0),
+            "phase_coherence": q_amp.get("phase_coherence", 0.0),
+            "mean_bell_coherence": q_amp.get("mean_bell_coherence", 0.0),
+        }
+    except Exception as exc:
+        ligacoes["entrelacamento_quantico_16d"] = {"ok": False, "error": str(exc)}
+
+    # 12. Recursos de Fronteira Compatibilizados (Nested Learning CMS + GRPO Critic-Free)
+    try:
+        from frontier_compat_engine import ContinuumMemorySystem  # type: ignore[import-not-found]
+        cms = ContinuumMemorySystem()
+        cms_res = cms.absorver_experiencia(
+            "Pulso de neuroplasticidade quântica sincronizado no Continuum Memory System.",
+            recompensa=1.0,
+            persistir=False,
+        )
+        ligacoes["fronteira_cms_grpo"] = {
+            "ok": bool(cms_res.get("ok")),
+            "cross_band_coherence": cms_res.get("cross_band_coherence", 0.0),
+            "updates_total": cms_res.get("updates_total", 0),
+        }
+    except Exception as exc:
+        ligacoes["fronteira_cms_grpo"] = {"ok": False, "error": str(exc)}
+
     ativas = sum(1 for v in ligacoes.values() if isinstance(v, dict) and v.get("ok"))
     relatorio = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -334,8 +365,74 @@ def ampliar_neuroplasticidade_maxima(
         "pfit_mean_myelination": mean_myel,
         "tesseract_4d_coherence": ultimo_net.get("tesseract_4d_coherence", 0.0),
         "metacognitive_convergence": ultimo_net.get("metacognitive_convergence", 0.0),
-        "cross_dim_synergy": ultimo_net.get("cross_dim_synergy", 0.0),
+        "cross_dim_synergy": ultimo_net.get("cross_dimensional_synergy", 0.0),
+        "quantum_plasticity_multiplier": ultimo_net.get("quantum_plasticity_multiplier", 1.0),
         "ewc_consolidation": ewc_info,
+        "hub_integration_pct": ciclo.get("integration_pct", 0.0),
+        "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+    }
+
+
+def amplificar_neuroplasticidade_quanticamente(
+    rodadas: int = 3,
+    exportar_mapa: bool = True,
+) -> dict[str, Any]:
+    """
+    Orquestra a Amplificação Quântica Completa da Neuroplasticidade da ONIX:
+      1. Amplificação Sináptica Quântica (SU(2) Bell + GHZ + Grover + Tunelamento Quântico + EWC);
+      2. Reforço Multi-Pass no Connectoma 512L/16D com multiplicador metaplástico quântico;
+      3. Consolidação em 3 frequências no Continuum Memory System (Nested Learning CMS);
+      4. Ancoragem de ápice EWC + Pulso fechado nas 12 estruturas vitais + Mapa Neural 4D.
+    """
+    t0 = time.perf_counter()
+    from interlaced_neural_core import STATE_FILE, consolidar_apice_ewc, executar_rede_100_camadas  # type: ignore[import-not-found]
+    from synaptic_plasticity_engine import executar_amplificacao_quantica_sinaptica  # type: ignore[import-not-found]
+    from frontier_compat_engine import ContinuumMemorySystem  # type: ignore[import-not-found]
+
+    q_syn = executar_amplificacao_quantica_sinaptica(rodadas_quanticas=max(2, min(5, rodadas)), persistir_relatorio=True)
+
+    notificar_evento_neuroplasticidade(
+        "quantum_neuroplasticity_amplified",
+        sucesso=True,
+        detalhe=f"Amplificação quântica SU(2)/GHZ/Grover ganho={q_syn['quantum_amplification']['quantum_plasticity_gain']}x",
+    )
+
+    estimulos_quanticos = [
+        "Superposição coerente SU(2) dos 8 pares de Bell acoplando semântica, lógica causal, ética, modelo de mundo e memória episódica.",
+        "Amplificação de Grover e clusters GHZ em C^16 elevando mielinização P-FIT, neuroplasticidade BCM/STDP e proteção EWC.",
+        "Consolidação multi-frequência Nested Learning CMS unindo atenção talâmica, motivação dopaminérgica, homeostase e imaginação DMN.",
+    ]
+    ultimo_net: dict[str, Any] = {}
+    passes = 0
+    for _ in range(max(1, min(4, rodadas))):
+        for est in estimulos_quanticos:
+            ultimo_net = executar_rede_100_camadas(est, atualizar_plasticidade=True)
+            passes += 1
+
+    cms = ContinuumMemorySystem()
+    cms_res = cms.absorver_experiencia(
+        "Amplificação quântica da neuroplasticidade 16D concluída com coerência SU(2), tunelamento EWC e mielinização P-FIT.",
+        recompensa=1.2,
+        persistir=True,
+    )
+    ewc_info = consolidar_apice_ewc(state_path=STATE_FILE)
+    ciclo = executar_ciclo_neuroplasticidade_total(incluir_online=False, exportar_mapa=exportar_mapa)
+
+    return {
+        "ok": True,
+        "mode": "quantum_amplified_neuroplasticity_hub",
+        "passes_executed": passes,
+        "quantum_synaptic_report": q_syn,
+        "quantum_plasticity_multiplier": ultimo_net.get("quantum_plasticity_multiplier", 1.0),
+        "pfit_integration_score": ultimo_net.get("pfit_integration_score", 0.0),
+        "pfit_mean_myelination": ultimo_net.get("pfit_mean_myelination", 1.0),
+        "tesseract_4d_coherence": ultimo_net.get("tesseract_4d_coherence", 0.0),
+        "cross_dimensional_synergy": ultimo_net.get("cross_dimensional_synergy", 0.0),
+        "metacognitive_convergence": ultimo_net.get("metacognitive_convergence", 0.0),
+        "cms_consolidation": cms_res,
+        "ewc_consolidation": ewc_info,
+        "hub_structures_healthy": ciclo.get("structures_healthy", 0),
+        "hub_structures_linked": ciclo.get("structures_linked", 0),
         "hub_integration_pct": ciclo.get("integration_pct", 0.0),
         "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
@@ -346,16 +443,17 @@ def self_test() -> bool:
     ev_sec = notificar_evento_neuroplasticidade("security_threat_blocked", sucesso=True, detalhe="teste_imunologico")
     assert ev_sec["ok"] is True and "B02" in ev_sec["boosted_blocks"] and "B10" in ev_sec["boosted_blocks"]
     res = executar_ciclo_neuroplasticidade_total(incluir_online=False, exportar_mapa=False)
-    assert res["structures_linked"] == 10
-    assert res["structures_healthy"] == 10
+    assert res["structures_linked"] == 12
+    assert res["structures_healthy"] == 12
     assert res["integration_pct"] == 100.0
     return True
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Hub Mestre de Neuroplasticidade & Evolução Omnidirecional da ONIX.")
-    parser.add_argument("--pulse", action="store_true", help="Executa pulso completo de neuroplasticidade nas 9 estruturas.")
-    parser.add_argument("--max", action="store_true", help="Amplia a neuroplasticidade ao máximo (BCM+STDP+EWC+P-FIT 2.2x).")
+    parser.add_argument("--pulse", action="store_true", help="Executa pulso completo de neuroplasticidade nas 12 estruturas.")
+    parser.add_argument("--max", action="store_true", help="Amplia a neuroplasticidade ao máximo (BCM+STDP+EWC+P-FIT 3.0x).")
+    parser.add_argument("--quantum", action="store_true", help="Amplifica quanticamente a neuroplasticidade (SU(2)+GHZ+Grover+Tunelamento+CMS).")
     parser.add_argument("--online", action="store_true", help="Inclui coleta online (Wikipedia + HuggingFace/GitHub/arXiv).")
     parser.add_argument("--test", action="store_true", help="Executa autoteste.")
     args = parser.parse_args()
@@ -364,6 +462,9 @@ def main() -> int:
         ok = self_test()
         print("neuroplasticity_hub self_test:", "OK" if ok else "FALHA")
         return 0 if ok else 1
+    if args.quantum:
+        print(json.dumps(amplificar_neuroplasticidade_quanticamente(rodadas=3, exportar_mapa=True), ensure_ascii=False, indent=2))
+        return 0
     if args.max:
         print(json.dumps(ampliar_neuroplasticidade_maxima(rodadas=4, exportar_mapa=True), ensure_ascii=False, indent=2))
         return 0
