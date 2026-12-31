@@ -130,7 +130,7 @@ flowchart LR
 - **Hub de Neuroplasticidade (`neuroplasticity_hub.py`):** opera em malha fechada sobre **12 estruturas vitais (`100%`)**, incluindo o Entrelaçamento Quântico 16D (#11) e Fronteira CMS/GRPO (#12), com comando dedicado `--quantum`.
 - **Aprendizagem Neural Real em SQLite (`persistent_checkpoint_store.py` + `auto_training_orchestrator_v6.py`):**
   - MLP real `64 → 32 → 16 → 16` (`2.880` pesos float), Backprop analítico, Adam, Fisher-EWC, Hard-Example Mining, Cosine Annealing com Fine-Tune LR adaptativo e **Promotion Gate** com rollback automático.
-  - Desempenho verificado em splits holdout isolados: **Validação `87,50%`** (`val_loss = 0.31077`), **Teste Independente `93,75%`**, **Esquecimento `0,0%`**, refinado via **GRPO Critic-Free**.
+  - Desempenho verificado em splits holdout isolados (`checkpoint #17`): **Validação `93,75%`** (`val_loss = 0.16761`), **Teste Independente `93,75%`**, **Overfitting Gap `6,25%`**, **Esquecimento `0,0%`**, com suporte a refinamento **GRPO Critic-Free**.
 - **Quantização Ternária BitNet b1.58 (`neural_param_bank.py`):**
   - `exportar_banco_ternario_b158()` comprime todos os **530.112 parâmetros** (`{-1, 0, +1}`, 2 bits/peso) de `2.120.448 bytes` para **`132.544 bytes`** (**`16.0x` de compressão** com `39,37%` de esparsidade natural).
 
