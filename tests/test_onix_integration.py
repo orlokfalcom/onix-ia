@@ -286,14 +286,28 @@ class TestOnixCoreIntegration(unittest.TestCase):
             self.assertLessEqual(res["quantum_plasticity_multiplier"], 1.85)
 
     def test_security_ast_zero_findings(self) -> None:
+        from auto_heal_evolve_engine import diagnosticar_e_corrigir_bugs
         from autonomous_cyber_defense import auditar_codigo_profundo, self_test as acd_st
         from auth_rbac import self_test as rbac_st
+        from cyber_shield import validar_url_externa_segura
+        from d1_logic_causal_engine import processar_d1_logica_causal
+        from human_precision_calibrator import construir_diretiva_humana_e_precisao
         from threat_intel_defense import auditar_vulnerabilidades_codigo
 
         rep = auditar_vulnerabilidades_codigo(SKILLS_DIR)
         self.assertEqual(rep["findings_count"], 0)
         deep_rep = auditar_codigo_profundo(SKILLS_DIR)
         self.assertEqual(deep_rep["findings_count"], 0)
+        heal_rep = diagnosticar_e_corrigir_bugs(corrigir_automaticamente=False)
+        self.assertTrue(heal_rep["ok"])
+        self.assertEqual(heal_rep["broken_local_imports"], [])
+        self.assertEqual(heal_rep["unreachable_statements"], [])
+        self.assertFalse(validar_url_externa_segura("http://127.0.0.1:8765/admin"))
+        self.assertFalse(validar_url_externa_segura("http://169.254.169.254/latest/meta-data/"))
+        self.assertTrue(validar_url_externa_segura("https://example.org/rss.xml"))
+        self.assertTrue(processar_d1_logica_causal("calcule bhaskara 1 -5 6")["math_verified"])
+        self.assertTrue(processar_d1_logica_causal("verifique tautologia ((A -> B) & A) -> B")["formal_verified"])
+        self.assertGreaterEqual(len(construir_diretiva_humana_e_precisao("sou leigo, me explique simples")["active_human_skills"]), 1)
         self.assertTrue(acd_st())
         self.assertTrue(rbac_st())
 

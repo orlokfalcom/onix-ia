@@ -66,6 +66,68 @@ def _checar_except_inalcancavel(tree: ast.AST) -> list[int]:
     return linhas
 
 
+def _checar_codigo_inalcancavel(tree: ast.AST) -> list[int]:
+    """Detecta instruções inalcançáveis logo após return/raise/break/continue."""
+    linhas: list[int] = []
+    for node in ast.walk(tree):
+        for attr in ("body", "orelse", "finalbody"):
+            stmts = getattr(node, attr, None)
+            if isinstance(stmts, list) and len(stmts) > 1:
+                for idx, st in enumerate(stmts[:-1]):
+                    if isinstance(st, (ast.Return, ast.Raise, ast.Break, ast.Continue)):
+                        linhas.append(int(getattr(stmts[idx + 1], "lineno", 1)))
+                        break
+    return linhas
+
+
+def _coletar_exportacoes_ast(tree: ast.Module) -> set[str]:
+    """Extrai símbolos definidos no escopo de topo de um módulo Python via AST."""
+    syms: set[str] = set()
+    for node in tree.body:
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            syms.add(node.name)
+        elif isinstance(node, ast.Assign):
+            for t in node.targets:
+                if isinstance(t, ast.Name):
+                    syms.add(t.id)
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+            syms.add(node.target.id)
+        elif isinstance(node, ast.Import):
+            for a in node.names:
+                syms.add(a.asname or a.name.split(".")[0])
+        elif isinstance(node, ast.ImportFrom):
+            for a in node.names:
+                if a.name != "*":
+                    syms.add(a.asname or a.name)
+    return syms
+
+
+def _checar_imports_quebrados_skills(parsed_trees: dict[str, ast.Module]) -> list[dict[str, Any]]:
+    """Detecta imports quebrados entre skills locais (`from skill_x import simbolo_inexistente`)."""
+    exports_map: dict[str, set[str]] = {}
+    for fname, tree in parsed_trees.items():
+        stem = Path(fname).stem
+        syms = _coletar_exportacoes_ast(tree)
+        exports_map[stem] = syms
+        exports_map[f"skills.{stem}"] = syms
+
+    broken: list[dict[str, Any]] = []
+    for fname, tree in parsed_trees.items():
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
+                if node.module in exports_map:
+                    avail = exports_map[node.module]
+                    for alias in node.names:
+                        if alias.name != "*" and alias.name not in avail:
+                            broken.append({
+                                "file": fname,
+                                "line": int(getattr(node, "lineno", 1)),
+                                "module": node.module,
+                                "symbol": alias.name,
+                            })
+    return broken
+
+
 def diagnosticar_e_corrigir_bugs(
     skills_dir: Path = SKILLS_DIR,
     memory_dir: Path = MEMORY_DIR,
@@ -79,6 +141,8 @@ def diagnosticar_e_corrigir_bugs(
     py_files = sorted(skills_dir.glob("*.py")) if skills_dir.is_dir() else []
     syntax_errors: list[dict[str, Any]] = []
     unreachable_excepts: list[dict[str, Any]] = []
+    unreachable_statements: list[dict[str, Any]] = []
+    parsed_trees: dict[str, ast.Module] = {}
     json_repaired: list[str] = []
     repairs_applied: list[str] = []
 
@@ -110,9 +174,13 @@ def diagnosticar_e_corrigir_bugs(
             })
             continue
 
-        unreach = _checar_except_inalcancavel(tree)
-        for ln in unreach:
+        parsed_trees[pf.name] = tree
+        for ln in _checar_except_inalcancavel(tree):
             unreachable_excepts.append({"file": pf.name, "line": ln})
+        for ln in _checar_codigo_inalcancavel(tree):
+            unreachable_statements.append({"file": pf.name, "line": ln})
+
+    broken_local_imports = _checar_imports_quebrados_skills(parsed_trees)
 
     # Verifica e repara estados JSON corrompidos em `memory/`
     if memory_dir.is_dir():
@@ -155,12 +223,19 @@ def diagnosticar_e_corrigir_bugs(
         except Exception:
             pass
 
-    saudavel = (len(syntax_errors) == 0 and len(unreachable_excepts) == 0)
+    saudavel = (
+        len(syntax_errors) == 0
+        and len(unreachable_excepts) == 0
+        and len(unreachable_statements) == 0
+        and len(broken_local_imports) == 0
+    )
     return {
         "ok": saudavel,
         "files_checked": len(py_files),
         "syntax_errors": syntax_errors,
         "unreachable_excepts": unreachable_excepts,
+        "unreachable_statements": unreachable_statements,
+        "broken_local_imports": broken_local_imports,
         "json_repaired": json_repaired,
         "repairs_applied": repairs_applied,
         "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),

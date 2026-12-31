@@ -33,15 +33,23 @@ def processar_d1_logica_causal(texto: str) -> dict[str, Any]:
     math_out = ""
 
     try:
-        from formal_logic_engine import responder_logica_se_aplicavel  # type: ignore[import-not-found]
-        formal_out = responder_logica_se_aplicavel(p) or ""
+        from formal_logic_engine import tentar_resolver_logica_formal  # type: ignore[import-not-found]
+        formal_res = tentar_resolver_logica_formal(p)
+        if isinstance(formal_res, dict):
+            formal_out = str(formal_res.get("reply", "") or "")
+        elif isinstance(formal_res, str):
+            formal_out = formal_res
     except Exception:
         pass
 
     if not formal_out:
         try:
-            from bncc_math_analyzer import responder_matematica_bncc_se_aplicavel  # type: ignore[import-not-found]
-            math_out = responder_matematica_bncc_se_aplicavel(p) or ""
+            from bncc_math_analyzer import tentar_resolver_matematica_avancada  # type: ignore[import-not-found]
+            math_res = tentar_resolver_matematica_avancada(p)
+            if isinstance(math_res, dict):
+                math_out = str(math_res.get("reply", "") or "")
+            elif isinstance(math_res, str):
+                math_out = math_res
         except Exception:
             pass
 

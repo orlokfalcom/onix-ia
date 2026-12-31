@@ -569,16 +569,16 @@ def executar_com_alternancia_e_destilacao(
         mdl = cand["model"]
         if prov in {"ollama", "openai", "gemini", "anthropic", "groq", "deepseek", "openrouter", "mistral", "custom_openai"}:
             try:
-                from llm_config import chamar_llm_configurado, carregar_config_llm  # type: ignore[import-not-found]
+                from llm_config import chamar_provedor_chat, carregar_config_llm  # type: ignore[import-not-found]
                 cfg = carregar_config_llm()
                 cfg["provider"] = prov
                 cfg["model"] = mdl
-                res = chamar_llm_configurado(
+                res = chamar_provedor_chat(
                     [{"role": "user", "content": prompt}],
                     cfg=cfg,
                     timeout_s=15.0,
                 )
-                if res and res.get("ok") and res.get("reply"):
+                if res and res.get("reply"):
                     return True, str(res["reply"])
                 return False, str((res or {}).get("error", "falha_provedor"))
             except Exception as exc:
@@ -689,9 +689,10 @@ def aprimorar_modelos_proprios_com_destilacao(
     forged_count = 0
     if forjar_modelfiles:
         try:
-            from model_forge import construir_todos_modelos  # type: ignore[import-not-found]
-            fg = construir_todos_modelos(criar_no_ollama=False)
-            forged_count = len(fg.get("models", [])) if isinstance(fg, dict) else 0
+            from model_forge import forjar_todos  # type: ignore[import-not-found]
+            fg = forjar_todos(compilar_ollama=False)
+            if isinstance(fg, dict):
+                forged_count = int(fg.get("forged_count", len(fg.get("models", []))))
         except Exception:
             forged_count = 0
 
