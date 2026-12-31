@@ -1,0 +1,98 @@
+{
+  "ok": true,
+  "timestamp": "2026-12-31T16:01:36.536737+00:00",
+  "market_lineages_integrated": 9,
+  "market_providers_supported": 12,
+  "online_providers_ready_now": [],
+  "online_market_ais_consulted": [],
+  "benchmarks": {
+    "hybrid_bm25_rrf_reranker": {
+      "top1_accurate": true,
+      "top1_title": "Hybrid BM25 + RRF + Reranker",
+      "top1_rerank_score": 0.6964
+    },
+    "sparse_context_compressor": {
+      "compression_pct": 46.67,
+      "original_tokens": 75,
+      "compressed_tokens": 40
+    },
+    "multi_agent_debate_verifier": {
+      "winner_role": "verificador_formal_exato",
+      "winner_score": 1.0,
+      "constitutional_score": 100.0
+    },
+    "market_cascade": {
+      "task_profile": "engineering_code",
+      "providers_supported": 12
+    }
+  },
+  "cms_consolidation": {
+    "ok": true,
+    "surprise_score": 0.7437,
+    "effective_alphas": {
+      "fast_working": 0.518,
+      "medium_episodic": 0.1434,
+      "slow_semantic_spine": 0.02
+    },
+    "cross_band_coherence": 0.6954,
+    "updates_total": 15,
+    "high_surprise_events": 15
+  },
+  "lineages": [
+    {
+      "lab": "OpenAI (GPT / o-series)",
+      "provider_key": "openai",
+      "innovation": "Test-Time Compute Scaling & Verifiable Reasoning Chains",
+      "onix_upgrade": "MultiAgentDebateVerifier + frontier_compat_engine.escalar_computacao_tempo_teste"
+    },
+    {
+      "lab": "Anthropic (Claude)",
+      "provider_key": "anthropic",
+      "innovation": "Constitutional AI Self-Critique, SWE Rigor & MCP Tool Standard",
+      "onix_upgrade": "ConstitutionalSelfCritique + mcp_client_bridge"
+    },
+    {
+      "lab": "Google DeepMind (Gemini / Titans / MIRAS)",
+      "provider_key": "gemini",
+      "innovation": "Nested Learning CMS, Titans Surprise-Gated Memory & A2A Protocol",
+      "onix_upgrade": "frontier_compat_engine.ContinuumMemorySystem + a2a_agent_protocol"
+    },
+    {
+      "lab": "DeepSeek (V3/V4/R1)",
+      "provider_key": "deepseek",
+      "innovation": "GRPO Critic-Free RL, Fine-Grained MoE & Native Sparse Attention",
+      "onix_upgrade": "frontier_compat_engine.executar_refinamento_grpo + SparseContextCompressor"
+    },
+    {
+      "lab": "xAI (Grok Heavy)",
+      "provider_key": "xai",
+      "innovation": "Multi-Agent Adversarial Debate & Real-Time Signal Verification",
+      "onix_upgrade": "MultiAgentDebateVerifier (4-role council) + global_news_knowledge_absorber"
+    },
+    {
+      "lab": "Meta AI (Llama 4)",
+      "provider_key": "together",
+      "innovation": "Ultra-Long Context Compression & Open-Weight MoE Efficiency",
+      "onix_upgrade": "SparseContextCompressor + model_router"
+    },
+    {
+      "lab": "Alibaba (Qwen)",
+      "provider_key": "qwen_dashscope",
+      "innovation": "Multilingual Tool-Calling Reliability & Code Synthesis",
+      "onix_upgrade": "hybrid_model_orchestrator + dev_engine"
+    },
+    {
+      "lab": "Mistral AI",
+      "provider_key": "mistral",
+      "innovation": "Lean Edge-to-Cloud Routing & European Privacy Compliance",
+      "onix_upgrade": "MarketAICascadePlanner + commercial_compliance_copilot"
+    },
+    {
+      "lab": "Cohere & Perplexity",
+      "provider_key": "cohere",
+      "innovation": "Hybrid BM25 + Dense + RRF + Cross-Encoder Reranking & Cited Search",
+      "onix_upgrade": "HybridBM25RRFReranker + online_autonomous_research_engine"
+    }
+  ],
+  "latency_ms": 222.43
+}

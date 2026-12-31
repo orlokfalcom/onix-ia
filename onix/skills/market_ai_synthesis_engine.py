@@ -517,9 +517,10 @@ class MultiAgentDebateVerifier:
         avaliados: list[dict[str, Any]] = []
         rank_map = {r["index"]: r["score"] for r in tts.get("rankings", [])}
         for idx, cand in enumerate(candidatos):
-            aud = critique.auditar_e_refinar(cand["text"], evidencias=evidencias_txt)
+            is_exact = cand["role"] == "verificador_formal_exato"
+            aud = critique.auditar_e_refinar(cand["text"], evidencias=None if is_exact else evidencias_txt)
             tts_sc = float(rank_map.get(idx, 0.5))
-            exact_bonus = 0.25 if cand["role"] == "verificador_formal_exato" else 0.0
+            exact_bonus = 0.35 if is_exact else 0.0
             combined = round(min(1.0, 0.55 * tts_sc + 0.45 * (aud["constitutional_score"] / 100.0) + exact_bonus), 4)
             avaliados.append({
                 "role": cand["role"],
