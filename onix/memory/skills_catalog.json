@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:47:23",
+  "generated_at": "2026-12-31T13:51:18",
   "count": 124,
   "canonical_aliases": {
     "moe_block_router": "moe_neural_router",
@@ -128,7 +128,7 @@
     "universal_project_generator.py": 1798044155581378100,
     "voice_biometrics.py": 1797973755981124200,
     "web_deep_researcher.py": 1798035869045282700,
-    "web_ui.py": 1798735586835320400,
+    "web_ui.py": 1798735863297443300,
     "wikipedia_learner.py": 1797973755984123600,
     "windows_ai_bridge.py": 1797973755984123600,
     "world_model_cognition.py": 1797973755985128800
@@ -5753,7 +5753,7 @@
           "description": "Valida criação do servidor, /api/health, RBAC e bloqueio real HTTP contra VPN/Tor."
         }
       ],
-      "updated_at": "2026-12-31T13:46:26"
+      "updated_at": "2026-12-31T13:51:03"
     },
     {
       "name": "wikipedia_learner",

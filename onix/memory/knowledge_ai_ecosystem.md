@@ -1,19 +1,19 @@
 # Ecossistema Global de IAs Open-Source no GitHub (Base ONIX)
 
-Sincronizado em 2026-12-31T13:50:26 (10/22 repositórios consultados ao vivo via GitHub API).
+Sincronizado em 2026-12-31T13:52:09 (0/22 repositórios consultados ao vivo via GitHub API).
 
 | Repositório | Categoria | Estrelas | Linguagem | Licença | Característica absorvida pela ONIX |
 |---|---|---:|---|---|---|
-| [ollama/ollama](https://github.com/ollama/ollama) | Inference Engine | 192.036 | Go | MIT | Execução local-first de LLMs e embeddings em CPU ou GPU sem depender de nuvem. |
-| [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | Inference Engine | 141.425 | C++ | MIT | Quantização GGUF e inferência eficiente em CPU/ARM/hardware modesto. |
-| [deepseek-ai/DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3) | LLM / MoE | 105.095 | Python | MIT | Eficiência Mixture-of-Experts para alta qualidade com baixo custo computacional. |
-| [All-Hands-AI/OpenHands](https://github.com/OpenHands/OpenHands) | Coding Agent | 96.771 | TypeScript | MIT | Engenharia de software autônoma em sandbox com edição, testes e terminal. |
-| [deepseek-ai/DeepSeek-R1](https://github.com/deepseek-ai/DeepSeek-R1) | LLM / Reasoning | 92.106 | N/A | MIT | Raciocínio Chain-of-Thought nativo e auto-verificação antes de responder. |
-| [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | Agent Orchestration | 47.058 | Python | MIT | Grafos cíclicos com estado persistente, checkpoints e controle determinístico. |
-| [QwenLM/Qwen3](https://github.com/QwenLM/Qwen3) | LLM / Coding & General | 27.849 | Python | N/A | Modelos open-weight Apache 2.0 otimizados para inferência local e código. |
-| [open-jarvis/OpenJarvis](https://github.com/open-jarvis/OpenJarvis) | Autonomous Agent | 25.120 | Python | Apache-2.0 | Agente contínuo `operative`, traces locais e loop de auto-melhoria. |
-| [QwenLM/Qwen2.5-Coder](https://github.com/QwenLM/Qwen3-Coder) | LLM / Coding | 16.902 | Python | N/A | Especialista compacto em engenharia de software local (1.5B a 32B). |
-| [meta-llama/llama-models](https://github.com/meta-llama/llama-models) | LLM / Foundation | 7.753 | Python | NOASSERTION | Janelas de contexto extensas e compatibilidade universal em runtimes locais. |
+| [deepseek-ai/DeepSeek-R1](https://github.com/deepseek-ai/DeepSeek-R1) | LLM / Reasoning | offline | N/A | N/A | Raciocínio Chain-of-Thought nativo e auto-verificação antes de responder. |
+| [deepseek-ai/DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3) | LLM / MoE | offline | N/A | N/A | Eficiência Mixture-of-Experts para alta qualidade com baixo custo computacional. |
+| [QwenLM/Qwen3](https://github.com/QwenLM/Qwen3) | LLM / Coding & General | offline | N/A | N/A | Modelos open-weight Apache 2.0 otimizados para inferência local e código. |
+| [QwenLM/Qwen2.5-Coder](https://github.com/QwenLM/Qwen2.5-Coder) | LLM / Coding | offline | N/A | N/A | Especialista compacto em engenharia de software local (1.5B a 32B). |
+| [meta-llama/llama-models](https://github.com/meta-llama/llama-models) | LLM / Foundation | offline | N/A | N/A | Janelas de contexto extensas e compatibilidade universal em runtimes locais. |
+| [ollama/ollama](https://github.com/ollama/ollama) | Inference Engine | offline | N/A | N/A | Execução local-first de LLMs e embeddings em CPU ou GPU sem depender de nuvem. |
+| [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | Inference Engine | offline | N/A | N/A | Quantização GGUF e inferência eficiente em CPU/ARM/hardware modesto. |
+| [open-jarvis/OpenJarvis](https://github.com/open-jarvis/OpenJarvis) | Autonomous Agent | offline | N/A | N/A | Agente contínuo `operative`, traces locais e loop de auto-melhoria. |
+| [All-Hands-AI/OpenHands](https://github.com/All-Hands-AI/OpenHands) | Coding Agent | offline | N/A | N/A | Engenharia de software autônoma em sandbox com edição, testes e terminal. |
+| [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | Agent Orchestration | offline | N/A | N/A | Grafos cíclicos com estado persistente, checkpoints e controle determinístico. |
 | [crewAIInc/crewAI](https://github.com/crewAIInc/crewAI) | Multi-Agent | offline | N/A | N/A | Equipes multi-agente baseadas em papéis (Pesquisador, Arquiteto, Engenheiro, Revisor). |
 | [microsoft/autogen](https://github.com/microsoft/autogen) | Multi-Agent | offline | N/A | N/A | Colaboração conversacional entre agentes e execução iterativa de código. |
 | [huggingface/smolagents](https://github.com/huggingface/smolagents) | Code-as-Actions | offline | N/A | N/A | Agentes minimalistas que expressam ações diretamente como código Python seguro. |
@@ -29,55 +29,55 @@ Sincronizado em 2026-12-31T13:50:26 (10/22 repositórios consultados ao vivo via
 
 ## Detalhes Técnicos Coletados
 
-### ollama/ollama (Inference Engine)
-- **Descrição:** Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.
-- **Tópicos:** deepseek, gemma, glm, go, golang, gpt-oss
-- **Recurso integrado na ONIX:** Execução local-first de LLMs e embeddings em CPU ou GPU sem depender de nuvem.
-
-### ggml-org/llama.cpp (Inference Engine)
-- **Descrição:** LLM inference in C/C++
-- **Tópicos:** ggml
-- **Recurso integrado na ONIX:** Quantização GGUF e inferência eficiente em CPU/ARM/hardware modesto.
+### deepseek-ai/DeepSeek-R1 (LLM / Reasoning)
+- **Descrição:** Raciocínio Chain-of-Thought nativo e auto-verificação antes de responder.
+- **Tópicos:** LLM / Reasoning
+- **Recurso integrado na ONIX:** Raciocínio Chain-of-Thought nativo e auto-verificação antes de responder.
 
 ### deepseek-ai/DeepSeek-V3 (LLM / MoE)
 - **Descrição:** Eficiência Mixture-of-Experts para alta qualidade com baixo custo computacional.
 - **Tópicos:** LLM / MoE
 - **Recurso integrado na ONIX:** Eficiência Mixture-of-Experts para alta qualidade com baixo custo computacional.
 
-### All-Hands-AI/OpenHands (Coding Agent)
-- **Descrição:** 🙌 OpenHands: AI-Driven Development
-- **Tópicos:** agent, artificial-intelligence, chatgpt, claude-ai, cli, developer-tools
-- **Recurso integrado na ONIX:** Engenharia de software autônoma em sandbox com edição, testes e terminal.
-
-### deepseek-ai/DeepSeek-R1 (LLM / Reasoning)
-- **Descrição:** Raciocínio Chain-of-Thought nativo e auto-verificação antes de responder.
-- **Tópicos:** LLM / Reasoning
-- **Recurso integrado na ONIX:** Raciocínio Chain-of-Thought nativo e auto-verificação antes de responder.
-
-### langchain-ai/langgraph (Agent Orchestration)
-- **Descrição:** Build resilient agents.
-- **Tópicos:** agents, ai, ai-agents, chatgpt, deepagents, enterprise
-- **Recurso integrado na ONIX:** Grafos cíclicos com estado persistente, checkpoints e controle determinístico.
-
 ### QwenLM/Qwen3 (LLM / Coding & General)
-- **Descrição:** Qwen3 is the large language model series developed by Qwen team, Alibaba Group.
+- **Descrição:** Modelos open-weight Apache 2.0 otimizados para inferência local e código.
 - **Tópicos:** LLM / Coding & General
 - **Recurso integrado na ONIX:** Modelos open-weight Apache 2.0 otimizados para inferência local e código.
 
-### open-jarvis/OpenJarvis (Autonomous Agent)
-- **Descrição:** Personal AI, On Personal Devices
-- **Tópicos:** Autonomous Agent
-- **Recurso integrado na ONIX:** Agente contínuo `operative`, traces locais e loop de auto-melhoria.
-
 ### QwenLM/Qwen2.5-Coder (LLM / Coding)
-- **Descrição:** Qwen3-Coder is the code version of Qwen3, the large language model series developed by Qwen team.
+- **Descrição:** Especialista compacto em engenharia de software local (1.5B a 32B).
 - **Tópicos:** LLM / Coding
 - **Recurso integrado na ONIX:** Especialista compacto em engenharia de software local (1.5B a 32B).
 
 ### meta-llama/llama-models (LLM / Foundation)
-- **Descrição:** Utilities intended for use with Llama models.
+- **Descrição:** Janelas de contexto extensas e compatibilidade universal em runtimes locais.
 - **Tópicos:** LLM / Foundation
 - **Recurso integrado na ONIX:** Janelas de contexto extensas e compatibilidade universal em runtimes locais.
+
+### ollama/ollama (Inference Engine)
+- **Descrição:** Execução local-first de LLMs e embeddings em CPU ou GPU sem depender de nuvem.
+- **Tópicos:** Inference Engine
+- **Recurso integrado na ONIX:** Execução local-first de LLMs e embeddings em CPU ou GPU sem depender de nuvem.
+
+### ggml-org/llama.cpp (Inference Engine)
+- **Descrição:** Quantização GGUF e inferência eficiente em CPU/ARM/hardware modesto.
+- **Tópicos:** Inference Engine
+- **Recurso integrado na ONIX:** Quantização GGUF e inferência eficiente em CPU/ARM/hardware modesto.
+
+### open-jarvis/OpenJarvis (Autonomous Agent)
+- **Descrição:** Agente contínuo `operative`, traces locais e loop de auto-melhoria.
+- **Tópicos:** Autonomous Agent
+- **Recurso integrado na ONIX:** Agente contínuo `operative`, traces locais e loop de auto-melhoria.
+
+### All-Hands-AI/OpenHands (Coding Agent)
+- **Descrição:** Engenharia de software autônoma em sandbox com edição, testes e terminal.
+- **Tópicos:** Coding Agent
+- **Recurso integrado na ONIX:** Engenharia de software autônoma em sandbox com edição, testes e terminal.
+
+### langchain-ai/langgraph (Agent Orchestration)
+- **Descrição:** Grafos cíclicos com estado persistente, checkpoints e controle determinístico.
+- **Tópicos:** Agent Orchestration
+- **Recurso integrado na ONIX:** Grafos cíclicos com estado persistente, checkpoints e controle determinístico.
 
 ### crewAIInc/crewAI (Multi-Agent)
 - **Descrição:** Equipes multi-agente baseadas em papéis (Pesquisador, Arquiteto, Engenheiro, Revisor).

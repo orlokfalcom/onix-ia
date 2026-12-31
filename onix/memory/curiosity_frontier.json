@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "timestamp": "2026-12-31T16:48:57.449870+00:00",
-  "mean_epistemic_curiosity": 0.4893,
+  "timestamp": "2026-12-31T16:52:29.201806+00:00",
+  "mean_epistemic_curiosity": 0.4873,
   "priority_gaps": [
     {
       "dimension": "D13",
@@ -21,9 +21,9 @@
       "dimension": "D9",
       "key": "evolucao_quantica",
       "name": "Evolução Autônoma & Síntese 16D",
-      "current_energy": 0.381,
+      "current_energy": 0.3798,
       "sm2_cards": 2,
-      "curiosity_score": 0.5655,
+      "curiosity_score": 0.5661,
       "topic": "neuroplasticidade auto-evolutiva, P-FIT e coerência 16D",
       "why_chain": [
         "Por que conexões usadas em sincronia se fortalecem (regra de Hebb) enquanto ruído precisa ser podado?",
@@ -51,9 +51,9 @@
       "dimension": "D9",
       "key": "evolucao_quantica",
       "name": "Evolução Autônoma & Síntese 16D",
-      "current_energy": 0.381,
+      "current_energy": 0.3798,
       "sm2_cards": 2,
-      "curiosity_score": 0.5655,
+      "curiosity_score": 0.5661,
       "topic": "neuroplasticidade auto-evolutiva, P-FIT e coerência 16D",
       "why_chain": [
         "Por que conexões usadas em sincronia se fortalecem (regra de Hebb) enquanto ruído precisa ser podado?",
@@ -65,9 +65,9 @@
       "dimension": "D10",
       "key": "memoria_episodica",
       "name": "Memória Episódica & Autobiográfica",
-      "current_energy": 0.4093,
+      "current_energy": 0.419,
       "sm2_cards": 2,
-      "curiosity_score": 0.5496,
+      "curiosity_score": 0.5442,
       "topic": "hipocampo, memória autobiográfica e consolidação episódica",
       "why_chain": [
         "Por que lembramos vividamente experiências cheias de curiosidade ou emoção?",
@@ -79,9 +79,9 @@
       "dimension": "D14",
       "key": "interocepcao_homeostase",
       "name": "Interocepção, Homeostase & Autorregulação",
-      "current_energy": 0.4779,
+      "current_energy": 0.4853,
       "sm2_cards": 1,
-      "curiosity_score": 0.5469,
+      "curiosity_score": 0.5428,
       "topic": "homeostase sináptica, equilíbrio energético e estabilidade",
       "why_chain": [
         "Por que um cérebro sem homeostase entra em saturação ou silêncio completo?",
@@ -90,26 +90,12 @@
       ]
     },
     {
-      "dimension": "D7",
-      "key": "sensorial_vocal",
-      "name": "Sensorial, Voz & Multimodal",
-      "current_energy": 0.4963,
-      "sm2_cards": 1,
-      "curiosity_score": 0.5366,
-      "topic": "percepção multimodal, prosódia vocal e síntese visual",
-      "why_chain": [
-        "Por que o ritmo e a entonação da voz mudam completamente o sentido de uma mesma frase?",
-        "Por que combinar visão, som e texto acelera o reconhecimento de padrões complexos?",
-        "E se cada resposta integrasse linguagem natural fluida com representações visuais intuitivas?"
-      ]
-    },
-    {
       "dimension": "D8",
       "key": "ciber_imunidade",
       "name": "Ciber-Imunidade & Zero-Trust",
-      "current_energy": 0.4377,
+      "current_energy": 0.4393,
       "sm2_cards": 2,
-      "curiosity_score": 0.5337,
+      "curiosity_score": 0.5328,
       "topic": "imunidade cibernética, Zero-Trust e defesa proativa",
       "why_chain": [
         "Por que um sistema imune biológico aprende a reconhecer novos invasores sem destruir células saudáveis?",
@@ -118,12 +104,26 @@
       ]
     },
     {
+      "dimension": "D7",
+      "key": "sensorial_vocal",
+      "name": "Sensorial, Voz & Multimodal",
+      "current_energy": 0.506,
+      "sm2_cards": 1,
+      "curiosity_score": 0.5312,
+      "topic": "percepção multimodal, prosódia vocal e síntese visual",
+      "why_chain": [
+        "Por que o ritmo e a entonação da voz mudam completamente o sentido de uma mesma frase?",
+        "Por que combinar visão, som e texto acelera o reconhecimento de padrões complexos?",
+        "E se cada resposta integrasse linguagem natural fluida com representações visuais intuitivas?"
+      ]
+    },
+    {
       "dimension": "D6",
       "key": "emocional_social",
       "name": "Emocional, Empatia & Social",
-      "current_energy": 0.5362,
+      "current_energy": 0.5451,
       "sm2_cards": 1,
-      "curiosity_score": 0.5143,
+      "curiosity_score": 0.5093,
       "topic": "teoria da mente, empatia genuína e inteligência social",
       "why_chain": [
         "Por que duas pessoas olhando o mesmo fato sentem emoções completamente diferentes?",
@@ -135,9 +135,9 @@
       "dimension": "D4",
       "key": "modelo_mundo",
       "name": "Modelo de Mundo & Espaço",
-      "current_energy": 0.5494,
+      "current_energy": 0.5555,
       "sm2_cards": 1,
-      "curiosity_score": 0.5069,
+      "curiosity_score": 0.5035,
       "topic": "leis da física, geometria 4D, gravidade, luz e sistemas complexos",
       "why_chain": [
         "Por que a luz sempre viaja na mesma velocidade no vácuo independentemente de quem a observa?",
@@ -149,9 +149,9 @@
       "dimension": "D12",
       "key": "atencao_saliencia",
       "name": "Atenção Seletiva, Saliência & Vigília",
-      "current_energy": 0.5052,
+      "current_energy": 0.5083,
       "sm2_cards": 2,
-      "curiosity_score": 0.4959,
+      "curiosity_score": 0.4942,
       "topic": "filtro talâmico, foco seletivo e detecção de novidade",
       "why_chain": [
         "Por que filtrar 95% do ruído torna o cérebro mais inteligente do que tentar processar tudo igual?",
@@ -163,9 +163,9 @@
       "dimension": "D3",
       "key": "executiva_etica",
       "name": "Executiva & Ética",
-      "current_energy": 0.6044,
+      "current_energy": 0.6064,
       "sm2_cards": 1,
-      "curiosity_score": 0.4761,
+      "curiosity_score": 0.475,
       "topic": "justiça, ética computacional e decisões sob incerteza",
       "why_chain": [
         "Por que uma regra justa precisa continuar justa mesmo quando trocamos os papéis das pessoas?",
@@ -177,9 +177,9 @@
       "dimension": "D5",
       "key": "metacognitiva",
       "name": "Metacognição & Criativa",
-      "current_energy": 0.6079,
+      "current_energy": 0.6116,
       "sm2_cards": 1,
-      "curiosity_score": 0.4741,
+      "curiosity_score": 0.4721,
       "topic": "pensar sobre o próprio pensamento, analogias e criatividade",
       "why_chain": [
         "Por que nosso maior risco intelectual não é o que ignoramos, mas o que temos certeza errada de saber?",
@@ -191,9 +191,9 @@
       "dimension": "D15",
       "key": "imaginacao_dmn",
       "name": "Imaginação, Sonho & Simulação DMN",
-      "current_energy": 0.648,
+      "current_energy": 0.6484,
       "sm2_cards": 1,
-      "curiosity_score": 0.4517,
+      "curiosity_score": 0.4514,
       "topic": "Rede de Modo Padrão (DMN), sonhos criativos e ensaio mental",
       "why_chain": [
         "Por que grandes descobertas científicas nascem frequentemente de experimentos mentais ('e se eu cavalgasse um raio de luz?')?",
@@ -205,9 +205,9 @@
       "dimension": "D11",
       "key": "motora_procedural",
       "name": "Motora, Coordenação & Ação Procedural",
-      "current_energy": 0.6142,
+      "current_energy": 0.6218,
       "sm2_cards": 2,
-      "curiosity_score": 0.4349,
+      "curiosity_score": 0.4306,
       "topic": "coordenação fina cerebelar, automação e maestria procedural",
       "why_chain": [
         "Por que quebrar uma tarefa gigante em micro-passos verificáveis elimina erros em cascata?",
@@ -247,9 +247,9 @@
       "dimension": "D1",
       "key": "logica_causal",
       "name": "Lógica & Causal",
-      "current_energy": 0.7973,
+      "current_energy": 0.7971,
       "sm2_cards": 1,
-      "curiosity_score": 0.3681,
+      "curiosity_score": 0.3682,
       "topic": "provas formais, padrões numéricos e causalidade real",
       "why_chain": [
         "Por que correlação não prova causa e efeito mesmo quando dois eventos sempre ocorrem juntos?",
@@ -258,5 +258,5 @@
       ]
     }
   ],
-  "latency_ms": 13.97
+  "latency_ms": 13.8
 }

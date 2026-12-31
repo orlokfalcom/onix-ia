@@ -578,6 +578,15 @@ async function fetchJsonSeguro(url, opts = {}) {
   return { r, d };
 }
 
+async function api(url, opts = {}) {
+  const mergedHeaders = Object.assign({}, headersAuth(), opts.headers || {});
+  const { r, d } = await fetchJsonSeguro(url, Object.assign({}, opts, { headers: mergedHeaders }));
+  if (!r.ok) {
+    throw new Error((d && d.error) ? d.error : ('Erro HTTP ' + r.status));
+  }
+  return d;
+}
+
 async function fazerLogin() {
   const username = document.getElementById('loginUser').value.trim();
   const password = document.getElementById('loginPass').value;

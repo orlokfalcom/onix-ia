@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T16:48:36.210059+00:00",
+  "updated_at": "2026-12-31T16:52:11.349543+00:00",
   "online_sources": [
     "HuggingFace"
   ],
@@ -73,5 +73,5 @@
       "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
     }
   ],
-  "neural_coherence_after": 0.8925
+  "neural_coherence_after": 0.8909
 }

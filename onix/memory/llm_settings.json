@@ -1,0 +1,9 @@
+{
+  "provider": "auto",
+  "model": "",
+  "base_url": "",
+  "api_key": "",
+  "temperature": 0.35,
+  "max_tokens": 900,
+  "web_fallback": true
+}

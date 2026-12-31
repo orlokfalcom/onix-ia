@@ -1,5 +1,5 @@
 {
-  "sealed_at": "2026-12-31T13:47:24",
+  "sealed_at": "2026-12-31T13:51:18",
   "files_protected": 128,
   "hashes": {
     "onix_autonomous.py": "6b2dde7ba40e2fe7556a189d05137a214999ea5c98ae67ad87dc1e0e7e533cd9",
@@ -126,7 +126,7 @@
     "skills/universal_project_generator.py": "b35d5bb4b2854edef3005101d5762094784dded3451f120eb2cd21ce85a4eee1",
     "skills/voice_biometrics.py": "ac8c9f49a3f31b95ccd8a14b2d4771822e6d67536c78cb8c844f10eb8aedae7e",
     "skills/web_deep_researcher.py": "de666a1ec529e1106fef89d660af6d3de6862595a89f8d9910b5da6d4348eae6",
-    "skills/web_ui.py": "818e66cef79581a0177443e99530eed7d2d32fec0723691f84eadf8360c39a5c",
+    "skills/web_ui.py": "0dadcf02eb468c184e9b77bb5981aaa456997bf85151a31b7ff0f0919a490015",
     "skills/wikipedia_learner.py": "1b5f16ccd85c5fce8e6dcf6643696d8a17aa744dca0bf7555d6ef288ebe47d2d",
     "skills/windows_ai_bridge.py": "0050ebc4e01b12841ade9acfa85fa607c4bfaec7338b597803446d1631c4e78b",
     "skills/world_model_cognition.py": "4e5138b61bbdc078991249c2ea89e24b7ea35bb1c61604a41e2dddd7fbdfaa12"
