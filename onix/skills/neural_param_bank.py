@@ -55,21 +55,21 @@ NUM_PFIT = 48
 NUM_DEEP = 160
 DEEP_SLICE = 6
 
-N_W_CHAN = LAYERS * VEC_DIM                   # 24.576
-N_B_CHAN = LAYERS * VEC_DIM                   # 24.576
-N_BCM_U = LAYERS * VEC_DIM                    # 24.576
-N_EWC_IMP_U = LAYERS * VEC_DIM                # 24.576
-N_EWC_ANC_U = LAYERS * VEC_DIM                # 24.576
+N_W_CHAN = LAYERS * VEC_DIM                   # 49.152
+N_B_CHAN = LAYERS * VEC_DIM                   # 49.152
+N_BCM_U = LAYERS * VEC_DIM                    # 49.152
+N_EWC_IMP_U = LAYERS * VEC_DIM                # 49.152
+N_EWC_ANC_U = LAYERS * VEC_DIM                # 49.152
 N_W_BLOCK = NUM_BLOCKS * VEC_DIM * VEC_DIM    # 147.456
-N_W_CROSS = LAYERS * NUM_DIMS * NUM_DIMS      # 65.536
-N_W_PFIT = NUM_PFIT * VEC_DIM                 #  4.608
-N_W_DEEP = NUM_DEEP * DEEP_SLICE              #    960
-N_W_STDP = NUM_BLOCKS * NUM_BLOCKS            #    256
+N_W_CROSS = LAYERS * NUM_DIMS * NUM_DIMS      # 131.072
+N_W_PFIT = NUM_PFIT * VEC_DIM                 #   4.608
+N_W_DEEP = NUM_DEEP * DEEP_SLICE              #     960
+N_W_STDP = NUM_BLOCKS * NUM_BLOCKS            #     256
 
 TOTAL_BANK_PARAMS = (
     N_W_CHAN + N_B_CHAN + N_BCM_U + N_EWC_IMP_U + N_EWC_ANC_U
     + N_W_BLOCK + N_W_CROSS + N_W_PFIT + N_W_DEEP + N_W_STDP
-)  # 341.696
+)  # 530.112
 
 # Offsets exatos no buffer contínuo float32
 OFF_W_CHAN = 0
@@ -87,7 +87,30 @@ _BANK_LOCK = threading.RLock()
 _BANK_CACHE: dict[str, array.array] = {}
 _BANK_DIRTY_COUNT: dict[str, int] = {}
 _BANK_PATHS: dict[str, Path] = {}
+_MAX_CACHED_BANKS = 8
 FLUSH_EVERY_N_WRITES = 4
+
+
+def _evict_stale_cache_entries() -> None:
+    """Remove entradas de diretórios temporários já removidos para evitar vazamento de RAM."""
+    if len(_BANK_CACHE) <= _MAX_CACHED_BANKS:
+        return
+    prod_key = str(PARAM_BIN_FILE.resolve())
+    for k in list(_BANK_CACHE.keys()):
+        if k == prod_key:
+            continue
+        p = _BANK_PATHS.get(k)
+        if p is None or not p.parent.is_dir():
+            _BANK_CACHE.pop(k, None)
+            _BANK_DIRTY_COUNT.pop(k, None)
+            _BANK_PATHS.pop(k, None)
+    while len(_BANK_CACHE) > _MAX_CACHED_BANKS:
+        victim = next((k for k in _BANK_CACHE if k != prod_key), None)
+        if victim is None:
+            break
+        _BANK_CACHE.pop(victim, None)
+        _BANK_DIRTY_COUNT.pop(victim, None)
+        _BANK_PATHS.pop(victim, None)
 
 
 def _inicializar_buffer() -> array.array:
@@ -137,12 +160,13 @@ def _inicializar_buffer() -> array.array:
 
 
 def carregar_banco(bin_path: Path = PARAM_BIN_FILE) -> array.array:
-    """Carrega o buffer float32 de 163.856 parâmetros (com cache em RAM)."""
+    """Carrega o buffer float32 de 530.112 parâmetros (com cache em RAM limitado)."""
     key = str(bin_path.resolve())
     with _BANK_LOCK:
         cached = _BANK_CACHE.get(key)
         if cached is not None and len(cached) == TOTAL_BANK_PARAMS:
             return cached
+        _evict_stale_cache_entries()
         if bin_path.is_file():
             try:
                 raw = bin_path.read_bytes()
@@ -152,11 +176,13 @@ def carregar_banco(bin_path: Path = PARAM_BIN_FILE) -> array.array:
                         buf = array.array("f")
                         buf.frombytes(raw[12:])
                         _BANK_CACHE[key] = buf
+                        _BANK_PATHS[key] = bin_path
                         return buf
             except Exception:
                 pass
         buf = _inicializar_buffer()
         _BANK_CACHE[key] = buf
+        _BANK_PATHS[key] = bin_path
         return buf
 
 
@@ -183,12 +209,17 @@ def salvar_banco(buf: array.array, bin_path: Path = PARAM_BIN_FILE, forcar: bool
 
 
 def flush_todos_bancos() -> int:
-    """Garante persistência em disco de quaisquer bancos com alterações pendentes em RAM."""
+    """Garante persistência em disco de bancos válidos com alterações pendentes em RAM."""
     flushed = 0
     with _BANK_LOCK:
         for key, cnt in list(_BANK_DIRTY_COUNT.items()):
             if cnt > 0 and key in _BANK_CACHE and key in _BANK_PATHS:
-                salvar_banco(_BANK_CACHE[key], _BANK_PATHS[key], forcar=True)
+                target_path = _BANK_PATHS[key]
+                # Não recria diretórios temporários já descartados ao encerrar processo
+                if target_path != PARAM_BIN_FILE and not target_path.parent.is_dir():
+                    _BANK_DIRTY_COUNT[key] = 0
+                    continue
+                salvar_banco(_BANK_CACHE[key], target_path, forcar=True)
                 flushed += 1
     return flushed
 

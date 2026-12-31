@@ -103,7 +103,7 @@ class ContinuousEvolver:
             if self._stop.wait(self.interval_s):
                 break
 
-    def executar_ciclo(self, online_radar: bool = True) -> dict[str, Any]:
+    def executar_ciclo(self, online_radar: bool = True, modo_leve: bool = False) -> dict[str, Any]:
         """Executa 1 passo completo de defesa + treino + radar + evolução."""
         self.cycles += 1
         resumo_partes: list[str] = []
@@ -115,6 +115,16 @@ class ContinuousEvolver:
             resumo_partes.append(f"Escudo={defesa['status']}")
         except Exception as exc:
             _log_falha_ciclo("escudo_cibernetico", exc)
+
+        if modo_leve:
+            self.last_run_at = dt.datetime.now().strftime("%H:%M:%S")
+            self.last_summary = " | ".join(resumo_partes) or "Ciclo leve concluído em Modo Eco."
+            self._registrar_evento(self.last_summary)
+            return {
+                "cycle": self.cycles,
+                "at": self.last_run_at,
+                "summary": self.last_summary,
+            }
 
         # 2. Auto-treino incremental leve (máx. 300 arquivos para mínimo uso de CPU)
         try:
@@ -166,27 +176,29 @@ class ContinuousEvolver:
             except Exception:
                 pass
 
-        # 5. Aprendizado Enciclopédico Contínuo na Wikipedia (expansão autônoma em Modo Eco)
-        try:
-            from wikipedia_learner import aprender_lote_wikipedia  # type: ignore[import-not-found]
-            w_res = aprender_lote_wikipedia(limite=6, expandir_relacionados=True, workers=2)
-            if w_res.get("learned_now", 0) > 0:
-                resumo_partes.append(
-                    f"Wikipedia=+{w_res['learned_now']} ({w_res['total_articles']} artigos)"
-                )
-        except Exception:
-            pass
+        # 5b. Aprendizado Enciclopédico Contínuo na Wikipedia (somente quando online_radar=True)
+        if online_radar:
+            try:
+                from wikipedia_learner import aprender_lote_wikipedia  # type: ignore[import-not-found]
+                w_res = aprender_lote_wikipedia(limite=6, expandir_relacionados=True, workers=2)
+                if w_res.get("learned_now", 0) > 0:
+                    resumo_partes.append(
+                        f"Wikipedia=+{w_res['learned_now']} ({w_res['total_articles']} artigos)"
+                    )
+            except Exception:
+                pass
 
-        # 6. Evolução Cruzada Online com Outras IAs (HuggingFace, GitHub AI, arXiv)
-        try:
-            from ai_cross_evolution import evoluir_com_outras_ias  # type: ignore[import-not-found]
-            ev_ia = evoluir_com_outras_ias(timeout_s=6.0)
-            if ev_ia.get("discoveries_count", 0) > 0:
-                traits_n = ev_ia.get("absorbed_traits", [])
-                traits_len = len(traits_n) if isinstance(traits_n, (list, tuple, set, dict)) else 0
-                resumo_partes.append(f"CrossAI={ev_ia['discoveries_count']} refs ({traits_len} traços)")
-        except Exception:
-            pass
+        # 6. Evolução Cruzada Online com Outras IAs (somente quando online_radar=True)
+        if online_radar:
+            try:
+                from ai_cross_evolution import evoluir_com_outras_ias  # type: ignore[import-not-found]
+                ev_ia = evoluir_com_outras_ias(timeout_s=6.0)
+                if ev_ia.get("discoveries_count", 0) > 0:
+                    traits_n = ev_ia.get("absorbed_traits", [])
+                    traits_len = len(traits_n) if isinstance(traits_n, (list, tuple, set, dict)) else 0
+                    resumo_partes.append(f"CrossAI={ev_ia['discoveries_count']} refs ({traits_len} traços)")
+            except Exception:
+                pass
 
         # 7. Orquestrador Multi-Motor de Treinamento Profundo (10 motores em Modo Eco)
         try:
@@ -327,7 +339,7 @@ def self_test() -> bool:
     with tempfile.TemporaryDirectory() as tmp:
         feed = Path(tmp) / "feed.jsonl"
         ev = ContinuousEvolver(interval_s=30.0, feed_path=feed)
-        res = ev.executar_ciclo(online_radar=False)
+        res = ev.executar_ciclo(online_radar=False, modo_leve=True)
         assert res["cycle"] == 1 and feed.exists()
         assert ev.status()["cycles"] == 1
     return True
