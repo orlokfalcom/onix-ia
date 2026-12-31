@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "timestamp": "2026-12-31T14:26:27.654638+00:00",
+  "timestamp": "2026-12-31T15:04:20.089757+00:00",
   "attack_vectors_blocked": 16,
   "attack_vectors_total": 16,
   "detection_rate_pct": 100.0,
@@ -8,7 +8,7 @@
   "protocol_and_dos_guards_ok": true,
   "static_code_audit": {
     "ok": true,
-    "files_audited": 122,
+    "files_audited": 123,
     "findings_count": 0,
     "status": "BLINDADO",
     "findings": []
@@ -164,5 +164,5 @@
       ]
     }
   ],
-  "latency_ms": 3964.69
+  "latency_ms": 1614.08
 }
