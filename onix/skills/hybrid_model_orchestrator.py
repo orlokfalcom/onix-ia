@@ -567,7 +567,11 @@ def executar_com_alternancia_e_destilacao(
     def _exec_default(cand: dict[str, Any], prompt: str) -> tuple[bool, str]:
         prov = cand["provider"]
         mdl = cand["model"]
-        if prov in {"ollama", "openai", "gemini", "anthropic", "groq", "deepseek", "openrouter", "mistral", "custom_openai"}:
+        if prov in {
+            "ollama", "openai", "gemini", "anthropic", "groq", "deepseek",
+            "xai", "perplexity", "cohere", "qwen_dashscope", "together",
+            "openrouter", "mistral", "custom_openai",
+        }:
             try:
                 from llm_config import chamar_provedor_chat, carregar_config_llm  # type: ignore[import-not-found]
                 cfg = carregar_config_llm()
