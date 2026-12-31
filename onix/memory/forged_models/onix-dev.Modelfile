@@ -1,5 +1,5 @@
 # Modelo Próprio ONIX: onix-dev
-# Gerado em 2026-11-28T21:51:26 | Perfil HW: cpu_minimal | Eco=True
+# Gerado em 2026-12-31T13:50:00 | Perfil HW: cpu_minimal | Eco=True
 # Compilar no Ollama: ollama create onix-dev -f onix-dev.Modelfile
 
 FROM qwen2.5-coder:1.5b

@@ -353,6 +353,33 @@ class RateLimiter:
         fila.append(agora)
         return True
 
+    def desbanir_ip(self, chave: str) -> bool:
+        """Remove o banimento e zera strikes/hits de um IP específico no IP Jail."""
+        ip = (chave or "").strip()
+        if not ip:
+            return False
+        estava = (ip in self._banned_until) or (ip in self._strikes) or (ip in self._hits)
+        self._banned_until.pop(ip, None)
+        self._strikes.pop(ip, None)
+        self._hits.pop(ip, None)
+        if estava:
+            registrar_evento_seguranca("IP_UNBANNED", f"IP desbloqueado manualmente: {ip}", ip=ip, severidade="INFO")
+        return estava
+
+    def limpar_banimentos(self) -> dict[str, Any]:
+        """Desbloqueia todos os IPs banidos e limpa strikes/hits do IP Jail."""
+        banidos = list(self._banned_until.keys())
+        strikes = list(self._strikes.keys())
+        self._banned_until.clear()
+        self._strikes.clear()
+        self._hits.clear()
+        registrar_evento_seguranca(
+            "IP_JAIL_CLEARED",
+            f"Todos os IPs desbloqueados manualmente (banidos={len(banidos)}, strikes={len(strikes)}).",
+            severidade="INFO",
+        )
+        return {"unbanned_ips": banidos, "unbanned_count": len(banidos), "cleared_strikes_count": len(strikes)}
+
     def resumo(self) -> dict[str, Any]:
         agora = time.monotonic()
         banidos = [ip for ip, ate in self._banned_until.items() if ate > agora]

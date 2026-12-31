@@ -3363,6 +3363,21 @@ def criar_servidor(
                     self._send_json({"error": str(exc)}, code=400)
                 return
 
+            if rota == "/api/admin/security/unban":
+                ip_alvo = str(dados.get("ip", "")).strip()
+                res_unban: dict[str, Any] = {"ok": True}
+                if rate_limiter is not None:
+                    if ip_alvo and hasattr(rate_limiter, "desbanir_ip"):
+                        res_unban["unbanned"] = rate_limiter.desbanir_ip(ip_alvo)
+                        res_unban["ip"] = ip_alvo
+                    elif hasattr(rate_limiter, "limpar_banimentos"):
+                        res_unban.update(rate_limiter.limpar_banimentos())
+                if auth_mgr is not None and hasattr(auth_mgr, "_falhas_login"):
+                    auth_mgr._falhas_login.clear()
+                    res_unban["login_lockouts_cleared"] = True
+                self._send_json(res_unban)
+                return
+
             if rota == "/api/ask":
                 self._send_json(on_ask(str(dados.get("text", "")).strip()))
             elif rota == "/api/queue":

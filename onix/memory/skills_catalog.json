@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:35:10",
+  "generated_at": "2026-12-31T13:47:23",
   "count": 124,
   "canonical_aliases": {
     "moe_block_router": "moe_neural_router",
@@ -34,7 +34,7 @@
     "continuous_evolver.py": 1798734424779869500,
     "creator_studio.py": 1797973755926567400,
     "curiosity_gap_explorer.py": 1798022821634820500,
-    "cyber_shield.py": 1798731768562294400,
+    "cyber_shield.py": 1798735586453483000,
     "d0_semantic_engine.py": 1798731768885036100,
     "d10_episodic_memory_hippocampus_engine.py": 1797973755772079200,
     "d11_motor_coordination_cerebellum_engine.py": 1797973755772079200,
@@ -128,7 +128,7 @@
     "universal_project_generator.py": 1798044155581378100,
     "voice_biometrics.py": 1797973755981124200,
     "web_deep_researcher.py": 1798035869045282700,
-    "web_ui.py": 1798734783842584700,
+    "web_ui.py": 1798735586835320400,
     "wikipedia_learner.py": 1797973755984123600,
     "windows_ai_bridge.py": 1797973755984123600,
     "world_model_cognition.py": 1797973755985128800
@@ -1447,7 +1447,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-31T12:42:48"
+      "updated_at": "2026-12-31T13:46:26"
     },
     {
       "name": "d0_semantic_engine",
@@ -5753,7 +5753,7 @@
           "description": "Valida criação do servidor, /api/health, RBAC e bloqueio real HTTP contra VPN/Tor."
         }
       ],
-      "updated_at": "2026-12-31T13:33:03"
+      "updated_at": "2026-12-31T13:46:26"
     },
     {
       "name": "wikipedia_learner",

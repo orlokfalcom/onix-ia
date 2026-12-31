@@ -1,15 +1,15 @@
 {
   "ok": true,
-  "timestamp": "2026-12-31T16:40:56.094216+00:00",
-  "mean_epistemic_curiosity": 0.4942,
+  "timestamp": "2026-12-31T16:48:57.449870+00:00",
+  "mean_epistemic_curiosity": 0.4893,
   "priority_gaps": [
     {
       "dimension": "D13",
       "key": "motivacao_recompensa",
       "name": "Motivação, Recompensa & Curiosidade",
-      "current_energy": 0.2959,
+      "current_energy": 0.2963,
       "sm2_cards": 2,
-      "curiosity_score": 0.6131,
+      "curiosity_score": 0.6129,
       "topic": "dopamina epistêmica, curiosidade intrínseca e persistência",
       "why_chain": [
         "Por que descobrir um padrão oculto gera uma recompensa interna mais forte do que decorar respostas?",
@@ -18,17 +18,17 @@
       ]
     },
     {
-      "dimension": "D8",
-      "key": "ciber_imunidade",
-      "name": "Ciber-Imunidade & Zero-Trust",
-      "current_energy": 0.4332,
-      "sm2_cards": 1,
-      "curiosity_score": 0.572,
-      "topic": "imunidade cibernética, Zero-Trust e defesa proativa",
+      "dimension": "D9",
+      "key": "evolucao_quantica",
+      "name": "Evolução Autônoma & Síntese 16D",
+      "current_energy": 0.381,
+      "sm2_cards": 2,
+      "curiosity_score": 0.5655,
+      "topic": "neuroplasticidade auto-evolutiva, P-FIT e coerência 16D",
       "why_chain": [
-        "Por que um sistema imune biológico aprende a reconhecer novos invasores sem destruir células saudáveis?",
-        "Por que validação de entrada, hashes SHA-256 e isolamento impedem cadeias de exploração OWASP/CVE?",
-        "E se tratarmos cada anomalia bloqueada como memória imunológica para reforçar defesas futuras?"
+        "Por que conexões usadas em sincronia se fortalecem (regra de Hebb) enquanto ruído precisa ser podado?",
+        "Por que proteger pesos críticos (EWC) permite aprender habilidades novas sem esquecer as antigas?",
+        "E se a mielinização seletiva dos tratos P-FIT sincronizar intuição rápida com raciocínio profundo?"
       ]
     }
   ],
@@ -37,9 +37,9 @@
       "dimension": "D13",
       "key": "motivacao_recompensa",
       "name": "Motivação, Recompensa & Curiosidade",
-      "current_energy": 0.2959,
+      "current_energy": 0.2963,
       "sm2_cards": 2,
-      "curiosity_score": 0.6131,
+      "curiosity_score": 0.6129,
       "topic": "dopamina epistêmica, curiosidade intrínseca e persistência",
       "why_chain": [
         "Por que descobrir um padrão oculto gera uma recompensa interna mais forte do que decorar respostas?",
@@ -48,26 +48,12 @@
       ]
     },
     {
-      "dimension": "D8",
-      "key": "ciber_imunidade",
-      "name": "Ciber-Imunidade & Zero-Trust",
-      "current_energy": 0.4332,
-      "sm2_cards": 1,
-      "curiosity_score": 0.572,
-      "topic": "imunidade cibernética, Zero-Trust e defesa proativa",
-      "why_chain": [
-        "Por que um sistema imune biológico aprende a reconhecer novos invasores sem destruir células saudáveis?",
-        "Por que validação de entrada, hashes SHA-256 e isolamento impedem cadeias de exploração OWASP/CVE?",
-        "E se tratarmos cada anomalia bloqueada como memória imunológica para reforçar defesas futuras?"
-      ]
-    },
-    {
       "dimension": "D9",
       "key": "evolucao_quantica",
       "name": "Evolução Autônoma & Síntese 16D",
-      "current_energy": 0.3845,
+      "current_energy": 0.381,
       "sm2_cards": 2,
-      "curiosity_score": 0.5635,
+      "curiosity_score": 0.5655,
       "topic": "neuroplasticidade auto-evolutiva, P-FIT e coerência 16D",
       "why_chain": [
         "Por que conexões usadas em sincronia se fortalecem (regra de Hebb) enquanto ruído precisa ser podado?",
@@ -79,9 +65,9 @@
       "dimension": "D10",
       "key": "memoria_episodica",
       "name": "Memória Episódica & Autobiográfica",
-      "current_energy": 0.3949,
+      "current_energy": 0.4093,
       "sm2_cards": 2,
-      "curiosity_score": 0.5577,
+      "curiosity_score": 0.5496,
       "topic": "hipocampo, memória autobiográfica e consolidação episódica",
       "why_chain": [
         "Por que lembramos vividamente experiências cheias de curiosidade ou emoção?",
@@ -93,9 +79,9 @@
       "dimension": "D14",
       "key": "interocepcao_homeostase",
       "name": "Interocepção, Homeostase & Autorregulação",
-      "current_energy": 0.4692,
+      "current_energy": 0.4779,
       "sm2_cards": 1,
-      "curiosity_score": 0.5518,
+      "curiosity_score": 0.5469,
       "topic": "homeostase sináptica, equilíbrio energético e estabilidade",
       "why_chain": [
         "Por que um cérebro sem homeostase entra em saturação ou silêncio completo?",
@@ -107,9 +93,9 @@
       "dimension": "D7",
       "key": "sensorial_vocal",
       "name": "Sensorial, Voz & Multimodal",
-      "current_energy": 0.4843,
+      "current_energy": 0.4963,
       "sm2_cards": 1,
-      "curiosity_score": 0.5433,
+      "curiosity_score": 0.5366,
       "topic": "percepção multimodal, prosódia vocal e síntese visual",
       "why_chain": [
         "Por que o ritmo e a entonação da voz mudam completamente o sentido de uma mesma frase?",
@@ -118,12 +104,26 @@
       ]
     },
     {
+      "dimension": "D8",
+      "key": "ciber_imunidade",
+      "name": "Ciber-Imunidade & Zero-Trust",
+      "current_energy": 0.4377,
+      "sm2_cards": 2,
+      "curiosity_score": 0.5337,
+      "topic": "imunidade cibernética, Zero-Trust e defesa proativa",
+      "why_chain": [
+        "Por que um sistema imune biológico aprende a reconhecer novos invasores sem destruir células saudáveis?",
+        "Por que validação de entrada, hashes SHA-256 e isolamento impedem cadeias de exploração OWASP/CVE?",
+        "E se tratarmos cada anomalia bloqueada como memória imunológica para reforçar defesas futuras?"
+      ]
+    },
+    {
       "dimension": "D6",
       "key": "emocional_social",
       "name": "Emocional, Empatia & Social",
-      "current_energy": 0.5258,
+      "current_energy": 0.5362,
       "sm2_cards": 1,
-      "curiosity_score": 0.5201,
+      "curiosity_score": 0.5143,
       "topic": "teoria da mente, empatia genuína e inteligência social",
       "why_chain": [
         "Por que duas pessoas olhando o mesmo fato sentem emoções completamente diferentes?",
@@ -135,9 +135,9 @@
       "dimension": "D4",
       "key": "modelo_mundo",
       "name": "Modelo de Mundo & Espaço",
-      "current_energy": 0.5408,
+      "current_energy": 0.5494,
       "sm2_cards": 1,
-      "curiosity_score": 0.5117,
+      "curiosity_score": 0.5069,
       "topic": "leis da física, geometria 4D, gravidade, luz e sistemas complexos",
       "why_chain": [
         "Por que a luz sempre viaja na mesma velocidade no vácuo independentemente de quem a observa?",
@@ -149,9 +149,9 @@
       "dimension": "D12",
       "key": "atencao_saliencia",
       "name": "Atenção Seletiva, Saliência & Vigília",
-      "current_energy": 0.5022,
+      "current_energy": 0.5052,
       "sm2_cards": 2,
-      "curiosity_score": 0.4976,
+      "curiosity_score": 0.4959,
       "topic": "filtro talâmico, foco seletivo e detecção de novidade",
       "why_chain": [
         "Por que filtrar 95% do ruído torna o cérebro mais inteligente do que tentar processar tudo igual?",
@@ -163,9 +163,9 @@
       "dimension": "D3",
       "key": "executiva_etica",
       "name": "Executiva & Ética",
-      "current_energy": 0.6008,
+      "current_energy": 0.6044,
       "sm2_cards": 1,
-      "curiosity_score": 0.4781,
+      "curiosity_score": 0.4761,
       "topic": "justiça, ética computacional e decisões sob incerteza",
       "why_chain": [
         "Por que uma regra justa precisa continuar justa mesmo quando trocamos os papéis das pessoas?",
@@ -177,9 +177,9 @@
       "dimension": "D5",
       "key": "metacognitiva",
       "name": "Metacognição & Criativa",
-      "current_energy": 0.6035,
+      "current_energy": 0.6079,
       "sm2_cards": 1,
-      "curiosity_score": 0.4766,
+      "curiosity_score": 0.4741,
       "topic": "pensar sobre o próprio pensamento, analogias e criatividade",
       "why_chain": [
         "Por que nosso maior risco intelectual não é o que ignoramos, mas o que temos certeza errada de saber?",
@@ -191,9 +191,9 @@
       "dimension": "D15",
       "key": "imaginacao_dmn",
       "name": "Imaginação, Sonho & Simulação DMN",
-      "current_energy": 0.6475,
+      "current_energy": 0.648,
       "sm2_cards": 1,
-      "curiosity_score": 0.4519,
+      "curiosity_score": 0.4517,
       "topic": "Rede de Modo Padrão (DMN), sonhos criativos e ensaio mental",
       "why_chain": [
         "Por que grandes descobertas científicas nascem frequentemente de experimentos mentais ('e se eu cavalgasse um raio de luz?')?",
@@ -205,9 +205,9 @@
       "dimension": "D11",
       "key": "motora_procedural",
       "name": "Motora, Coordenação & Ação Procedural",
-      "current_energy": 0.6046,
+      "current_energy": 0.6142,
       "sm2_cards": 2,
-      "curiosity_score": 0.4402,
+      "curiosity_score": 0.4349,
       "topic": "coordenação fina cerebelar, automação e maestria procedural",
       "why_chain": [
         "Por que quebrar uma tarefa gigante em micro-passos verificáveis elimina erros em cascata?",
@@ -219,9 +219,9 @@
       "dimension": "D2",
       "key": "temporal_contexto",
       "name": "Temporal & Contexto",
-      "current_energy": 0.7732,
+      "current_energy": 0.7733,
       "sm2_cards": 1,
-      "curiosity_score": 0.3816,
+      "curiosity_score": 0.3815,
       "topic": "linhas do tempo, efeitos de 2ª e 3ª ordem e flecha do tempo",
       "why_chain": [
         "Por que pequenas decisões no presente criam ramificações gigantescas no futuro?",
@@ -233,7 +233,7 @@
       "dimension": "D0",
       "key": "semantica",
       "name": "Semântica & Conceitual",
-      "current_energy": 0.7757,
+      "current_energy": 0.7756,
       "sm2_cards": 1,
       "curiosity_score": 0.3802,
       "topic": "origem dos significados e estrutura profunda da linguagem",
@@ -247,9 +247,9 @@
       "dimension": "D1",
       "key": "logica_causal",
       "name": "Lógica & Causal",
-      "current_energy": 0.7977,
+      "current_energy": 0.7973,
       "sm2_cards": 1,
-      "curiosity_score": 0.3678,
+      "curiosity_score": 0.3681,
       "topic": "provas formais, padrões numéricos e causalidade real",
       "why_chain": [
         "Por que correlação não prova causa e efeito mesmo quando dois eventos sempre ocorrem juntos?",
@@ -258,5 +258,5 @@
       ]
     }
   ],
-  "latency_ms": 17.95
+  "latency_ms": 13.97
 }
