@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import cmath
+import hashlib
 import json
 import math
 import sys
@@ -121,15 +122,20 @@ def entrelacar_estado_16d(
         for k in range(n)
     ]
 
-    # 2. Operador Unitário de Bell (rotação controlada cos(theta), sin(theta)) nos 8 pares
+    # 2. Operador Unitário SU(2) de Bell exato: exp(i * theta * (cos(phi)*sigma_x + sin(phi)*sigma_y))
+    # Preserva exatamente a norma |pa|^2 + |pb|^2 com interferência coerente simétrica
     bell_coherences: dict[str, float] = {}
+    bell_norm_drift_max = 0.0
     for idx_b, (a, b, label) in enumerate(BELL_PAIRS):
         theta = 0.22 + 0.14 * max(0.0, min(1.0, couplings[idx_b]))
         c_t, s_t = math.cos(theta), math.sin(theta)
         pa, pb = psi[a], psi[b]
-        # Rotação unitária SU(2) preservando norma |pa|^2 + |pb|^2
-        psi[a] = c_t * pa + s_t * pb * cmath.exp(1j * 0.08)
-        psi[b] = c_t * pb + s_t * pa * cmath.exp(-1j * 0.08)
+        norm_before = (abs(pa) ** 2) + (abs(pb) ** 2)
+        phase_shift = cmath.exp(1j * 0.08)
+        psi[a] = c_t * pa + 1j * s_t * pb * phase_shift
+        psi[b] = c_t * pb + 1j * s_t * pa * phase_shift.conjugate()
+        norm_after = (abs(psi[a]) ** 2) + (abs(psi[b]) ** 2)
+        bell_norm_drift_max = max(bell_norm_drift_max, abs(norm_after - norm_before))
         na, nb = abs(psi[a]), abs(psi[b])
         pair_coh = (2.0 * na * nb) / max(1e-9, na * na + nb * nb)
         bell_coherences[f"D{a}<->D{b}"] = round(min(1.0, pair_coh), 4)
@@ -188,6 +194,154 @@ def entrelacar_estado_16d(
         "quantum_reasoning_gain": reasoning_gain,
         "bell_pairs_coherence": bell_coherences,
         "mean_bell_coherence": round(sum(bell_coherences.values()) / len(bell_coherences), 4),
+        "su2_unitarity_drift_max": round(bell_norm_drift_max, 12),
+        "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+    }
+
+
+def tunelamento_quantico_pesos(
+    weights: list[float],
+    ewc_importance: Optional[list[float]] = None,
+    ewc_anchor: Optional[list[float]] = None,
+    tunneling_strength: float = 0.14,
+    seed_tag: str = "onix_quantum_tunnel_v1",
+) -> dict[str, Any]:
+    """
+    Tunelamento Quântico-Inspirado Determinístico (Quantum-Inspired Annealing):
+    Permite que sinapses presas em saturação (|w| >= 0.72) ou zonas silenciosas (|w| < 0.025)
+    atravessem barreiras locais via salto tipo Cauchy limitado, respeitando estritamente
+    a proteção EWC (`1.0 - 0.85 * ewc_imp`) para nunca causar esquecimento catastrófico.
+    """
+    n = len(weights)
+    imp_list = list(ewc_importance) if ewc_importance is not None else [0.15] * n
+    anc_list = list(ewc_anchor) if ewc_anchor is not None else [0.0] * n
+    while len(imp_list) < n:
+        imp_list.append(0.15)
+    while len(anc_list) < n:
+        anc_list.append(0.0)
+
+    out = [float(w) for w in weights]
+    tunneled_saturated = 0
+    tunneled_silent = 0
+    gamma = max(0.02, min(0.35, float(tunneling_strength)))
+
+    for i in range(n):
+        w = out[i]
+        imp = max(0.0, min(1.0, float(imp_list[i])))
+        anc = float(anc_list[i])
+        ewc_guard = 1.0 - 0.85 * imp
+
+        if abs(w) >= 0.72:
+            h = hashlib.blake2b(f"{seed_tag}:sat:{i}".encode("utf-8"), digest_size=4).digest()
+            u = ((h[0] << 8) | h[1]) / 65535.0
+            # Salto tipo Cauchy limitado em [-1.8, 1.8] direcionado de volta à faixa dinâmica
+            cauchy_step = max(-1.8, min(1.8, math.tan(math.pi * (0.20 + 0.60 * u - 0.5))))
+            pull = -math.copysign(gamma * ewc_guard * (0.55 + 0.25 * abs(cauchy_step)), w)
+            novo = w + pull
+            # Reancoragem suave em direção à âncora EWC
+            novo = novo * (1.0 - 0.15 * imp) + anc * (0.15 * imp)
+            out[i] = round(max(-0.78, min(0.78, novo)), 4)
+            tunneled_saturated += 1
+        elif abs(w) < 0.025:
+            h = hashlib.blake2b(f"{seed_tag}:sil:{i}".encode("utf-8"), digest_size=4).digest()
+            u = ((h[0] << 8) | h[1]) / 65535.0
+            # Micro-tunelamento excitatório para despertar sinapses dormentes
+            jump = (0.04 + 0.05 * u) * (0.6 + 0.4 * ewc_guard)
+            out[i] = round(max(-0.78, min(0.78, w + jump)), 4)
+            tunneled_silent += 1
+
+    return {
+        "ok": True,
+        "weights": out,
+        "tunneled_saturated": tunneled_saturated,
+        "tunneled_silent": tunneled_silent,
+        "total_tunneled": tunneled_saturated + tunneled_silent,
+    }
+
+
+def amplificar_plasticidade_quantica_16d(
+    dim_energies_list: list[float],
+    dim_gains_list: Optional[list[float]] = None,
+    intensidade_grover: float = 0.34,
+    rodadas: int = 3,
+    persistir: bool = True,
+    state_path: Path = QUANTUM_STATE_FILE,
+) -> dict[str, Any]:
+    """
+    Amplificação Quântica da Neuroplasticidade 16D:
+      1. Executa `rodadas` de entrelaçamento unitário SU(2) (8 Pares de Bell + 4 Clusters GHZ + Grover);
+      2. Deriva o Ganho Metaplástico Quântico (Γ_Q ∈ [1.0, 2.6]) a partir de coerência de fase,
+         entropia de entrelaçamento e coerência média de Bell;
+      3. Gera moduladores de plasticidade por macro-bloco (`B01..B16`) e matriz de acoplamentos
+         STDP entrelaçados (pares de Bell + anéis GHZ) para injeção direta no connectoma 512L/16D.
+    """
+    t0 = time.perf_counter()
+    e_vec = [max(0.05, min(1.0, float(dim_energies_list[k]) if k < len(dim_energies_list) else 0.72)) for k in range(16)]
+    ultimo: dict[str, Any] = {}
+    n_rodadas = max(1, min(6, int(rodadas)))
+    for _ in range(n_rodadas):
+        ultimo = entrelacar_estado_16d(
+            e_vec,
+            dim_gains_list=dim_gains_list,
+            intensidade_grover=intensidade_grover,
+            persistir=persistir,
+            state_path=state_path,
+        )
+        e_vec = list(ultimo["entangled_energies"])
+
+    ent_s = float(ultimo.get("entanglement_entropy", 0.0))
+    phase_c = float(ultimo.get("phase_coherence", 0.0))
+    bell_c = float(ultimo.get("mean_bell_coherence", 0.0))
+    q_gain = float(ultimo.get("quantum_reasoning_gain", 1.0))
+
+    # Ganho metaplástico quântico limitado em [1.0, 2.6] para estabilidade homeostática
+    quantum_plasticity_gain = round(
+        max(1.0, min(2.6, 1.0 + 0.55 * ent_s * phase_c + 0.45 * bell_c + 0.30 * max(0.0, q_gain - 1.0))),
+        4,
+    )
+
+    # Moduladores de plasticidade por macro-bloco B01..B16 (cada bloco acoplado à sua dimensão D0..D15)
+    block_modulators: dict[str, float] = {
+        f"B{k + 1:02d}": round(min(2.2, max(0.85, 0.90 + 0.65 * e_vec[k] + 0.25 * phase_c)), 4)
+        for k in range(16)
+    }
+
+    # Acoplamentos STDP coerentes derivados dos 8 Pares de Bell e 4 Clusters GHZ
+    bell_stdp_couplings: dict[str, float] = {}
+    bell_map = ultimo.get("bell_pairs_coherence", {})
+    for a, b, _label in BELL_PAIRS:
+        coh_ab = float(bell_map.get(f"D{a}<->D{b}", bell_c))
+        delta_ab = round(min(0.14, 0.045 + 0.075 * coh_ab * phase_c), 4)
+        bell_stdp_couplings[f"B{a + 1:02d}->B{b + 1:02d}"] = delta_ab
+        bell_stdp_couplings[f"B{b + 1:02d}->B{a + 1:02d}"] = delta_ab
+    for q_a, q_b, q_c, q_d in GHZ_CLUSTERS:
+        ring = ((q_a, q_b), (q_b, q_c), (q_c, q_d), (q_d, q_a))
+        for src_q, dst_q in ring:
+            k_q = f"B{src_q + 1:02d}->B{dst_q + 1:02d}"
+            bell_stdp_couplings[k_q] = round(
+                min(0.16, max(bell_stdp_couplings.get(k_q, 0.0), 0.035 + 0.055 * ent_s * phase_c)),
+                4,
+            )
+
+    quantum_neuromodulators = {
+        "dopamine": round(min(0.98, 0.84 + 0.12 * bell_c), 4),
+        "acetylcholine": round(min(0.96, 0.78 + 0.16 * phase_c), 4),
+        "norepinephrine": round(min(0.95, 0.76 + 0.16 * ent_s), 4),
+    }
+
+    return {
+        "ok": True,
+        "rounds": n_rodadas,
+        "quantum_plasticity_gain": quantum_plasticity_gain,
+        "entanglement_entropy": ent_s,
+        "phase_coherence": phase_c,
+        "mean_bell_coherence": bell_c,
+        "quantum_reasoning_gain": q_gain,
+        "su2_unitarity_drift_max": ultimo.get("su2_unitarity_drift_max", 0.0),
+        "entangled_energies": e_vec,
+        "block_plasticity_modulators": block_modulators,
+        "bell_ghz_stdp_couplings": bell_stdp_couplings,
+        "quantum_neuromodulator_targets": quantum_neuromodulators,
         "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
 
@@ -228,7 +382,7 @@ def treinar_entrelacamento_16d(
 
 
 def self_test() -> bool:
-    """Valida superposição em C^16, 8 pares de Bell, clusters GHZ e persistência isolada."""
+    """Valida superposição SU(2) unitária em C^16, 8 pares de Bell, GHZ, tunelamento e amplificação plástica."""
     with tempfile.TemporaryDirectory() as td:
         st_p = Path(td) / "quantum_test.json"
         res = entrelacar_estado_16d([0.85, 0.72, 0.65, 0.90] * 4, persistir=True, state_path=st_p)
@@ -237,7 +391,24 @@ def self_test() -> bool:
         assert len(res["bell_pairs_coherence"]) == 8
         assert 0.8 <= res["entanglement_entropy"] <= 1.0
         assert res["quantum_reasoning_gain"] >= 1.0
+        assert res["su2_unitarity_drift_max"] < 1e-10
         assert st_p.is_file()
+
+        amp = amplificar_plasticidade_quantica_16d(
+            [0.82, 0.70, 0.68, 0.88] * 4,
+            rodadas=3,
+            persistir=True,
+            state_path=st_p,
+        )
+        assert amp["ok"] is True
+        assert amp["quantum_plasticity_gain"] >= 1.5
+        assert len(amp["block_plasticity_modulators"]) == 16
+        assert len(amp["bell_ghz_stdp_couplings"]) >= 24
+
+        tun = tunelamento_quantico_pesos([0.84, -0.82, 0.01, 0.35], [0.9, 0.1, 0.2, 0.5], [0.7, 0.0, 0.0, 0.3])
+        assert tun["ok"] is True
+        assert tun["tunneled_saturated"] == 2 and tun["tunneled_silent"] == 1
+        assert abs(tun["weights"][0]) < 0.84 and abs(tun["weights"][2]) > 0.025
     return True
 
 

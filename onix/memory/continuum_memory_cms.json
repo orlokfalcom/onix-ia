@@ -1,0 +1,136 @@
+{
+  "schema_version": "onix.nested_cms.v1",
+  "updates_total": 12,
+  "high_surprise_events": 12,
+  "bands": {
+    "fast_working": [
+      0.230797,
+      0.322958,
+      -0.179466,
+      0.455448,
+      0.061254,
+      -0.566224,
+      0.026228,
+      0.098386,
+      0.310352,
+      -0.048974,
+      -0.250969,
+      0.158941,
+      -0.001372,
+      -0.027928,
+      -0.032906,
+      0.281482
+    ],
+    "medium_episodic": [
+      0.129258,
+      0.313891,
+      -0.137409,
+      0.47318,
+      -0.142469,
+      -0.413658,
+      0.189819,
+      0.213641,
+      0.386022,
+      0.097652,
+      -0.123889,
+      0.028118,
+      0.177052,
+      0.051579,
+      0.29519,
+      0.27031
+    ],
+    "slow_semantic_spine": [
+      0.242476,
+      0.274215,
+      0.212257,
+      0.295923,
+      0.199782,
+      0.178458,
+      0.262845,
+      0.263342,
+      0.296676,
+      0.253929,
+      0.218554,
+      0.229095,
+      0.253425,
+      0.237605,
+      0.280022,
+      0.267117
+    ]
+  },
+  "recent_episodes": [
+    {
+      "summary": "Nested Learning & Continuum Memory System (CMS / Hope) Otimização multi-frequência (fast/medium/slow) com portão de surp",
+      "surprise": 1.0,
+      "reward": 1.0,
+      "at": "2026-12-31T14:32:50+00:00"
+    },
+    {
+      "summary": "GRPO (Group Relative Policy Optimization) Refinamento de política sem rede crítica usando vantagens relativas de grupo e",
+      "surprise": 1.0,
+      "reward": 1.0,
+      "at": "2026-12-31T14:32:50+00:00"
+    },
+    {
+      "summary": "Test-Time Compute Scaling & Verifier Search Avaliação paralela multi-hipótese em tempo de inferência com verificador det",
+      "surprise": 0.652,
+      "reward": 1.0,
+      "at": "2026-12-31T14:32:50+00:00"
+    },
+    {
+      "summary": "Quantum-Inspired Annealing & Amplitude Amplification Plasticity Rotação unitária SU(2) em C^16, tunelamento quântico det",
+      "surprise": 1.0,
+      "reward": 1.0,
+      "at": "2026-12-31T14:32:50+00:00"
+    },
+    {
+      "summary": "Model Context Protocol (MCP Stateless Tool Bridge) Integração direta de ferramentas via JSON-RPC 2.0 em Python stdlib. ",
+      "surprise": 0.9672,
+      "reward": 1.0,
+      "at": "2026-12-31T14:32:50+00:00"
+    },
+    {
+      "summary": "Agent-to-Agent (A2A) Interoperability Protocol Descoberta e delegação segura entre agentes via Agent Card JSON. ",
+      "surprise": 1.0,
+      "reward": 1.0,
+      "at": "2026-12-31T14:32:50+00:00"
+    },
+    {
+      "summary": "Nested Learning & Continuum Memory System (CMS / Hope) Otimização multi-frequência (fast/medium/slow) com portão de surp",
+      "surprise": 0.9683,
+      "reward": 1.0,
+      "at": "2026-12-31T14:33:24+00:00"
+    },
+    {
+      "summary": "GRPO (Group Relative Policy Optimization) Refinamento de política sem rede crítica usando vantagens relativas de grupo e",
+      "surprise": 1.0,
+      "reward": 1.0,
+      "at": "2026-12-31T14:33:24+00:00"
+    },
+    {
+      "summary": "Test-Time Compute Scaling & Verifier Search Avaliação paralela multi-hipótese em tempo de inferência com verificador det",
+      "surprise": 0.6665,
+      "reward": 1.0,
+      "at": "2026-12-31T14:33:24+00:00"
+    },
+    {
+      "summary": "Quantum-Inspired Annealing & Amplitude Amplification Plasticity Rotação unitária SU(2) em C^16, tunelamento quântico det",
+      "surprise": 1.0,
+      "reward": 1.0,
+      "at": "2026-12-31T14:33:24+00:00"
+    },
+    {
+      "summary": "Model Context Protocol (MCP Stateless Tool Bridge) Integração direta de ferramentas via JSON-RPC 2.0 em Python stdlib. ",
+      "surprise": 0.9911,
+      "reward": 1.0,
+      "at": "2026-12-31T14:33:24+00:00"
+    },
+    {
+      "summary": "Agent-to-Agent (A2A) Interoperability Protocol Descoberta e delegação segura entre agentes via Agent Card JSON. ",
+      "surprise": 0.9721,
+      "reward": 1.0,
+      "at": "2026-12-31T14:33:24+00:00"
+    }
+  ],
+  "updated_at": "2026-12-31T14:33:24.897493+00:00"
+}

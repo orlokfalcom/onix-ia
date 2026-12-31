@@ -1,0 +1,113 @@
+{
+  "ok": true,
+  "timestamp": "2026-12-31T14:33:24.897938+00:00",
+  "online_scan_enabled": true,
+  "online_sources_reached": [
+    "HuggingFace"
+  ],
+  "online_discoveries_scanned": 8,
+  "frontier_resources_total": 6,
+  "directly_compatible_count": 2,
+  "native_compatible_versions_built": 4,
+  "cms_updates_total": 12,
+  "catalog": [
+    {
+      "id": "nested_learning_cms",
+      "name": "Nested Learning & Continuum Memory System (CMS / Hope)",
+      "origin": "Google Research / NeurIPS 2025-2026",
+      "upstream_requires": [
+        "PyTorch/JAX",
+        "GPU/TPU"
+      ],
+      "direct_compatible": false,
+      "compatibility_status": "COMPATIBLE_NATIVE_VERSION_BUILT",
+      "onix_native_module": "frontier_compat_engine.ContinuumMemorySystem",
+      "capability": "Otimização multi-frequência (fast/medium/slow) com portão de surpresa contra esquecimento catastrófico.",
+      "online_signals_matched": 0,
+      "sample_online_matches": []
+    },
+    {
+      "id": "grpo_critic_free_rl",
+      "name": "GRPO (Group Relative Policy Optimization)",
+      "origin": "DeepSeek-R1 / Open Reasoning RL 2025-2026",
+      "upstream_requires": [
+        "PyTorch",
+        "DeepSpeed/TRL",
+        "Multi-GPU"
+      ],
+      "direct_compatible": false,
+      "compatibility_status": "COMPATIBLE_NATIVE_VERSION_BUILT",
+      "onix_native_module": "frontier_compat_engine.executar_refinamento_grpo",
+      "capability": "Refinamento de política sem rede crítica usando vantagens relativas de grupo e Promotion Gate verificável.",
+      "online_signals_matched": 1,
+      "sample_online_matches": [
+        "FermionResearch/Neutrino-2"
+      ]
+    },
+    {
+      "id": "test_time_compute_scaling",
+      "name": "Test-Time Compute Scaling & Verifier Search",
+      "origin": "OpenAI o3 / DeepSeek / Open Verifiers 2025-2026",
+      "upstream_requires": [
+        "vLLM/SGLang",
+        "GPU Cluster"
+      ],
+      "direct_compatible": false,
+      "compatibility_status": "COMPATIBLE_NATIVE_VERSION_BUILT",
+      "onix_native_module": "frontier_compat_engine.escalar_computacao_tempo_teste",
+      "capability": "Avaliação paralela multi-hipótese em tempo de inferência com verificador determinístico.",
+      "online_signals_matched": 1,
+      "sample_online_matches": [
+        "FermionResearch/Neutrino-2"
+      ]
+    },
+    {
+      "id": "quantum_inspired_annealing_plasticity",
+      "name": "Quantum-Inspired Annealing & Amplitude Amplification Plasticity",
+      "origin": "Quantum-Inspired ML / Tensor Optimization 2025-2026",
+      "upstream_requires": [
+        "Qiskit/PennyLane/NumPy"
+      ],
+      "direct_compatible": false,
+      "compatibility_status": "COMPATIBLE_NATIVE_VERSION_BUILT",
+      "onix_native_module": "quantum_entanglement_engine.amplificar_plasticidade_quantica_16d",
+      "capability": "Rotação unitária SU(2) em C^16, tunelamento quântico determinístico e amplificação de neuroplasticidade.",
+      "online_signals_matched": 6,
+      "sample_online_matches": [
+        "TelegramMessenger/TinyASR",
+        "openbmb/MiniCPM-o-5_5",
+        "Qwen/Qwen4-35B-A3B",
+        "meta-models/Muse-Glimmer-1.5-30B"
+      ]
+    },
+    {
+      "id": "mcp_stateless_protocol",
+      "name": "Model Context Protocol (MCP Stateless Tool Bridge)",
+      "origin": "Anthropic / Linux Foundation Open Standard",
+      "upstream_requires": [
+        "JSON-RPC 2.0 / HTTP"
+      ],
+      "direct_compatible": true,
+      "compatibility_status": "DIRECTLY_COMPATIBLE",
+      "onix_native_module": "mcp_client_bridge",
+      "capability": "Integração direta de ferramentas via JSON-RPC 2.0 em Python stdlib.",
+      "online_signals_matched": 0,
+      "sample_online_matches": []
+    },
+    {
+      "id": "a2a_agent_card_protocol",
+      "name": "Agent-to-Agent (A2A) Interoperability Protocol",
+      "origin": "Google / Open Agent Ecosystem",
+      "upstream_requires": [
+        "HTTP / .well-known/agent.json"
+      ],
+      "direct_compatible": true,
+      "compatibility_status": "DIRECTLY_COMPATIBLE",
+      "onix_native_module": "a2a_agent_protocol",
+      "capability": "Descoberta e delegação segura entre agentes via Agent Card JSON.",
+      "online_signals_matched": 0,
+      "sample_online_matches": []
+    }
+  ],
+  "latency_ms": 997.99
+}
