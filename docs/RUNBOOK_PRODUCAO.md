@@ -1,6 +1,6 @@
-# Runbook de Produção — ONIX v6.0
+# Runbook de Produção — ONIX v7.0
 
-Guia operacional oficial (SRE / DevSecOps) para implantar, monitorar, fazer backup e recuperar a **ONIX v6.0** em produção.
+Guia operacional oficial (SRE / DevSecOps) para implantar, monitorar, fazer backup e recuperar a **ONIX v7.0** em produção.
 
 ---
 
@@ -55,7 +55,9 @@ Controles ativos no container: `non-root` (`onix`), `read_only: true` (com volum
 ## 3. Probes, Observabilidade & Métricas Prometheus
 - **Liveness Probe:** `GET /api/live` (`200 {"alive": true}`)
 - **Readiness Probe:** `GET /api/ready` (`200 {"ready": true}` / `503` se storage indisponível)
-- **Health & Status v1:** `GET /api/health` e `GET /api/v1/system/status` (todos com `X-Request-ID`)
+- **Health & Status v1:** `GET /api/health` e `GET /api/v1/system/status` (todos com `X-Request-ID`, versão `7.0.0`)
+- **Auditoria Criptográfica v7.0 (Merkle Proof Ledger):** `GET /api/v1/v7/ledger/verify` (`chain_valid: true`) e `GET /api/v1/v7/ledger/recent`
+- **Streaming Cognitivo SSE v7.0:** `POST /api/v1/stream/ask` (`text/event-stream`) e Studio ao vivo em `GET /v7`
 - **Prometheus Metrics:** `GET /metrics` (restringir à rede interna!) expondo:
   - `onix_up`, `onix_uptime_seconds`
   - `onix_http_requests_total`, `onix_http_responses_total{class="2xx|4xx|5xx"}`

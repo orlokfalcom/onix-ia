@@ -143,7 +143,7 @@ def executar_preflight_producao(*, strict_env: bool = False) -> dict[str, Any]:
     overall = all(bool(c.get("ok")) for c in checks.values())
     return {
         "ok": overall,
-        "version": "6.0.0",
+        "version": "7.0.0",
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "checks": checks,
         "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
@@ -317,9 +317,10 @@ def executar_smoke_test_producao() -> dict[str, Any]:
         for key, path, check_fn in (
             ("live_probe", "/api/live", lambda c, d, _h: c == 200 and d.get("alive") is True),
             ("ready_probe", "/api/ready", lambda c, d, _h: c == 200 and d.get("ready") is True),
-            ("health_v6", "/api/health", lambda c, d, h: c == 200 and d.get("version") == "6.0.0" and bool(h.get("X-Request-ID"))),
-            ("v1_system_status", "/api/v1/system/status", lambda c, d, _h: c == 200 and d.get("ok") is True),
-            ("a2a_agent_card", "/.well-known/agent.json", lambda c, d, _h: c == 200 and d.get("version") == "6.0.0"),
+            ("health_v7", "/api/health", lambda c, d, h: c == 200 and d.get("version") == "7.0.0" and bool(h.get("X-Request-ID"))),
+            ("v1_system_status", "/api/v1/system/status", lambda c, d, _h: c == 200 and d.get("ok") is True and d.get("version") == "7.0.0"),
+            ("a2a_agent_card", "/.well-known/agent.json", lambda c, d, _h: c == 200 and d.get("version") == "7.0.0"),
+            ("v7_ledger_verify", "/api/v1/v7/ledger/verify", lambda c, d, _h: c == 200 and d.get("ok") is True and d.get("chain_valid") is True),
         ):
             with urllib.request.urlopen(base + path, timeout=5) as r:
                 body = json.loads(r.read().decode("utf-8"))
@@ -386,7 +387,7 @@ def self_test() -> bool:
         db_f = tmp_mem / "sample.db"
         with closing(sqlite3.connect(str(db_f))) as conn:
             conn.execute("CREATE TABLE t (k TEXT, v TEXT)")
-            conn.execute("INSERT INTO t VALUES ('version', '6.0.0')")
+            conn.execute("INSERT INTO t VALUES ('version', '7.0.0')")
             conn.commit()
         b_rep = criar_backup_producao(memory_dir=tmp_mem, backup_dir=tmp_bkp, keep_last=3)
         assert b_rep["ok"] is True and b_rep["files_backed_up"] >= 1
@@ -399,7 +400,7 @@ def self_test() -> bool:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Motor de Prontidão, Backup e Smoke Test de Produção ONIX v6.0.")
+    parser = argparse.ArgumentParser(description="Motor de Prontidão, Backup e Smoke Test de Produção ONIX v7.0.")
     parser.add_argument("--preflight", action="store_true", help="Executa preflight gate de produção.")
     parser.add_argument("--strict", action="store_true", help="Exige segredos de produção no ambiente.")
     parser.add_argument("--backup", action="store_true", help="Executa backup atômico SQLite + estado com SHA-256.")

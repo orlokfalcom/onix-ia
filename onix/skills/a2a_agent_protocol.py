@@ -35,20 +35,23 @@ def gerar_agent_card(base_url: str = "http://127.0.0.1:8765") -> dict[str, Any]:
     url = base_url.rstrip("/")
     return {
         "protocolVersion": "0.2",
-        "name": "ONIX v6.0 — Autonomous 16D Cognitive Agent",
+        "name": "ONIX v7.0 — Autonomous 16D Cognitive Agent",
         "description": (
-            "Agente local-first com Connectoma 512L/16D, Neuroplasticidade Situacional (Titans), "
-            "Memória Atômica Temporal (Mem0/HippoRAG/Letta), Defesa Cibernética Autônoma (CaMeL) e MCP."
+            "Agente local-first v7.0 com Connectoma 512L/16D, Neuroplasticidade Quântica SU(2), "
+            "Streaming SSE Adaptativo System 1/2, Prova Criptográfica Merkle SHA-256, "
+            "HippoRAG 2/REALM, OWASP Agentic AI (ASI01-ASI10) e MCP."
         ),
         "url": url,
-        "version": "6.0.0",
+        "version": "7.0.0",
         "provider": {"organization": "ONIX Local-First AI", "url": url},
         "capabilities": {
-            "streaming": False,
+            "streaming": True,
             "pushNotifications": False,
             "stateTransitionHistory": True,
             "mcpToolsBridge": True,
             "camelQuarantineDefense": True,
+            "merkleProofOfReasoning": True,
+            "adaptiveSystem12Compute": True,
         },
         "authentication": {
             "schemes": ["X-Onix-Token", "HttpOnlyCookie"],

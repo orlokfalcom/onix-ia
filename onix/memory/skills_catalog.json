@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T13:28:30",
-  "count": 123,
+  "generated_at": "2026-12-31T13:35:10",
+  "count": 124,
   "canonical_aliases": {
     "moe_block_router": "moe_neural_router",
     "moe_cortex_router": "moe_neural_router",
@@ -8,7 +8,7 @@
     "auto_treino_2026_revisar": "auto_training_orchestrator_v6"
   },
   "mtime_signature": {
-    "a2a_agent_protocol.py": 1798032639601193400,
+    "a2a_agent_protocol.py": 1798734784193559400,
     "ai_cross_evolution.py": 1797973755913529800,
     "ai_mastery_engine.py": 1797973755914529300,
     "ai_radar.py": 1797973755914529300,
@@ -101,12 +101,13 @@
     "offline_brain.py": 1797973755965133500,
     "onix_hub.py": 1797973755966132600,
     "onix_logger.py": 1798023952674601400,
+    "onix_v7_cognitive_stream_engine.py": 1798734742288467700,
     "online_ai_bridge.py": 1798732841297017800,
     "online_autonomous_research_engine.py": 1798128451069051700,
     "persistent_checkpoint_store.py": 1798032248358501000,
     "platform_compat.py": 1797973755967131400,
     "poe_multi_bot_orchestrator.py": 1797973755814768400,
-    "production_readiness_engine.py": 1798128452501864000,
+    "production_readiness_engine.py": 1798734875913998000,
     "project_enhancer.py": 1797973755970131200,
     "prompt_optimizer.py": 1797973755970131200,
     "quantum_entanglement_engine.py": 1798727651671528000,
@@ -127,7 +128,7 @@
     "universal_project_generator.py": 1798044155581378100,
     "voice_biometrics.py": 1797973755981124200,
     "web_deep_researcher.py": 1798035869045282700,
-    "web_ui.py": 1798734425115070400,
+    "web_ui.py": 1798734783842584700,
     "wikipedia_learner.py": 1797973755984123600,
     "windows_ai_bridge.py": 1797973755984123600,
     "world_model_cognition.py": 1797973755985128800
@@ -171,7 +172,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-23T10:30:39"
+      "updated_at": "2026-12-31T13:33:04"
     },
     {
       "name": "ai_cross_evolution",
@@ -4316,6 +4317,66 @@
       "updated_at": "2026-12-23T08:05:52"
     },
     {
+      "name": "onix_v7_cognitive_stream_engine",
+      "path": "skills/onix_v7_cognitive_stream_engine.py",
+      "summary": "ONIX v7.0.0 — Motor de Fluxo Cognitivo SSE, Computação Adaptativa System 1/2",
+      "has_self_test": true,
+      "functions": [
+        {
+          "name": "calcular_merkle_root",
+          "params": [
+            "hashes"
+          ],
+          "description": "Calcula a raiz de uma Árvore de Merkle binária SHA-256 sobre os hashes de fase/evidência."
+        },
+        {
+          "name": "calcular_orcamento_computacao_adaptativo",
+          "params": [
+            "prompt"
+          ],
+          "description": "Avalia a complexidade real da consulta (comprimento, diversidade lexical, gatilhos"
+        },
+        {
+          "name": "gerar_eventos_cognitivos_v7",
+          "params": [
+            "prompt"
+          ],
+          "description": "Executa o pipeline cognitivo ONIX v7.0 produzindo eventos estruturados em tempo real"
+        },
+        {
+          "name": "formatar_evento_sse",
+          "params": [
+            "event_name",
+            "payload"
+          ],
+          "description": "Formata um evento no padrão W3C Server-Sent Events (`text/event-stream`)."
+        },
+        {
+          "name": "executar_fluxo_cognitivo_v7",
+          "params": [
+            "prompt"
+          ],
+          "description": "Versão síncrona completa do pipeline ONIX v7.0 retornando resposta, fases e recibo criptográfico."
+        },
+        {
+          "name": "gerar_html_v7_studio",
+          "params": [],
+          "description": "Retorna o HTML completo do Estúdio Cognitivo ONIX v7.0 (`/v7`)."
+        },
+        {
+          "name": "self_test",
+          "params": [],
+          "description": "Valida Adaptive Compute Budget, SSE Streaming, Merkle Tree, Tamper Detection e v7 Studio."
+        },
+        {
+          "name": "main",
+          "params": [],
+          "description": ""
+        }
+      ],
+      "updated_at": "2026-12-31T13:32:22"
+    },
+    {
       "name": "online_ai_bridge",
       "path": "skills/online_ai_bridge.py",
       "summary": "ONIX Skill — Ponte Autônoma Multi-IA Online & Destilação de Conhecimento",
@@ -4691,7 +4752,7 @@
           "description": ""
         }
       ],
-      "updated_at": "2026-12-24T13:07:32"
+      "updated_at": "2026-12-31T13:34:35"
     },
     {
       "name": "project_enhancer",
@@ -5692,7 +5753,7 @@
           "description": "Valida criação do servidor, /api/health, RBAC e bloqueio real HTTP contra VPN/Tor."
         }
       ],
-      "updated_at": "2026-12-31T13:27:05"
+      "updated_at": "2026-12-31T13:33:03"
     },
     {
       "name": "wikipedia_learner",

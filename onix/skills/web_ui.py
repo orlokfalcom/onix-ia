@@ -1979,7 +1979,7 @@ def criar_servidor(
             rota = parsed.path
 
             if rota == "/api/live":
-                self._send_json({"alive": True, "service": "ONIX", "version": "6.0.0"})
+                self._send_json({"alive": True, "service": "ONIX", "version": "7.0.0"})
                 return
 
             if rota in {"/favicon.ico", "/onix-icon.svg", "/onix-icon.png"}:
@@ -2010,7 +2010,7 @@ def criar_servidor(
                     {
                         "ready": ready_ok,
                         "service": "ONIX",
-                        "version": "6.0.0",
+                        "version": "7.0.0",
                         "uptime_s": round(time.monotonic() - _SERVER_STARTED_AT, 1),
                     },
                     code=200 if ready_ok else 503,
@@ -2068,10 +2068,50 @@ def criar_servidor(
                     {
                         "status": "ok",
                         "service": "ONIX",
-                        "version": "6.0.0",
+                        "version": "7.0.0",
                         "uptime_s": round(time.monotonic() - _SERVER_STARTED_AT, 1),
                     }
                 )
+                return
+
+            if rota == "/v7":
+                try:
+                    try:
+                        from skills.onix_v7_cognitive_stream_engine import gerar_html_v7_studio
+                    except ImportError:
+                        from onix_v7_cognitive_stream_engine import gerar_html_v7_studio  # type: ignore[import-not-found]
+                    body_v7 = gerar_html_v7_studio().encode("utf-8")
+                    self.send_response(200)
+                    self._send_security_headers()
+                    self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
+                    self.send_header("Content-Type", "text/html; charset=utf-8")
+                    self.send_header("Content-Length", str(len(body_v7)))
+                    self.end_headers()
+                    self._safe_write(body_v7)
+                except Exception as exc:
+                    self._send_json({"error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/v1/v7/ledger/verify":
+                try:
+                    try:
+                        from skills.onix_v7_cognitive_stream_engine import CryptographicProofLedger
+                    except ImportError:
+                        from onix_v7_cognitive_stream_engine import CryptographicProofLedger  # type: ignore[import-not-found]
+                    self._send_json(CryptographicProofLedger().verificar_cadeia_provas())
+                except Exception as exc:
+                    self._send_json({"ok": False, "error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/v1/v7/ledger/recent":
+                try:
+                    try:
+                        from skills.onix_v7_cognitive_stream_engine import CryptographicProofLedger
+                    except ImportError:
+                        from onix_v7_cognitive_stream_engine import CryptographicProofLedger  # type: ignore[import-not-found]
+                    self._send_json({"ok": True, "receipts": CryptographicProofLedger().listar_recibos_recentes(limite=15)})
+                except Exception as exc:
+                    self._send_json({"ok": False, "error": str(exc)}, code=500)
                 return
 
             if not self._checar_acesso_rede(resposta_json=(rota != "/")):
@@ -2326,7 +2366,7 @@ def criar_servidor(
                 self._send_json({
                     "ok": True,
                     "service": "ONIX",
-                    "version": "6.0.0",
+                    "version": "7.0.0",
                     "uptime_s": round(time.monotonic() - _SERVER_STARTED_AT, 1),
                     "engines": {
                         "neural": {"status": "operational", "gradcheck_supported": True, "adam_checkpoint_resume": True, "quantum_su2_unitarity": True, "bitnet_b158_compression_ratio": 16.0},
@@ -2335,6 +2375,7 @@ def criar_servidor(
                         "reasoning": {"status": "operational", "pipeline_stages": 10, "contradiction_detector": True, "hybrid_bm25_rrf_reranker": True, "mragent_active_reconstruction": True},
                         "security": {"status": "operational", "owasp_agentic_asi_controls": 10, "mitre_atlas_mapped": True},
                         "market_ai_providers": {"supported": 12, "constitutional_critique": True},
+                        "v7_cognitive_stream": {"sse_streaming": True, "adaptive_compute_system12": True, "merkle_proof_ledger": True, "studio_route": "/v7"},
                     },
                     "sqlite_persistence": persist_info,
                 })
@@ -2383,7 +2424,7 @@ def criar_servidor(
                 obs: dict[str, Any] = {
                     "ok": True,
                     "service": "ONIX",
-                    "version": "6.0.0",
+                    "version": "7.0.0",
                     "uptime_s": round(time.monotonic() - _SERVER_STARTED_AT, 1),
                 }
                 try:
@@ -2542,7 +2583,7 @@ def criar_servidor(
                 if not self._exigir_auth(somente_admin=True):
                     return
                 diag: dict[str, Any] = {
-                    "version": "6.0.0",
+                    "version": "7.0.0",
                     "uptime_s": round(time.monotonic() - _SERVER_STARTED_AT, 1),
                     "python": sys.version.split()[0],
                 }
@@ -2773,6 +2814,32 @@ def criar_servidor(
                     self._send_json(executar_raciocinio_estruturado_10_etapas(texto_r, evidencias=[str(x) for x in evs_r]))
                 except Exception as exc:
                     self._send_json({"error": str(exc)}, code=500)
+                return
+
+            if rota == "/api/v1/stream/ask":
+                usr = self._exigir_auth()
+                if not usr:
+                    return
+                texto_s = str(dados.get("text", "")).strip()
+                usar_online_s = bool(dados.get("use_online_ais", False))
+                if not texto_s:
+                    self._send_json({"error": "Campo 'text' obrigatório."}, code=400)
+                    return
+                try:
+                    try:
+                        from skills.onix_v7_cognitive_stream_engine import formatar_evento_sse, gerar_eventos_cognitivos_v7
+                    except ImportError:
+                        from onix_v7_cognitive_stream_engine import formatar_evento_sse, gerar_eventos_cognitivos_v7  # type: ignore[import-not-found]
+                    self.send_response(200)
+                    self._send_security_headers()
+                    self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+                    self.send_header("Cache-Control", "no-cache")
+                    self.send_header("Connection", "close")
+                    self.end_headers()
+                    for ev_name, payload in gerar_eventos_cognitivos_v7(texto_s, usar_ias_online=usar_online_s):
+                        self._safe_write(formatar_evento_sse(ev_name, payload))
+                except Exception as exc:
+                    self._safe_write(f'event: error\ndata: {json.dumps({"error": str(exc)})}\n\n'.encode("utf-8"))
                 return
 
             if rota == "/api/v1/reasoning/debate":
@@ -3367,7 +3434,7 @@ def self_test() -> bool:
         with urllib.request.urlopen(f"http://127.0.0.1:{porta}/api/health", timeout=3) as resp_h:
             assert resp_h.status == 200
             dh = json.loads(resp_h.read().decode("utf-8"))
-            assert dh["status"] == "ok" and dh["version"] == "6.0.0"
+            assert dh["status"] == "ok" and dh["version"] == "7.0.0"
 
         # 2. Acesso direto permitido
         with urllib.request.urlopen(f"http://127.0.0.1:{porta}/manifest.json", timeout=3) as resp:

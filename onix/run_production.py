@@ -99,7 +99,7 @@ def main() -> int:
     rate_limiter = RateLimiter(max_requests=180, window_s=60.0)
 
     def _on_status(_sid: str = "", _usr: Any = None) -> dict[str, Any]:
-        return {"status": "ok", "version": "6.0.0", "mode": "production"}
+        return {"status": "ok", "version": "7.0.0", "mode": "production"}
 
     def _on_ask(texto: str) -> dict[str, Any]:
         try:

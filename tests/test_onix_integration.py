@@ -177,8 +177,46 @@ class TestOnixCoreIntegration(unittest.TestCase):
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/.well-known/agent.json", timeout=5) as resp:
                 self.assertEqual(resp.status, 200)
                 card = json.loads(resp.read().decode("utf-8"))
-                self.assertEqual(card["version"], "6.0.0")
+                self.assertEqual(card["version"], "7.0.0")
+                self.assertTrue(card["capabilities"]["streaming"])
+                self.assertTrue(card["capabilities"]["merkleProofOfReasoning"])
+                self.assertTrue(card["capabilities"]["adaptiveSystem12Compute"])
                 self.assertTrue(card["capabilities"]["camelQuarantineDefense"])
+
+            # ONIX v7.0 Live Cognitive Studio (/v7), SSE Stream (/api/v1/stream/ask) e Merkle Proof Ledger
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/v7", timeout=5) as resp:
+                self.assertEqual(resp.status, 200)
+                html_v7 = resp.read().decode("utf-8")
+                self.assertIn("ONIX v7.0", html_v7)
+                self.assertIn("api/v1/stream/ask", html_v7)
+
+            req_sse = urllib.request.Request(
+                f"http://127.0.0.1:{port}/api/v1/stream/ask",
+                data=json.dumps({"text": "verifique tautologia ((A -> B) & A) -> B", "use_online_ais": False}).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req_sse, timeout=10) as resp:
+                self.assertEqual(resp.status, 200)
+                self.assertIn("text/event-stream", resp.headers.get("Content-Type", ""))
+                sse_body = resp.read().decode("utf-8")
+                self.assertIn("event: budget_allocated", sse_body)
+                self.assertIn("event: token_chunk", sse_body)
+                self.assertIn("event: proof_sealed", sse_body)
+                self.assertIn("event: done", sse_body)
+
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/v1/v7/ledger/verify", timeout=5) as resp:
+                self.assertEqual(resp.status, 200)
+                lv = json.loads(resp.read().decode("utf-8"))
+                self.assertTrue(lv["ok"])
+                self.assertTrue(lv["chain_valid"])
+                self.assertGreaterEqual(lv["receipts_verified"], 1)
+
+            with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/v1/v7/ledger/recent?limit=5", timeout=5) as resp:
+                self.assertEqual(resp.status, 200)
+                lr = json.loads(resp.read().decode("utf-8"))
+                self.assertTrue(lr["ok"])
+                self.assertGreaterEqual(len(lr["receipts"]), 1)
 
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/product/guard", timeout=5) as resp:
                 self.assertEqual(resp.status, 200)
@@ -305,12 +343,14 @@ class TestOnixCoreIntegration(unittest.TestCase):
         from llm_config import obter_config_publica
         from market_ai_synthesis_engine import self_test as mai_st
         from neuroplasticity_hub import self_test as nph_st
+        from onix_v7_cognitive_stream_engine import self_test as v7_st
         from quantum_entanglement_engine import self_test as qe_st
 
         self.assertTrue(qe_st())
         self.assertTrue(fce_st())
         self.assertTrue(mai_st())
         self.assertTrue(nph_st())
+        self.assertTrue(v7_st())
         self.assertGreaterEqual(len(obter_config_publica()["env_providers_ready"]), 12)
         # Valida P1..P5 (OWASP ASI, HippoRAG PPR + REALM, 1-bit Hamming + BitNet b1.58, MRAgent, Consolidação)
         from autonomous_cyber_defense import auditar_postura_owasp_agentic_asi

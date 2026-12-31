@@ -3,8 +3,8 @@ services:
     build:
       context: ./onix
       dockerfile: Dockerfile
-    image: onix-ia:6.0.0
-    container_name: onix-v6-production
+    image: onix-ia:7.0.0
+    container_name: onix-v7-production
     restart: unless-stopped
     env_file:
       - .env

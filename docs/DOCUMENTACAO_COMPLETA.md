@@ -1,8 +1,8 @@
-# ONIX v6.0 — Documentação Técnica Completa do Projeto
+# ONIX v7.0 — Documentação Técnica Completa do Projeto
 
-> **Plataforma de Inteligência Artificial Autônoma, Local-First, Cérebro Humano 16D (512 Camadas), Neuroplasticidade Quanticamente Amplificada, Síntese Multi-IA de Mercado (12 Provedores), Motores Multi-Agente Verticais (UTE / Dev / Educa / Creative) e Blindagem OWASP Agentic AI (`ASI01–ASI10`)**
+> **Plataforma de Inteligência Artificial Autônoma, Local-First, Streaming Cognitivo SSE em Tempo Real, Roteador Adaptativo Sistema 1 ↔ Sistema 2, Prova Criptográfica de Raciocínio (Merkle Proof Ledger), Cérebro Humano 16D (512 Camadas), Neuroplasticidade Quanticamente Amplificada, Síntese Multi-IA de Mercado (12 Provedores), Motores Multi-Agente Verticais (UTE / Dev / Educa / Creative) e Blindagem OWASP Agentic AI (`ASI01–ASI10`)**
 >
-> **100% Python stdlib no núcleo** • **123 Skills Modulares Verificadas** • **532.211 Parâmetros Conectoma + MLP Real (`2.880` pesos) + Snapshot BitNet b1.58 (`16x`)** • **70 Rotas HTTP/API** • **43 Testes Automatizados (`OK`)** • **0 Alertas de Segurança AST**
+> **100% Python stdlib no núcleo** • **124 Skills Modulares Verificadas** • **532.211 Parâmetros Conectoma + MLP Real (`2.880` pesos) + Snapshot BitNet b1.58 (`16x`)** • **74 Rotas HTTP/API (incl. SSE + `/v7`)** • **43 Testes Automatizados (`OK`)** • **0 Alertas de Segurança AST**
 
 ---
 
@@ -10,11 +10,11 @@
 
 1. [Visão Geral e Princípios Arquiteturais](#1-visão-geral-e-princípios-arquiteturais)
 2. [Estrutura Completa do Repositório](#2-estrutura-completa-do-repositório)
-3. [Arquitetura de Execução e Fluxo Cognitivo v6.0](#3-arquitetura-de-execução-e-fluxo-cognitivo-v60)
+3. [Arquitetura de Execução e Fluxo Cognitivo v7.0](#3-arquitetura-de-execução-e-fluxo-cognitivo-v70)
 4. [Núcleo Neural 16D (`512` Camadas), Neuroplasticidade Quântica e Quantização b1.58](#4-núcleo-neural-16d-512-camadas-neuroplasticidade-quântica-e-quantização-b158)
 5. [Os 4 Motores Multi-Agente Verticais (UTE, Dev, Educa e Creative)](#5-os-4-motores-multi-agente-verticais-ute-dev-educa-e-creative)
-6. [Fronteira Tecnológica e Síntese Multi-IA de Mercado (12 Provedores)](#6-fronteira-tecnológica-e-síntese-multi-ia-de-mercado-12-provedores)
-7. [Catálogo Completo das 123 Skills Modulares](#7-catálogo-completo-das-123-skills-modulares)
+6. [Fronteira Tecnológica v7.0: Streaming SSE, Sistema 1↔2, Merkle Proof Ledger e 12 Provedores](#6-fronteira-tecnológica-v70-streaming-sse-sistema-12-merkle-proof-ledger-e-12-provedores)
+7. [Catálogo Completo das 124 Skills Modulares](#7-catálogo-completo-das-124-skills-modulares)
 8. [Memória Avançada, HippoRAG 2, REALM e Bancos de Dados (`onix/memory/`)](#8-memória-avançada-hipporag-2-realm-e-bancos-de-dados-onixmemory)
 9. [Interação por Voz, Biometria Vocal e Interfaces](#9-interação-por-voz-biometria-vocal-e-interfaces)
 10. [Segurança Zero-Trust, OWASP Agentic AI (`ASI01–ASI10`), MITRE ATLAS e RBAC](#10-segurança-zero-trust-owasp-agentic-ai-asi01asi10-mitre-atlas-e-rbac)
@@ -25,9 +25,14 @@
 
 ## 1. Visão Geral e Princípios Arquiteturais
 
-A **ONIX v6.0** é uma plataforma completa de Inteligência Artificial **local-first**, soberana e modular, construída para operar sem dependência obrigatória de APIs em nuvem ou GPUs dedicadas, ao mesmo tempo em que suporta expansão elástica para **12 provedores de IA de mercado** e servidores locais (`Ollama`, `LM Studio`, `vLLM`, `llama.cpp`).
+A **ONIX v7.0** é uma plataforma completa de Inteligência Artificial **local-first**, soberana, auditável e modular, construída para operar sem dependência obrigatória de APIs em nuvem ou GPUs dedicadas, ao mesmo tempo em que suporta expansão elástica para **12 provedores de IA de mercado** e servidores locais (`Ollama`, `LM Studio`, `vLLM`, `llama.cpp`).
 
-- **Zero Dependências Obrigatórias (`pip`):** todo o núcleo, os 4 motores verticais e as **123 skills** em `onix/skills/` rodam em Python 3.10+ puro (biblioteca padrão).
+- **Zero Dependências Obrigatórias (`pip`):** todo o núcleo, os 4 motores verticais e as **124 skills** em `onix/skills/` rodam em Python 3.10+ puro (biblioteca padrão).
+- **Novidade Flagship ONIX v7.0 (`onix_v7_cognitive_stream_engine.py` + `/v7`):**
+  - **Live Cognitive Stream (SSE):** protocolo nativo W3C `text/event-stream` (`POST /api/v1/stream/ask`) transmitindo em tempo real cada fase do raciocínio (`budget_allocated`, `stage_start`, `stage_done`, `thought_trace`, `token_chunk`, `proof_sealed`, `done`).
+  - **Adaptive System 1 ↔ System 2 Compute Budget Router:** estima dinamicamente a complexidade da tarefa e aloca orçamento cognitivo entre `SYSTEM_1_REFLEX` (resposta ultrarrápida), `SYSTEM_1_5_HYBRID` (verificação intermediária) e `SYSTEM_2_DEEP_COUNCIL` (deliberação formal + debate multi-agente).
+  - **Cryptographic Proof-of-Reasoning Ledger:** sela cada inferência em uma **Árvore de Merkle (`merkle_root`)** com encadeamento imutável **SHA-256 (`prev_chain_hash → chain_hash`)** em SQLite WAL (`onix/memory/v7_proof_of_reasoning.db`), com detecção instantânea de adulteração via `GET /api/v1/v7/ledger/verify`.
+  - **ONIX v7.0 Live Cognitive Studio (`/v7`):** painel interativo glassmórfico zero-CDN para acompanhar o pensamento em streaming, o modo de esforço cognitivo e auditar recibos criptográficos ao vivo.
 - **Cérebro Humano Completo (`16D: D0..D15`):** **512 camadas** em geometria **Hiper-Tesseracto 4D (`4×4×4×8`)**, **262.144 sinapses**, **25.165.824 micro-sinapses 16D**, **160 hiper-pontes profundas**, **48 tratos P-FIT mielinizados** (4 fascículos) e **532.211 parâmetros treináveis** (`530.112` float32 em `neural_16d_params.bin` + snapshot ternário **BitNet b1.58 `16x` menor** em `neural_16d_params.b158.bin` + MLP real de `2.880` pesos em SQLite `onix_neural_state.db`).
 - **Neuroplasticidade Quanticamente Amplificada:** superposição em $\mathbb{C}^{16}$ com rotação unitária exata **`SU(2)`** nos 8 pares de Bell (deriva `0.0`), 4 clusters GHZ, amplificação de Grover, tunelamento quântico determinístico com proteção **EWC** e malha fechada sobre **12 estruturas vitais (`100%`)**.
 - **Pesquisa & Fronteira 2026 Nativa em Stdlib:** **Nested Learning / Continuum Memory System (CMS)**, **GRPO Critic-Free**, **Test-Time Compute Scaling**, **Hybrid BM25 + Vetor 64D + RRF + Reranker**, **Sparse Context Compression (Attention Sinks)**, **Multi-Agent Debate Council**, **Constitutional Self-Critique**, **HippoRAG 2 (Personalized PageRank)**, **REALM Reconsolidation (Benna-Fusi)**, **Busca Binária 1-bit (`bit_count()`)** e **MRAgent Active Reconstruction**.
@@ -58,7 +63,7 @@ onix-ia/
 │   ├── onix-production.service            # Unit systemd hardened Linux
 │   └── start_production.ps1               # Inicializador oficial de produção Windows
 ├── docs/
-│   ├── DOCUMENTACAO_COMPLETA.md           # Esta documentação técnica completa (v6.0)
+│   ├── DOCUMENTACAO_COMPLETA.md           # Esta documentação técnica completa (v7.0)
 │   ├── ARQUITETURA_10D_PFIT.md            # Referência do Conectoma 512L/16D + P-FIT + Quântica
 │   ├── RUNBOOK_PRODUCAO.md                # Runbook SRE/DevSecOps (go-live, probes, backup/restore)
 │   ├── PROPRIEDADE_INTELECTUAL_E_ARQUITETURA.md
@@ -74,7 +79,7 @@ onix-ia/
 │   ├── config.yaml                        # Configuração protegida (backends, roteamento, sandbox, protocolos)
 │   ├── system_prompt.md                   # Identidade, Protocolo de 4 Etapas e Constituição
 │   ├── Dockerfile                         # Container de produção hardened (non-root, py_compile total)
-│   ├── skills/                            # 123 skills modulares Python (Seção 7)
+│   ├── skills/                            # 124 skills modulares Python (Seção 7)
 │   ├── ute/                               # ONIX Universal Technology Engine (5 módulos)
 │   ├── dev_engine/                        # ONIX Dev Engine (5 módulos, 12 agentes)
 │   ├── educa/                             # ONIX Educa (5 módulos, 15 agentes)
@@ -92,7 +97,7 @@ onix-ia/
 
 ---
 
-## 3. Arquitetura de Execução e Fluxo Cognitivo v6.0
+## 3. Arquitetura de Execução e Fluxo Cognitivo v7.0
 
 ```mermaid
 flowchart LR
@@ -111,8 +116,8 @@ flowchart LR
 
 ### Protocolos Abertos & Portabilidade Integrados
 - **MCP (`mcp_client_bridge.py`):** cliente JSON-RPC 2.0 real para integração padronizada com ferramentas externas.
-- **A2A (`a2a_agent_protocol.py`):** Agent Card servido em `/.well-known/agent.json` para descoberta e delegação interoperável entre agentes.
-- **Observabilidade (`web_ui.py` + `onix_logger.py`):** 70 rotas HTTP/API, `X-Request-ID`, `/api/live`, `/api/ready`, `/api/observability` e métricas Prometheus em `/metrics`.
+- **A2A (`a2a_agent_protocol.py`):** Agent Card `v7.0.0` servido em `/.well-known/agent.json` com `streaming: true`, `merkleProofOfReasoning: true` e `adaptiveSystem12Compute: true`.
+- **Observabilidade & v7.0 Streaming (`web_ui.py` + `onix_v7_cognitive_stream_engine.py` + `onix_logger.py`):** 74 rotas HTTP/API (incluindo `GET /v7`, `POST /api/v1/stream/ask`, `GET /api/v1/v7/ledger/verify`, `GET /api/v1/v7/ledger/recent`), `X-Request-ID`, `/api/live`, `/api/ready`, `/api/observability` e métricas Prometheus em `/metrics`.
 
 ---
 
@@ -168,12 +173,13 @@ flowchart LR
 
 ---
 
-## 6. Fronteira Tecnológica e Síntese Multi-IA de Mercado (12 Provedores)
+## 6. Fronteira Tecnológica v7.0: Streaming SSE, Sistema 1↔2, Merkle Proof Ledger e 12 Provedores
 
 ### Provedores Suportados Nativamente (`llm_config.py` + `online_ai_bridge.py` + `hybrid_model_orchestrator.py`)
 1. **OpenAI** (`OPENAI_API_KEY`) • 2. **Google Gemini** (`GEMINI_API_KEY`) • 3. **Anthropic Claude** (`ANTHROPIC_API_KEY`) • 4. **xAI Grok** (`XAI_API_KEY`) • 5. **DeepSeek** (`DEEPSEEK_API_KEY`) • 6. **Perplexity Sonar** (`PERPLEXITY_API_KEY`) • 7. **Cohere Command** (`COHERE_API_KEY`) • 8. **Alibaba Qwen DashScope** (`DASHSCOPE_API_KEY`) • 9. **Groq** (`GROQ_API_KEY`) • 10. **Mistral AI** (`MISTRAL_API_KEY`) • 11. **Together AI / Llama 4** (`TOGETHER_API_KEY`) • 12. **OpenRouter** (`OPENROUTER_API_KEY`) — além de **Ollama Local**, **LM Studio/vLLM (`custom_openai`)** e **ONIX Offline**.
 
-### Motores Nativos de Fronteira 100% Stdlib (`frontier_compat_engine.py` + `market_ai_synthesis_engine.py`)
+### Motores Nativos de Fronteira 100% Stdlib (`onix_v7_cognitive_stream_engine.py` + `frontier_compat_engine.py` + `market_ai_synthesis_engine.py`)
+- **`AdaptiveComputeBudgetRouter` + SSE Streaming + `CryptographicProofLedger` (ONIX v7.0):** roteamento de esforço cognitivo **Sistema 1 ↔ Sistema 2**, streaming W3C `text/event-stream` de raciocínio + tokens e recibos imutáveis com **Merkle Root + Hash Chain SHA-256** em SQLite WAL.
 - **`ContinuumMemorySystem` (Nested Learning / Titans-MIRAS):** 3 bandas de frequência (`fast_working`, `medium_episodic`, `slow_semantic_spine`) com portão de surpresa.
 - **`executar_refinamento_grpo()` (GRPO Critic-Free):** otimização de política sem rede crítica com vantagens relativas de grupo e Promotion Gate.
 - **`escalar_computacao_tempo_teste()` (Test-Time Compute Scaling):** pontuação verificada multi-candidata em tempo de inferência.
@@ -185,9 +191,9 @@ flowchart LR
 
 ---
 
-## 7. Catálogo Completo das 123 Skills Modulares
+## 7. Catálogo Completo das 124 Skills Modulares
 
-Todas as **123 skills** residem em `onix/skills/`, possuem `self_test() -> bool`, passam por `safety_guard` (**0 alertas**) e são indexadas em `onix/memory/skills_catalog.json` via `skill_registry.py`.
+Todas as **124 skills** residem em `onix/skills/`, possuem `self_test() -> bool`, passam por `safety_guard` (**0 alertas**) e são indexadas em `onix/memory/skills_catalog.json` via `skill_registry.py`.
 
 ### 7.1 Núcleo Neural, Conectoma 16D, Quântica & Neuroplasticidade (12 skills)
 `interlaced_neural_core`, `neural_param_bank`, `persistent_checkpoint_store`, `quantum_entanglement_engine`, `neuroplasticity_hub`, `synaptic_plasticity_engine`, `neural_pipeline`, `neural_map_visualizer`, `hyper_6d_synthesizer`, `tesseract_4d_simulator`, `tesseract_scenario_simulator` *(alias → `tesseract_4d_simulator`)*, `cognitive_metrics_spec`.
@@ -198,8 +204,8 @@ Todas as **123 skills** residem em `onix/skills/`, possuem `self_test() -> bool`
 ### 7.3 Auto-Treinamento, Aprendizagem Contínua & Auto-Cura (15 skills)
 `auto_training_orchestrator_v6`, `decadimensional_trainer`, `deep_training_orchestrator`, `autonomous_learning_engine`, `fast_learning_accelerator`, `curiosity_gap_explorer`, `metacognitive_self_evaluator`, `continuous_evolver`, `auto_heal_evolve_engine`, `disk_trainer`, `lora_finetune_pipeline`, `prompt_optimizer`, `ai_mastery_engine`, `cognitive_growth_pillars`, `auto_treino_2026_revisar` *(alias → `auto_training_orchestrator_v6`)*.
 
-### 7.4 Fronteira Multi-IA, Provedores LLM & Roteamento MoE (14 skills)
-`market_ai_synthesis_engine`, `frontier_compat_engine`, `hybrid_model_orchestrator`, `llm_config`, `online_ai_bridge`, `ai_cross_evolution`, `ai_radar`, `model_forge`, `model_router`, `moe_neural_router`, `moe_block_router` *(alias → `moe_neural_router`)*, `moe_cortex_router` *(alias → `moe_neural_router`)*, `cognitive_router`, `semantic_intent_router`.
+### 7.4 Fronteira Multi-IA, Streaming v7.0, Provedores LLM & Roteamento MoE (15 skills)
+`onix_v7_cognitive_stream_engine`, `market_ai_synthesis_engine`, `frontier_compat_engine`, `hybrid_model_orchestrator`, `llm_config`, `online_ai_bridge`, `ai_cross_evolution`, `ai_radar`, `model_forge`, `model_router`, `moe_neural_router`, `moe_block_router` *(alias → `moe_neural_router`)*, `moe_cortex_router` *(alias → `moe_neural_router`)*, `cognitive_router`, `semantic_intent_router`.
 
 ### 7.5 Memória, Grafos, Enciclopédias & Pesquisa Autônoma (11 skills)
 `atomic_temporal_memory`, `semantic_memory`, `knowledge_graph`, `knowledge_refinement_engine`, `online_autonomous_research_engine`, `web_deep_researcher`, `deep_researcher`, `wikipedia_learner`, `multi_encyclopedia_trainer`, `global_news_knowledge_absorber`, `auto_data_connector`.
@@ -226,14 +232,14 @@ Todas as **123 skills** residem em `onix/skills/`, possuem `self_test() -> bool`
 | **Memória Atômica Temporal** | `atomic_temporal_memory.db` | Mem0 (`ADD`/`UPDATE`/`DEDUP`), **HippoRAG 2 Personalized PageRank**, **REALM Reconsolidation**, arestas **Benna-Fusi** (`fast_weight`/`slow_weight`), isolamento multi-tenant e guarda **OWASP `ASI06`** |
 | **Memória Semântica & Híbrida** | `semantic_memory.db`, `knowledge_graph.db`, `continuum_memory_cms.json` | Índice vetorial binário **1-bit (`bin_vec64`, Hamming via `int.bit_count()`)** + TF-IDF + RRF + Nested Learning CMS |
 | **Pesquisa & Enciclopédias** | `autonomous_knowledge_hub.db`, `knowledge_blueprints/`, `wikipedia_knowledge.db`, `multi_encyclopedia_knowledge.db`, `global_knowledge_news.db` | SQLite WAL + FTS5 (`< 15 ms` offline), Cache-First (0 buscas redundantes) e blueprints arquiteturais |
-| **Segurança, RBAC & Auditoria** | `users_rbac.db`, `tokens_usage.db`, `integrity_baseline.json`, `vault/`, `autonomous_cyber_defense_report.json` | FIM SHA-256, PBKDF2-HMAC, cotas por usuário e relatórios auditáveis |
+| **Segurança, RBAC & Auditoria** | `v7_proof_of_reasoning.db`, `users_rbac.db`, `tokens_usage.db`, `integrity_baseline.json`, `vault/`, `autonomous_cyber_defense_report.json` | **Merkle Proof-of-Reasoning Ledger (SHA-256 Chain)**, FIM SHA-256, PBKDF2-HMAC, cotas por usuário e relatórios auditáveis |
 | **Fronteira & Destilação** | `frontier_compat_catalog.json`, `market_ai_synthesis_report.json`, `training_dataset.jsonl`, `onix_10d_training_dataset.jsonl`, `backups/` | Catálogo de compatibilização 2026, síntese Multi-IA e backups atômicos online |
 
 ---
 
 ## 9. Interação por Voz, Biometria Vocal e Interfaces
 
-- **Interface Web (`web_ui.py`):** servidor HTTP local em `http://127.0.0.1:8765` com chat responsivo, **70 rotas API**, Web Speech STT/TTS, tema Claro/Escuro, painel administrativo, estúdios `/creative`, `/educa`, `/ute`, produto `/product/guard` e Mapa Neural 4D/16D.
+- **Interface Web (`web_ui.py` + `onix_v7_cognitive_stream_engine.py`):** servidor HTTP local em `http://127.0.0.1:8765` com chat responsivo, **74 rotas API**, **Live Cognitive Studio v7.0 (`/v7`)** com streaming SSE e auditoria Merkle ao vivo, Web Speech STT/TTS, tema Claro/Escuro, painel administrativo, estúdios `/creative`, `/educa`, `/ute`, produto `/product/guard` e Mapa Neural 4D/16D.
 - **Voz Autônoma & J.A.R.V.I.S. (`jarvis_core.py`, `standalone_voice.py`, `voice_biometrics.py`):** prioridade para motores modernos locais (`Kokoro 82M`, `Piper TTS`, `Chatterbox Turbo`, `Moonshine Voice`, `Whisper.cpp`) com fallback nativo stdlib e autenticação biométrica de voz.
 - **Desktop Nativo (`desktop_window.py`):** janela dedicada com controles integrados ao servidor local.
 
@@ -272,6 +278,11 @@ Todas as **123 skills** residem em `onix/skills/`, possuem `self_test() -> bool`
 py -3 onix/onix_autonomous.py --web                        # Interface Web (http://127.0.0.1:8765)
 py -3 onix/run_production.py --strict --check-only         # Preflight + Smoke Test de produção
 py -3 onix/onix_autonomous.py --jarvis                     # Assistente por voz contínuo
+
+# --- ONIX v7.0 Live Cognitive Stream & Merkle Proof Ledger ---
+py -3 onix/skills/onix_v7_cognitive_stream_engine.py --test
+py -3 onix/skills/onix_v7_cognitive_stream_engine.py --ask "verifique tautologia ((A -> B) & A) -> B"
+py -3 onix/skills/onix_v7_cognitive_stream_engine.py --verify-ledger
 
 # --- Núcleo 16D, Quântica & Quantização BitNet b1.58 ---
 py -3 onix/skills/interlaced_neural_core.py --topology
