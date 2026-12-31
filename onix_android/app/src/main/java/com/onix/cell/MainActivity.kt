@@ -80,6 +80,11 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         MeshCellService.onMasterDiscovered = null
+        pendingWebPermission?.deny()
+        pendingWebPermission = null
+        webView?.stopLoading()
+        webView?.destroy()
+        webView = null
         super.onDestroy()
     }
 

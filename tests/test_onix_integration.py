@@ -82,7 +82,11 @@ class TestOnixCoreIntegration(unittest.TestCase):
         self.assertNotIn("d0_semantic_engine", demo)
 
     def test_web_ui_security_headers_and_observability(self) -> None:
-        from web_ui import criar_servidor
+        from web_ui import HTML_PAGE, criar_servidor
+
+        # Garante que HTML_PAGE não possui quebras literais dentro de strings JS (ex.: .join('\n'))
+        self.assertNotIn(".join('\n')", HTML_PAGE)
+        self.assertIn(".join('\\n')", HTML_PAGE)
 
         srv = criar_servidor(
             host="127.0.0.1",

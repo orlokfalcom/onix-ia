@@ -17,7 +17,7 @@ RUN groupadd --system onix && useradd --system --gid onix --create-home onix
 WORKDIR /onix
 COPY --chown=onix:onix . /onix
 
-RUN python3 -m py_compile /onix/onix_autonomous.py /onix/run_production.py /onix/skills/*.py \
+RUN python3 -m py_compile /onix/onix_autonomous.py /onix/run_production.py /onix/skills/*.py /onix/creative/*.py /onix/dev_engine/*.py /onix/educa/*.py /onix/ute/*.py \
     && python3 /onix/skills/skill_registry.py index \
     && python3 /onix/skills/safety_guard.py scan /onix/skills
 

@@ -24,7 +24,7 @@ jobs:
 
       - name: Compilar AST de todos os módulos Python
         run: |
-          python3 -m py_compile onix/onix_autonomous.py onix/skills/*.py
+          python3 -m py_compile onix/onix_autonomous.py onix/run_production.py onix/skills/*.py onix/creative/*.py onix/dev_engine/*.py onix/educa/*.py onix/ute/*.py
 
       - name: Auditoria de Segurança AST (safety_guard + threat_intel)
         run: |

@@ -136,29 +136,35 @@ class MeshCellService : Service() {
                 if (!baseUrl.isNullOrEmpty()) {
                     try {
                         val conn = URL("$baseUrl/api/skills/manifest").openConnection() as HttpURLConnection
-                        conn.connectTimeout = 4000
-                        conn.readTimeout = 4000
-                        conn.requestMethod = "GET"
-                        if (conn.responseCode == 200) {
-                            val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
-                            File(filesDir, "onix_skills_manifest.json").writeText(body, Charsets.UTF_8)
+                        try {
+                            conn.connectTimeout = 4000
+                            conn.readTimeout = 4000
+                            conn.requestMethod = "GET"
+                            if (conn.responseCode == 200) {
+                                val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+                                File(filesDir, "onix_skills_manifest.json").writeText(body, Charsets.UTF_8)
+                            }
+                        } finally {
+                            conn.disconnect()
                         }
-                        conn.disconnect()
 
                         val syncConn = URL("$baseUrl/api/skills/sync").openConnection() as HttpURLConnection
-                        syncConn.connectTimeout = 4000
-                        syncConn.readTimeout = 4000
-                        syncConn.requestMethod = "POST"
-                        syncConn.doOutput = true
-                        syncConn.setRequestProperty("Content-Type", "application/json")
-                        val info = JSONObject()
-                        info.put("host", "Android-${Build.MODEL}")
-                        info.put("platform", "Android/${Build.SUPPORTED_ABIS.firstOrNull() ?: "arm64"}")
-                        info.put("total_capabilities", 1)
-                        assinarPayload(info)
-                        syncConn.outputStream.use { it.write(info.toString().toByteArray(Charsets.UTF_8)) }
-                        syncConn.responseCode
-                        syncConn.disconnect()
+                        try {
+                            syncConn.connectTimeout = 4000
+                            syncConn.readTimeout = 4000
+                            syncConn.requestMethod = "POST"
+                            syncConn.doOutput = true
+                            syncConn.setRequestProperty("Content-Type", "application/json")
+                            val info = JSONObject()
+                            info.put("host", "Android-${Build.MODEL}")
+                            info.put("platform", "Android/${Build.SUPPORTED_ABIS.firstOrNull() ?: "arm64"}")
+                            info.put("total_capabilities", 1)
+                            assinarPayload(info)
+                            syncConn.outputStream.use { it.write(info.toString().toByteArray(Charsets.UTF_8)) }
+                            syncConn.responseCode
+                        } finally {
+                            syncConn.disconnect()
+                        }
                     } catch (_: Exception) {
                     }
                 }

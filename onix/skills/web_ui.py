@@ -774,15 +774,15 @@ async function executarPesquisaWeb(temaDireto) {
         : `🌐 PESQUISA ONLINE NOVA (${(r.sources_consulted || []).length} fontes: ${(r.sources_consulted || []).join(', ')} • ${r.latency_ms} ms • aprendido permanentemente)`;
       if (badge) badge.textContent = modo;
       const bp = r.blueprint || {};
-      const mods = (bp.modules || []).map(m => `  • ${m.path} — ${m.responsibility}\n    Contratos: ${(m.contracts || []).join(', ')}`).join('\n');
-      const road = (bp.roadmap || []).map(p => `  • ${p.phase}: ${(p.deliverables || []).join('; ')}`).join('\n');
+      const mods = (bp.modules || []).map(m => `  • ${m.path} — ${m.responsibility}\\n    Contratos: ${(m.contracts || []).join(', ')}`).join('\\n');
+      const road = (bp.roadmap || []).map(p => `  • ${p.phase}: ${(p.deliverables || []).join('; ')}`).join('\\n');
       if (box) {
         box.textContent =
-          `ASSUNTO: ${r.topic} | DOMÍNIO: ${r.domain} | STACK: ${(bp.detected_technologies || []).join(', ')}\n` +
-          `BLUEPRINT EM DISCO: ${r.blueprint_dir}\n\n` +
-          `SÍNTESE CONSOLIDADA:\n${r.summary}\n\n` +
-          `ESTRUTURA DE DESENVOLVIMENTO GERADA PELA ONIX:\n${mods}\n\n` +
-          `ROADMAP INCREMENTAL:\n${road}`;
+          `ASSUNTO: ${r.topic} | DOMÍNIO: ${r.domain} | STACK: ${(bp.detected_technologies || []).join(', ')}\\n` +
+          `BLUEPRINT EM DISCO: ${r.blueprint_dir}\\n\\n` +
+          `SÍNTESE CONSOLIDADA:\\n${r.summary}\\n\\n` +
+          `ESTRUTURA DE DESENVOLVIMENTO GERADA PELA ONIX:\\n${mods}\\n\\n` +
+          `ROADMAP INCREMENTAL:\\n${road}`;
       }
       carregarTopicosAprendidos();
     } else {

@@ -16,6 +16,7 @@ services:
       - "127.0.0.1:8765:8765"
     volumes:
       - onix_memory_data:/onix/memory
+      - onix_logs_data:/onix/logs
     read_only: true
     tmpfs:
       - /tmp:size=128m,noexec,nosuid
@@ -54,5 +55,6 @@ services:
 
 volumes:
   onix_memory_data:
+  onix_logs_data:
   caddy_data:
   caddy_config:
