@@ -1,41 +1,46 @@
 {
-  "updated_at": "2026-12-23T16:34:57.058187+00:00",
+  "updated_at": "2026-12-31T14:28:21.657684+00:00",
   "online_sources": [
     "HuggingFace"
   ],
   "discoveries_count": 8,
   "absorbed_traits": [
-    "Eficiência Computacional (MoE, Quantização e Inferência Rápida)",
-    "Percepção Multimodal Integrada (Texto + Voz + Visão/OCR)"
+    "Percepção Multimodal Integrada (Texto + Voz + Visão/OCR)",
+    "Raciocínio Passo-a-Passo Verificável & Test-Time Compute",
+    "Eficiência Computacional (MoE, Quantização e Inferência Rápida)"
   ],
   "boosted_blocks": [
     "B01",
+    "B04",
     "B06",
     "B08",
-    "B10"
+    "B10",
+    "B11",
+    "B12"
   ],
   "trait_counts": {
-    "moe_efficiency": 5,
-    "multimodal_voice": 2
+    "multimodal_voice": 4,
+    "reasoning_cot": 1,
+    "moe_efficiency": 3
   },
   "sample_discoveries": [
     {
       "source": "HuggingFace",
-      "name": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "summary": "pipeline=image-text-to-text | tags=vLLM, conversational, image-text-to-text, en, fr",
-      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+      "name": "TelegramMessenger/TinyASR",
+      "summary": "pipeline=automatic-speech-recognition | tags=tinyasr, safetensors, asr, automatic-speech-recognition, speech-recognition",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR"
     },
     {
       "source": "HuggingFace",
-      "name": "meta-models/Muse-Glimmer-1.5-30B",
-      "summary": "pipeline=image-text-to-text | tags=transformers, safetensors, muse_glimmer, image-text-to-text, conversational",
-      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+      "name": "openbmb/MiniCPM-o-5_5",
+      "summary": "pipeline=any-to-any | tags=transformers, onnx, safetensors, minicpmo, feature-extraction",
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
     },
     {
       "source": "HuggingFace",
-      "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-      "summary": "pipeline=image-text-to-text | tags=transformers, safetensors, deepseek_v41, text-generation, image-text-to-text",
-      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      "name": "FermionResearch/Neutrino-2",
+      "summary": "pipeline=text-generation | tags=neutrino2, neutrino-2, fermion-research, reasoning, looped",
+      "url": "https://huggingface.co/FermionResearch/Neutrino-2"
     },
     {
       "source": "HuggingFace",
@@ -45,28 +50,28 @@
     },
     {
       "source": "HuggingFace",
-      "name": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
-      "summary": "pipeline=text-generation | tags=transformers, safetensors, nemotron_h, text-generation, nvidia",
-      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+      "name": "meta-models/Muse-Glimmer-1.5-30B",
+      "summary": "pipeline=image-text-to-text | tags=transformers, safetensors, muse_glimmer, image-text-to-text, conversational",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
     },
     {
       "source": "HuggingFace",
-      "name": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-      "summary": "pipeline=image-text-to-text | tags=vLLM, conversational, image-text-to-text, en, fr",
-      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+      "name": "sand-ai/MAGI-2",
+      "summary": "pipeline=text-to-video | tags=magi-2, safetensors, video-generation, audio-generation, text-to-video",
+      "url": "https://huggingface.co/sand-ai/MAGI-2"
     },
     {
       "source": "HuggingFace",
-      "name": "apple/FLiTo",
-      "summary": "pipeline=image-to-3d | tags=ml-flito, 3d, gaussian-splatting, image-to-3d, mlx",
-      "url": "https://huggingface.co/apple/FLiTo"
+      "name": "neuphonic/neutts-mini-1",
+      "summary": "pipeline=text-to-speech | tags=gguf, speech, multilingual, voice-cloning, on-device",
+      "url": "https://huggingface.co/neuphonic/neutts-mini-1"
     },
     {
       "source": "HuggingFace",
-      "name": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
-      "summary": "pipeline=image-text-to-text | tags=transformers, gguf, unsloth, meta, muse_glimmer",
-      "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF"
+      "name": "inclusionAI/Ling-3.3-flash",
+      "summary": "pipeline=image-text-to-text | tags=safetensors, bailing_moe_v3_vl, image-text-to-text, conversational, custom_code",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
     }
   ],
-  "neural_coherence_after": 0.9238
+  "neural_coherence_after": 0.9218
 }
