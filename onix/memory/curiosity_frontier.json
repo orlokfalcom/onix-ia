@@ -1,129 +1,59 @@
 {
   "ok": true,
-  "timestamp": "2026-12-31T14:28:36.195868+00:00",
-  "mean_epistemic_curiosity": 0.5115,
+  "timestamp": "2026-12-31T16:40:56.094216+00:00",
+  "mean_epistemic_curiosity": 0.4942,
   "priority_gaps": [
     {
-      "dimension": "D10",
-      "key": "memoria_episodica",
-      "name": "Memória Episódica & Autobiográfica",
-      "current_energy": 0.2908,
-      "sm2_cards": 2,
-      "curiosity_score": 0.616,
-      "topic": "hipocampo, memória autobiográfica e consolidação episódica",
-      "why_chain": [
-        "Por que lembramos vividamente experiências cheias de curiosidade ou emoção?",
-        "Por que o hipocampo reexecuta memórias durante o descanso para transferi-las ao neocórtex?",
-        "E se cada episódio aprendido virar um exemplo indexado que evita repetir erros no futuro?"
-      ]
-    },
-    {
       "dimension": "D13",
       "key": "motivacao_recompensa",
       "name": "Motivação, Recompensa & Curiosidade",
-      "current_energy": 0.2989,
+      "current_energy": 0.2959,
       "sm2_cards": 2,
-      "curiosity_score": 0.6114,
+      "curiosity_score": 0.6131,
       "topic": "dopamina epistêmica, curiosidade intrínseca e persistência",
       "why_chain": [
         "Por que descobrir um padrão oculto gera uma recompensa interna mais forte do que decorar respostas?",
         "Por que desafios ligeiramente acima do nível atual (zona de desenvolvimento proximal) maximizam o aprendizado?",
         "E se transformarmos cada lacuna de conhecimento em uma missão exploratória recompensada?"
-      ]
-    }
-  ],
-  "all_dimensions_ranked": [
-    {
-      "dimension": "D10",
-      "key": "memoria_episodica",
-      "name": "Memória Episódica & Autobiográfica",
-      "current_energy": 0.2908,
-      "sm2_cards": 2,
-      "curiosity_score": 0.616,
-      "topic": "hipocampo, memória autobiográfica e consolidação episódica",
-      "why_chain": [
-        "Por que lembramos vividamente experiências cheias de curiosidade ou emoção?",
-        "Por que o hipocampo reexecuta memórias durante o descanso para transferi-las ao neocórtex?",
-        "E se cada episódio aprendido virar um exemplo indexado que evita repetir erros no futuro?"
-      ]
-    },
-    {
-      "dimension": "D13",
-      "key": "motivacao_recompensa",
-      "name": "Motivação, Recompensa & Curiosidade",
-      "current_energy": 0.2989,
-      "sm2_cards": 2,
-      "curiosity_score": 0.6114,
-      "topic": "dopamina epistêmica, curiosidade intrínseca e persistência",
-      "why_chain": [
-        "Por que descobrir um padrão oculto gera uma recompensa interna mais forte do que decorar respostas?",
-        "Por que desafios ligeiramente acima do nível atual (zona de desenvolvimento proximal) maximizam o aprendizado?",
-        "E se transformarmos cada lacuna de conhecimento em uma missão exploratória recompensada?"
-      ]
-    },
-    {
-      "dimension": "D14",
-      "key": "interocepcao_homeostase",
-      "name": "Interocepção, Homeostase & Autorregulação",
-      "current_energy": 0.3826,
-      "sm2_cards": 1,
-      "curiosity_score": 0.6003,
-      "topic": "homeostase sináptica, equilíbrio energético e estabilidade",
-      "why_chain": [
-        "Por que um cérebro sem homeostase entra em saturação ou silêncio completo?",
-        "Por que regular latência, memória e escalonamento sináptico garante inteligência sustentável?",
-        "E se monitorarmos continuamente sinais vitais internos para auto-ajustar o ritmo de treino?"
-      ]
-    },
-    {
-      "dimension": "D6",
-      "key": "emocional_social",
-      "name": "Emocional, Empatia & Social",
-      "current_energy": 0.4643,
-      "sm2_cards": 1,
-      "curiosity_score": 0.5545,
-      "topic": "teoria da mente, empatia genuína e inteligência social",
-      "why_chain": [
-        "Por que duas pessoas olhando o mesmo fato sentem emoções completamente diferentes?",
-        "Por que acolher o sentimento antes de propor uma solução melhora a compreensão mútua?",
-        "E se modelarmos o estado mental e o objetivo do outro para explicar com clareza e gentileza?"
-      ]
-    },
-    {
-      "dimension": "D7",
-      "key": "sensorial_vocal",
-      "name": "Sensorial, Voz & Multimodal",
-      "current_energy": 0.4678,
-      "sm2_cards": 1,
-      "curiosity_score": 0.5526,
-      "topic": "percepção multimodal, prosódia vocal e síntese visual",
-      "why_chain": [
-        "Por que o ritmo e a entonação da voz mudam completamente o sentido de uma mesma frase?",
-        "Por que combinar visão, som e texto acelera o reconhecimento de padrões complexos?",
-        "E se cada resposta integrasse linguagem natural fluida com representações visuais intuitivas?"
-      ]
-    },
-    {
-      "dimension": "D4",
-      "key": "modelo_mundo",
-      "name": "Modelo de Mundo & Espaço",
-      "current_energy": 0.4697,
-      "sm2_cards": 1,
-      "curiosity_score": 0.5515,
-      "topic": "leis da física, geometria 4D, gravidade, luz e sistemas complexos",
-      "why_chain": [
-        "Por que a luz sempre viaja na mesma velocidade no vácuo independentemente de quem a observa?",
-        "Por que a entropia tende a crescer mesmo quando sistemas vivos criam ordem local?",
-        "E se a gravidade for entendida como a curvatura do espaço-tempo guiando trajetórias mínimas?"
       ]
     },
     {
       "dimension": "D8",
       "key": "ciber_imunidade",
       "name": "Ciber-Imunidade & Zero-Trust",
-      "current_energy": 0.5143,
+      "current_energy": 0.4332,
       "sm2_cards": 1,
-      "curiosity_score": 0.5265,
+      "curiosity_score": 0.572,
+      "topic": "imunidade cibernética, Zero-Trust e defesa proativa",
+      "why_chain": [
+        "Por que um sistema imune biológico aprende a reconhecer novos invasores sem destruir células saudáveis?",
+        "Por que validação de entrada, hashes SHA-256 e isolamento impedem cadeias de exploração OWASP/CVE?",
+        "E se tratarmos cada anomalia bloqueada como memória imunológica para reforçar defesas futuras?"
+      ]
+    }
+  ],
+  "all_dimensions_ranked": [
+    {
+      "dimension": "D13",
+      "key": "motivacao_recompensa",
+      "name": "Motivação, Recompensa & Curiosidade",
+      "current_energy": 0.2959,
+      "sm2_cards": 2,
+      "curiosity_score": 0.6131,
+      "topic": "dopamina epistêmica, curiosidade intrínseca e persistência",
+      "why_chain": [
+        "Por que descobrir um padrão oculto gera uma recompensa interna mais forte do que decorar respostas?",
+        "Por que desafios ligeiramente acima do nível atual (zona de desenvolvimento proximal) maximizam o aprendizado?",
+        "E se transformarmos cada lacuna de conhecimento em uma missão exploratória recompensada?"
+      ]
+    },
+    {
+      "dimension": "D8",
+      "key": "ciber_imunidade",
+      "name": "Ciber-Imunidade & Zero-Trust",
+      "current_energy": 0.4332,
+      "sm2_cards": 1,
+      "curiosity_score": 0.572,
       "topic": "imunidade cibernética, Zero-Trust e defesa proativa",
       "why_chain": [
         "Por que um sistema imune biológico aprende a reconhecer novos invasores sem destruir células saudáveis?",
@@ -135,9 +65,9 @@
       "dimension": "D9",
       "key": "evolucao_quantica",
       "name": "Evolução Autônoma & Síntese 16D",
-      "current_energy": 0.459,
+      "current_energy": 0.3845,
       "sm2_cards": 2,
-      "curiosity_score": 0.5218,
+      "curiosity_score": 0.5635,
       "topic": "neuroplasticidade auto-evolutiva, P-FIT e coerência 16D",
       "why_chain": [
         "Por que conexões usadas em sincronia se fortalecem (regra de Hebb) enquanto ruído precisa ser podado?",
@@ -146,12 +76,82 @@
       ]
     },
     {
+      "dimension": "D10",
+      "key": "memoria_episodica",
+      "name": "Memória Episódica & Autobiográfica",
+      "current_energy": 0.3949,
+      "sm2_cards": 2,
+      "curiosity_score": 0.5577,
+      "topic": "hipocampo, memória autobiográfica e consolidação episódica",
+      "why_chain": [
+        "Por que lembramos vividamente experiências cheias de curiosidade ou emoção?",
+        "Por que o hipocampo reexecuta memórias durante o descanso para transferi-las ao neocórtex?",
+        "E se cada episódio aprendido virar um exemplo indexado que evita repetir erros no futuro?"
+      ]
+    },
+    {
+      "dimension": "D14",
+      "key": "interocepcao_homeostase",
+      "name": "Interocepção, Homeostase & Autorregulação",
+      "current_energy": 0.4692,
+      "sm2_cards": 1,
+      "curiosity_score": 0.5518,
+      "topic": "homeostase sináptica, equilíbrio energético e estabilidade",
+      "why_chain": [
+        "Por que um cérebro sem homeostase entra em saturação ou silêncio completo?",
+        "Por que regular latência, memória e escalonamento sináptico garante inteligência sustentável?",
+        "E se monitorarmos continuamente sinais vitais internos para auto-ajustar o ritmo de treino?"
+      ]
+    },
+    {
+      "dimension": "D7",
+      "key": "sensorial_vocal",
+      "name": "Sensorial, Voz & Multimodal",
+      "current_energy": 0.4843,
+      "sm2_cards": 1,
+      "curiosity_score": 0.5433,
+      "topic": "percepção multimodal, prosódia vocal e síntese visual",
+      "why_chain": [
+        "Por que o ritmo e a entonação da voz mudam completamente o sentido de uma mesma frase?",
+        "Por que combinar visão, som e texto acelera o reconhecimento de padrões complexos?",
+        "E se cada resposta integrasse linguagem natural fluida com representações visuais intuitivas?"
+      ]
+    },
+    {
+      "dimension": "D6",
+      "key": "emocional_social",
+      "name": "Emocional, Empatia & Social",
+      "current_energy": 0.5258,
+      "sm2_cards": 1,
+      "curiosity_score": 0.5201,
+      "topic": "teoria da mente, empatia genuína e inteligência social",
+      "why_chain": [
+        "Por que duas pessoas olhando o mesmo fato sentem emoções completamente diferentes?",
+        "Por que acolher o sentimento antes de propor uma solução melhora a compreensão mútua?",
+        "E se modelarmos o estado mental e o objetivo do outro para explicar com clareza e gentileza?"
+      ]
+    },
+    {
+      "dimension": "D4",
+      "key": "modelo_mundo",
+      "name": "Modelo de Mundo & Espaço",
+      "current_energy": 0.5408,
+      "sm2_cards": 1,
+      "curiosity_score": 0.5117,
+      "topic": "leis da física, geometria 4D, gravidade, luz e sistemas complexos",
+      "why_chain": [
+        "Por que a luz sempre viaja na mesma velocidade no vácuo independentemente de quem a observa?",
+        "Por que a entropia tende a crescer mesmo quando sistemas vivos criam ordem local?",
+        "E se a gravidade for entendida como a curvatura do espaço-tempo guiando trajetórias mínimas?"
+      ]
+    },
+    {
       "dimension": "D12",
       "key": "atencao_saliencia",
       "name": "Atenção Seletiva, Saliência & Vigília",
-      "current_energy": 0.4688,
+      "current_energy": 0.5022,
       "sm2_cards": 2,
-      "curiosity_score": 0.5163,
+      "curiosity_score": 0.4976,
       "topic": "filtro talâmico, foco seletivo e detecção de novidade",
       "why_chain": [
         "Por que filtrar 95% do ruído torna o cérebro mais inteligente do que tentar processar tudo igual?",
@@ -160,26 +160,12 @@
       ]
     },
     {
-      "dimension": "D5",
-      "key": "metacognitiva",
-      "name": "Metacognição & Criativa",
-      "current_energy": 0.5432,
-      "sm2_cards": 1,
-      "curiosity_score": 0.5104,
-      "topic": "pensar sobre o próprio pensamento, analogias e criatividade",
-      "why_chain": [
-        "Por que nosso maior risco intelectual não é o que ignoramos, mas o que temos certeza errada de saber?",
-        "Por que conectar áreas distantes (como música e matemática) gera saltos criativos inesperados?",
-        "E se eu sempre checar meus pontos cegos e estimar minha incerteza antes de concluir?"
-      ]
-    },
-    {
       "dimension": "D3",
       "key": "executiva_etica",
       "name": "Executiva & Ética",
-      "current_energy": 0.5437,
+      "current_energy": 0.6008,
       "sm2_cards": 1,
-      "curiosity_score": 0.5101,
+      "curiosity_score": 0.4781,
       "topic": "justiça, ética computacional e decisões sob incerteza",
       "why_chain": [
         "Por que uma regra justa precisa continuar justa mesmo quando trocamos os papéis das pessoas?",
@@ -188,26 +174,26 @@
       ]
     },
     {
-      "dimension": "D11",
-      "key": "motora_procedural",
-      "name": "Motora, Coordenação & Ação Procedural",
-      "current_energy": 0.5155,
-      "sm2_cards": 2,
-      "curiosity_score": 0.4901,
-      "topic": "coordenação fina cerebelar, automação e maestria procedural",
+      "dimension": "D5",
+      "key": "metacognitiva",
+      "name": "Metacognição & Criativa",
+      "current_energy": 0.6035,
+      "sm2_cards": 1,
+      "curiosity_score": 0.4766,
+      "topic": "pensar sobre o próprio pensamento, analogias e criatividade",
       "why_chain": [
-        "Por que quebrar uma tarefa gigante em micro-passos verificáveis elimina erros em cascata?",
-        "Por que o cerebelo compara ação prevista com resultado real para refinar precisão milimétrica?",
-        "E se cada rotina bem-sucedida se consolidar em um hábito procedural rápido e auditável?"
+        "Por que nosso maior risco intelectual não é o que ignoramos, mas o que temos certeza errada de saber?",
+        "Por que conectar áreas distantes (como música e matemática) gera saltos criativos inesperados?",
+        "E se eu sempre checar meus pontos cegos e estimar minha incerteza antes de concluir?"
       ]
     },
     {
       "dimension": "D15",
       "key": "imaginacao_dmn",
       "name": "Imaginação, Sonho & Simulação DMN",
-      "current_energy": 0.608,
+      "current_energy": 0.6475,
       "sm2_cards": 1,
-      "curiosity_score": 0.4741,
+      "curiosity_score": 0.4519,
       "topic": "Rede de Modo Padrão (DMN), sonhos criativos e ensaio mental",
       "why_chain": [
         "Por que grandes descobertas científicas nascem frequentemente de experimentos mentais ('e se eu cavalgasse um raio de luz?')?",
@@ -216,26 +202,26 @@
       ]
     },
     {
-      "dimension": "D0",
-      "key": "semantica",
-      "name": "Semântica & Conceitual",
-      "current_energy": 0.7503,
-      "sm2_cards": 1,
-      "curiosity_score": 0.3944,
-      "topic": "origem dos significados e estrutura profunda da linguagem",
+      "dimension": "D11",
+      "key": "motora_procedural",
+      "name": "Motora, Coordenação & Ação Procedural",
+      "current_energy": 0.6046,
+      "sm2_cards": 2,
+      "curiosity_score": 0.4402,
+      "topic": "coordenação fina cerebelar, automação e maestria procedural",
       "why_chain": [
-        "Por que palavras diferentes conseguem carregar a mesma ideia em mentes diferentes?",
-        "Por que metáforas permitem entender conceitos abstratos usando experiências físicas simples?",
-        "E se pudéssemos comprimir qualquer conceito complexo em uma explicação clara que uma criança de 5 anos entenda sem perder rigor?"
+        "Por que quebrar uma tarefa gigante em micro-passos verificáveis elimina erros em cascata?",
+        "Por que o cerebelo compara ação prevista com resultado real para refinar precisão milimétrica?",
+        "E se cada rotina bem-sucedida se consolidar em um hábito procedural rápido e auditável?"
       ]
     },
     {
       "dimension": "D2",
       "key": "temporal_contexto",
       "name": "Temporal & Contexto",
-      "current_energy": 0.7701,
+      "current_energy": 0.7732,
       "sm2_cards": 1,
-      "curiosity_score": 0.3833,
+      "curiosity_score": 0.3816,
       "topic": "linhas do tempo, efeitos de 2ª e 3ª ordem e flecha do tempo",
       "why_chain": [
         "Por que pequenas decisões no presente criam ramificações gigantescas no futuro?",
@@ -244,12 +230,26 @@
       ]
     },
     {
+      "dimension": "D0",
+      "key": "semantica",
+      "name": "Semântica & Conceitual",
+      "current_energy": 0.7757,
+      "sm2_cards": 1,
+      "curiosity_score": 0.3802,
+      "topic": "origem dos significados e estrutura profunda da linguagem",
+      "why_chain": [
+        "Por que palavras diferentes conseguem carregar a mesma ideia em mentes diferentes?",
+        "Por que metáforas permitem entender conceitos abstratos usando experiências físicas simples?",
+        "E se pudéssemos comprimir qualquer conceito complexo em uma explicação clara que uma criança de 5 anos entenda sem perder rigor?"
+      ]
+    },
+    {
       "dimension": "D1",
       "key": "logica_causal",
       "name": "Lógica & Causal",
-      "current_energy": 0.793,
+      "current_energy": 0.7977,
       "sm2_cards": 1,
-      "curiosity_score": 0.3705,
+      "curiosity_score": 0.3678,
       "topic": "provas formais, padrões numéricos e causalidade real",
       "why_chain": [
         "Por que correlação não prova causa e efeito mesmo quando dois eventos sempre ocorrem juntos?",
@@ -258,5 +258,5 @@
       ]
     }
   ],
-  "latency_ms": 16.29
+  "latency_ms": 17.95
 }
