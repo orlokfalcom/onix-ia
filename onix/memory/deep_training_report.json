@@ -1,20 +1,20 @@
 {
   "ok": true,
-  "timestamp": "2026-12-31T14:28:34.029215+00:00",
+  "timestamp": "2026-12-31T14:30:44.071834+00:00",
   "mode": "offline_deep",
   "engines_total": 10,
   "engines_healthy": 10,
   "training_score_pct": 100.0,
-  "latency_ms": 11921.9,
+  "latency_ms": 10331.3,
   "engines": {
     "motor_01_disco_graphrag": {
       "ok": true,
       "files_indexed": 338,
-      "files_updated": 3
+      "files_updated": 4
     },
     "motor_02_memoria_semantica": {
       "ok": true,
-      "records_est": 33
+      "records_est": 38
     },
     "motor_03_wikipedia": {
       "ok": true,
@@ -34,12 +34,12 @@
     },
     "motor_06_curadoria_rlhf": {
       "ok": true,
-      "records_clean": 301,
-      "quality_pct": 97.7
+      "records_clean": 180,
+      "quality_pct": 98.9
     },
     "motor_07_modelo_mundo_rl": {
       "ok": true,
-      "samples": 16,
+      "samples": 18,
       "avg_reward": 1.0
     },
     "motor_08_logica_matematica_bncc": {
@@ -60,10 +60,10 @@
       "layers": 512,
       "synapses": 262144,
       "tensor_10d_micro_synapses": 25165824,
-      "mean_10d_energy": 0.7994,
-      "pfit_integration_score": 0.9838,
-      "cross_dimensional_synergy": 0.6311,
-      "tesseract_4d_coherence": 0.9523
+      "mean_10d_energy": 0.7973,
+      "pfit_integration_score": 0.9832,
+      "cross_dimensional_synergy": 0.6288,
+      "tesseract_4d_coherence": 0.9511
     },
     "motor_10_neuroplasticidade_seguranca": {
       "ok": true,
